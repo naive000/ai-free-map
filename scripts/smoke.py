@@ -210,6 +210,19 @@ def main():
                     pg.uncheck("#showSkip")
                     pg.click('[data-view="today"]')
                     pg.wait_for_selector(".td-hero")
+                    # ===== AI 動態 =====
+                    has_sig = (ROOT / "data" / "signals.json").exists()
+                    if has_sig:
+                        ok("今天首頁有 AI 動態區塊", pg.locator('[data-sec="sig"]').count() == 1)
+                    pg.click('[data-view="news"]')
+                    pg.wait_for_selector(".v-news .td-hero")
+                    n_sg = pg.locator(".v-news .sg").count()
+                    ok("AI 動態檢視" + ("列出訊號" if has_sig else "顯示尚無資料"), n_sg > 0 if has_sig else pg.locator(".v-news .td-note").count() == 1, f"{n_sg} 則")
+                    hrefs = pg.locator(".v-news .sg").evaluate_all("a => a.map(x => x.getAttribute('href'))")
+                    ok("動態連結都是 http(s)", all(h.startswith("http") for h in hrefs), str(hrefs[:2]))
+                    pg.screenshot(path=str(SHOTS / "news.png"), full_page=True)
+                    pg.click('[data-view="today"]')
+                    pg.wait_for_selector(".td-hero")
                     # ===== 偏好與網址狀態 =====
                     pg.click("#prefBtn")
                     pg.wait_for_selector("#prefs[open]")

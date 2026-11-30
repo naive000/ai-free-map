@@ -1,0 +1,322 @@
+{
+ "generated_at": "2026-11-30T08:50:45Z",
+ "today": "2026-11-30",
+ "sources": [
+  {
+   "name": "openrouter",
+   "status": "ok",
+   "count": 4,
+   "error": null,
+   "last_item_at": "2026-11-26"
+  },
+  {
+   "name": "anthropic",
+   "status": "ok",
+   "count": 1,
+   "error": null,
+   "last_item_at": "2026-11-23"
+  },
+  {
+   "name": "openai",
+   "status": "ok",
+   "count": 2,
+   "error": null,
+   "last_item_at": "2026-11-24"
+  },
+  {
+   "name": "olshansk:google_ai",
+   "status": "ok",
+   "count": 1,
+   "error": null,
+   "last_item_at": "2026-11-24"
+  },
+  {
+   "name": "olshansk:mistral",
+   "status": "ok",
+   "count": 0,
+   "error": null,
+   "last_item_at": "2026-11-05"
+  },
+  {
+   "name": "olshansk:xainews",
+   "status": "stale",
+   "count": 0,
+   "error": null,
+   "last_item_at": "2026-09-28"
+  },
+  {
+   "name": "olshansk:groq",
+   "status": "stale",
+   "count": 0,
+   "error": null,
+   "last_item_at": "2026-10-15"
+  },
+  {
+   "name": "olshansk:cohere",
+   "status": "ok",
+   "count": 0,
+   "error": null,
+   "last_item_at": "2026-11-23"
+  },
+  {
+   "name": "olshansk:ollama",
+   "status": "ok",
+   "count": 0,
+   "error": null,
+   "last_item_at": "2026-11-16"
+  },
+  {
+   "name": "olshansk:meta_ai",
+   "status": "stale",
+   "count": 0,
+   "error": null,
+   "last_item_at": "2026-07-27"
+  },
+  {
+   "name": "hf",
+   "status": "ok",
+   "count": 4,
+   "error": null,
+   "last_item_at": "2026-11-24"
+  },
+  {
+   "name": "hn",
+   "status": "ok",
+   "count": 3,
+   "error": null,
+   "last_item_at": "2026-11-30"
+  }
+ ],
+ "items": [
+  {
+   "id": "openai:official:https://openai.com/index/introducing-shirudo",
+   "date": "2026-11-30",
+   "published_at": "2026-11-24",
+   "kind": "official",
+   "source": "openai",
+   "title": "OpenAI 公告：OpenAI and Cisco introduce Shirudo",
+   "summary": "OpenAI and Cisco introduce Shirudo, an open-source runtime for Linux. It helps teams protect running systems while they roll out patches.",
+   "url": "https://openai.com/index/introducing-shirudo",
+   "score": 85,
+   "tags": [
+    "official",
+    "openai"
+   ]
+  },
+  {
+   "id": "openai:official:https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
+   "date": "2026-11-30",
+   "published_at": "2026-11-24",
+   "kind": "official",
+   "source": "openai",
+   "title": "OpenAI 公告：GPT-6 models demonstrate intrinsic protein-design capabilities",
+   "summary": "GPT-6 models design protein structures and sequences using reasoning and code. Lab tests found evidence of binding across five targets.",
+   "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
+   "score": 85,
+   "tags": [
+    "official",
+    "openai"
+   ]
+  },
+  {
+   "id": "anthropic:official:2026-11-23",
+   "date": "2026-11-30",
+   "published_at": "2026-11-23",
+   "kind": "official",
+   "source": "anthropic",
+   "title": "Anthropic 平台更新（2026-11-23）：We announced the deprecation of the Claude Opus 4.5 model (claude-opu… 等 10 項",
+   "summary": "A fix is live for an undercount of web searches in the List User Activity endpoint of the… The web search fix applies to data for November 17, 2026 (UTC), and later, so counts that… A fix is live for…",
+   "url": "https://platform.claude.com/docs/en/release-notes/overview#november-23-2026",
+   "score": 85,
+   "tags": [
+    "official",
+    "anthropic",
+    "release-notes"
+   ]
+  },
+  {
+   "id": "openrouter:expiring:openai/gpt-5-image-mini:2026-12-01",
+   "date": "2026-11-30",
+   "published_at": null,
+   "kind": "expiring",
+   "source": "openrouter",
+   "title": "OpenRouter 模型 OpenAI: GPT-5 Image Mini 將於 2026-12-01 下架（剩 1 天）",
+   "summary": "openai/gpt-5-image-mini 的 expiration_date 為 2026-12-01，請改用替代模型。",
+   "url": "https://openrouter.ai/openai/gpt-5-image-mini",
+   "score": 75,
+   "tags": [
+    "model",
+    "expiring"
+   ]
+  },
+  {
+   "id": "openrouter:expiring:google/gemini-2.5-pro:2026-12-01",
+   "date": "2026-11-30",
+   "published_at": null,
+   "kind": "expiring",
+   "source": "openrouter",
+   "title": "OpenRouter 模型 Google: Gemini 2.5 Pro 將於 2026-12-01 下架（剩 1 天）",
+   "summary": "google/gemini-2.5-pro 的 expiration_date 為 2026-12-01，請改用替代模型。",
+   "url": "https://openrouter.ai/google/gemini-2.5-pro",
+   "score": 75,
+   "tags": [
+    "model",
+    "expiring"
+   ]
+  },
+  {
+   "id": "openrouter:expiring:google/gemini-2.5-flash:2026-12-01",
+   "date": "2026-11-30",
+   "published_at": null,
+   "kind": "expiring",
+   "source": "openrouter",
+   "title": "OpenRouter 模型 Google: Gemini 2.5 Flash 將於 2026-12-01 下架（剩 1 天）",
+   "summary": "google/gemini-2.5-flash 的 expiration_date 為 2026-12-01，請改用替代模型。",
+   "url": "https://openrouter.ai/google/gemini-2.5-flash",
+   "score": 75,
+   "tags": [
+    "model",
+    "expiring"
+   ]
+  },
+  {
+   "id": "hn:community:50687973",
+   "date": "2026-11-30",
+   "published_at": "2026-11-29",
+   "kind": "community",
+   "source": "hn",
+   "title": "HN 熱議：Google account banned due to Gemini usage?（576 分，367 則留言）",
+   "summary": "Hacker News 576 分、367 則留言；討論串 https://news.ycombinator.com/item?id=50687973",
+   "url": "https://twitter.com/complex_maths/status/2126864616538165581",
+   "score": 75,
+   "tags": [
+    "hn",
+    "community"
+   ]
+  },
+  {
+   "id": "hn:community:50686688",
+   "date": "2026-11-30",
+   "published_at": "2026-11-29",
+   "kind": "community",
+   "source": "hn",
+   "title": "HN 熱議：Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token（630 分，306 則留言）",
+   "summary": "Hacker News 630 分、306 則留言；討論串 https://news.ycombinator.com/item?id=50686688",
+   "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+   "score": 75,
+   "tags": [
+    "hn",
+    "community"
+   ]
+  },
+  {
+   "id": "hf:trending:thinkingmachines/Inkling-2-Mini",
+   "date": "2026-11-30",
+   "published_at": "2026-11-17",
+   "kind": "trending",
+   "source": "hf",
+   "title": "Hugging Face 熱門模型 thinkingmachines/Inkling-2-Mini（趨勢第 1，6812 讚）",
+   "summary": "近 14 天新模型；image-text-to-text、transformers；下載 211843，趨勢分 1246。",
+   "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+   "score": 74,
+   "tags": [
+    "hf",
+    "model",
+    "trending"
+   ]
+  },
+  {
+   "id": "olshansk:google_ai:https://developers.googleblog.com/from-files-to-cited-answers-in-one-api-call-managed-ingestion-and-searchdocuments-in-agent-retrieval/",
+   "date": "2026-11-30",
+   "published_at": "2026-11-24",
+   "kind": "official",
+   "source": "olshansk:google_ai",
+   "title": "Google AI 公告：From Files to Cited Answers in One API Call: Managed Ingestion and SearchDocuments in Agent Retrieval",
+   "summary": "Agent Retrieval in Vertex AI introduces managed ingestion and SearchDocuments to replace custom chunking and embedding pipelines. Developers can now import document and video files directly from Clou…",
+   "url": "https://developers.googleblog.com/from-files-to-cited-answers-in-one-api-call-managed-ingestion-and-searchdocuments-in-agent-retrieval/",
+   "score": 72,
+   "tags": [
+    "official",
+    "google-ai"
+   ]
+  },
+  {
+   "id": "hn:community:50691466",
+   "date": "2026-11-30",
+   "published_at": "2026-11-30",
+   "kind": "community",
+   "source": "hn",
+   "title": "HN 熱議：Anthropic has made a major breakthrough in theoretical cryptanalysis（422 分，369 則留言）",
+   "summary": "Hacker News 422 分、369 則留言；討論串 https://news.ycombinator.com/item?id=50691466",
+   "url": "https://twitter.com/AndrewCurran_/status/2127127873802911864",
+   "score": 72,
+   "tags": [
+    "hn",
+    "community"
+   ]
+  },
+  {
+   "id": "hf:trending:kandinskylab/Kandinsky-ImageSR-2.0",
+   "date": "2026-11-30",
+   "published_at": "2026-11-24",
+   "kind": "trending",
+   "source": "hf",
+   "title": "Hugging Face 熱門模型 kandinskylab/Kandinsky-ImageSR-2.0（趨勢第 3，439 讚）",
+   "summary": "近 14 天新模型；image-to-image、diffusers；下載 1744，趨勢分 345。",
+   "url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0",
+   "score": 72,
+   "tags": [
+    "hf",
+    "model",
+    "trending"
+   ]
+  },
+  {
+   "id": "hf:trending:baidu/ERNIE-5.5-Flash-Preview",
+   "date": "2026-11-30",
+   "published_at": "2026-11-23",
+   "kind": "trending",
+   "source": "hf",
+   "title": "Hugging Face 熱門模型 baidu/ERNIE-5.5-Flash-Preview（趨勢第 8，477 讚）",
+   "summary": "近 14 天新模型；text-generation、transformers；下載 4711，趨勢分 128.5。",
+   "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview",
+   "score": 67,
+   "tags": [
+    "hf",
+    "model",
+    "trending"
+   ]
+  },
+  {
+   "id": "hf:trending:inclusionAI/Ling-3.2-air",
+   "date": "2026-11-30",
+   "published_at": "2026-11-23",
+   "kind": "trending",
+   "source": "hf",
+   "title": "Hugging Face 熱門模型 inclusionAI/Ling-3.2-air（趨勢第 9，371 讚）",
+   "summary": "近 14 天新模型；；下載 3077，趨勢分 113。",
+   "url": "https://huggingface.co/inclusionAI/Ling-3.2-air",
+   "score": 66,
+   "tags": [
+    "hf",
+    "model",
+    "trending"
+   ]
+  },
+  {
+   "id": "openrouter:expiring:openai/gpt-5-image:2026-12-11",
+   "date": "2026-11-30",
+   "published_at": null,
+   "kind": "expiring",
+   "source": "openrouter",
+   "title": "OpenRouter 模型 OpenAI: GPT-5 Image 將於 2026-12-11 下架（剩 11 天）",
+   "summary": "openai/gpt-5-image 的 expiration_date 為 2026-12-11，請改用替代模型。",
+   "url": "https://openrouter.ai/openai/gpt-5-image",
+   "score": 65,
+   "tags": [
+    "model",
+    "expiring"
+   ]
+  }
+ ]
+}

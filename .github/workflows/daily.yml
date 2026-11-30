@@ -22,6 +22,9 @@ jobs:
         run: python3 fetch.py
       - name: validate
         run: python3 scripts/validate.py
+      - name: signals（AI 動態；失敗不擋資源資料的 commit）
+        run: python3 signals.py
+        continue-on-error: true
       - name: commit data
         run: |
           git config user.name "github-actions[bot]"

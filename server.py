@@ -6,6 +6,7 @@
 - GET  /api/data         data/data.json，並即時套上 review.json
 - POST /api/review       {"id","status","note"} → 寫 review.json → 背景 commit + push
 - GET/POST /api/triage   分流決定 {"id","decision":take|skip|later|done|null,"until"} → triage.json（只留本機）
+- GET  /api/signals      data/signals.json（AI 動態）
 - GET  /api/ping         頁面開著時每分鐘打一次，維持存活
 - 閒置 IDLE_MIN 分鐘沒有任何請求就自動結束
 
@@ -25,6 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 WEB, DATA, REVIEW = ROOT / "web", ROOT / "data" / "data.json", ROOT / "review.json"
+SIGNALS = ROOT / "data" / "signals.json"   # AI 動態（signals.py 產生）
 TRIAGE = ROOT / "triage.json"          # 分流決定：只留本機（.gitignore），不推到公開 repo
 DECISIONS = {"take", "skip", "later", "done"}
 STATUSES = {"pending", "verified", "stale", "broken"}
@@ -150,6 +152,11 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, data)
         if path == "/api/triage":
             return self._send(200, load_triage())
+        if path == "/api/signals":
+            try:
+                return self._send(200, json.loads(SIGNALS.read_text()))
+            except (FileNotFoundError, json.JSONDecodeError):
+                return self._send(200, {"items": [], "sources": [], "missing": True})
         if path == "/healthz":
             return self._send(200, {"ok": True})
         rel = "index.html" if path in ("/", "") else path.lstrip("/")

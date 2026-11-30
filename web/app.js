@@ -23,7 +23,7 @@ const store = {
 
 let DATA = null, ITEMS = [], TODAY = "";
 let BASE = "", BOOT = new Set(), DIFF_READY = false;   // 「自上次造訪以來」的基準日；首次建立日（不算新增）
-const VIEWS = ["today", "cards", "inbox", "dir"];
+const VIEWS = ["today", "news", "cards", "inbox", "dir"];
 const KEY_CATS = new Set(["credit", "startup", "hackathon"]);   // 「即將截止」只看這三類，折扣多為限時促銷
 /* 網址：#today、#inbox、#dir，或卡片檢視 #credit?q=…&region=…&sort=…&tags=a,b&nocard=1（可加書籤） */
 function parseHash() {
@@ -69,6 +69,7 @@ function prefOK(it) {
 const visibleCats = () => CATS.filter((c) => !PREF.hideCats.includes(c.key));
 let current = null;
 
+function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : "#"; }   // 外部來源的網址只收 http(s)
 function esc(s) { return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 function daysBetween(a, b) { return Math.round((Date.parse(b) - Date.parse(a)) / 86400000); }
 function plusDays(d, n) { const t = new Date(d + "T00:00:00Z"); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); }
@@ -177,7 +178,7 @@ function card(it) {
     <div class="c-value ${it.value ? "" : "none"}">${esc(it.value || (it.category === "hackathon" ? "獎金未公布" : "詳見官方頁面"))}</div>
     <div class="c-meta">${meta.join("")}</div>
     <div class="c-foot"><span class="c-tags">${esc((it.tags || []).slice(0, 4).join(" · "))}</span>
-      <a class="btn go" href="${esc(it.url)}" target="_blank" rel="noopener" data-go>前往 ↗</a></div>
+      <a class="btn go" href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener" data-go>前往 ↗</a></div>
   </article>`;
 }
 
@@ -201,6 +202,8 @@ function renderBanner() {
   const bad = (m.sources || []).filter((s) => s.status !== "ok");
   if (bad.length) msgs.push(`${bad.length} 個來源這次抓取失敗，沿用上一份資料：${bad.map((s) => s.name).join("、")}`);
   if (m.pull && !m.pull.ok) msgs.push(`啟動時 git pull 失敗，看到的可能不是最新資料（${m.pull.msg || "原因不明"}）`);
+  const sigBad = (typeof SIG !== "undefined" ? SIG.sources || [] : []).filter((s) => s.status === "failed");
+  if (sigBad.length) msgs.push(`AI 動態有 ${sigBad.length} 個來源抓取失敗：${sigBad.map((s) => s.name).join("、")}`);
   for (const w of m.warnings || []) msgs.push(typeof w === "string" ? w : w.msg || JSON.stringify(w));
   $("banner").hidden = !msgs.length;
   $("banner").innerHTML = msgs.map((x) => `<div>⚠ ${esc(x)}</div>`).join("");
@@ -311,13 +314,13 @@ function openDetail(id) {
   $("dDesc").textContent = it.description || "（來源沒有提供描述）";
   $("dDesc").hidden = !it.description;
   $("dSrcs").innerHTML = it.sources.map((s) => `<li><b>${esc(s.name)}</b>${s.status ? ` <span class="sm">· ${esc(s.status)}</span>` : ""}${s.verified_at ? ` <span class="sm">· 驗證 ${esc(s.verified_at)}</span>` : ""}
-    ${s.value ? `<span class="sv">${esc(s.value)}</span>` : ""}${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url.replace(/^https?:\/\//, "").slice(0, 70))}</a>` : ""}</li>`).join("");
+    ${s.value ? `<span class="sv">${esc(s.value)}</span>` : ""}${s.url ? `<a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.url.replace(/^https?:\/\//, "").slice(0, 70))}</a>` : ""}</li>`).join("");
   const rs = it.review?.status || "pending";
   document.querySelectorAll('input[name="rs"]').forEach((r) => { r.checked = r.value === rs; });
   $("dNote").value = it.review?.note || "";
   $("dSaved").textContent = it.review?.reviewed_at ? `上次覆核：${it.review.reviewed_at.slice(0, 16).replace("T", " ")}` : "";
   $("dSaved").className = "saved";
-  $("dGo").href = it.url;
+  $("dGo").href = safeUrl(it.url);
   $("detail").showModal();
 }
 
@@ -445,6 +448,7 @@ function bind() {
   try {
     await load();
     if (typeof loadTriage === "function") await loadTriage();
+    if (typeof loadSignals === "function") await loadSignals();
     render(); renderFoot();
   } catch (e) {
     $("grid").innerHTML = `<div class="empty">載入失敗：${esc(e.message)}</div>`;

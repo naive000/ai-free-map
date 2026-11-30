@@ -1,0 +1,15 @@
+{
+ "fetched_at": "2026-11-30T08:50:45Z",
+ "board": [
+  "thinkingmachines/Inkling-2-Mini",
+  "SulphurAI/Sulphur-3",
+  "kandinskylab/Kandinsky-ImageSR-2.0",
+  "Lightricks/LTX-2.5",
+  "llamaindex/OCRia-nano-1",
+  "nvidia/Nemotron-Labs-Image-30B-A3B",
+  "inworld/voice-isolator",
+  "baidu/ERNIE-5.5-Flash-Preview",
+  "inclusionAI/Ling-3.2-air",
+  "apple/DepthPro2"
+ ]
+}

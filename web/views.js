@@ -60,8 +60,48 @@ const narrow = () => window.matchMedia("(max-width: 760px)").matches;
 function renderView(view) {
   const root = $("viewRoot");
   root.className = "view-root v-" + view;
-  root.innerHTML = view === "today" ? todayHTML() : view === "inbox" ? inboxHTML() : view === "dir" ? dirHTML() : "";
+  root.innerHTML = view === "today" ? todayHTML() : view === "news" ? newsHTML() : view === "inbox" ? inboxHTML() : view === "dir" ? dirHTML() : "";
   if (view === "inbox") root.querySelector(".rw.on")?.scrollIntoView({ block: "nearest" });
+}
+
+/* ---------- AI 動態（signals.py → data/signals.json） ---------- */
+let SIG = { items: [], sources: [] };
+const NW = { kind: "all", shown: 60 };
+async function loadSignals() {
+  try { const r = await fetch("/api/signals", { cache: "no-store" }); if (r.ok) SIG = await r.json(); } catch { /* 沒有動態也能用 */ }
+  SIG.items = SIG.items || []; SIG.sources = SIG.sources || [];
+}
+const KIND = {
+  free_added: ["免費模型上架", "free"], free_removed: ["免費模型下架", "gone"], price_drop: ["降價", "price"],
+  model_new: ["新模型", "model"], expiring: ["即將下架", "warn"], official: ["官方公告", "official"],
+  trending: ["熱門模型", "trend"], community: ["社群熱議", "community"],
+};
+const SRC_LABEL = { openrouter: "OpenRouter", anthropic: "Anthropic", openai: "OpenAI", hf: "Hugging Face", hn: "Hacker News" };
+const srcName = (s) => SRC_LABEL[s] || (s || "").replace(/^olshansk:/, "").replace(/_/g, " ");
+function sigRow(s) {
+  const k = KIND[s.kind] || [s.kind, "x"];
+  const d = (s.published_at || s.date || "").slice(5).replace("-", "/");
+  return `<a class="sg" href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">
+    <span class="kd k-${k[1]}">${esc(k[0])}</span><span class="tt">${esc(s.title)}</span><span class="dd">${esc(d)}</span>
+    <span class="sub">${esc(srcName(s.source))}${s.summary ? " · " + esc(s.summary) : ""}</span></a>`;
+}
+const sigSince = () => SIG.items.filter((s) => s.date > BASE).sort((a, b) => (b.score || 0) - (a.score || 0));
+
+function newsHTML() {
+  const kinds = Object.keys(KIND).filter((k) => SIG.items.some((s) => s.kind === k));
+  const list = SIG.items.filter((s) => NW.kind === "all" || s.kind === NW.kind);
+  const shown = list.slice(0, NW.shown);
+  const byDate = {};
+  for (const s of shown) (byDate[s.date] ||= []).push(s);
+  const st = SIG.sources.map((s) => `<span class="${s.status === "ok" ? "ok" : s.status === "stale" ? "stale" : "bad"}" title="${esc(s.error || "")}">● ${esc(srcName(s.name))}${s.status === "ok" ? " " + (s.count ?? "") : s.status === "stale" ? " 久未更新" : " 失敗"}</span>`).join("");
+  return `<div class="td-hero"><div><h2>AI 動態</h2><p>新模型、降價、免費模型上下架、官方公告、熱門模型、社群熱議；保留 30 天</p></div></div>
+    <div class="chips"><button type="button" class="chip ${NW.kind === "all" ? "on" : ""}" data-act="nw-kind" data-v="all">全部 ${SIG.items.length}</button>${kinds.map((k) =>
+      `<button type="button" class="chip ${NW.kind === k ? "on" : ""}" data-act="nw-kind" data-v="${k}">${KIND[k][0]} ${SIG.items.filter((s) => s.kind === k).length}</button>`).join("")}</div>
+    ${SIG.missing || !SIG.items.length ? `<div class="td-note">還沒有動態資料：每天 08:30 由 GitHub Actions 跑 <code>signals.py</code> 產生。</div>` : ""}
+    ${Object.entries(byDate).map(([d, a]) => `<section class="td-sec"><header><h3>${esc(d.slice(5).replace("-", "/"))}${d === TODAY ? "（今天）" : ""}<em>${a.length}</em></h3></header>
+      <div class="tl-list">${a.map(sigRow).join("")}</div></section>`).join("")}
+    ${list.length > shown.length ? `<button type="button" class="btn" data-act="nw-more">再顯示 60 則（共 ${list.length}）</button>` : ""}
+    <p class="td-foot srcrow">${st}</p>`;
 }
 
 /* ---------- 今天（每日首頁） ---------- */
@@ -85,6 +125,16 @@ function tdSection(key, title, hint, list, folder, limit = 8) {
       ${folder ? `<button type="button" class="linkbtn" data-act="td-inbox" data-v="${folder}">到收件匣處理 →</button>` : ""}</header>
     <div class="tl-list">${shown.map(tdRow).join("")}</div>
     ${list.length > limit ? `<button type="button" class="linkbtn more" data-act="td-more" data-v="${key}">${open ? "收合" : `顯示全部 ${list.length} 筆`}</button>` : ""}
+  </section>`;
+}
+
+function sigBlock() {
+  if (!SIG.items.length) return "";
+  const a = sigSince(), open = TD.open.sig, shown = open ? a : a.slice(0, 8);
+  return `<section class="td-sec" data-sec="sig"><header><h3>AI 動態<em>${a.length}</em></h3><span class="hint">新模型、降價、免費模型、官方公告</span>
+      <button type="button" class="linkbtn" data-act="td-news">看全部動態 →</button></header>
+    ${a.length ? `<div class="tl-list">${shown.map(sigRow).join("")}</div>` : `<p class="sm">自上次之後沒有新動態。</p>`}
+    ${a.length > 8 ? `<button type="button" class="linkbtn more" data-act="td-more" data-v="sig">${open ? "收合" : `顯示全部 ${a.length} 則`}</button>` : ""}
   </section>`;
 }
 
@@ -113,11 +163,12 @@ function todayHTML() {
   return `<div class="td-hero">
       <div><h2>今天 ${esc(localDay().slice(5).replace("-", "/"))}</h2>
         <p>${DIFF_READY ? `從你上次看到的資料（${esc(since)}）到現在的變化` : "第一次使用：先看即將截止的項目"}</p></div>
-      <div class="td-pills">${pill(DIFF_READY ? added.length : "—", "新出現", "new")}${pill(gone.length, "消失")}${pill(soon.length, "7 天內截止", "soon")}${pill(mine.length, "我收下")}${later ? pill(later, "明天再看回來了") : ""}</div>
+      <div class="td-pills">${pill(DIFF_READY ? added.length : "—", "新出現", "new")}${pill(gone.length, "消失")}${pill(soon.length, "7 天內截止", "soon")}${pill(mine.length, "我收下")}${SIG.items.length ? pill(sigSince().length, "AI 動態") : ""}${later ? pill(later, "明天再看回來了") : ""}</div>
     </div>
     ${note}
     ${tdSection("mine", "我收下、快到期", "收下的項目 7 天內截止或已失效", mineSoon, "take")}
     ${newBlock}
+    ${sigBlock()}
     ${tdSection("soon", "即將截止", "免費額度、新創、黑客松，7 天內", soon, "week")}
     ${tdSection("gone", "從來源消失", "可能已結束或被下架", gone, "gone", 5)}
     ${dealSoon ? `<p class="td-foot">另有 <b>${dealSoon}</b> 筆付費折扣 7 天內到期（多為限時促銷），在<button type="button" class="linkbtn" data-act="td-cards" data-v="deal">折扣分頁</button>看。</p>` : ""}`;
@@ -209,7 +260,7 @@ function readPane(it) {
     ${it.value ? `<p class="rp-value">${esc(it.value)}</p>` : ""}
     <dl class="facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
     ${it.description ? `<p class="desc">${esc(it.description)}</p>` : ""}
-    <div class="rp-go"><a class="btn primary" href="${esc(it.url)}" target="_blank" rel="noopener">前往官方頁面 ↗</a>
+    <div class="rp-go"><a class="btn primary" href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener">前往官方頁面 ↗</a>
       <button type="button" class="btn" data-act="detail" data-id="${esc(it.id)}">完整詳情／覆核</button></div>`;
 }
 
@@ -387,6 +438,9 @@ document.addEventListener("click", (e) => {
     case "tr-more": TR.shown += 150; break;
     case "tr-dec": triageDecide(v || null); return;
     case "td-more": TD.open[v] = !TD.open[v]; break;
+    case "td-news": S.view = "news"; history.replaceState(null, "", "#news"); break;
+    case "nw-kind": NW.kind = v; NW.shown = 60; break;
+    case "nw-more": NW.shown += 60; break;
     case "td-inbox": S.view = "inbox"; TR.folder = v; TR.cat = "all"; TR.sel = null; TR.shown = 150; history.replaceState(null, "", "#inbox"); break;
     case "td-cards": S.view = "cards"; S.tab = v; S.quick = ""; history.replaceState(null, "", "#" + v); break;
     case "dr-cat": DR.cat = v; DR.prov = null; break;
@@ -432,7 +486,7 @@ document.addEventListener("keydown", (e) => {
     if (n) inboxSelect(n);
   } else if (k === "o") {
     const it = ITEMS.find((x) => x.id === TR.sel);
-    if (it?.url) window.open(it.url, "_blank", "noopener");
+    if (safeUrl(it?.url) !== "#") window.open(it.url, "_blank", "noopener");
   } else if (k === "enter" && TR.sel) { e.preventDefault(); openDetail(TR.sel); }
 });
 
