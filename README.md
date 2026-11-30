@@ -92,3 +92,8 @@ Key item fields: `category`, `provider`, `title`, `value`, `claim_deadline` (las
 | [NSF](https://www.nsf.gov/funding) | NSF program announcements |
 
 AI signals: [OpenRouter](https://openrouter.ai) models API, Anthropic and OpenAI news, [Olshansk/rss-feeds](https://github.com/Olshansk/rss-feeds), Hugging Face trending, Hacker News.
+
+## License
+
+The code is released under the [MIT License](LICENSE).
+The aggregated data in `data/` comes from the sources listed above and remains subject to each source's own license and terms (e.g. aifree.dev data is CC BY 4.0).

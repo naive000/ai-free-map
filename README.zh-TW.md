@@ -90,3 +90,8 @@ Windows：把 `tools/start-ai-intel.vbs` 複製到桌面，雙擊即可（會先
 | [NSF](https://www.nsf.gov/funding) | NSF 計畫公告 |
 
 AI 動態：[OpenRouter](https://openrouter.ai) 模型 API、Anthropic 與 OpenAI 官方公告、[Olshansk/rss-feeds](https://github.com/Olshansk/rss-feeds)、Hugging Face 熱門、Hacker News。
+
+## 授權
+
+程式碼以 [MIT License](LICENSE) 釋出。
+`data/` 裡彙整的資料來自上列各來源，仍依各來源自己的授權與條款（例如 aifree.dev 的資料為 CC BY 4.0）。
