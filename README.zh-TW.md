@@ -71,6 +71,7 @@ Windows：把 `tools/start-ai-intel.vbs` 複製到桌面，雙擊即可（會先
 | `signals.py` / `fetch/signals/` | AI 動態管線 |
 | `scripts/validate.py` | schema 驗證、資料品質硬斷言、品質警告 |
 | `server.py` / `web/` | 本機 server（只用 Python 標準庫）與頁面 |
+| `PRODUCT.md` | 產品定位：給誰用、本機版與網站版、版本範圍 |
 | `SPEC.md` | 設計規格與決策 |
 
 ## 資料來源與授權

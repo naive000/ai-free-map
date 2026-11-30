@@ -2,6 +2,7 @@
 
 > 取代 Obsidian `Grok/00-Inbox/ai-intel-dashboard-spec.md`（v1，保留不動）。
 > 目標：每天自動彙整「可以白拿的 AI 資源」——免費額度、黑客松、新創方案、折扣、中國平台積分——在本機頁面一次看完，並能人工覆核。
+> 產品定位（給誰用、成功標準、版本範圍）見 [PRODUCT.md](PRODUCT.md)。
 
 ## 1. 已定案的決策（2026-11-30）
 
@@ -11,10 +12,14 @@
 | 語言 | Python 3（server 純標準庫；fetch 只依賴 PyYAML） |
 | 排程 | GitHub Actions 每日 UTC 23:30（台灣 07:30），commit `data/` |
 | repo | GitHub **public**（覆核備註也會公開，別寫私人資訊） |
-| 打開方式 | 本地 server `127.0.0.1:7808`，用到才開，啟動時 `git pull`，閒置 15 分鐘自動結束 |
+| 打開方式 | 本地 server `127.0.0.1:7808`，用到才開，啟動時 `git pull`，閒置 15 分鐘自動結束（完整版） |
+| 網站版（2026-12-01 定案） | GitHub Pages 唯讀版，與本機版並存、共用前端；覆核只顯示不能編輯，分流存 localStorage；每日 Actions 抓完後部署 |
 | 覆核存檔 | `review.json`，server 寫入後自動 commit + push |
 | 收錄 | 額度、黑客松（含限地區/線下）、新創雲端方案、付費折扣 deals、中國平台簽到積分、補助（2026-11-30 起） |
-| 排除 | 學生方案（V2 不收）、台灣在地（下一版）、推播通知（之後再說） |
+| 學生方案 | 2026-12-01 起改為收錄，標「學生限定」並預設隱藏（v1） |
+| 台灣在地 | 2026-12-01 起納入範圍，另找來源（v1.1） |
+| 介面語言 | 中英雙語（v1.1）；目前只有繁中 |
+| 排除 | 推播通知（看成效再說） |
 
 ## 2. 架構
 
@@ -26,14 +31,18 @@ fetch.py                                     server.py :7808
  └ 寫 data/data.json（原子寫入）                     ├ POST /api/review  寫 review.json → commit/push
       data/history/YYYY-MM-DD.json（當日差異）       └ 靜態檔 web/
       data/run.json（各來源狀態）
+
+GitHub Actions（pages.yml：daily-fetch 完成後、或 main 改到 web/ 與 review.json 時）
+scripts/build_site.py → _site/（web/ ＋ data/data.json 套好覆核 ＋ data/signals.json）→ GitHub Pages 唯讀版
+ └ index.html 帶 data-static="1"：前端改讀靜態 JSON、不能覆核、分流與偏好存 localStorage
 ```
 
 ## 3. 資料來源
 
 | 轉接器 | 來源 | 進哪個分類 | 備註 |
 |---|---|---|---|
-| `freetokens` | luongnv89/freetokens `index.json` | credit / startup / deal | 主力；學生方案濾掉 |
-| `aifree` | aifree.dev `/api/v1/offers` | credit / startup | CC BY 4.0，需標出處；學生方案濾掉 |
+| `freetokens` | luongnv89/freetokens `index.json` | credit / startup / deal | 主力；學生方案目前濾掉（v1 改為標記保留） |
+| `aifree` | aifree.dev `/api/v1/offers` | credit / startup | CC BY 4.0，需標出處；學生方案目前濾掉（v1 改為標記保留） |
 | `free_llm` | nejib1/Free-LLM `data/providers.json` | credit | 供應商層級 |
 | `mnfst` | mnfst/awesome-free-llm-apis `data.json` | credit | 永久免費權威清單 |
 | `tokenation` | precis1onz/tokenation `EVERGREEN.md`/`LIMIT-TIME.md` | credit | 補 AA 評分；限時項目可獨立成筆 |
@@ -59,6 +68,7 @@ fetch.py                                     server.py :7808
 - `sources[]`：每個來源各自的說法（name、url、value、verified_at、status、ref）
 - `review`：初始值來自來源（來源已驗證→`verified`，否則 `pending`），`review.json` 覆蓋它
 - `first_seen_at` / `last_seen_at`：第一次／最後一次出現；`status`：`active | expired | gone`
+- `student_only`：只限學生（2026-12-01 起收錄、前端預設隱藏）；只限教師／K-12 的仍在 `fetch.audience_filter` 排除
 - `gone_at`：從所有來源消失的日期；消失的項目保留 7 天供「今日消失」顯示
 
 ## 5. 去重規則
@@ -84,6 +94,8 @@ fetch.py                                     server.py :7808
 - 卡片：標題、供應商、價值、截止日（7 天內紅、過期灰刪除線）、tags、前往、覆核點
 - 詳情：完整描述、各來源說法、覆核狀態＋備註編輯（存到 server → review.json）
 - broken 預設隱藏（可切換顯示），不從資料刪除，方便改回來
+- 只限學生的項目（`student_only`）預設隱藏，偏好勾「顯示只限學生的」才出現，卡片標「限學生」
+- 詳情列「最後確認」：來源驗證日與人工覆核日取較新的，都沒有就用最後一次在來源看到的日期
 
 ## 7. 開發 Phase
 
@@ -91,4 +103,4 @@ fetch.py                                     server.py :7808
 
 ## 8. 不在範圍
 
-登入／多使用者、資料庫、自動領取額度（法律風險）、台灣在地（下一版）、推播（之後再說）。
+登入／多使用者、資料庫、跨裝置同步、自動領取額度（法律風險）、推播（看成效再說）。

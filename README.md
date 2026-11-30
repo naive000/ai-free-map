@@ -73,6 +73,7 @@ Key item fields: `category`, `provider`, `title`, `value`, `claim_deadline` (las
 | `signals.py` / `fetch/signals/` | AI signals pipeline |
 | `scripts/validate.py` | Schema validation, hard data-quality assertions, quality warnings |
 | `server.py` / `web/` | Local server (Python standard library only) and the dashboard |
+| `PRODUCT.md` | Product positioning: audience, local vs. web edition, version scope (Chinese) |
 | `SPEC.md` | Design spec and decisions (Chinese) |
 
 ## Sources & attribution
