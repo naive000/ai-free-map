@@ -12,7 +12,7 @@ from fetch.common import (slugify, merge_tags, normalize_regions, parse_domain, 
 
 ROOT = Path(__file__).resolve().parent
 PRIORITY = ["freetokens", "aifree", "sourcey", "free_llm", "mnfst", "tokenation",
-            "hackathons", "devpost", "freebie_radar"]
+            "hackathons", "devpost", "freebie_radar", "kaggle", "superteam", "grants_gov", "nsf"]
 GONE_KEEP_DAYS = 7
 SUFFIX = re.compile(r"\b(ai|api|apis|inc|labs?|cloud|studio|platform|technologies|tech|io|dev|hq|co|com|llc|ltd)\b")
 GLUED_SUFFIX = re.compile(r"(labs?|cloud|studio|platform|api|ai|hq|dev|tech)$")   # 網域主名黏在一起的尾綴（inceptionlabs）

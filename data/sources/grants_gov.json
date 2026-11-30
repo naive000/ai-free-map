@@ -1,0 +1,410 @@
+[
+ {
+  "category": "grant",
+  "title": "Broad Agency Announcement for Fundamental AI Research",
+  "provider": "Army Contracting Command Rock Island",
+  "description": null,
+  "value": "美國聯邦補助（金額見公告）",
+  "url": "https://www.grants.gov/search-results-detail/358687",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": "2025-04-16",
+  "ends_at": null,
+  "region": [
+   "us"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "grants.gov",
+   "us-federal",
+   "forecasted"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "agency_code": "DOD-AMC-ACCRI",
+   "number": "W519TC-25-S-0001",
+   "doc_type": "forecast",
+   "cfda": [
+    "12.431"
+   ],
+   "opp_status": "forecasted"
+  },
+  "refs": [
+   "grants_gov:358687"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "grants_gov",
+  "sources": [
+   {
+    "name": "grants_gov",
+    "url": "https://www.grants.gov/search-results-detail/358687",
+    "ref": "358687",
+    "value": "美國聯邦補助（金額見公告）",
+    "verified_at": null,
+    "status": "forecasted",
+    "fetched_at": "2026-11-30T09:04:04Z"
+   }
+  ]
+ },
+ {
+  "category": "grant",
+  "title": "Unlocking Dataset Value for AI-Enabled Scientific Discovery (AI Datasets)",
+  "provider": "U.S. National Science Foundation",
+  "description": null,
+  "value": "美國聯邦補助（金額見公告）",
+  "url": "https://www.grants.gov/search-results-detail/363268",
+  "claim_deadline": "2027-11-03",
+  "validity": null,
+  "starts_at": "2026-07-21",
+  "ends_at": null,
+  "region": [
+   "us"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "grants.gov",
+   "us-federal"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "agency_code": "NSF",
+   "number": "26-512",
+   "doc_type": "synopsis",
+   "cfda": [
+    "47.084",
+    "47.049",
+    "47.041",
+    "47.050",
+    "47.074"
+   ],
+   "opp_status": "posted"
+  },
+  "refs": [
+   "grants_gov:363268"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "grants_gov",
+  "sources": [
+   {
+    "name": "grants_gov",
+    "url": "https://www.grants.gov/search-results-detail/363268",
+    "ref": "363268",
+    "value": "美國聯邦補助（金額見公告）",
+    "verified_at": null,
+    "status": "posted",
+    "fetched_at": "2026-11-30T09:04:04Z"
+   }
+  ]
+ },
+ {
+  "category": "grant",
+  "title": "The Genesis Mission: Transforming Science and Energy with AI",
+  "provider": "Office of Science",
+  "description": null,
+  "value": "美國聯邦補助（金額見公告）",
+  "url": "https://www.grants.gov/search-results-detail/361526",
+  "claim_deadline": "2026-12-17",
+  "validity": null,
+  "starts_at": "2026-03-17",
+  "ends_at": null,
+  "region": [
+   "us"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "grants.gov",
+   "us-federal"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "agency_code": "PAMS-SC",
+   "number": "DE-FOA-0003612",
+   "doc_type": "synopsis",
+   "cfda": [
+    "81.049"
+   ],
+   "opp_status": "posted"
+  },
+  "refs": [
+   "grants_gov:361526"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "grants_gov",
+  "sources": [
+   {
+    "name": "grants_gov",
+    "url": "https://www.grants.gov/search-results-detail/361526",
+    "ref": "361526",
+    "value": "美國聯邦補助（金額見公告）",
+    "verified_at": null,
+    "status": "posted",
+    "fetched_at": "2026-11-30T09:04:04Z"
+   }
+  ]
+ },
+ {
+  "category": "grant",
+  "title": "Multimodal AI to Accelerate Precision Medicine for Type 1 Diabetes (U01- Clinical Trials Not Allowed)",
+  "provider": "National Institutes of Health",
+  "description": null,
+  "value": "美國聯邦補助（金額見公告）",
+  "url": "https://www.grants.gov/search-results-detail/363678",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": "2026-08-20",
+  "ends_at": null,
+  "region": [
+   "us"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "grants.gov",
+   "us-federal",
+   "forecasted"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "agency_code": "HHS-NIH11",
+   "number": "RFA-DK-28-116",
+   "doc_type": "forecast",
+   "cfda": [
+    "93.847"
+   ],
+   "opp_status": "forecasted"
+  },
+  "refs": [
+   "grants_gov:363678"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "grants_gov",
+  "sources": [
+   {
+    "name": "grants_gov",
+    "url": "https://www.grants.gov/search-results-detail/363678",
+    "ref": "363678",
+    "value": "美國聯邦補助（金額見公告）",
+    "verified_at": null,
+    "status": "forecasted",
+    "fetched_at": "2026-11-30T09:04:04Z"
+   }
+  ]
+ },
+ {
+  "category": "grant",
+  "title": "NLM Institutional Grants for Research Training in Biomedical Informatics, Data Science, and AI (T15 Independent Clinical Trial Not Allowed)",
+  "provider": "National Institutes of Health",
+  "description": null,
+  "value": "美國聯邦補助（金額見公告）",
+  "url": "https://www.grants.gov/search-results-detail/361318",
+  "claim_deadline": "2027-02-11",
+  "validity": null,
+  "starts_at": "2026-10-16",
+  "ends_at": null,
+  "region": [
+   "us"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "grants.gov",
+   "us-federal"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "agency_code": "HHS-NIH11",
+   "number": "RFA-LM-28-001",
+   "doc_type": "synopsis",
+   "cfda": [
+    "93.242",
+    "93.121",
+    "93.398",
+    "93.867",
+    "93.279",
+    "93.310",
+    "93.855",
+    "93.853",
+    "93.173",
+    "93.879"
+   ],
+   "opp_status": "posted"
+  },
+  "refs": [
+   "grants_gov:361318"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "grants_gov",
+  "sources": [
+   {
+    "name": "grants_gov",
+    "url": "https://www.grants.gov/search-results-detail/361318",
+    "ref": "361318",
+    "value": "美國聯邦補助（金額見公告）",
+    "verified_at": null,
+    "status": "posted",
+    "fetched_at": "2026-11-30T09:04:04Z"
+   }
+  ]
+ },
+ {
+  "category": "grant",
+  "title": "AFRL/AFOSR-Taiwan NSTC Frontiers in Materials and Nanostructures: AI-Driven Discovery, Quantum Geometry, and Energy-Efficient Information Technologies 2027-2030",
+  "provider": "Air Force Office of Scientific Research",
+  "description": null,
+  "value": "美國聯邦補助（金額見公告）",
+  "url": "https://www.grants.gov/search-results-detail/364165",
+  "claim_deadline": "2027-02-19",
+  "validity": null,
+  "starts_at": "2026-10-28",
+  "ends_at": null,
+  "region": [
+   "us"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "grants.gov",
+   "us-federal"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "agency_code": "DOD-AFOSR",
+   "number": "FA955027S0002",
+   "doc_type": "synopsis",
+   "cfda": [
+    "12.800"
+   ],
+   "opp_status": "posted"
+  },
+  "refs": [
+   "grants_gov:364165"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "grants_gov",
+  "sources": [
+   {
+    "name": "grants_gov",
+    "url": "https://www.grants.gov/search-results-detail/364165",
+    "ref": "364165",
+    "value": "美國聯邦補助（金額見公告）",
+    "verified_at": null,
+    "status": "posted",
+    "fetched_at": "2026-11-30T09:04:04Z"
+   }
+  ]
+ },
+ {
+  "category": "grant",
+  "title": "Bridge2AI Network for AI Health Science",
+  "provider": "National Institutes of Health",
+  "description": null,
+  "value": "美國聯邦補助（金額見公告）",
+  "url": "https://www.grants.gov/search-results-detail/363107",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": "2026-07-08",
+  "ends_at": null,
+  "region": [
+   "us"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "grants.gov",
+   "us-federal",
+   "forecasted"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "agency_code": "HHS-NIH11",
+   "number": "RFA-RM-28-010",
+   "doc_type": "forecast",
+   "cfda": [
+    "93.310"
+   ],
+   "opp_status": "forecasted"
+  },
+  "refs": [
+   "grants_gov:363107"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "grants_gov",
+  "sources": [
+   {
+    "name": "grants_gov",
+    "url": "https://www.grants.gov/search-results-detail/363107",
+    "ref": "363107",
+    "value": "美國聯邦補助（金額見公告）",
+    "verified_at": null,
+    "status": "forecasted",
+    "fetched_at": "2026-11-30T09:04:04Z"
+   }
+  ]
+ }
+]

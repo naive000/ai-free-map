@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from fetch.common import (is_student_only, is_student_eligibility, is_domain_provider, has_tracking,  # noqa: E402
+from fetch.common import (is_student_only, is_grant_student_only, is_student_eligibility, is_domain_provider, has_tracking,  # noqa: E402
                           registrable_domain, TITLE_BLACKLIST)
 
 TYPES = {
@@ -89,7 +89,8 @@ def hard_assertions(items):
         errs.append(f"斷言2 region 長度 > 50 的有 {len(bad)} 筆：{bad[:5]}")
     # 3. 只限學生、教師、K-12
     bad = [i["id"] for i in items
-           if is_student_only(i.get("title"), edu=i.get("category") != "hackathon")
+           if (is_grant_student_only(i.get("title")) if i.get("category") == "grant"
+               else is_student_only(i.get("title"), edu=i.get("category") != "hackathon"))
            or is_student_eligibility(i.get("eligibility")) or CJK_STUDENT_ELIG.search(i.get("eligibility") or "")]
     if bad:
         errs.append(f"斷言3 學生／教師／K-12 項目 {len(bad)} 筆：{bad[:5]}")
@@ -101,9 +102,10 @@ DUP_PAIR_LIMIT = 5          # 同主網域＋標題相似的重複對數
 DOMAIN_PROVIDER_LIMIT = 10  # 網域寫法的 provider 筆數
 SOURCE_DROP = 0.30          # 來源筆數比上次少這個比例就警告
 COVERAGE_DROP = 10          # 覆蓋率掉超過這個百分點就警告
-CAT_NAME = {"credit": "額度", "hackathon": "比賽", "startup": "新創雲端", "deal": "折扣", "checkin": "中國平台積分"}
+CAT_NAME = {"credit": "額度", "hackathon": "比賽", "startup": "新創雲端", "deal": "折扣", "checkin": "中國平台積分", "grant": "補助"}
 # 這些網域是聚合平台，同網域不代表同一件事（每個黑客松各有自己的頁面）
-HOST_PLATFORMS = ("unstop.com", "devpost.com", "devfolio.co", "github.com", "mlh.io", "kaggle.com", "lu.ma", "hackerearth.com")
+HOST_PLATFORMS = ("unstop.com", "devpost.com", "devfolio.co", "github.com", "mlh.io", "kaggle.com", "lu.ma", "hackerearth.com",
+                  "superteam.fun", "grants.gov")
 
 
 def _tokens(title, provider):

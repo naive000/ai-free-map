@@ -156,7 +156,7 @@ textarea { width: 100%; font: inherit; font-size: 14px; color: var(--text); back
 .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
 .cdot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; background: var(--faint); }
 .c-credit { background: #2563eb; } .c-hackathon { background: #9333ea; } .c-startup { background: #0d9488; }
-.c-deal { background: #d97706; } .c-checkin { background: #e11d48; }
+.c-deal { background: #d97706; } .c-checkin { background: #e11d48; } .c-grant { background: #0d9488; }
 .dl0 { color: var(--red); font-weight: 600; } .dl7 { color: var(--amber); font-weight: 600; } .dlx { color: var(--faint); } .past { text-decoration: line-through; }
 kbd { font: 11px var(--mono); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; background: var(--surface); color: var(--text); }
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 8px 16px; border-radius: 10px; font-size: 14px; z-index: 20; max-width: calc(100vw - 32px); box-shadow: var(--shadow-up); }

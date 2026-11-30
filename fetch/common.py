@@ -56,6 +56,39 @@ def get_json(url, **kw):
     return json.loads(http_get(url, **kw))
 
 
+BROWSER_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+
+
+def post_json(url, body, headers=None, timeout=60, retries=2):
+    """POST JSON 並回傳解析後的 JSON；寫入／讀取 .cache（key = url + body），AIINTEL_OFFLINE=1 時只讀快取。
+    回應不是 JSON（例如被擋下的 HTML 驗證頁）就丟 RuntimeError，不會把垃圾寫進快取。"""
+    CACHE.mkdir(exist_ok=True)
+    payload = json.dumps(body, ensure_ascii=False, sort_keys=True).encode("utf-8")
+    key = CACHE / hashlib.sha1(b"POST " + url.encode() + b"\n" + payload).hexdigest()
+    if OFFLINE:
+        if not key.exists():
+            raise RuntimeError(f"離線模式但沒有快取：POST {url}")
+        return json.loads(key.read_bytes().decode("utf-8"))
+    hdr = {"User-Agent": UA, "Content-Type": "application/json", "Accept": "application/json",
+           "Accept-Encoding": "gzip"}
+    hdr.update(headers or {})
+    last = None
+    for i in range(retries + 1):
+        try:
+            req = urllib.request.Request(url, data=payload, headers=hdr, method="POST")
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                raw = r.read()
+                if r.headers.get("Content-Encoding") == "gzip":
+                    raw = gzip.decompress(raw)
+            obj = json.loads(raw.decode("utf-8"))      # 不是 JSON 會在這裡丟例外
+            key.write_bytes(raw)
+            return obj
+        except Exception as e:  # noqa: BLE001
+            last = e
+            time.sleep(2 * (i + 1))
+    raise RuntimeError(f"POST {url} 失敗：{last}")
+
+
 def raw_gh(repo, path, branch="main"):
     return f"https://raw.githubusercontent.com/{repo}/{branch}/{path}"
 
@@ -150,8 +183,22 @@ def is_student_eligibility(text):
     return bool(text and STUDENT_ELIG.search(text))
 
 
+# 補助：本來就常提到 students（education research、student training），只有「明確限學生申請」才排除
+GRANT_STUDENT_ONLY = re.compile(
+    r"\bgraduate research fellowship\b|\bdoctoral dissertation\b|"
+    r"\b(undergraduate|graduate|doctoral|ph\.?d\.?|high school|k-?12) (research )?(fellowship|scholarship)s?\b|"
+    r"\b(for|to) (undergraduate|graduate|doctoral|ph\.?d\.?|high school|k-?12) students\b|"
+    r"\bstudents? (only|exclusively)\b|\bstudent (scholarship|fellowship|travel award)s?\b", re.I)
+
+
+def is_grant_student_only(*texts):
+    return any(t and GRANT_STUDENT_ONLY.search(t) for t in texts)
+
+
 def is_excluded_item(it):
     """轉接器輸出的 item 是否該排除（fetch.py 對所有來源統一套用）。"""
+    if it.get("category") == "grant":
+        return is_grant_student_only(it.get("title"), it.get("eligibility")) or is_student_eligibility(it.get("eligibility"))
     edu = it.get("category") != "hackathon"
     return is_student_only(it.get("title"), it.get("value"), edu=edu) or is_student_eligibility(it.get("eligibility"))
 

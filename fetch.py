@@ -20,7 +20,11 @@ from scripts.validate import validate, quality_warnings, coverage
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
-SOURCES = ["freetokens", "aifree", "sourcey", "free_llm", "mnfst", "tokenation", "hackathons", "freebie_radar"]
+SOURCES = ["freetokens", "aifree", "sourcey", "free_llm", "mnfst", "tokenation", "hackathons", "freebie_radar",
+           "superteam", "grants_gov", "nsf"]
+# kaggle 轉接器保留在 fetch/sources/kaggle.py，但內部端點對非瀏覽器請求回 reCAPTCHA（2026-11-30 實測），
+# 每天都會失敗亮黃條，所以先不排進每日來源；能穩定取得時再加回 SOURCES 並核對欄位。
+ALLOW_EMPTY = {"kaggle", "superteam", "nsf"}     # 這些來源回 0 筆是正常結果（沒有未截止的、沒有符合 AI 的）
 ATTRIBUTION = [
     {"name": "freetokens", "url": "https://github.com/luongnv89/freetokens"},
     {"name": "aifree.dev", "url": "https://aifree.dev", "license": "CC BY 4.0"},
@@ -30,6 +34,9 @@ ATTRIBUTION = [
     {"name": "tokenation", "url": "https://github.com/precis1onz/tokenation"},
     {"name": "Hackathon-Radar", "url": "https://github.com/SEPURI-SAI-KRISHNA/Hackathon-Radar"},
     {"name": "ai-freebie-radar", "url": "https://github.com/haiying-ai/ai-freebie-radar"},
+    {"name": "Superteam Earn", "url": "https://superteam.fun/earn"},
+    {"name": "Grants.gov", "url": "https://www.grants.gov"},
+    {"name": "NSF Program Announcements", "url": "https://www.nsf.gov/funding"},
 ]
 
 
@@ -83,7 +90,7 @@ def main():
                 raise RuntimeError("AIINTEL_FAIL 模擬失敗")
             mod = importlib.import_module(f"fetch.sources.{name}")
             got = audience_filter(mod.fetch(fetched_at))
-            if not got:
+            if not got and name not in ALLOW_EMPTY:
                 raise RuntimeError("回傳 0 筆")
             raw += got
             atomic_write(snap, got)

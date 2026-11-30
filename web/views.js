@@ -169,7 +169,7 @@ function todayHTML() {
     ${tdSection("mine", "我收下、快到期", "收下的項目 7 天內截止或已失效", mineSoon, "take")}
     ${newBlock}
     ${sigBlock()}
-    ${tdSection("soon", "即將截止", "免費額度、新創、黑客松，7 天內", soon, "week")}
+    ${tdSection("soon", "即將截止", "免費額度、新創、黑客松、補助，7 天內", soon, "week")}
     ${tdSection("gone", "從來源消失", "可能已結束或被下架", gone, "gone", 5)}
     ${dealSoon ? `<p class="td-foot">另有 <b>${dealSoon}</b> 筆付費折扣 7 天內到期（多為限時促銷），在<button type="button" class="linkbtn" data-act="td-cards" data-v="deal">折扣分頁</button>看。</p>` : ""}`;
 }

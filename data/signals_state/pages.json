@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-11-30T08:54:11Z",
+ "fetched_at": "2026-11-30T09:04:13Z",
  "pages": {
   "aws_activate": {
    "amounts": [
@@ -49,7 +49,7 @@
     "Whether you're building an AI-native product with Amazon Bedrock or using Kiro to accelerate development, promotional credits help you get from idea to launch."
    ],
    "url": "https://aws.amazon.com/startups/credits",
-   "checked_at": "2026-11-30T08:54:11Z"
+   "checked_at": "2026-11-30T09:04:13Z"
   },
   "ms_founders": {
    "amounts": [
@@ -157,7 +157,7 @@
     "“By leveraging Azure … and the expert technical guidance from Microsoft for Startups, we accelerated the development of our product platform.”"
    ],
    "url": "https://www.microsoft.com/en-us/startups",
-   "checked_at": "2026-11-30T08:54:11Z"
+   "checked_at": "2026-11-30T09:04:13Z"
   },
   "cloudflare_startups": {
    "amounts": [
@@ -238,7 +238,7 @@
     "Your startup has a public social media presence"
    ],
    "url": "https://www.cloudflare.com/forstartups/",
-   "checked_at": "2026-11-30T08:54:11Z"
+   "checked_at": "2026-11-30T09:04:13Z"
   },
   "nvidia_inception": {
    "amounts": [],
@@ -289,7 +289,7 @@
     "Your company needs to be incorporated, and you'll need to provide the incorporation date when you apply."
    ],
    "url": "https://www.nvidia.com/en-us/startups/",
-   "checked_at": "2026-11-30T08:54:11Z"
+   "checked_at": "2026-11-30T09:04:13Z"
   },
   "openai_startups": {
    "amounts": [],
@@ -325,7 +325,7 @@
     "You’ll also be invited to exclusive events and get a direct line to the Startup team."
    ],
    "url": "https://openai.com/startups/",
-   "checked_at": "2026-11-30T08:54:11Z"
+   "checked_at": "2026-11-30T09:04:13Z"
   },
   "anthropic_startups": {
    "amounts": [
@@ -363,7 +363,7 @@
     "Your membership includes offers on AI-native tools through the Claude Startup Stack, access to group sessions with Anthropic’s Applied AI team every other week, and invites to Claude Startup events, hackathons, and community meetups."
    ],
    "url": "https://claude.com/programs/startups",
-   "checked_at": "2026-11-30T08:54:11Z"
+   "checked_at": "2026-11-30T09:04:13Z"
   },
   "google_startups": {
    "amounts": [
@@ -455,7 +455,7 @@
     "Your GCP Account and Billing ID must also be owned and Administrated by a user with a @coolstartup.com domain, to ensure the account receiving credits is the same as the company applying."
    ],
    "url": "https://cloud.google.com/startup",
-   "checked_at": "2026-11-30T08:54:11Z"
+   "checked_at": "2026-11-30T09:04:13Z"
   },
   "hf_zerogpu": {
    "amounts": [],
@@ -471,7 +471,7 @@
     "You can add credits from your billing settings."
    ],
    "url": "https://huggingface.co/docs/hub/spaces-zerogpu",
-   "checked_at": "2026-11-30T08:54:11Z"
+   "checked_at": "2026-11-30T09:04:13Z"
   }
  }
 }

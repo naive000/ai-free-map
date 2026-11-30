@@ -77,7 +77,8 @@ def main():
                     pg.wait_for_selector(".td-hero")
                     pg.click('[data-view="cards"]')
                     pg.wait_for_selector(".card")
-                    for tab in ("credit", "hackathon", "startup", "deal", "checkin"):
+                    present = {i["category"] for i in json.loads((ROOT / "data" / "data.json").read_text())["items"]}
+                    for tab in [t for t in ("credit", "hackathon", "startup", "grant", "deal", "checkin") if t in present]:
                         pg.click(f'[data-tab="{tab}"]')
                         pg.wait_for_timeout(250)
                         n = pg.locator(".card").count()

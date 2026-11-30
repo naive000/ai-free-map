@@ -1,0 +1,110 @@
+[
+ {
+  "category": "hackathon",
+  "title": "Create an Engaging X Thread Introducing Anna AI Messenger",
+  "provider": "Superteam Earn",
+  "description": null,
+  "value": "獎金 250 USDC",
+  "url": "https://superteam.fun/earn/listing/create-an-engaging-x-thread-introducing-anna-ai-messenger-1",
+  "claim_deadline": "2026-12-01",
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": "online",
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "bounty",
+   "superteam",
+   "web3"
+  ],
+  "score": null,
+  "prize_usd": 250,
+  "eligibility": null,
+  "extra": {
+   "sponsor": "Anna",
+   "kind": "bounty",
+   "token": "USDC",
+   "submissions": 790
+  },
+  "refs": [
+   "superteam:b8818072-79a0-4dbf-9091-72d902907757"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "superteam",
+  "sources": [
+   {
+    "name": "superteam",
+    "url": "https://superteam.fun/earn/listing/create-an-engaging-x-thread-introducing-anna-ai-messenger-1",
+    "ref": "b8818072-79a0-4dbf-9091-72d902907757",
+    "value": "獎金 250 USDC",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-11-30T09:04:04Z"
+   }
+  ]
+ },
+ {
+  "category": "hackathon",
+  "title": "Build an Autonomous Capital Agent on Solana & Compete for $500 in Rewards",
+  "provider": "Superteam Earn",
+  "description": null,
+  "value": "獎金 500 USDC",
+  "url": "https://superteam.fun/earn/listing/build-an-autonomous-capital-agent-on-solana-and-compete-for-dollar500-in-rewards",
+  "claim_deadline": "2026-12-25",
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": "online",
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "bounty",
+   "superteam",
+   "web3"
+  ],
+  "score": null,
+  "prize_usd": 500,
+  "eligibility": null,
+  "extra": {
+   "sponsor": "OOBE Protocol",
+   "kind": "bounty",
+   "token": "USDC",
+   "submissions": 30
+  },
+  "refs": [
+   "superteam:591423c3-bb3e-4f91-8ff0-69f163038ede"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "superteam",
+  "sources": [
+   {
+    "name": "superteam",
+    "url": "https://superteam.fun/earn/listing/build-an-autonomous-capital-agent-on-solana-and-compete-for-dollar500-in-rewards",
+    "ref": "591423c3-bb3e-4f91-8ff0-69f163038ede",
+    "value": "獎金 500 USDC",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-11-30T09:04:04Z"
+   }
+  ]
+ }
+]

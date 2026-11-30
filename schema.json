@@ -24,7 +24,7 @@
         "required": ["id", "category", "title", "provider", "provider_key", "url", "sources", "review", "first_seen_at", "last_seen_at", "status"],
         "properties": {
           "id": {"type": "string", "minLength": 3},
-          "category": {"enum": ["credit", "hackathon", "startup", "deal", "checkin"]},
+          "category": {"enum": ["credit", "hackathon", "startup", "deal", "checkin", "grant"]},
           "title": {"type": "string", "minLength": 1},
           "provider": {"type": "string"},
           "provider_key": {"type": "string"},

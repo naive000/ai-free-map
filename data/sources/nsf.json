@@ -1,0 +1,98 @@
+[
+ {
+  "category": "grant",
+  "title": "Expeditions in Computing (Expeditions)",
+  "provider": "NSF",
+  "description": "Available Formats: HTML: https://www.nsf.gov/funding/opportunities/expeditions-expeditions-computing/nsf26-525/solicitationDocument Number: NSF 26-525This is an NSF Program Announcements and Information item.",
+  "value": "美國聯邦補助（金額見公告）",
+  "url": "https://www.nsf.gov/funding/opportunities/expeditions-expeditions-computing/nsf26-525/solicitation",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "us"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "nsf",
+   "us-federal"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {},
+  "refs": [
+   "nsf:https://www.nsf.gov/funding/opportunities/expeditions-expeditions-computing/nsf26-525/solicitation"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "nsf",
+  "sources": [
+   {
+    "name": "nsf",
+    "url": "https://www.nsf.gov/funding/opportunities/expeditions-expeditions-computing/nsf26-525/solicitation",
+    "ref": "https://www.nsf.gov/funding/opportunities/expeditions-expeditions-computing/nsf26-525/solicitation",
+    "value": "美國聯邦補助（金額見公告）",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-11-30T09:04:04Z"
+   }
+  ]
+ },
+ {
+  "category": "grant",
+  "title": "Emerging Frontiers in Research and Innovation (EFRI): Wave-Based Computing (WBC) (EFRI-WBC)",
+  "provider": "NSF",
+  "description": "Available Formats: HTML: https://www.nsf.gov/funding/opportunities/efri-wbc-emerging-frontiers-research-innovation-efri-wave-based/nsf26-524/solicitationDocument Number: NSF 26-524This is an NSF Program Announcements and Information item.",
+  "value": "美國聯邦補助（金額見公告）",
+  "url": "https://www.nsf.gov/funding/opportunities/efri-wbc-emerging-frontiers-research-innovation-efri-wave-based/nsf26-524/solicitation",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "us"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "nsf",
+   "us-federal"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {},
+  "refs": [
+   "nsf:https://www.nsf.gov/funding/opportunities/efri-wbc-emerging-frontiers-research-innovation-efri-wave-based/nsf26-524/solicitation"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "nsf",
+  "sources": [
+   {
+    "name": "nsf",
+    "url": "https://www.nsf.gov/funding/opportunities/efri-wbc-emerging-frontiers-research-innovation-efri-wave-based/nsf26-524/solicitation",
+    "ref": "https://www.nsf.gov/funding/opportunities/efri-wbc-emerging-frontiers-research-innovation-efri-wave-based/nsf26-524/solicitation",
+    "value": "美國聯邦補助（金額見公告）",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-11-30T09:04:04Z"
+   }
+  ]
+ }
+]

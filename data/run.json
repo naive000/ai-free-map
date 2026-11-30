@@ -1,61 +1,82 @@
 {
- "generated_at": "2026-11-30T08:55:40Z",
+ "generated_at": "2026-11-30T09:04:04Z",
  "sources": [
   {
    "name": "freetokens",
    "status": "ok",
    "count": 429,
-   "ms": 52,
-   "at": "2026-11-30T08:55:40Z"
+   "ms": 58,
+   "at": "2026-11-30T09:04:04Z"
   },
   {
    "name": "aifree",
    "status": "ok",
    "count": 346,
-   "ms": 50,
-   "at": "2026-11-30T08:55:40Z"
+   "ms": 55,
+   "at": "2026-11-30T09:04:04Z"
   },
   {
    "name": "sourcey",
    "status": "ok",
    "count": 683,
-   "ms": 3781,
-   "at": "2026-11-30T08:55:40Z"
+   "ms": 3613,
+   "at": "2026-11-30T09:04:04Z"
   },
   {
    "name": "free_llm",
    "status": "ok",
    "count": 84,
    "ms": 10,
-   "at": "2026-11-30T08:55:40Z"
+   "at": "2026-11-30T09:04:04Z"
   },
   {
    "name": "mnfst",
    "status": "ok",
    "count": 16,
    "ms": 2,
-   "at": "2026-11-30T08:55:40Z"
+   "at": "2026-11-30T09:04:04Z"
   },
   {
    "name": "tokenation",
    "status": "ok",
    "count": 12,
    "ms": 3,
-   "at": "2026-11-30T08:55:40Z"
+   "at": "2026-11-30T09:04:04Z"
   },
   {
    "name": "hackathons",
    "status": "ok",
    "count": 274,
-   "ms": 32,
-   "at": "2026-11-30T08:55:40Z"
+   "ms": 36,
+   "at": "2026-11-30T09:04:04Z"
   },
   {
    "name": "freebie_radar",
    "status": "ok",
    "count": 75,
-   "ms": 8,
-   "at": "2026-11-30T08:55:40Z"
+   "ms": 7,
+   "at": "2026-11-30T09:04:04Z"
+  },
+  {
+   "name": "superteam",
+   "status": "ok",
+   "count": 2,
+   "ms": 2,
+   "at": "2026-11-30T09:04:04Z"
+  },
+  {
+   "name": "grants_gov",
+   "status": "ok",
+   "count": 7,
+   "ms": 6,
+   "at": "2026-11-30T09:04:04Z"
+  },
+  {
+   "name": "nsf",
+   "status": "ok",
+   "count": 2,
+   "ms": 4,
+   "at": "2026-11-30T09:04:04Z"
   }
  ],
  "warnings": [],
@@ -72,9 +93,13 @@
    "value": 100,
    "claim_deadline": 100
   },
+  "grant": {
+   "value": 100,
+   "claim_deadline": 44
+  },
   "hackathon": {
-   "value": 48,
-   "claim_deadline": 52
+   "value": 49,
+   "claim_deadline": 53
   },
   "startup": {
    "value": 100,

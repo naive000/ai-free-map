@@ -13,7 +13,7 @@
 | repo | GitHub **public**（覆核備註也會公開，別寫私人資訊） |
 | 打開方式 | 本地 server `127.0.0.1:7808`，用到才開，啟動時 `git pull`，閒置 15 分鐘自動結束 |
 | 覆核存檔 | `review.json`，server 寫入後自動 commit + push |
-| 收錄 | 額度、黑客松（含限地區/線下）、新創雲端方案、付費折扣 deals、中國平台簽到積分 |
+| 收錄 | 額度、黑客松（含限地區/線下）、新創雲端方案、付費折扣 deals、中國平台簽到積分、補助（2026-11-30 起） |
 | 排除 | 學生方案（V2 不收）、台灣在地（下一版）、推播通知（之後再說） |
 
 ## 2. 架構
@@ -40,6 +40,12 @@ fetch.py                                     server.py :7808
 | `hackathons` | SEPURI-SAI-KRISHNA/Hackathon-Radar `hackathons.json` | hackathon | 失敗時備援 Devpost `/api/hackathons` |
 | `sourcey` | sourcey/startup-credits（tarball） | startup | 每家公司一個 YAML |
 | `freebie_radar` | haiying-ai/ai-freebie-radar `activities.json` | checkin | 中國平台每日簽到／額度 |
+| `superteam` | earn.superteam.fun `/api/listings/` | hackathon（賞金） | 只收標題或描述含 AI 的；0 筆屬正常 |
+| `grants_gov` | api.grants.gov `search2`（POST、免 key） | **grant** | 標題須含 AI 相關詞（全文搜尋雜訊 97%） |
+| `nsf` | NSF 計畫公告 RSS | grant | 關鍵字過濾；截止日多半抽不到 |
+| ~~`kaggle`~~ | kaggle.com 內部 `ListCompetitions` | hackathon | **暫停**：非瀏覽器請求回 reCAPTCHA，轉接器保留未排程 |
+
+另有獨立的 **AI 動態** 管線 `signals.py` → `data/signals.json`（OpenRouter 模型 diff、Anthropic／OpenAI／Olshansk 官方公告、HF trending、HN、大廠新創方案頁監控），見 `docs/STAGE2-PLAN.md` Phase D。
 
 單一來源失敗不影響其他來源；失敗的來源沿用上一次的資料並在 `run.json` 標 `failed`。
 
@@ -48,7 +54,7 @@ fetch.py                                     server.py :7808
 見 `schema.json`。重點欄位：
 
 - `id`：`{category}:{provider_key}:{title-slug}`；之後只要任一來源 ref 對得上就沿用舊 id（覆核不會掉）
-- `category`：`credit | hackathon | startup | deal | checkin`
+- `category`：`credit | hackathon | startup | deal | checkin | grant`
 - `claim_deadline`：**領取／報名截止日**（YYYY-MM-DD）；`validity`：**額度有效期**（文字）——兩者分開
 - `sources[]`：每個來源各自的說法（name、url、value、verified_at、status、ref）
 - `review`：初始值來自來源（來源已驗證→`verified`，否則 `pending`），`review.json` 覆蓋它
