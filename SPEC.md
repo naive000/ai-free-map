@@ -9,7 +9,7 @@
 |---|---|
 | 抓取思路 | 聚合「別人已整理好的聚合器」，不自己爬原始網站 |
 | 語言 | Python 3（server 純標準庫；fetch 只依賴 PyYAML） |
-| 排程 | GitHub Actions 每日 UTC 00:30（台灣 08:30），commit `data/` |
+| 排程 | GitHub Actions 每日 UTC 23:30（台灣 07:30），commit `data/` |
 | repo | GitHub **public**（覆核備註也會公開，別寫私人資訊） |
 | 打開方式 | 本地 server `127.0.0.1:7808`，用到才開，啟動時 `git pull`，閒置 15 分鐘自動結束 |
 | 覆核存檔 | `review.json`，server 寫入後自動 commit + push |

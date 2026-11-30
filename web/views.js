@@ -97,7 +97,7 @@ function newsHTML() {
   return `<div class="td-hero"><div><h2>AI 動態</h2><p>新模型、降價、免費模型上下架、官方公告、熱門模型、社群熱議；保留 30 天</p></div></div>
     <div class="chips"><button type="button" class="chip ${NW.kind === "all" ? "on" : ""}" data-act="nw-kind" data-v="all">全部 ${SIG.items.length}</button>${kinds.map((k) =>
       `<button type="button" class="chip ${NW.kind === k ? "on" : ""}" data-act="nw-kind" data-v="${k}">${KIND[k][0]} ${SIG.items.filter((s) => s.kind === k).length}</button>`).join("")}</div>
-    ${SIG.missing || !SIG.items.length ? `<div class="td-note">還沒有動態資料：每天 08:30 由 GitHub Actions 跑 <code>signals.py</code> 產生。</div>` : ""}
+    ${SIG.missing || !SIG.items.length ? `<div class="td-note">還沒有動態資料：每天 07:30 由 GitHub Actions 跑 <code>signals.py</code> 產生。</div>` : ""}
     ${Object.entries(byDate).map(([d, a]) => `<section class="td-sec"><header><h3>${esc(d.slice(5).replace("-", "/"))}${d === TODAY ? "（今天）" : ""}<em>${a.length}</em></h3></header>
       <div class="tl-list">${a.map(sigRow).join("")}</div></section>`).join("")}
     ${list.length > shown.length ? `<button type="button" class="btn" data-act="nw-more">再顯示 60 則（共 ${list.length}）</button>` : ""}
@@ -151,7 +151,7 @@ function todayHTML() {
   const byCat = CATS.map((c) => [c, added.filter((it) => it.category === c.key)]).filter(([, a]) => a.length);
   const pill = (n, label, cls = "") => `<span class="td-pill ${cls}"><b>${n}</b>${label}</span>`;
   const note = DIFF_READY ? "" : `<div class="td-note"><b>今天是首次建立資料。</b>所有項目都是第一次出現，所以先不列「新增」。
-      每天 08:30 自動更新後，這裡會列出從你上次打開到現在的新增與消失。</div>`;
+      每天 07:30 自動更新後，這裡會列出從你上次打開到現在的新增與消失。</div>`;
   const newBlock = !DIFF_READY ? "" : added.length
     ? `<section class="td-sec" data-sec="new"><header><h3>新出現<em>${added.length}</em></h3><span class="hint">自 ${esc(since)} 之後</span>
         <button type="button" class="linkbtn" data-act="td-inbox" data-v="new">到收件匣處理 →</button></header>

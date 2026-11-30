@@ -199,7 +199,7 @@ function renderHeader() {
 function renderBanner() {
   const m = DATA.meta, msgs = [];
   const ageH = (Date.now() - Date.parse(m.generated_at)) / 3.6e6;
-  if (ageH > 26) msgs.push(`資料已 ${Math.round(ageH)} 小時沒更新（每天 08:30 由 GitHub Actions 更新，可能延遲或失敗）`);
+  if (ageH > 26) msgs.push(`資料已 ${Math.round(ageH)} 小時沒更新（每天 07:30 由 GitHub Actions 更新，可能延遲或失敗）`);
   const bad = (m.sources || []).filter((s) => s.status !== "ok");
   if (bad.length) msgs.push(`${bad.length} 個來源這次抓取失敗，沿用上一份資料：${bad.map((s) => s.name).join("、")}`);
   if (m.pull && !m.pull.ok) msgs.push(`啟動時 git pull 失敗，看到的可能不是最新資料（${m.pull.msg || "原因不明"}）`);

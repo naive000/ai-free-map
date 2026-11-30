@@ -1,7 +1,7 @@
 # RUNBOOK
 
 ## 日常
-- GitHub Actions `daily-fetch` 每天 UTC 00:30 跑 `fetch.py` 並 commit `data/`。手動觸發：Actions 頁 → daily-fetch → Run workflow。
+- GitHub Actions `daily-fetch` 每天 UTC 23:30（台灣 07:30）跑 `fetch.py` 並 commit `data/`。手動觸發：Actions 頁 → daily-fetch → Run workflow。
 - 本機看：桌面 `start-ai-intel.vbs`（或 `./run.sh`）→ http://127.0.0.1:7808 。server 啟動時 `git pull --ff-only`，閒置 15 分鐘自動結束；頁面開著會每分鐘 ping 一次維持存活。
 - 覆核：卡片 → 詳情 → 選狀態＋備註 → 儲存。server 寫 `review.json`，背景 `commit` →（有 remote）`pull --rebase` → `push`。
 
