@@ -1,49 +1,94 @@
-# AI 情報儀表板
+# AI Free Map
 
-每天自動彙整「可以白拿的 AI 資源」：免費 LLM 額度、黑客松、新創雲端方案、AI 工具折扣、中國平台簽到積分。
-資料由 GitHub Actions 每日抓取（台灣時間 07:30），在本機用一個小 server 瀏覽與人工覆核。
+**English** | [繁體中文](README.zh-TW.md)
 
-- 8 個上游來源（見下表），合併去重後約 1,900 筆
-- 每天的「新增／消失／7 天內截止」
-- 人工覆核（有效／待確認／資訊過時／失效）寫進 `review.json` 並自動 commit
+A daily-updated map of **free AI resources you can actually claim**: free LLM API credits, hackathons, startup cloud programs, AI tool deals, grants, and check-in credits on Chinese AI platforms — merged from 11 upstream sources, de-duplicated, and browsable on a small local dashboard with manual review.
 
-> 本專案只彙整與連結，條件以各官方頁面為準；不做自動領取。
+- **~1,700 live items** across 6 categories, refreshed every day by GitHub Actions (23:30 UTC)
+- **What changed since your last visit**: new items, items that disappeared, deadlines within 7 days
+- **AI signals feed**: new / free / price-cut models on OpenRouter, official Anthropic & OpenAI announcements, Hugging Face trending, Hacker News, and changes on big-vendor startup program pages
+- **Manual review** (valid / pending / outdated / broken) saved to `review.json` and auto-committed
 
-## 使用
+> This project only aggregates and links. Terms are always defined by each official page. Nothing is claimed automatically.
+
+> The dashboard UI is currently in **Traditional Chinese**. The data (`data/data.json`) is mostly English, as published by the upstream sources.
+
+## Categories
+
+| Category | What's inside | Live items |
+|---|---|---|
+| `credit` | Free LLM API credits and free tiers | 441 |
+| `startup` | Startup cloud / AI credit programs | 742 |
+| `hackathon` | Hackathons and AI bounties (online, regional, in-person) | 275 |
+| `deal` | Paid AI tool discounts | 152 |
+| `checkin` | Daily check-in credits on Chinese AI platforms | 75 |
+| `grant` | AI-related government grants (Grants.gov, NSF) | 9 |
+
+Student-only and teacher-only programs are intentionally excluded.
+
+## Quick start
 
 ```bash
 pip install -r requirements.txt
-python3 fetch.py            # 抓資料 → data/data.json
-./run.sh                    # 起 server（127.0.0.1:7808，閒置 15 分鐘自動結束）
+python3 fetch.py            # fetch all sources → data/data.json
+python3 signals.py          # AI signals feed → data/signals.json
+./run.sh                    # local server at http://127.0.0.1:7808 (stops after 15 min idle)
 ```
 
-Windows：把 `tools/start-ai-intel.vbs` 複製到桌面，雙擊即可（會先起 WSL 裡的 server 再開瀏覽器）。
+The data is already committed daily, so you can also just clone and run `./run.sh`.
+On Windows, copy `tools/start-ai-intel.vbs` to the desktop and double-click it (starts the server inside WSL, then opens the browser).
 
-## 結構
+### Dashboard views
 
-| 路徑 | 用途 |
+| View | Purpose |
 |---|---|
-| `fetch.py` | 每日入口：跑所有轉接器 → 合併 → 寫 `data/` |
-| `fetch/sources/*.py` | 各來源轉接器，輸出統一 schema |
-| `merge.py` | 供應商正規化、去重、沿用舊 id、標記消失、套覆核 |
-| `aliases.yaml` | 供應商別名表（去重用） |
-| `schema.json` / `scripts/validate.py` | data.json 的 schema 與驗證 |
-| `server.py` / `web/` | 本機 server 與頁面 |
-| `review.json` | 人工覆核（公開，別寫私人資訊） |
-| `data/data.json` | 合併後的資料 |
-| `data/sources/*.json` | 各來源上一份原始輸出（來源失敗時沿用） |
-| `data/history/YYYY-MM-DD.json` | 當日新增／消失的 id |
-| `SPEC.md` | 設計規格與決策 |
+| Today | New / gone since your last visit, upcoming deadlines, things you saved that expire soon |
+| Ask | Type one sentence (e.g. "online hackathons with prize over 10k") — it is parsed into filters and answers with the best pick first |
+| AI Signals | Daily AI news and model changes |
+| Cards | Browse by category with search, region, online/offline, no-credit-card, tags, sorting |
+| Triage inbox | Keep / skip / later / claimed, keyboard-driven (decisions stay local, never pushed) |
+| Directory | Everything grouped by provider |
 
-## 資料來源與授權
+## Data
 
-| 來源 | 內容 |
+| File | Content |
 |---|---|
-| [luongnv89/freetokens](https://github.com/luongnv89/freetokens) | 免費額度、新創方案、折扣 |
-| [aifree.dev](https://aifree.dev)（CC BY 4.0） | 免費額度、新創方案 |
-| [sourcey/startup-credits](https://github.com/sourcey/startup-credits) | 新創方案 |
-| [nejib1/Free-LLM](https://github.com/nejib1/Free-LLM) | 免費 LLM API |
-| [mnfst/awesome-free-llm-apis](https://github.com/mnfst/awesome-free-llm-apis) | 永久免費 LLM API |
-| [precis1onz/tokenation](https://github.com/precis1onz/tokenation) | AA 評分 |
-| [SEPURI-SAI-KRISHNA/Hackathon-Radar](https://github.com/SEPURI-SAI-KRISHNA/Hackathon-Radar) | 黑客松（備援：Devpost API） |
-| [haiying-ai/ai-freebie-radar](https://github.com/haiying-ai/ai-freebie-radar) | 中國平台簽到積分 |
+| `data/data.json` | Merged items (schema: `schema.json`) |
+| `data/signals.json` | AI signals feed |
+| `data/history/YYYY-MM-DD.json` | IDs added / gone on that day |
+| `data/run.json` | Per-source status of the last run |
+| `data/sources/*.json` | Last raw output of each source (reused when a source fails) |
+| `review.json` | Manual review results (public) |
+
+Key item fields: `category`, `provider`, `title`, `value`, `claim_deadline` (last day to apply/claim), `validity` (how long the credit lasts), `region`, `requires_card`, `tags`, `sources[]` (what each source says), `review`, `first_seen_at`, `status`.
+
+## Project layout
+
+| Path | Purpose |
+|---|---|
+| `fetch.py` | Daily entry point: run all adapters → merge → write `data/` |
+| `fetch/sources/*.py` | One adapter per source, emitting a unified schema |
+| `merge.py` | Provider normalization, de-duplication, stable IDs, gone detection, review overlay |
+| `aliases.yaml` / `tags.yaml` | Provider aliases and tag synonyms |
+| `signals.py` / `fetch/signals/` | AI signals pipeline |
+| `scripts/validate.py` | Schema validation, hard data-quality assertions, quality warnings |
+| `server.py` / `web/` | Local server (Python standard library only) and the dashboard |
+| `SPEC.md` | Design spec and decisions (Chinese) |
+
+## Sources & attribution
+
+| Source | Content |
+|---|---|
+| [luongnv89/freetokens](https://github.com/luongnv89/freetokens) | Free credits, startup programs, deals |
+| [aifree.dev](https://aifree.dev) (CC BY 4.0) | Free credits, startup programs |
+| [sourcey/startup-credits](https://github.com/sourcey/startup-credits) | Startup programs |
+| [nejib1/Free-LLM](https://github.com/nejib1/Free-LLM) | Free LLM APIs |
+| [mnfst/awesome-free-llm-apis](https://github.com/mnfst/awesome-free-llm-apis) | Permanently free LLM APIs |
+| [precis1onz/tokenation](https://github.com/precis1onz/tokenation) | Artificial Analysis scores |
+| [SEPURI-SAI-KRISHNA/Hackathon-Radar](https://github.com/SEPURI-SAI-KRISHNA/Hackathon-Radar) | Hackathons (fallback: Devpost API) |
+| [haiying-ai/ai-freebie-radar](https://github.com/haiying-ai/ai-freebie-radar) | Chinese platform check-in credits |
+| [Superteam Earn](https://superteam.fun/earn) | AI bounties |
+| [Grants.gov](https://www.grants.gov) | US federal grants (AI-related only) |
+| [NSF](https://www.nsf.gov/funding) | NSF program announcements |
+
+AI signals: [OpenRouter](https://openrouter.ai) models API, Anthropic and OpenAI news, [Olshansk/rss-feeds](https://github.com/Olshansk/rss-feeds), Hugging Face trending, Hacker News.
