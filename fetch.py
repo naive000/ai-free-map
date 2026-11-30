@@ -15,7 +15,7 @@ import time
 from pathlib import Path
 
 import merge
-from fetch.common import now_iso, today
+from fetch.common import now_iso, today, is_excluded_item
 from scripts.validate import validate
 
 ROOT = Path(__file__).resolve().parent
@@ -47,6 +47,11 @@ def load_json(path, default):
         return default
 
 
+def audience_filter(items):
+    """所有轉接器共用：學生、教師、K-12 方案一律排除（轉接器自己先濾一次，這裡是保險）。"""
+    return [i for i in items if not is_excluded_item(i)]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", help="逗號分隔的來源名稱（其他來源沿用上一版資料）")
@@ -63,7 +68,7 @@ def main():
     for name in SOURCES:
         snap = DATA / "sources" / f"{name}.json"
         if name not in wanted:
-            last = load_json(snap, None)       # 沒跑的來源：用上一份原始輸出照常合併
+            last = audience_filter(load_json(snap, None) or [])   # 沒跑的來源：用上一份原始輸出照常合併
             if last:
                 raw += last
             else:
@@ -76,7 +81,7 @@ def main():
             if name in os.environ.get("AIINTEL_FAIL", "").split(","):   # 測試用：模擬某來源掛掉
                 raise RuntimeError("AIINTEL_FAIL 模擬失敗")
             mod = importlib.import_module(f"fetch.sources.{name}")
-            got = mod.fetch(fetched_at)
+            got = audience_filter(mod.fetch(fetched_at))
             if not got:
                 raise RuntimeError("回傳 0 筆")
             raw += got
@@ -90,7 +95,7 @@ def main():
                            "ms": int((time.time() - s0) * 1000), "at": fetched_at,
                            "last_ok": prev_run.get(name, {}).get("at") if prev_run.get(name, {}).get("status") == "ok"
                            else prev_run.get(name, {}).get("last_ok")})
-            last = load_json(snap, None)
+            last = audience_filter(load_json(snap, None) or [])
             if last:                           # 有上一份原始輸出 → 照常合併，不會被誤判成消失
                 raw += last
                 failed.discard(name)

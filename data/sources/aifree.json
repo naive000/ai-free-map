@@ -19,10 +19,10 @@
   "signup": true,
   "tags": [
    "assistant",
-   "audio",
-   "free-tier",
    "image",
-   "video"
+   "video",
+   "audio",
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -48,7 +48,7 @@
     "value": "Free plan with unlimited daily free credits — no card required",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -98,7 +98,7 @@
     "value": "ACE-Step 1.5: MIT-licensed AI music model you run on your own GPU",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -121,8 +121,7 @@
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-tier",
-   "other"
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -148,56 +147,7 @@
     "value": "1,000 credits/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
-   }
-  ]
- },
- {
-  "category": "credit",
-  "title": "Adobe Express for K-12 Education",
-  "provider": "Adobe",
-  "description": "Qualified K-12 educators and their students get Adobe Express for K-12 Education free, with Adobe Express Premium features, student-safe Adobe Stock and 250 Firefly generative credits a month for images, text effects and templates. 注意：K-12 only; individual U.S. teachers need a Google Workspace for Education account to self-sign up, otherwise the district IT admin deploys it. Generative AI is on by default; district admins can turn it off in the Admin Console; AI Assistant (Beta) and Generate Presentations are not in the K-12 plan; Videos up to 2 hours long, 4K export; Students join with a class code from their teacher, or through district-deployed accounts; K-12 only; higher education has a separate paid plan through Adobe sales",
-  "value": "250 credits/月",
-  "url": "https://www.adobe.com/education/express/",
-  "claim_deadline": null,
-  "validity": "每月重置",
-  "starts_at": null,
-  "ends_at": null,
-  "region": [],
-  "mode": null,
-  "location": null,
-  "requires_card": false,
-  "signup": true,
-  "tags": [
-   "image",
-   "nonprofit-program",
-   "video"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": "Qualified K-12 educators and their students; U.S. teachers with Google Workspace for Education can self-sign up, otherwise district IT admins deploy it.",
-  "extra": {
-   "catch": "K-12 only; individual U.S. teachers need a Google Workspace for Education account to self-sign up, otherwise the district IT admin deploys it."
-  },
-  "refs": [
-   "aifree:adobe-express-k12-education"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "aifree",
-  "sources": [
-   {
-    "name": "aifree",
-    "url": "https://aifree.dev/offer/adobe-express-k12-education",
-    "ref": "adobe-express-k12-education",
-    "value": "250 credits/月",
-    "verified_at": null,
-    "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -212,16 +162,18 @@
   "validity": "每日重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "audio",
-   "free-tier",
    "image",
-   "video"
+   "video",
+   "audio",
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -247,7 +199,7 @@
     "value": "Free daily Adobe Firefly generations for images, video and audio",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -262,17 +214,19 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
-   "free-tier",
+   "api-credits",
    "image",
-   "video"
+   "video",
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -299,7 +253,7 @@
     "value": "Free OpenAI-compatible API for Agnes text, image, and video Flash models",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -314,7 +268,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -348,7 +304,7 @@
     "value": "$10",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -363,15 +319,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": false,
   "tags": [
    "coding",
-   "fully-free",
-   "other"
+   "fully-free"
   ],
   "score": null,
   "prize_usd": null,
@@ -397,7 +354,7 @@
     "value": "Free open-source AI engineering course with 542 lessons, MIT-licensed",
     "verified_at": "2026-11-06",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -448,7 +405,7 @@
     "value": "100 requests/天",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -463,14 +420,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-credits",
-   "image"
+   "image",
+   "free-credits"
   ],
   "score": null,
   "prize_usd": null,
@@ -496,7 +455,7 @@
     "value": "50 credits",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -511,14 +470,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": false,
   "tags": [
-   "fully-free",
-   "image"
+   "image",
+   "fully-free"
   ],
   "score": null,
   "prize_usd": null,
@@ -544,7 +505,7 @@
     "value": "Free AI art from text, images or sketches",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -594,7 +555,7 @@
     "value": "Compose AI music in 250+ styles with 3 free MP3 and MIDI downloads a month",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -609,14 +570,15 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": true,
   "signup": true,
   "tags": [
-   "free-credits",
-   "other"
+   "free-credits"
   ],
   "score": null,
   "prize_usd": null,
@@ -642,7 +604,7 @@
     "value": "$100",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -657,13 +619,14 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "other",
    "startup-program"
   ],
   "score": null,
@@ -690,7 +653,7 @@
     "value": "$1,000,000",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -705,7 +668,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -739,7 +704,7 @@
     "value": "Free AkashML playground credit for selected open models, no card",
     "verified_at": "2026-11-27",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -754,14 +719,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "startup-program"
   ],
   "score": null,
@@ -788,7 +755,7 @@
     "value": "$10,000",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -803,7 +770,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": true,
@@ -836,7 +805,7 @@
     "value": "$90",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -886,7 +855,7 @@
     "value": "1,000,000 tokens",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -901,14 +870,16 @@
   "validity": "每月重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "free-credits"
   ],
   "score": null,
@@ -935,7 +906,7 @@
     "value": "50 credits/月",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -950,14 +921,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "audio",
+   "api-credits",
    "free-credits"
   ],
   "score": null,
@@ -984,7 +957,7 @@
     "value": "$200",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -999,14 +972,16 @@
   "validity": "每月重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "free-trial"
   ],
   "score": null,
@@ -1033,7 +1008,7 @@
     "value": "2 million free Amazon Translate characters a month for 12 months",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -1048,7 +1023,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -1082,7 +1059,7 @@
     "value": "Free OpenAI-compatible endpoints for DeepSeek, Qwen, and MiniCPM models",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -1105,8 +1082,7 @@
   "requires_card": false,
   "signup": false,
   "tags": [
-   "fully-free",
-   "other"
+   "fully-free"
   ],
   "score": null,
   "prize_usd": null,
@@ -1132,7 +1108,7 @@
     "value": "Free AI courses from Anthropic",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -1147,13 +1123,14 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "other",
    "startup-program"
   ],
   "score": null,
@@ -1180,7 +1157,7 @@
     "value": "$650,000",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -1195,7 +1172,9 @@
   "validity": "每日重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -1229,7 +1208,7 @@
     "value": "100,000 tokens/天",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -1244,14 +1223,15 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-credits",
-   "other"
+   "free-credits"
   ],
   "score": null,
   "prize_usd": null,
@@ -1277,7 +1257,7 @@
     "value": "$100",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -1292,7 +1272,9 @@
   "validity": "每月重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -1326,7 +1308,7 @@
     "value": "30 requests/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -1349,8 +1331,8 @@
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "free-tier"
   ],
   "score": null,
@@ -1377,7 +1359,7 @@
     "value": "$5",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -1392,14 +1374,16 @@
   "validity": "每日重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "free-tier"
   ],
   "score": null,
@@ -1427,7 +1411,7 @@
     "value": "25,000,000 tokens/天",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -1442,7 +1426,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -1476,7 +1462,7 @@
     "value": "1,000,000,000 tokens",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -1491,14 +1477,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "audio",
+   "api-credits",
    "free-credits"
   ],
   "score": null,
@@ -1525,7 +1513,7 @@
     "value": "$50",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -1540,7 +1528,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -1573,7 +1563,7 @@
     "value": "Premium Atlassian cloud products free for 12 months for eligible startups",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -1588,13 +1578,14 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "other",
    "startup-program"
   ],
   "score": null,
@@ -1621,7 +1612,7 @@
     "value": "One year of Auth0 B2B Professional free for eligible venture-backed startups",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -1636,7 +1627,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": true,
@@ -1669,7 +1662,7 @@
     "value": "$200,000",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -1684,14 +1677,16 @@
   "validity": "每月重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "free-trial"
   ],
   "score": null,
@@ -1718,7 +1713,7 @@
     "value": "1,000 requests/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -1733,14 +1728,16 @@
   "validity": "每月重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": true,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "free-tier"
   ],
   "score": null,
@@ -1767,7 +1764,7 @@
     "value": "500 requests/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -1782,14 +1779,16 @@
   "validity": "每月重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": true,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "free-tier"
   ],
   "score": null,
@@ -1816,7 +1815,7 @@
     "value": "2 million free Azure Translator characters a month, no expiry",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -1826,19 +1825,21 @@
   "provider": "b.ai",
   "description": "Access top LLMs including Hy3, Mimo2.5, GLM 5.3 Flash, and Qwen3.8 Flash for free on BAI. 注意：B.AI's docs now list Qwen3.8-Flash at 30% and GLM-5.3-Flash at 70% of list price via API and Chat, and show no free promotion; only the chat model list still shows these four models at zero cost. Limited time; Free models: Hy3, Mimo2.5, GLM 5.3 Flash, Qwen3.8 Flash",
   "value": "Free access to Hy3, Mimo2.5, GLM 5.3 Flash, and Qwen3.8 Flash on BAI",
-  "url": "https://chat.b.ai/chat?invite_code=FAA2UP",
+  "url": "https://chat.b.ai/chat",
   "claim_deadline": null,
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "free-tier"
   ],
   "score": null,
@@ -1866,7 +1867,7 @@
     "value": "Free access to Hy3, Mimo2.5, GLM 5.3 Flash, and Qwen3.8 Flash on BAI",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -1881,7 +1882,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -1914,7 +1917,7 @@
     "value": "$25,000",
     "verified_at": "2026-11-06",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -1929,7 +1932,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -1964,7 +1969,7 @@
     "value": "Free GLM Flash text, vision, image and video models on Zhipu's BigModel API",
     "verified_at": "2026-11-06",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -1980,261 +1985,15 @@
   "starts_at": null,
   "ends_at": null,
   "region": [
-   "ad",
-   "ae",
-   "af",
-   "ag",
-   "ai",
-   "al",
-   "am",
-   "ao",
-   "aq",
-   "ar",
-   "as",
-   "at",
-   "au",
-   "aw",
-   "ax",
-   "az",
-   "ba",
-   "bb",
-   "bd",
-   "be",
-   "bf",
-   "bg",
-   "bh",
-   "bi",
-   "bj",
-   "bl",
-   "bm",
-   "bn",
-   "bo",
-   "bq",
-   "br",
-   "bs",
-   "bt",
-   "bv",
-   "bw",
-   "by",
-   "bz",
-   "ca",
-   "cc",
-   "cd",
-   "cf",
-   "cg",
-   "ch",
-   "ci",
-   "ck",
-   "cl",
-   "cm",
-   "co",
-   "cr",
-   "cu",
-   "cv",
-   "cw",
-   "cx",
-   "cy",
-   "cz",
-   "de",
-   "dj",
-   "dk",
-   "dm",
-   "do",
-   "dz",
-   "ec",
-   "ee",
-   "eg",
-   "eh",
-   "er",
-   "es",
-   "et",
-   "fi",
-   "fj",
-   "fk",
-   "fm",
-   "fo",
-   "fr",
-   "ga",
-   "gb",
-   "gd",
-   "ge",
-   "gf",
-   "gg",
-   "gh",
-   "gi",
-   "gl",
-   "gm",
-   "gn",
-   "gp",
-   "gq",
-   "gr",
-   "gs",
-   "gt",
-   "gu",
-   "gw",
-   "gy",
-   "hk",
-   "hm",
-   "hn",
-   "hr",
-   "ht",
-   "hu",
-   "id",
-   "ie",
-   "il",
-   "im",
-   "in",
-   "io",
-   "iq",
-   "ir",
-   "is",
-   "it",
-   "je",
-   "jm",
-   "jo",
-   "jp",
-   "ke",
-   "kg",
-   "kh",
-   "ki",
-   "km",
-   "kn",
-   "kp",
-   "kr",
-   "kw",
-   "ky",
-   "kz",
-   "la",
-   "lb",
-   "lc",
-   "li",
-   "lk",
-   "lr",
-   "ls",
-   "lt",
-   "lu",
-   "lv",
-   "ly",
-   "ma",
-   "mc",
-   "md",
-   "me",
-   "mf",
-   "mg",
-   "mh",
-   "mk",
-   "ml",
-   "mm",
-   "mn",
-   "mo",
-   "mp",
-   "mq",
-   "mr",
-   "ms",
-   "mt",
-   "mu",
-   "mv",
-   "mw",
-   "mx",
-   "my",
-   "mz",
-   "na",
-   "nc",
-   "ne",
-   "nf",
-   "ng",
-   "ni",
-   "nl",
-   "no",
-   "np",
-   "nr",
-   "nu",
-   "nz",
-   "om",
-   "pa",
-   "pe",
-   "pf",
-   "pg",
-   "ph",
-   "pk",
-   "pl",
-   "pm",
-   "pn",
-   "pr",
-   "ps",
-   "pt",
-   "pw",
-   "py",
-   "qa",
-   "re",
-   "ro",
-   "rs",
-   "rw",
-   "sa",
-   "sb",
-   "sc",
-   "sd",
-   "se",
-   "sg",
-   "sh",
-   "si",
-   "sj",
-   "sk",
-   "sl",
-   "sm",
-   "sn",
-   "so",
-   "sr",
-   "ss",
-   "st",
-   "sv",
-   "sx",
-   "sy",
-   "sz",
-   "tc",
-   "td",
-   "tf",
-   "tg",
-   "th",
-   "tj",
-   "tk",
-   "tl",
-   "tm",
-   "tn",
-   "to",
-   "tr",
-   "tt",
-   "tv",
-   "tw",
-   "tz",
-   "ua",
-   "ug",
-   "um",
-   "us",
-   "uy",
-   "uz",
-   "va",
-   "vc",
-   "ve",
-   "vg",
-   "vi",
-   "vn",
-   "vu",
-   "wf",
-   "ws",
-   "ye",
-   "yt",
-   "za",
-   "zm",
-   "zw"
+   "global"
   ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-tier",
-   "image"
+   "image",
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -2260,7 +2019,7 @@
     "value": "15 requests/天",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -2310,7 +2069,7 @@
     "value": "1,000,000 tokens/月",
     "verified_at": "2026-11-26",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -2360,7 +2119,7 @@
     "value": "Boomy Free: create and edit AI songs, save up to 25 in your library",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -2375,7 +2134,9 @@
   "validity": "每月重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -2408,7 +2169,7 @@
     "value": "150 credits/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -2423,14 +2184,16 @@
   "validity": "每月重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": true,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "free-credits"
   ],
   "score": null,
@@ -2457,7 +2220,7 @@
     "value": "1,000 requests/月",
     "verified_at": "2026-11-06",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -2472,7 +2235,9 @@
   "validity": "每日重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -2505,7 +2270,7 @@
     "value": "10 credits/天",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -2520,14 +2285,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "free-credits"
   ],
   "score": null,
@@ -2554,7 +2321,7 @@
     "value": "$1",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -2570,191 +2337,7 @@
   "starts_at": null,
   "ends_at": null,
   "region": [
-   "ad",
-   "ae",
-   "af",
-   "ag",
-   "al",
-   "am",
-   "ao",
-   "aq",
-   "ar",
-   "at",
-   "au",
-   "aw",
-   "az",
-   "ba",
-   "bb",
-   "bd",
-   "be",
-   "bf",
-   "bg",
-   "bh",
-   "bi",
-   "bj",
-   "bn",
-   "bo",
-   "bq",
-   "br",
-   "bs",
-   "bt",
-   "bw",
-   "bz",
-   "ca",
-   "cf",
-   "cg",
-   "ch",
-   "ci",
-   "ck",
-   "cl",
-   "cm",
-   "co",
-   "cr",
-   "cv",
-   "cw",
-   "cy",
-   "cz",
-   "de",
-   "dj",
-   "dk",
-   "dm",
-   "do",
-   "dz",
-   "ec",
-   "ee",
-   "eg",
-   "eh",
-   "er",
-   "es",
-   "et",
-   "fi",
-   "fj",
-   "fr",
-   "ga",
-   "gb",
-   "gd",
-   "ge",
-   "gh",
-   "gm",
-   "gn",
-   "gq",
-   "gr",
-   "gt",
-   "gw",
-   "gy",
-   "hk",
-   "hn",
-   "hr",
-   "ht",
-   "hu",
-   "id",
-   "ie",
-   "il",
-   "is",
-   "it",
-   "jm",
-   "jo",
-   "jp",
-   "ke",
-   "kg",
-   "kh",
-   "ki",
-   "km",
-   "kn",
-   "kr",
-   "kw",
-   "kz",
-   "la",
-   "lb",
-   "lc",
-   "li",
-   "lk",
-   "lr",
-   "ls",
-   "lt",
-   "lu",
-   "lv",
-   "ly",
-   "ma",
-   "mc",
-   "md",
-   "me",
-   "mg",
-   "mk",
-   "ml",
-   "mn",
-   "mo",
-   "mr",
-   "mt",
-   "mu",
-   "mv",
-   "mw",
-   "mx",
-   "my",
-   "mz",
-   "na",
-   "ne",
-   "ng",
-   "ni",
-   "nl",
-   "no",
-   "np",
-   "nr",
-   "nu",
-   "nz",
-   "om",
-   "pa",
-   "pe",
-   "pg",
-   "ph",
-   "pk",
-   "pl",
-   "ps",
-   "pt",
-   "py",
-   "qa",
-   "ro",
-   "rs",
-   "rw",
-   "sa",
-   "sb",
-   "sc",
-   "se",
-   "sg",
-   "si",
-   "sk",
-   "sl",
-   "sm",
-   "sn",
-   "sr",
-   "st",
-   "sv",
-   "sx",
-   "sz",
-   "td",
-   "tg",
-   "th",
-   "tj",
-   "tl",
-   "tm",
-   "tn",
-   "to",
-   "tr",
-   "tt",
-   "tv",
-   "tw",
-   "tz",
-   "ug",
-   "uy",
-   "uz",
-   "va",
-   "vc",
-   "vn",
-   "vu",
-   "ws",
-   "za",
-   "zm",
-   "zw"
+   "global"
   ],
   "mode": null,
   "location": null,
@@ -2762,10 +2345,10 @@
   "signup": true,
   "tags": [
    "api-credits",
-   "audio",
-   "free-credits",
    "image",
-   "video"
+   "video",
+   "audio",
+   "free-credits"
   ],
   "score": null,
   "prize_usd": null,
@@ -2792,58 +2375,7 @@
     "value": "500,000 tokens",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
-   }
-  ]
- },
- {
-  "category": "credit",
-  "title": "Canva Education",
-  "provider": "Canva",
-  "description": "Verified K-12 teachers, school librarians and their students get Canva Education free in any country: premium templates and content plus Canva's classroom-safe AI tools for lesson planning and student projects. 注意：K-12 only: university staff, tutors, unlicensed homeschoolers and teachers not currently teaching are not eligible; students join only by teacher invite. Re-verify credentials every 3 years; Higher education is not covered (Canva Campus is a separate product); Verification takes a few days",
-  "value": "Free premium Canva with classroom-safe AI for verified K-12 teachers",
-  "url": "https://www.canva.com/education/",
-  "claim_deadline": null,
-  "validity": null,
-  "starts_at": null,
-  "ends_at": null,
-  "region": [
-   "global"
-  ],
-  "mode": null,
-  "location": null,
-  "requires_card": false,
-  "signup": true,
-  "tags": [
-   "image",
-   "nonprofit-program",
-   "video"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": "Certified K-12 teachers and school staff currently in post, and K-12 schools, in any country; not higher education, tutors or unlicensed homeschoolers.",
-  "extra": {
-   "catch": "K-12 only: university staff, tutors, unlicensed homeschoolers and teachers not currently teaching are not eligible; students join only by teacher invite."
-  },
-  "refs": [
-   "aifree:canva-education"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "aifree",
-  "sources": [
-   {
-    "name": "aifree",
-    "url": "https://aifree.dev/offer/canva-education",
-    "ref": "canva-education",
-    "value": "Free premium Canva with classroom-safe AI for verified K-12 teachers",
-    "verified_at": null,
-    "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -2866,10 +2398,10 @@
   "requires_card": false,
   "signup": true,
   "tags": [
-   "assistant",
-   "free-tier",
    "image",
-   "video"
+   "assistant",
+   "video",
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -2895,7 +2427,7 @@
     "value": "Canva Free: design editor with a monthly AI allowance, no cost",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -2919,8 +2451,8 @@
   "signup": true,
   "tags": [
    "image",
-   "nonprofit-program",
-   "video"
+   "video",
+   "nonprofit-program"
   ],
   "score": null,
   "prize_usd": null,
@@ -2946,7 +2478,7 @@
     "value": "Free Canva Pro, AI tools included, for up to 50 people at registered nonprofits",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -2969,8 +2501,8 @@
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-tier",
-   "video"
+   "video",
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -2996,7 +2528,7 @@
     "value": "Free video editor with templates and basic editing tools",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -3011,14 +2543,16 @@
   "validity": "每月重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "audio",
+   "api-credits",
    "free-tier"
   ],
   "score": null,
@@ -3045,7 +2579,7 @@
     "value": "20,000 credits/月",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -3068,8 +2602,8 @@
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "free-tier"
   ],
   "score": null,
@@ -3096,7 +2630,7 @@
     "value": "10 credits/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -3111,7 +2645,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": true,
@@ -3144,7 +2680,7 @@
     "value": "$5",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -3159,14 +2695,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-credits",
-   "image"
+   "image",
+   "free-credits"
   ],
   "score": null,
   "prize_usd": null,
@@ -3192,57 +2730,7 @@
     "value": "50 credits",
     "verified_at": "2026-11-06",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
-   }
-  ]
- },
- {
-  "category": "credit",
-  "title": "ChatGPT for Teachers",
-  "provider": "OpenAI",
-  "description": "Verified U.S. K-12 teachers and school staff get a free ChatGPT for Teachers workspace with OpenAI's flagship model, file uploads, web search, image generation, voice, memory and shared projects; chats are not used for training by default. 注意：U.S. K-12 educators only (SheerID check), and free only through June 2028; OpenAI may introduce or adjust pricing after that, with advance notice. Deep research and web search only where available; Not for students; each workspace is limited to verified educators within the same district; Sign up with a school or district email and verify with that same address; A district domain claim can make other Teachers workspaces on that domain inaccessible",
-  "value": "Free ChatGPT workspace for verified U.S. K-12 teachers until June 2028",
-  "url": "https://chatgpt.com/plans/k12-teachers/",
-  "claim_deadline": "2028-06-30",
-  "validity": null,
-  "starts_at": null,
-  "ends_at": null,
-  "region": [
-   "us"
-  ],
-  "mode": null,
-  "location": null,
-  "requires_card": false,
-  "signup": true,
-  "tags": [
-   "assistant",
-   "nonprofit-program"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": "Teachers, staff, school leaders and district admins at accredited U.S. K-12 schools and districts, verified through SheerID; not students.",
-  "extra": {
-   "catch": "U.S. K-12 educators only (SheerID check), and free only through June 2028; OpenAI may introduce or adjust pricing after that, with advance notice."
-  },
-  "refs": [
-   "aifree:chatgpt-for-teachers"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "aifree",
-  "sources": [
-   {
-    "name": "aifree",
-    "url": "https://aifree.dev/offer/chatgpt-for-teachers",
-    "ref": "chatgpt-for-teachers",
-    "value": "Free ChatGPT workspace for verified U.S. K-12 teachers until June 2028",
-    "verified_at": null,
-    "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -3257,15 +2745,17 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
    "coding",
-   "free-tier",
-   "image"
+   "image",
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -3291,7 +2781,7 @@
     "value": "Free web search, file and image analysis, image generation, and writing tools",
     "verified_at": "2026-10-31",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -3306,14 +2796,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": false,
   "tags": [
-   "fully-free",
-   "image"
+   "image",
+   "fully-free"
   ],
   "score": null,
   "prize_usd": null,
@@ -3339,7 +2831,7 @@
     "value": "Free image prompts from ideas, no account needed",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -3354,14 +2846,15 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": true,
   "signup": true,
   "tags": [
-   "free-credits",
-   "other"
+   "free-credits"
   ],
   "score": null,
   "prize_usd": null,
@@ -3387,55 +2880,7 @@
     "value": "$250",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
-   }
-  ]
- },
- {
-  "category": "credit",
-  "title": "ClassGamify Free AI Activity Drafts",
-  "provider": "ClassGamify",
-  "description": "Create 10 AI activity drafts per month across classroom templates, with up to 3 open assignment links. Student attempts, results, CSV export and printing are unlimited. 注意：A teacher account is needed to save activities; the free workspace allows up to 15 unarchived activities and 3 open assignment links. 10 AI drafts per month; Up to 15 unarchived activities and 3 open assignment links; Student attempts, results, CSV export and printing are not limited",
-  "value": "10 requests/月",
-  "url": "https://classgamify.com/",
-  "claim_deadline": null,
-  "validity": "每月重置",
-  "starts_at": null,
-  "ends_at": null,
-  "region": [],
-  "mode": null,
-  "location": null,
-  "requires_card": false,
-  "signup": true,
-  "tags": [
-   "assistant",
-   "free-tier"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {
-   "catch": "A teacher account is needed to save activities; the free workspace allows up to 15 unarchived activities and 3 open assignment links."
-  },
-  "refs": [
-   "aifree:classgamify-free-ai-activity-drafts"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "aifree",
-  "sources": [
-   {
-    "name": "aifree",
-    "url": "https://aifree.dev/offer/classgamify-free-ai-activity-drafts",
-    "ref": "classgamify-free-ai-activity-drafts",
-    "value": "10 requests/月",
-    "verified_at": null,
-    "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -3451,191 +2896,7 @@
   "starts_at": null,
   "ends_at": null,
   "region": [
-   "ad",
-   "ae",
-   "ag",
-   "al",
-   "am",
-   "ao",
-   "ar",
-   "at",
-   "au",
-   "az",
-   "ba",
-   "bb",
-   "bd",
-   "be",
-   "bf",
-   "bg",
-   "bh",
-   "bi",
-   "bj",
-   "bn",
-   "bo",
-   "br",
-   "bs",
-   "bt",
-   "bw",
-   "bz",
-   "ca",
-   "cd",
-   "cf",
-   "cg",
-   "ch",
-   "ci",
-   "cl",
-   "cm",
-   "co",
-   "cr",
-   "cv",
-   "cy",
-   "cz",
-   "de",
-   "dj",
-   "dk",
-   "dm",
-   "do",
-   "dz",
-   "ec",
-   "ee",
-   "eg",
-   "er",
-   "es",
-   "et",
-   "fi",
-   "fj",
-   "fm",
-   "fr",
-   "ga",
-   "gb",
-   "gd",
-   "ge",
-   "gh",
-   "gm",
-   "gn",
-   "gq",
-   "gr",
-   "gt",
-   "gw",
-   "gy",
-   "hn",
-   "hr",
-   "ht",
-   "hu",
-   "id",
-   "ie",
-   "il",
-   "in",
-   "iq",
-   "is",
-   "it",
-   "jm",
-   "jo",
-   "jp",
-   "ke",
-   "kg",
-   "kh",
-   "ki",
-   "km",
-   "kn",
-   "kr",
-   "kw",
-   "kz",
-   "la",
-   "lb",
-   "lc",
-   "li",
-   "lk",
-   "lr",
-   "ls",
-   "lt",
-   "lu",
-   "lv",
-   "ly",
-   "ma",
-   "mc",
-   "md",
-   "me",
-   "mg",
-   "mh",
-   "mk",
-   "ml",
-   "mn",
-   "mr",
-   "mt",
-   "mu",
-   "mv",
-   "mw",
-   "mx",
-   "my",
-   "mz",
-   "na",
-   "ne",
-   "ng",
-   "ni",
-   "nl",
-   "no",
-   "np",
-   "nr",
-   "nz",
-   "om",
-   "pa",
-   "pe",
-   "pg",
-   "ph",
-   "pk",
-   "pl",
-   "ps",
-   "pt",
-   "pw",
-   "py",
-   "qa",
-   "ro",
-   "rs",
-   "rw",
-   "sa",
-   "sb",
-   "sc",
-   "sd",
-   "se",
-   "sg",
-   "si",
-   "sk",
-   "sl",
-   "sm",
-   "sn",
-   "so",
-   "sr",
-   "ss",
-   "st",
-   "sv",
-   "sz",
-   "td",
-   "tg",
-   "th",
-   "tj",
-   "tl",
-   "tm",
-   "tn",
-   "to",
-   "tr",
-   "tt",
-   "tv",
-   "tw",
-   "tz",
-   "ua",
-   "ug",
-   "us",
-   "uy",
-   "uz",
-   "va",
-   "vc",
-   "vn",
-   "vu",
-   "ws",
-   "za",
-   "zm",
-   "zw"
+   "global"
   ],
   "mode": null,
   "location": null,
@@ -3670,7 +2931,7 @@
     "value": "A small free Claude API credit for new Console accounts",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -3693,8 +2954,8 @@
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "startup-program"
   ],
   "score": null,
@@ -3721,57 +2982,7 @@
     "value": "Claude startup program, cohort full; up to $100K API credits via partner VCs",
     "verified_at": "2026-10-12",
     "status": "changed",
-    "fetched_at": "2026-11-30T07:34:23Z"
-   }
-  ]
- },
- {
-  "category": "credit",
-  "title": "Claude for Teachers",
-  "provider": "Anthropic",
-  "description": "Verified U.S. K-12 educators get Claude for Teachers free through July 30, 2028: Claude Pro features with Claude Code and Cowork, teaching skills, a standards-aligned curriculum connector and K-12 data terms. 注意：U.S. K-12 staff only and free only through July 30, 2028; usage limits are higher than a Free account but still capped by rolling five-hour and weekly limits. Educator-only: no student accounts; Individual accounts are a free Claude for Teams plan with billing, seat purchases, member invitations, roles, SSO and premium seats turned off; Without school or district authorization, individual teachers should not enter identifiable student information; School and district organizations: overage billing is off unless an admin opts in, and admins choose the features, models and connectors; Once a district verifies its email domain, new personal Claude accounts can't be created with a district email",
-  "value": "Free Claude Pro features for verified U.S. K-12 teachers through July 2028",
-  "url": "https://claude.com/solutions/teachers",
-  "claim_deadline": "2028-07-30",
-  "validity": null,
-  "starts_at": null,
-  "ends_at": null,
-  "region": [
-   "us"
-  ],
-  "mode": null,
-  "location": null,
-  "requires_card": false,
-  "signup": true,
-  "tags": [
-   "assistant",
-   "nonprofit-program"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": "Teachers, coaches, specialists, librarians, counselors and other certificated staff at U.S. K-12 schools and districts; not students.",
-  "extra": {
-   "catch": "U.S. K-12 staff only and free only through July 30, 2028; usage limits are higher than a Free account but still capped by rolling five-hour and weekly limits."
-  },
-  "refs": [
-   "aifree:claude-for-teachers"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "aifree",
-  "sources": [
-   {
-    "name": "aifree",
-    "url": "https://aifree.dev/offer/claude-for-teachers",
-    "ref": "claude-for-teachers",
-    "value": "Free Claude Pro features for verified U.S. K-12 teachers through July 2028",
-    "verified_at": null,
-    "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -3821,7 +3032,7 @@
     "value": "Claude Free: chat, web search, Artifacts, Docs and up to 5 projects at $0",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -3844,8 +3055,8 @@
   "requires_card": false,
   "signup": false,
   "tags": [
-   "free-tier",
-   "image"
+   "image",
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -3871,7 +3082,7 @@
     "value": "1 images/天",
     "verified_at": "2026-11-22",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -3921,7 +3132,7 @@
     "value": "$10,000",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -3936,14 +3147,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "free-credits"
   ],
   "score": null,
@@ -3971,7 +3184,7 @@
     "value": "Try select models free in Cline via rotating promotions with a usage quota",
     "verified_at": "2026-11-06",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -3986,14 +3199,16 @@
   "validity": "每日重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-tier",
-   "image"
+   "image",
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -4019,7 +3234,7 @@
     "value": "20 requests/天",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -4042,8 +3257,8 @@
   "requires_card": true,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "startup-program"
   ],
   "score": null,
@@ -4070,7 +3285,7 @@
     "value": "$350,000",
     "verified_at": "2026-11-27",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -4085,7 +3300,9 @@
   "validity": "每月重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -4118,7 +3335,7 @@
     "value": "Free vector database on Cloudflare Workers: 5M stored vector dimensions",
     "verified_at": "2026-10-31",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -4133,7 +3350,9 @@
   "validity": "每日重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -4168,7 +3387,7 @@
     "value": "10,000 credits/天",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -4183,7 +3402,9 @@
   "validity": "每日重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -4216,7 +3437,7 @@
     "value": "100,000 requests/天",
     "verified_at": "2026-10-31",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -4231,7 +3452,9 @@
   "validity": "每日重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -4264,7 +3487,7 @@
     "value": "3 requests/天",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -4314,7 +3537,7 @@
     "value": "Free AI code reviews and PR triage for public open-source repos",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -4329,7 +3552,9 @@
   "validity": "每月重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -4363,7 +3588,7 @@
     "value": "1,000 requests/月",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -4413,7 +3638,7 @@
     "value": "1,000 credits/月",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -4436,7 +3661,6 @@
   "requires_card": true,
   "signup": true,
   "tags": [
-   "other",
    "startup-program"
   ],
   "score": null,
@@ -4463,7 +3687,7 @@
     "value": "Up to 1 year of Convex Professional for startups, up to $30,000 saved",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -4478,7 +3702,9 @@
   "validity": "每日重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -4511,7 +3737,7 @@
     "value": "10 credits/天",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -4526,7 +3752,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -4559,7 +3787,7 @@
     "value": "Free forever plan with frontier AI models",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -4574,7 +3802,9 @@
   "validity": "每週重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -4607,7 +3837,7 @@
     "value": "Cursor Agent with limited agent and chat requests, $0/month",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -4630,8 +3860,8 @@
   "requires_card": true,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "startup-program"
   ],
   "score": null,
@@ -4658,7 +3888,7 @@
     "value": "Up to 12 months of Customer.io free for startups under $10M raised",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -4673,7 +3903,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -4706,7 +3938,7 @@
     "value": "100,000,000 tokens",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -4721,7 +3953,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -4754,7 +3988,7 @@
     "value": "9 free TOEFL practice tests with AI feedback",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -4769,14 +4003,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "startup-program"
   ],
   "score": null,
@@ -4803,7 +4039,7 @@
     "value": "$200,000",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -4826,8 +4062,8 @@
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "startup-program"
   ],
   "score": null,
@@ -4854,7 +4090,7 @@
     "value": "$100,000",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -4869,7 +4105,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -4902,7 +4140,7 @@
     "value": "$200",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -4917,14 +4155,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "startup-program"
   ],
   "score": null,
@@ -4951,7 +4191,7 @@
     "value": "$10,000",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -4966,14 +4206,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "startup-program"
   ],
   "score": null,
@@ -5000,7 +4242,7 @@
     "value": "$10,000",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -5015,7 +4257,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": true,
@@ -5048,7 +4292,7 @@
     "value": "$5",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -5063,14 +4307,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "audio",
+   "api-credits",
    "free-credits"
   ],
   "score": null,
@@ -5097,7 +4343,7 @@
     "value": "$200",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -5112,7 +4358,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -5146,7 +4394,7 @@
     "value": "50,000,000,000 tokens",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -5161,14 +4409,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "free-credits"
   ],
   "score": null,
@@ -5195,7 +4445,7 @@
     "value": "1 million free DeepL API characters on the Developer plan",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -5210,7 +4460,9 @@
   "validity": "每月重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -5243,7 +4495,7 @@
     "value": "1,000,000 requests/月",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -5258,15 +4510,17 @@
   "validity": "每月重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
+   "video",
    "audio",
-   "free-tier",
-   "video"
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -5292,7 +4546,7 @@
     "value": "60 分鐘/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -5307,7 +4561,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -5340,7 +4596,7 @@
     "value": "$15,000",
     "verified_at": "2026-11-27",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -5355,7 +4611,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -5388,7 +4646,7 @@
     "value": "Unlimited tab completions and inline edits plus a light agent quota",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -5403,7 +4661,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -5436,7 +4696,7 @@
     "value": "SWE-2 Flash is free in Devin Desktop and CLI through 11/30",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -5451,7 +4711,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": true,
@@ -5484,7 +4746,7 @@
     "value": "DigitalOcean cloud credits for startups that raised $10M or less",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -5499,14 +4761,16 @@
   "validity": "每月重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "assistant",
    "audio",
+   "assistant",
    "free-tier"
   ],
   "score": null,
@@ -5533,7 +4797,7 @@
     "value": "3 requests/月",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -5548,7 +4812,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": true,
@@ -5581,7 +4847,7 @@
     "value": "$250",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -5604,9 +4870,9 @@
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-tier",
    "image",
-   "video"
+   "video",
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -5632,7 +4898,7 @@
     "value": "Free daily credits for AI images and videos on Dreamina",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -5682,7 +4948,7 @@
     "value": "Duck.ai: private AI chat with six free models and no account",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -5697,14 +4963,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "free-credits"
   ],
   "score": null,
@@ -5731,7 +4999,7 @@
     "value": "$100",
     "verified_at": "2026-11-27",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -5747,257 +5015,15 @@
   "starts_at": null,
   "ends_at": null,
   "region": [
-   "ad",
-   "ae",
-   "af",
-   "ag",
-   "ai",
-   "al",
-   "am",
-   "ao",
-   "aq",
-   "ar",
-   "as",
-   "at",
-   "au",
-   "aw",
-   "ax",
-   "az",
-   "ba",
-   "bb",
-   "bd",
-   "be",
-   "bf",
-   "bg",
-   "bh",
-   "bi",
-   "bj",
-   "bl",
-   "bm",
-   "bn",
-   "bo",
-   "bq",
-   "br",
-   "bs",
-   "bt",
-   "bv",
-   "bw",
-   "bz",
-   "ca",
-   "cc",
-   "cd",
-   "cf",
-   "cg",
-   "ch",
-   "ci",
-   "ck",
-   "cl",
-   "cm",
-   "cn",
-   "co",
-   "cr",
-   "cv",
-   "cw",
-   "cx",
-   "cy",
-   "cz",
-   "de",
-   "dj",
-   "dk",
-   "dm",
-   "do",
-   "dz",
-   "ec",
-   "ee",
-   "eg",
-   "eh",
-   "er",
-   "es",
-   "et",
-   "fi",
-   "fj",
-   "fk",
-   "fm",
-   "fo",
-   "fr",
-   "ga",
-   "gb",
-   "gd",
-   "ge",
-   "gf",
-   "gg",
-   "gh",
-   "gi",
-   "gl",
-   "gm",
-   "gn",
-   "gp",
-   "gq",
-   "gr",
-   "gs",
-   "gt",
-   "gu",
-   "gw",
-   "gy",
-   "hk",
-   "hm",
-   "hn",
-   "hr",
-   "ht",
-   "hu",
-   "id",
-   "ie",
-   "il",
-   "im",
-   "in",
-   "io",
-   "iq",
-   "is",
-   "it",
-   "je",
-   "jm",
-   "jo",
-   "jp",
-   "ke",
-   "kg",
-   "kh",
-   "ki",
-   "km",
-   "kn",
-   "kr",
-   "kw",
-   "ky",
-   "kz",
-   "la",
-   "lb",
-   "lc",
-   "li",
-   "lk",
-   "lr",
-   "ls",
-   "lt",
-   "lu",
-   "lv",
-   "ly",
-   "ma",
-   "mc",
-   "md",
-   "me",
-   "mf",
-   "mg",
-   "mh",
-   "mk",
-   "ml",
-   "mm",
-   "mn",
-   "mo",
-   "mp",
-   "mq",
-   "mr",
-   "ms",
-   "mt",
-   "mu",
-   "mv",
-   "mw",
-   "mx",
-   "my",
-   "mz",
-   "na",
-   "nc",
-   "ne",
-   "nf",
-   "ng",
-   "ni",
-   "nl",
-   "no",
-   "np",
-   "nr",
-   "nu",
-   "nz",
-   "om",
-   "pa",
-   "pe",
-   "pf",
-   "pg",
-   "ph",
-   "pk",
-   "pl",
-   "pm",
-   "pn",
-   "pr",
-   "ps",
-   "pt",
-   "pw",
-   "py",
-   "qa",
-   "re",
-   "ro",
-   "rs",
-   "rw",
-   "sa",
-   "sb",
-   "sc",
-   "sd",
-   "se",
-   "sg",
-   "sh",
-   "si",
-   "sj",
-   "sk",
-   "sl",
-   "sm",
-   "sn",
-   "so",
-   "sr",
-   "ss",
-   "st",
-   "sv",
-   "sx",
-   "sz",
-   "tc",
-   "td",
-   "tf",
-   "tg",
-   "th",
-   "tj",
-   "tk",
-   "tl",
-   "tm",
-   "tn",
-   "to",
-   "tr",
-   "tt",
-   "tv",
-   "tw",
-   "tz",
-   "ua",
-   "ug",
-   "um",
-   "us",
-   "uy",
-   "uz",
-   "va",
-   "vc",
-   "ve",
-   "vg",
-   "vi",
-   "vn",
-   "vu",
-   "wf",
-   "ws",
-   "ye",
-   "yt",
-   "za",
-   "zm",
-   "zw"
+   "global"
   ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "audio",
+   "api-credits",
    "free-tier"
   ],
   "score": null,
@@ -6024,7 +5050,7 @@
     "value": "10,000 credits/月",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -6040,257 +5066,15 @@
   "starts_at": null,
   "ends_at": null,
   "region": [
-   "ad",
-   "ae",
-   "af",
-   "ag",
-   "ai",
-   "al",
-   "am",
-   "ao",
-   "aq",
-   "ar",
-   "as",
-   "at",
-   "au",
-   "aw",
-   "ax",
-   "az",
-   "ba",
-   "bb",
-   "bd",
-   "be",
-   "bf",
-   "bg",
-   "bh",
-   "bi",
-   "bj",
-   "bl",
-   "bm",
-   "bn",
-   "bo",
-   "bq",
-   "br",
-   "bs",
-   "bt",
-   "bv",
-   "bw",
-   "bz",
-   "ca",
-   "cc",
-   "cd",
-   "cf",
-   "cg",
-   "ch",
-   "ci",
-   "ck",
-   "cl",
-   "cm",
-   "cn",
-   "co",
-   "cr",
-   "cv",
-   "cw",
-   "cx",
-   "cy",
-   "cz",
-   "de",
-   "dj",
-   "dk",
-   "dm",
-   "do",
-   "dz",
-   "ec",
-   "ee",
-   "eg",
-   "eh",
-   "er",
-   "es",
-   "et",
-   "fi",
-   "fj",
-   "fk",
-   "fm",
-   "fo",
-   "fr",
-   "ga",
-   "gb",
-   "gd",
-   "ge",
-   "gf",
-   "gg",
-   "gh",
-   "gi",
-   "gl",
-   "gm",
-   "gn",
-   "gp",
-   "gq",
-   "gr",
-   "gs",
-   "gt",
-   "gu",
-   "gw",
-   "gy",
-   "hk",
-   "hm",
-   "hn",
-   "hr",
-   "ht",
-   "hu",
-   "id",
-   "ie",
-   "il",
-   "im",
-   "in",
-   "io",
-   "iq",
-   "is",
-   "it",
-   "je",
-   "jm",
-   "jo",
-   "jp",
-   "ke",
-   "kg",
-   "kh",
-   "ki",
-   "km",
-   "kn",
-   "kr",
-   "kw",
-   "ky",
-   "kz",
-   "la",
-   "lb",
-   "lc",
-   "li",
-   "lk",
-   "lr",
-   "ls",
-   "lt",
-   "lu",
-   "lv",
-   "ly",
-   "ma",
-   "mc",
-   "md",
-   "me",
-   "mf",
-   "mg",
-   "mh",
-   "mk",
-   "ml",
-   "mm",
-   "mn",
-   "mo",
-   "mp",
-   "mq",
-   "mr",
-   "ms",
-   "mt",
-   "mu",
-   "mv",
-   "mw",
-   "mx",
-   "my",
-   "mz",
-   "na",
-   "nc",
-   "ne",
-   "nf",
-   "ng",
-   "ni",
-   "nl",
-   "no",
-   "np",
-   "nr",
-   "nu",
-   "nz",
-   "om",
-   "pa",
-   "pe",
-   "pf",
-   "pg",
-   "ph",
-   "pk",
-   "pl",
-   "pm",
-   "pn",
-   "pr",
-   "ps",
-   "pt",
-   "pw",
-   "py",
-   "qa",
-   "re",
-   "ro",
-   "rs",
-   "rw",
-   "sa",
-   "sb",
-   "sc",
-   "sd",
-   "se",
-   "sg",
-   "sh",
-   "si",
-   "sj",
-   "sk",
-   "sl",
-   "sm",
-   "sn",
-   "so",
-   "sr",
-   "ss",
-   "st",
-   "sv",
-   "sx",
-   "sz",
-   "tc",
-   "td",
-   "tf",
-   "tg",
-   "th",
-   "tj",
-   "tk",
-   "tl",
-   "tm",
-   "tn",
-   "to",
-   "tr",
-   "tt",
-   "tv",
-   "tw",
-   "tz",
-   "ua",
-   "ug",
-   "um",
-   "us",
-   "uy",
-   "uz",
-   "va",
-   "vc",
-   "ve",
-   "vg",
-   "vi",
-   "vn",
-   "vu",
-   "wf",
-   "ws",
-   "ye",
-   "yt",
-   "za",
-   "zm",
-   "zw"
+   "global"
   ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "audio",
+   "api-credits",
    "startup-program"
   ],
   "score": null,
@@ -6317,7 +5101,7 @@
     "value": "$5,500",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -6367,7 +5151,7 @@
     "value": "Elicit Basic: free search across 138 million papers and unlimited paper chat",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -6382,7 +5166,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": true,
@@ -6416,7 +5202,7 @@
     "value": "$100",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -6439,8 +5225,8 @@
   "requires_card": false,
   "signup": false,
   "tags": [
-   "free-tier",
-   "image"
+   "image",
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -6466,55 +5252,7 @@
     "value": "Free unlimited AI photo enhance and upscale in your browser, up to 16 MP",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
-   }
-  ]
- },
- {
-  "category": "credit",
-  "title": "EssayAce Free Daily Essay Grade",
-  "provider": "college-essay-grader.com",
-  "description": "Paste a college application essay and get an AI score with five dimension scores, strongest and weakest sentences and the top 3 improvements. 1 free full grade every day, no signup, no card. 注意：One grade a day; more grades cost $9.99 for 10 or $29 for a season pass. Line-by-line feedback and the revision checklist are paid. 1 full essay grade per day; Up to 650 words per essay; Line-by-line feedback and revision checklist only in paid packs",
-  "value": "1 requests/天",
-  "url": "https://college-essay-grader.com/",
-  "claim_deadline": null,
-  "validity": "每日重置",
-  "starts_at": null,
-  "ends_at": null,
-  "region": [],
-  "mode": null,
-  "location": null,
-  "requires_card": false,
-  "signup": false,
-  "tags": [
-   "assistant",
-   "free-tier"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {
-   "catch": "One grade a day; more grades cost $9.99 for 10 or $29 for a season pass. Line-by-line feedback and the revision checklist are paid."
-  },
-  "refs": [
-   "aifree:essayace-free-daily-essay-grade"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "aifree",
-  "sources": [
-   {
-    "name": "aifree",
-    "url": "https://aifree.dev/offer/essayace-free-daily-essay-grade",
-    "ref": "essayace-free-daily-essay-grade",
-    "value": "1 requests/天",
-    "verified_at": null,
-    "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -6529,14 +5267,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "free-tier"
   ],
   "score": null,
@@ -6563,7 +5303,7 @@
     "value": "Free models with unlimited tokens in the Evot terminal coding agent",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -6578,14 +5318,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "free-credits"
   ],
   "score": null,
@@ -6612,7 +5354,7 @@
     "value": "$20",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -6627,14 +5369,15 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": true,
   "signup": true,
   "tags": [
-   "free-credits",
-   "other"
+   "free-credits"
   ],
   "score": null,
   "prize_usd": null,
@@ -6660,7 +5403,7 @@
     "value": "New Exoscale accounts get 20 EUR/CHF free credit with a saved card",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -6675,7 +5418,9 @@
   "validity": "每月重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": true,
@@ -6708,7 +5453,7 @@
     "value": "100 credits/月",
     "verified_at": "2026-10-31",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -6723,7 +5468,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -6756,7 +5503,7 @@
     "value": "Unlimited free AI authenticity scans",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -6771,15 +5518,17 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
+   "video",
    "audio",
-   "free-tier",
-   "video"
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -6805,7 +5554,7 @@
     "value": "Free runs of 5-second AI videos with audio on fal",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -6820,7 +5569,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -6853,7 +5604,7 @@
     "value": "$1,000",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -6903,7 +5654,7 @@
     "value": "Free Fathom plan: unlimited meeting recordings and instant AI summaries",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -6918,7 +5669,9 @@
   "validity": "每日重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -6951,7 +5704,7 @@
     "value": "1,000 free text-to-speech characters daily",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -6966,14 +5719,16 @@
   "validity": "每月重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "free-credits"
   ],
   "score": null,
@@ -7000,7 +5755,7 @@
     "value": "1,000 credits/月",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -7050,7 +5805,7 @@
     "value": "Free Fireflies plan: unlimited transcription, limited AI summaries",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -7065,14 +5820,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "startup-program"
   ],
   "score": null,
@@ -7100,7 +5857,7 @@
     "value": "Fireworks AI Build Credits for VC-backed startups, valid one year",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -7115,7 +5872,9 @@
   "validity": "每月重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -7148,7 +5907,7 @@
     "value": "8,000 credits/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -7171,8 +5930,8 @@
   "requires_card": false,
   "signup": false,
   "tags": [
-   "fully-free",
-   "image"
+   "image",
+   "fully-free"
   ],
   "score": null,
   "prize_usd": null,
@@ -7198,7 +5957,7 @@
     "value": "FLUX.2 [klein] 4B: Apache-2.0 image model you run on your own GPU",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -7213,15 +5972,16 @@
   "validity": "每日重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": false,
   "tags": [
-   "free-tier",
    "image",
-   "other"
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -7247,7 +6007,7 @@
     "value": "10 credits/天",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -7298,7 +6058,7 @@
     "value": "15,000,000 tokens",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -7321,8 +6081,8 @@
   "requires_card": false,
   "signup": true,
   "tags": [
-   "assistant",
    "coding",
+   "assistant",
    "free-tier"
   ],
   "score": null,
@@ -7349,7 +6109,7 @@
     "value": "30 hours/天",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -7373,7 +6133,6 @@
   "signup": true,
   "tags": [
    "coding",
-   "other",
    "startup-program"
   ],
   "score": null,
@@ -7400,7 +6159,7 @@
     "value": "$6,000",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -7423,8 +6182,7 @@
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-tier",
-   "other"
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -7450,7 +6208,7 @@
     "value": "400 credits",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -7500,7 +6258,7 @@
     "value": "Gemini Free: Deep Research, Canvas, Gemini Live and Notebook at $0",
     "verified_at": "2026-11-26",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -7550,7 +6308,7 @@
     "value": "2,000 requests/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -7565,14 +6323,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": true,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "startup-program"
   ],
   "score": null,
@@ -7599,7 +6359,7 @@
     "value": "$10,000",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -7615,255 +6375,15 @@
   "starts_at": null,
   "ends_at": null,
   "region": [
-   "ad",
-   "ae",
-   "af",
-   "ag",
-   "ai",
-   "al",
-   "am",
-   "ao",
-   "aq",
-   "ar",
-   "as",
-   "at",
-   "au",
-   "aw",
-   "ax",
-   "az",
-   "ba",
-   "bb",
-   "bd",
-   "be",
-   "bf",
-   "bg",
-   "bh",
-   "bi",
-   "bj",
-   "bl",
-   "bm",
-   "bn",
-   "bo",
-   "bq",
-   "br",
-   "bs",
-   "bt",
-   "bv",
-   "bw",
-   "bz",
-   "ca",
-   "cc",
-   "cd",
-   "cf",
-   "cg",
-   "ch",
-   "ci",
-   "ck",
-   "cl",
-   "cm",
-   "cn",
-   "co",
-   "cr",
-   "cv",
-   "cw",
-   "cx",
-   "cy",
-   "cz",
-   "de",
-   "dj",
-   "dk",
-   "dm",
-   "do",
-   "dz",
-   "ec",
-   "ee",
-   "eg",
-   "eh",
-   "er",
-   "es",
-   "et",
-   "fi",
-   "fj",
-   "fk",
-   "fm",
-   "fo",
-   "fr",
-   "ga",
-   "gb",
-   "gd",
-   "ge",
-   "gf",
-   "gg",
-   "gh",
-   "gi",
-   "gl",
-   "gm",
-   "gn",
-   "gp",
-   "gq",
-   "gr",
-   "gs",
-   "gt",
-   "gu",
-   "gw",
-   "gy",
-   "hk",
-   "hm",
-   "hn",
-   "hr",
-   "ht",
-   "hu",
-   "id",
-   "ie",
-   "il",
-   "im",
-   "in",
-   "io",
-   "iq",
-   "is",
-   "it",
-   "je",
-   "jm",
-   "jo",
-   "jp",
-   "ke",
-   "kg",
-   "kh",
-   "ki",
-   "km",
-   "kn",
-   "kr",
-   "kw",
-   "ky",
-   "kz",
-   "la",
-   "lb",
-   "lc",
-   "li",
-   "lk",
-   "lr",
-   "ls",
-   "lt",
-   "lu",
-   "lv",
-   "ly",
-   "ma",
-   "mc",
-   "md",
-   "me",
-   "mf",
-   "mg",
-   "mh",
-   "mk",
-   "ml",
-   "mm",
-   "mn",
-   "mo",
-   "mp",
-   "mq",
-   "mr",
-   "ms",
-   "mt",
-   "mu",
-   "mv",
-   "mw",
-   "mx",
-   "my",
-   "mz",
-   "na",
-   "nc",
-   "ne",
-   "nf",
-   "ng",
-   "ni",
-   "nl",
-   "no",
-   "np",
-   "nr",
-   "nu",
-   "nz",
-   "om",
-   "pa",
-   "pe",
-   "pf",
-   "pg",
-   "ph",
-   "pk",
-   "pl",
-   "pm",
-   "pn",
-   "pr",
-   "ps",
-   "pt",
-   "pw",
-   "py",
-   "qa",
-   "re",
-   "ro",
-   "rs",
-   "rw",
-   "sa",
-   "sb",
-   "sc",
-   "se",
-   "sg",
-   "sh",
-   "si",
-   "sj",
-   "sk",
-   "sl",
-   "sm",
-   "sn",
-   "so",
-   "sr",
-   "st",
-   "sv",
-   "sx",
-   "sz",
-   "tc",
-   "td",
-   "tf",
-   "tg",
-   "th",
-   "tj",
-   "tk",
-   "tl",
-   "tm",
-   "tn",
-   "to",
-   "tr",
-   "tt",
-   "tv",
-   "tw",
-   "tz",
-   "ua",
-   "ug",
-   "um",
-   "us",
-   "uy",
-   "uz",
-   "va",
-   "vc",
-   "ve",
-   "vg",
-   "vi",
-   "vn",
-   "vu",
-   "wf",
-   "ws",
-   "ye",
-   "yt",
-   "za",
-   "zm",
-   "zw"
+   "global"
   ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "audio",
+   "api-credits",
    "free-credits"
   ],
   "score": null,
@@ -7890,7 +6410,7 @@
     "value": "One-time €50 speech-to-text credit, valid one year, up to ~312 hours",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -7905,7 +6425,9 @@
   "validity": "每月重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -7936,7 +6458,7 @@
     "value": "1,000,000 tokens/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -7951,7 +6473,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": true,
@@ -7984,7 +6508,7 @@
     "value": "6 months",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -7999,7 +6523,9 @@
   "validity": "每週重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -8032,7 +6558,7 @@
     "value": "Google's Antigravity agent IDE at $0 with a weekly agent quota",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -8047,14 +6573,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "startup-program"
   ],
   "score": null,
@@ -8081,7 +6609,7 @@
     "value": "$350,000",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -8096,14 +6624,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": true,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "free-trial"
   ],
   "score": null,
@@ -8130,7 +6660,7 @@
     "value": "$300",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -8145,14 +6675,16 @@
   "validity": "每月重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": true,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "free-tier"
   ],
   "score": null,
@@ -8179,7 +6711,7 @@
     "value": "500,000 free Google Cloud Translation characters every month",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -8229,7 +6761,7 @@
     "value": "Free Jupyter notebooks with GPU and TPU runtimes, up to 12 hours a session",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -8244,14 +6776,16 @@
   "validity": "每月重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": true,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "free-tier"
   ],
   "score": null,
@@ -8278,7 +6812,7 @@
     "value": "1,000 requests/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -8293,15 +6827,17 @@
   "validity": "每日重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-tier",
+   "video",
    "image",
-   "video"
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -8327,7 +6863,7 @@
     "value": "50 credits/天",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -8343,244 +6879,16 @@
   "starts_at": null,
   "ends_at": null,
   "region": [
-   "ad",
-   "ae",
-   "ag",
-   "ai",
-   "al",
-   "am",
-   "ao",
-   "aq",
-   "ar",
-   "as",
-   "at",
-   "au",
-   "aw",
-   "ax",
-   "az",
-   "ba",
-   "bb",
-   "bd",
-   "be",
-   "bf",
-   "bg",
-   "bh",
-   "bi",
-   "bj",
-   "bl",
-   "bm",
-   "bn",
-   "bo",
-   "bq",
-   "br",
-   "bs",
-   "bt",
-   "bw",
-   "bz",
-   "ca",
-   "cc",
-   "cd",
-   "cf",
-   "cg",
-   "ch",
-   "ci",
-   "ck",
-   "cl",
-   "cm",
-   "co",
-   "cr",
-   "cv",
-   "cw",
-   "cx",
-   "cy",
-   "cz",
-   "de",
-   "dj",
-   "dk",
-   "dm",
-   "do",
-   "dz",
-   "ec",
-   "ee",
-   "eg",
-   "eh",
-   "er",
-   "es",
-   "et",
-   "fi",
-   "fj",
-   "fk",
-   "fm",
-   "fo",
-   "fr",
-   "ga",
-   "gb",
-   "gd",
-   "ge",
-   "gf",
-   "gg",
-   "gh",
-   "gi",
-   "gl",
-   "gm",
-   "gn",
-   "gq",
-   "gr",
-   "gs",
-   "gt",
-   "gu",
-   "gw",
-   "gy",
-   "hm",
-   "hn",
-   "hr",
-   "ht",
-   "hu",
-   "id",
-   "ie",
-   "il",
-   "im",
-   "in",
-   "io",
-   "iq",
-   "is",
-   "it",
-   "je",
-   "jm",
-   "jo",
-   "jp",
-   "ke",
-   "kg",
-   "kh",
-   "ki",
-   "km",
-   "kn",
-   "kr",
-   "kw",
-   "ky",
-   "kz",
-   "la",
-   "lb",
-   "lc",
-   "li",
-   "lk",
-   "lr",
-   "ls",
-   "lt",
-   "lu",
-   "lv",
-   "ly",
-   "ma",
-   "mc",
-   "md",
-   "me",
-   "mg",
-   "mh",
-   "mk",
-   "ml",
-   "mn",
-   "mp",
-   "mr",
-   "ms",
-   "mt",
-   "mu",
-   "mv",
-   "mw",
-   "mx",
-   "my",
-   "mz",
-   "na",
-   "nc",
-   "ne",
-   "nf",
-   "ng",
-   "ni",
-   "nl",
-   "no",
-   "np",
-   "nr",
-   "nu",
-   "nz",
-   "om",
-   "pa",
-   "pe",
-   "pg",
-   "ph",
-   "pk",
-   "pl",
-   "pm",
-   "pn",
-   "pr",
-   "ps",
-   "pt",
-   "pw",
-   "py",
-   "qa",
-   "re",
-   "ro",
-   "rs",
-   "rw",
-   "sa",
-   "sb",
-   "sc",
-   "sd",
-   "se",
-   "sg",
-   "sh",
-   "si",
-   "sk",
-   "sl",
-   "sm",
-   "sn",
-   "so",
-   "sr",
-   "ss",
-   "st",
-   "sv",
-   "sz",
-   "tc",
-   "td",
-   "tg",
-   "th",
-   "tj",
-   "tk",
-   "tl",
-   "tm",
-   "tn",
-   "to",
-   "tr",
-   "tt",
-   "tv",
-   "tw",
-   "tz",
-   "ua",
-   "ug",
-   "um",
-   "us",
-   "uy",
-   "uz",
-   "va",
-   "vc",
-   "ve",
-   "vg",
-   "vi",
-   "vn",
-   "vu",
-   "wf",
-   "ws",
-   "ye",
-   "za",
-   "zm",
-   "zw"
+   "global"
   ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
+   "coding",
    "api-credits",
    "audio",
-   "coding",
    "free-tier"
   ],
   "score": null,
@@ -8608,58 +6916,7 @@
     "value": "Free Gemini API tier with rate-limited access to Flash models and Gemini 2.5 Pro",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
-   }
-  ]
- },
- {
-  "category": "credit",
-  "title": "Google Workspace for Education Fundamentals",
-  "provider": "Google",
-  "description": "Accredited K-12 schools and degree-granting universities get Google Workspace for Education Fundamentals at no charge, including Gemini for Education, Gemini Notebook and Gemini in Classroom with enterprise-grade data protection for staff and students. 注意：Only the school or district can sign up, not an individual teacher; Gemini in Docs, Sheets, Slides and Gmail needs Education Plus or Google AI Pro for Education. Gemini for Education and Gemini Notebook have lower limits and fewer Notebook sources than the paid editions; 100 TB of cloud storage pooled across the institution; Meet calls up to 100 participants; One tenant per approved institution; no user should belong to several tenants; Institutions that also run non-school business need a separate domain for the school",
-  "value": "Free Workspace with Gemini for Education for accredited schools",
-  "url": "https://edu.google.com/workspace-for-education/editions/education-fundamentals/",
-  "claim_deadline": null,
-  "validity": null,
-  "starts_at": null,
-  "ends_at": null,
-  "region": [
-   "global"
-  ],
-  "mode": null,
-  "location": null,
-  "requires_card": false,
-  "signup": true,
-  "tags": [
-   "assistant",
-   "nonprofit-program",
-   "other"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": "Accredited K-12 schools and degree-granting universities worldwide, applying as an institution; tutoring, language schools and for-profit education companies do not qualify.",
-  "extra": {
-   "catch": "Only the school or district can sign up, not an individual teacher; Gemini in Docs, Sheets, Slides and Gmail needs Education Plus or Google AI Pro for Education."
-  },
-  "refs": [
-   "aifree:google-workspace-for-education-fundamentals"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "aifree",
-  "sources": [
-   {
-    "name": "aifree",
-    "url": "https://aifree.dev/offer/google-workspace-for-education-fundamentals",
-    "ref": "google-workspace-for-education-fundamentals",
-    "value": "Free Workspace with Gemini for Education for accredited schools",
-    "verified_at": null,
-    "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -8674,15 +6931,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
    "assistant",
-   "nonprofit-program",
-   "other"
+   "nonprofit-program"
   ],
   "score": null,
   "prize_usd": null,
@@ -8708,7 +6966,7 @@
     "value": "Free Google Workspace with the Gemini app for verified nonprofits",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -8723,7 +6981,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -8756,7 +7016,7 @@
     "value": "$100,000",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -8806,7 +7066,7 @@
     "value": "100 requests/月",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -8830,9 +7090,9 @@
   "signup": true,
   "tags": [
    "assistant",
+   "image",
    "coding",
-   "free-tier",
-   "image"
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -8858,7 +7118,7 @@
     "value": "Grok Free: xAI's chat assistant, free to try on web and mobile",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -8873,7 +7133,9 @@
   "validity": "每日重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -8907,7 +7169,7 @@
     "value": "Free rate-limited Groq API access to hosted open models, no card",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -8922,14 +7184,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-tier",
-   "video"
+   "video",
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -8955,7 +7219,7 @@
     "value": "Free AI video generation with a welcome credit package on signup",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -8970,7 +7234,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -9004,7 +7270,7 @@
     "value": "$10",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -9019,14 +7285,15 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-credits",
-   "other"
+   "free-credits"
   ],
   "score": null,
   "prize_usd": null,
@@ -9052,7 +7319,7 @@
     "value": "Up to EUR 50 in Hetzner Cloud credit per accepted community tutorial",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -9075,8 +7342,8 @@
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-tier",
-   "video"
+   "video",
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -9102,7 +7369,7 @@
     "value": "3 free HeyGen AI avatar videos a month, no credit card",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -9117,15 +7384,17 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-tier",
+   "video",
    "image",
-   "video"
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -9151,55 +7420,7 @@
     "value": "Free Higgsfield access to selected AI video and image models",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
-   }
-  ]
- },
- {
-  "category": "startup",
-  "title": "HOSTKEY GPU Grant for Scientific Projects",
-  "provider": "hostkey.com",
-  "description": "HOSTKEY awards free dedicated GPU servers to full-time faculty and research fellows acting as principal investigators, with winners selected per round from submitted research proposals. 注意：Winners must deliver a follow-up report, share annotations and results with HOSTKEY, allow publication of project annotations, and link HOSTKEY in publications; grants are limited. Free GPU computing power for the declared project (not cash); Number of grants is limited; One application per round for one GPU grant; Proposal max 1,500 words plus GPU configuration justification and CV; Deliverables: follow-up report, shared results, HOSTKEY link in publications",
-  "value": "Free dedicated GPU servers for faculty-led research projects",
-  "url": "https://hostkey.com/about-us/grants-for-scientific-projects-and-startups/",
-  "claim_deadline": null,
-  "validity": null,
-  "starts_at": null,
-  "ends_at": null,
-  "region": [],
-  "mode": null,
-  "location": null,
-  "requires_card": false,
-  "signup": true,
-  "tags": [
-   "other",
-   "startup-program"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": "Full-time faculty or research fellows at recognized academic institutions acting as principal investigators on GPU-centric research or startup projects.",
-  "extra": {
-   "catch": "Winners must deliver a follow-up report, share annotations and results with HOSTKEY, allow publication of project annotations, and link HOSTKEY in publications; grants are limited."
-  },
-  "refs": [
-   "aifree:hostkey-gpu-grant-scientific-projects"
-  ],
-  "review": {
-   "status": "verified",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "aifree",
-  "sources": [
-   {
-    "name": "aifree",
-    "url": "https://aifree.dev/offer/hostkey-gpu-grant-scientific-projects",
-    "ref": "hostkey-gpu-grant-scientific-projects",
-    "value": "Free dedicated GPU servers for faculty-led research projects",
-    "verified_at": "2026-10-12",
-    "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -9214,14 +7435,15 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": true,
   "signup": true,
   "tags": [
-   "free-trial",
-   "other"
+   "free-trial"
   ],
   "score": null,
   "prize_usd": null,
@@ -9247,7 +7469,7 @@
     "value": "Time-limited free ECS, RDS, and storage packages for new Huawei Cloud users",
     "verified_at": "2026-10-31",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -9297,7 +7519,7 @@
     "value": "5 分鐘/天",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -9312,7 +7534,9 @@
   "validity": "每日重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -9345,7 +7569,7 @@
     "value": "10 requests/天",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -9368,8 +7592,8 @@
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "audio",
+   "api-credits",
    "free-tier"
   ],
   "score": null,
@@ -9396,7 +7620,7 @@
     "value": "$20",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -9420,8 +7644,7 @@
   "signup": true,
   "tags": [
    "api-credits",
-   "free-credits",
-   "other"
+   "free-credits"
   ],
   "score": null,
   "prize_usd": null,
@@ -9447,7 +7670,7 @@
     "value": "$200",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -9462,14 +7685,16 @@
   "validity": "每月重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "free-credits"
   ],
   "score": null,
@@ -9496,7 +7721,7 @@
     "value": "300,000 tokens/月",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -9511,14 +7736,16 @@
   "validity": "每週重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-tier",
-   "image"
+   "image",
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -9544,7 +7771,7 @@
     "value": "30 credits/週",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -9567,8 +7794,8 @@
   "requires_card": false,
   "signup": false,
   "tags": [
-   "free-tier",
-   "image"
+   "image",
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -9594,7 +7821,7 @@
     "value": "1 images/天",
     "verified_at": "2026-11-22",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -9609,14 +7836,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "free-credits"
   ],
   "score": null,
@@ -9644,7 +7873,7 @@
     "value": "100,000,000 tokens",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -9659,7 +7888,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -9692,7 +7923,7 @@
     "value": "$10,000",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -9707,7 +7938,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": true,
@@ -9738,7 +7971,7 @@
     "value": "1,000,000 credits",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -9753,7 +7986,9 @@
   "validity": "每日重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -9787,7 +8022,7 @@
     "value": "1,000 requests/天",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -9802,14 +8037,15 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": true,
   "signup": true,
   "tags": [
-   "free-trial",
-   "other"
+   "free-trial"
   ],
   "score": null,
   "prize_usd": null,
@@ -9835,7 +8071,7 @@
     "value": "IONOS Cloud offers new customers a free trial, starting with a test account",
     "verified_at": "2026-11-27",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -9850,7 +8086,9 @@
   "validity": "每月重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -9883,7 +8121,7 @@
     "value": "3 credits/月",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -9898,7 +8136,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -9932,7 +8172,7 @@
     "value": "10,000,000 tokens",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -9947,7 +8187,9 @@
   "validity": "每月重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -9980,7 +8222,7 @@
     "value": "2,000 credits/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -9995,7 +8237,9 @@
   "validity": "每週重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -10028,7 +8272,7 @@
     "value": "30 hours/週",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -10043,14 +8287,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-tier",
-   "video"
+   "video",
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -10076,7 +8322,7 @@
     "value": "10 credits",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -10091,7 +8337,9 @@
   "validity": "每日重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -10122,7 +8370,7 @@
     "value": "K-EXAONE 2.5 (750B) API currently free of charge",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -10145,8 +8393,7 @@
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-tier",
-   "other"
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -10172,7 +8419,7 @@
     "value": "Kickresume Free: 4 resume and 4 cover letter templates, unlimited downloads",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -10195,8 +8442,7 @@
   "requires_card": true,
   "signup": true,
   "tags": [
-   "free-tier",
-   "other"
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -10222,7 +8468,7 @@
     "value": "Kimi API: free file upload and text extraction for PDFs and Office files",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -10237,15 +8483,17 @@
   "validity": "每日重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
    "coding",
-   "free-tier",
-   "image"
+   "image",
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -10271,7 +8519,7 @@
     "value": "100 requests/天",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -10286,7 +8534,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": true,
@@ -10319,7 +8569,7 @@
     "value": "One permanently free Koyeb web service plus a small free Postgres database",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -10334,7 +8584,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -10365,7 +8617,7 @@
     "value": "Raon-1 mini preview API free for a limited time",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -10380,15 +8632,17 @@
   "validity": "每日重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-tier",
    "image",
-   "video"
+   "video",
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -10414,7 +8668,7 @@
     "value": "100 credits/天",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -10464,7 +8718,7 @@
     "value": "50k free Langfuse tracing units a month for LLM apps, no card",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -10479,13 +8733,14 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "other",
    "startup-program"
   ],
   "score": null,
@@ -10512,7 +8767,7 @@
     "value": "$10,000",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -10527,15 +8782,17 @@
   "validity": "每日重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-tier",
+   "video",
    "image",
-   "video"
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -10561,7 +8818,7 @@
     "value": "150 tokens/天",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -10576,7 +8833,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -10609,7 +8868,7 @@
     "value": "30 credits",
     "verified_at": "2026-11-06",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -10624,7 +8883,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -10657,7 +8918,7 @@
     "value": "Free Linear Business plan for startups with an official Linear partner",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -10672,7 +8933,9 @@
   "validity": "每週重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -10705,7 +8968,7 @@
     "value": "50 分鐘/週",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -10720,14 +8983,16 @@
   "validity": "每月重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "free-tier"
   ],
   "score": null,
@@ -10754,7 +9019,7 @@
     "value": "10,000 credits/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -10769,14 +9034,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": false,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "free-tier"
   ],
   "score": null,
@@ -10804,7 +9071,7 @@
     "value": "Free no-key calls to a few open models; LLM7 no longer publishes a free limit",
     "verified_at": "2026-11-22",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -10854,7 +9121,7 @@
     "value": "Loudly Free: AI music with 30-second previews and 1 MP3 download a day",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -10904,7 +9171,7 @@
     "value": "5 credits/天",
     "verified_at": "2026-11-26",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -10927,9 +9194,9 @@
   "requires_card": false,
   "signup": true,
   "tags": [
+   "image",
    "audio",
-   "free-tier",
-   "image"
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -10955,7 +9222,7 @@
     "value": "Free Magnific account: 10 stock downloads a day and limited AI tools",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -10970,14 +9237,16 @@
   "validity": "每日重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-tier",
-   "image"
+   "image",
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -11003,7 +9272,7 @@
     "value": "2 credits/天",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -11018,14 +9287,16 @@
   "validity": "每日重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": false,
   "tags": [
-   "free-tier",
-   "image"
+   "image",
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -11051,7 +9322,7 @@
     "value": "5 credits/天",
     "verified_at": "2026-11-06",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -11076,8 +9347,7 @@
   "tags": [
    "assistant",
    "coding",
-   "free-tier",
-   "other"
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -11103,7 +9373,7 @@
     "value": "300 credits/天",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -11118,14 +9388,16 @@
   "validity": "每月重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-credits",
-   "image"
+   "image",
+   "free-credits"
   ],
   "score": null,
   "prize_usd": null,
@@ -11151,7 +9423,7 @@
     "value": "100 credits/月",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -11166,15 +9438,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
    "assistant",
-   "nonprofit-program",
-   "other"
+   "nonprofit-program"
   ],
   "score": null,
   "prize_usd": null,
@@ -11200,7 +9473,7 @@
     "value": "Free Microsoft 365 Business Basic with Copilot Chat for nonprofits",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -11215,7 +9488,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -11248,7 +9523,7 @@
     "value": "$2,000",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -11298,7 +9573,7 @@
     "value": "Microsoft Copilot free with a Microsoft account: chat, drafts and images",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -11321,8 +9596,8 @@
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-tier",
-   "image"
+   "image",
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -11348,7 +9623,7 @@
     "value": "Free AI images, cards, collages and designs with a Microsoft account",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -11364,145 +9639,7 @@
   "starts_at": null,
   "ends_at": null,
   "region": [
-   "ae",
-   "af",
-   "al",
-   "am",
-   "ao",
-   "ar",
-   "at",
-   "au",
-   "az",
-   "ba",
-   "bb",
-   "bd",
-   "be",
-   "bg",
-   "bh",
-   "bm",
-   "bn",
-   "bo",
-   "br",
-   "bs",
-   "bw",
-   "bz",
-   "ca",
-   "cg",
-   "ch",
-   "ci",
-   "cl",
-   "cm",
-   "cn",
-   "co",
-   "cr",
-   "cv",
-   "cw",
-   "cy",
-   "cz",
-   "de",
-   "dk",
-   "do",
-   "dz",
-   "ec",
-   "ee",
-   "eg",
-   "es",
-   "et",
-   "fi",
-   "fj",
-   "fo",
-   "fr",
-   "gb",
-   "ge",
-   "gh",
-   "gr",
-   "gt",
-   "hk",
-   "hn",
-   "hr",
-   "hu",
-   "id",
-   "ie",
-   "il",
-   "in",
-   "iq",
-   "is",
-   "it",
-   "jm",
-   "jo",
-   "jp",
-   "ke",
-   "kn",
-   "kr",
-   "kw",
-   "ky",
-   "kz",
-   "lb",
-   "li",
-   "lk",
-   "lt",
-   "lu",
-   "lv",
-   "ly",
-   "ma",
-   "mc",
-   "md",
-   "me",
-   "mk",
-   "mn",
-   "mo",
-   "mt",
-   "mu",
-   "mx",
-   "my",
-   "na",
-   "ng",
-   "ni",
-   "nl",
-   "no",
-   "np",
-   "nz",
-   "om",
-   "pa",
-   "pe",
-   "ph",
-   "pk",
-   "pl",
-   "pr",
-   "ps",
-   "pt",
-   "py",
-   "qa",
-   "ro",
-   "rs",
-   "rw",
-   "sa",
-   "se",
-   "sg",
-   "si",
-   "sk",
-   "sn",
-   "sv",
-   "th",
-   "tj",
-   "tm",
-   "tn",
-   "tr",
-   "tt",
-   "tw",
-   "tz",
-   "ua",
-   "ug",
-   "us",
-   "uy",
-   "uz",
-   "ve",
-   "vi",
-   "vn",
-   "ye",
-   "za",
-   "zm",
-   "zw"
+   "multi"
   ],
   "mode": null,
   "location": null,
@@ -11536,7 +9673,7 @@
     "value": "$150,000",
     "verified_at": "2026-11-06",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -11551,14 +9688,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "startup-program"
   ],
   "score": null,
@@ -11585,7 +9724,7 @@
     "value": "50% off Mintlify Pro for 12 months for early-stage startups",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -11600,7 +9739,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -11633,7 +9774,7 @@
     "value": "$10",
     "verified_at": "2026-11-27",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -11648,16 +9789,18 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
-   "free-tier",
-   "image"
+   "api-credits",
+   "image",
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -11684,7 +9827,7 @@
     "value": "Free Vibe agent and rate-limited Studio API access; no monthly API credits",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -11699,7 +9842,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -11732,7 +9877,7 @@
     "value": "$5",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -11747,7 +9892,9 @@
   "validity": "每月重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -11780,7 +9927,7 @@
     "value": "3 requests/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -11795,7 +9942,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": true,
@@ -11828,7 +9977,7 @@
     "value": "Free GPU credits on Modal's serverless AI platform for VC-backed startups",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -11843,7 +9992,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -11876,7 +10027,7 @@
     "value": "0.5 GB",
     "verified_at": "2026-11-06",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -11891,14 +10042,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "startup-program"
   ],
   "score": null,
@@ -11925,7 +10078,7 @@
     "value": "Tiered MongoDB Atlas credits and Voyage AI tokens for startups",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -11940,7 +10093,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -11974,7 +10129,7 @@
     "value": "100 requests",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -11989,7 +10144,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": true,
@@ -12021,7 +10178,7 @@
     "value": "$1,000",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -12071,7 +10228,7 @@
     "value": "Mubert Ambassador: 25 AI music tracks and 5 MP3 downloads a month, free",
     "verified_at": "2026-11-30",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -12094,8 +10251,7 @@
   "requires_card": false,
   "signup": false,
   "tags": [
-   "fully-free",
-   "other"
+   "fully-free"
   ],
   "score": null,
   "prize_usd": null,
@@ -12121,7 +10277,7 @@
     "value": "n8n Community Edition: self-host free with no execution cap",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -12172,7 +10328,7 @@
     "value": "7,000,000 tokens/天",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -12187,14 +10343,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "startup-program"
   ],
   "score": null,
@@ -12221,7 +10379,7 @@
     "value": "$16,000",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -12236,7 +10394,9 @@
   "validity": "每月重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -12269,7 +10429,7 @@
     "value": "100 hours/月",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -12284,7 +10444,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -12317,7 +10479,7 @@
     "value": "$200,000",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -12367,7 +10529,7 @@
     "value": "300 credits/月",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -12382,7 +10544,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -12415,7 +10579,7 @@
     "value": "1 credits",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -12430,7 +10594,9 @@
   "validity": "每月重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": true,
@@ -12463,7 +10629,7 @@
     "value": "Free Northflank sandbox: 2 services, 2 jobs, and 1 database addon",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -12513,7 +10679,7 @@
     "value": "Gemini Notebook (NotebookLM) free: 100 notebooks with 50 sources each",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -12563,7 +10729,7 @@
     "value": "Try Notion AI free on Notion's Free and Plus plans",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -12578,7 +10744,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -12611,7 +10779,7 @@
     "value": "$12,000",
     "verified_at": "2026-11-06",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -12626,7 +10794,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -12660,7 +10830,7 @@
     "value": "Three hosted AI models currently marked free",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -12675,7 +10845,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -12708,7 +10880,7 @@
     "value": "$100",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -12723,7 +10895,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -12754,7 +10928,7 @@
     "value": "$5",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -12769,7 +10943,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -12802,7 +10978,7 @@
     "value": "Free NVIDIA startup program with cloud credits and preferred GPU pricing",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -12817,7 +10993,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -12851,7 +11029,7 @@
     "value": "Free NVIDIA NIM inference endpoints to test leading AI models",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -12866,14 +11044,16 @@
   "validity": "每月重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "free-tier"
   ],
   "score": null,
@@ -12900,7 +11080,7 @@
     "value": "25,000 requests/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -12915,14 +11095,16 @@
   "validity": "每月重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "free-tier"
   ],
   "score": null,
@@ -12949,7 +11131,7 @@
     "value": "3,000 requests/月",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -12964,7 +11146,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -12998,7 +11182,7 @@
     "value": "Free OpenAI API credits and rate limit upgrades for VC-backed startups",
     "verified_at": "2026-11-06",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -13013,14 +11197,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": true,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "free-tier"
   ],
   "score": null,
@@ -13048,7 +11234,7 @@
     "value": "Free coding LLMs including Big Pickle, MiMo, DeepSeek, and Nemotron",
     "verified_at": "2026-11-27",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -13063,15 +11249,17 @@
   "validity": "每日重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
+   "coding",
    "api-credits",
    "audio",
-   "coding",
    "free-tier"
   ],
   "score": null,
@@ -13099,7 +11287,7 @@
     "value": "50 requests/天",
     "verified_at": "2026-11-27",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -13114,14 +11302,15 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": false,
   "tags": [
-   "free-tier",
-   "other"
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -13147,7 +11336,7 @@
     "value": "Open-source SEO suite with an MCP server for AI agents",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -13162,14 +11351,15 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": true,
   "signup": true,
   "tags": [
-   "free-trial",
-   "other"
+   "free-trial"
   ],
   "score": null,
   "prize_usd": null,
@@ -13195,7 +11385,7 @@
     "value": "$300",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -13246,7 +11436,7 @@
     "value": "50 requests/天",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -13296,7 +11486,7 @@
     "value": "300 分鐘/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -13347,7 +11537,7 @@
     "value": "$200",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -13362,13 +11552,14 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "other",
    "startup-program"
   ],
   "score": null,
@@ -13395,7 +11586,7 @@
     "value": "EUR 10,000 to EUR 100,000 in OVHcloud vouchers for startups, 12 months",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -13410,7 +11601,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": true,
@@ -13443,7 +11636,7 @@
     "value": "Free basic GPU notebooks and 5 GB storage on Paperspace",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -13493,7 +11686,7 @@
     "value": "3 requests/天",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -13516,8 +11709,8 @@
   "requires_card": false,
   "signup": false,
   "tags": [
-   "free-tier",
-   "image"
+   "image",
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -13543,7 +11736,7 @@
     "value": "2 credits/天",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -13558,14 +11751,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "free-tier"
   ],
   "score": null,
@@ -13592,7 +11787,7 @@
     "value": "2 GB",
     "verified_at": "2026-11-06",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -13615,8 +11810,8 @@
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "startup-program"
   ],
   "score": null,
@@ -13643,7 +11838,7 @@
     "value": "Free Pinecone Standard Tier and Pro Support for early-stage startups",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -13666,8 +11861,7 @@
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-tier",
-   "other"
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -13693,7 +11887,7 @@
     "value": "Pipedream Free: build and test Connect integrations for AI agents, no card",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -13716,8 +11910,7 @@
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-tier",
-   "other"
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -13743,7 +11936,7 @@
     "value": "500 credits",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -13758,14 +11951,16 @@
   "validity": "每日重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": false,
   "tags": [
-   "free-tier",
-   "image"
+   "image",
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -13791,7 +11986,7 @@
     "value": "5 requests/天",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -13806,14 +12001,16 @@
   "validity": "每日重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-tier",
-   "video"
+   "video",
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -13839,7 +12036,7 @@
     "value": "60 credits/天",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -13854,15 +12051,16 @@
   "validity": "每日重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
    "audio",
-   "free-tier",
-   "other"
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -13888,7 +12086,7 @@
     "value": "100 requests/天",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -13903,14 +12101,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-tier",
-   "image"
+   "image",
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -13936,7 +12136,7 @@
     "value": "5 free Playground v3 images every 3 hours plus 6 monthly credits",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -13951,7 +12151,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -13985,7 +12187,7 @@
     "value": "Free text, image, audio, and video generation API, API key required",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -14008,8 +12210,8 @@
   "requires_card": true,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "startup-program"
   ],
   "score": null,
@@ -14036,7 +12238,7 @@
     "value": "$50,000",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -14051,7 +12253,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -14084,7 +12288,7 @@
     "value": "Free-forever Qdrant vector database cluster, 1 GB RAM, no credit card",
     "verified_at": "2026-11-06",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -14100,7 +12304,7 @@
   "starts_at": null,
   "ends_at": null,
   "region": [
-   "cn"
+   "china"
   ],
   "mode": null,
   "location": null,
@@ -14135,7 +12339,7 @@
     "value": "100,000,000 tokens/天",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -14150,7 +12354,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -14183,7 +12389,7 @@
     "value": "$5",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -14198,7 +12404,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -14231,7 +12439,7 @@
     "value": "Free AI topic generator for impromptu speaking practice",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -14246,14 +12454,16 @@
   "validity": "每日重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-tier",
-   "image"
+   "image",
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -14279,7 +12489,7 @@
     "value": "Free Recraft plan with limited credits that reset daily",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -14294,7 +12504,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -14325,7 +12537,7 @@
     "value": "1 months",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -14340,14 +12552,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": false,
   "tags": [
-   "fully-free",
-   "image"
+   "image",
+   "fully-free"
   ],
   "score": null,
   "prize_usd": null,
@@ -14373,7 +12587,7 @@
     "value": "Free forever AI background remover, runs on-device",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -14423,7 +12637,7 @@
     "value": "750 hours/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -14473,7 +12687,7 @@
     "value": "$100,000",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -14488,17 +12702,19 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "audio",
-   "free-tier",
+   "api-credits",
    "image",
-   "video"
+   "video",
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -14524,7 +12740,7 @@
     "value": "Free test runs of image, video, and audio models on Replicate",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -14539,7 +12755,9 @@
   "validity": "每日重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -14573,7 +12791,7 @@
     "value": "200 requests/天",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -14596,8 +12814,7 @@
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-tier",
-   "other"
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -14623,7 +12840,7 @@
     "value": "Rezi Free: 1 AI resume, 1 AI interview and 3 PDF downloads, no payment",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -14638,7 +12855,9 @@
   "validity": "每日重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -14672,7 +12891,7 @@
     "value": "200 requests/天",
     "verified_at": "2026-11-06",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -14722,7 +12941,7 @@
     "value": "Referrer and new user each get a random $5-$500 RunPod credit after $10 spend.",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -14745,7 +12964,6 @@
   "requires_card": false,
   "signup": true,
   "tags": [
-   "other",
    "startup-program"
   ],
   "score": null,
@@ -14772,7 +12990,7 @@
     "value": "$1,000",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -14795,10 +13013,10 @@
   "requires_card": false,
   "signup": true,
   "tags": [
+   "video",
    "api-credits",
    "image",
-   "startup-program",
-   "video"
+   "startup-program"
   ],
   "score": null,
   "prize_usd": null,
@@ -14824,7 +13042,7 @@
     "value": "$1,000",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -14839,15 +13057,17 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-credits",
+   "video",
    "image",
-   "video"
+   "free-credits"
   ],
   "score": null,
   "prize_usd": null,
@@ -14873,7 +13093,7 @@
     "value": "125 credits",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -14925,7 +13145,7 @@
     "value": "$5 in monthly credits for open-model inference and cloud Linux VMs",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -14948,8 +13168,8 @@
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "startup-program"
   ],
   "score": null,
@@ -14976,7 +13196,7 @@
     "value": "$9,000",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -14992,15 +13212,15 @@
   "starts_at": null,
   "ends_at": null,
   "region": [
-   "in"
+   "india"
   ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "audio",
+   "api-credits",
    "free-credits"
   ],
   "score": null,
@@ -15027,7 +13247,7 @@
     "value": "₹100 in free Sarvam AI credits across speech, translation, and LLM APIs",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -15042,7 +13262,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -15076,7 +13298,7 @@
     "value": "6-12 months of free Sarvam AI API credits for selected startups",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -15091,7 +13313,9 @@
   "validity": "每日重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -15124,7 +13348,7 @@
     "value": "10 requests/天",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -15140,238 +13364,15 @@
   "starts_at": null,
   "ends_at": null,
   "region": [
-   "ad",
-   "ae",
-   "ag",
-   "ai",
-   "al",
-   "am",
-   "ao",
-   "aq",
-   "ar",
-   "as",
-   "at",
-   "au",
-   "aw",
-   "ax",
-   "az",
-   "ba",
-   "bb",
-   "bd",
-   "be",
-   "bf",
-   "bg",
-   "bh",
-   "bj",
-   "bl",
-   "bm",
-   "bn",
-   "bo",
-   "bq",
-   "br",
-   "bs",
-   "bt",
-   "bv",
-   "bw",
-   "bz",
-   "ca",
-   "cc",
-   "cg",
-   "ch",
-   "ci",
-   "ck",
-   "cl",
-   "cm",
-   "cn",
-   "co",
-   "cr",
-   "cv",
-   "cw",
-   "cx",
-   "cy",
-   "cz",
-   "de",
-   "dj",
-   "dk",
-   "dm",
-   "do",
-   "dz",
-   "ec",
-   "ee",
-   "eg",
-   "eh",
-   "er",
-   "es",
-   "fi",
-   "fj",
-   "fk",
-   "fm",
-   "fo",
-   "fr",
-   "ga",
-   "gb",
-   "gd",
-   "ge",
-   "gf",
-   "gg",
-   "gh",
-   "gi",
-   "gl",
-   "gm",
-   "gp",
-   "gq",
-   "gr",
-   "gs",
-   "gt",
-   "gu",
-   "gy",
-   "hk",
-   "hm",
-   "hn",
-   "hr",
-   "ht",
-   "hu",
-   "id",
-   "ie",
-   "il",
-   "im",
-   "in",
-   "io",
-   "ir",
-   "is",
-   "it",
-   "je",
-   "jm",
-   "jo",
-   "jp",
-   "ke",
-   "kg",
-   "kh",
-   "ki",
-   "km",
-   "kn",
-   "kr",
-   "kw",
-   "ky",
-   "kz",
-   "la",
-   "lc",
-   "li",
-   "lk",
-   "lr",
-   "ls",
-   "lt",
-   "lu",
-   "lv",
-   "ma",
-   "mc",
-   "md",
-   "me",
-   "mf",
-   "mg",
-   "mh",
-   "mk",
-   "mn",
-   "mo",
-   "mp",
-   "mq",
-   "mr",
-   "ms",
-   "mt",
-   "mu",
-   "mv",
-   "mw",
-   "mx",
-   "my",
-   "mz",
-   "na",
-   "nc",
-   "ne",
-   "nf",
-   "ng",
-   "nl",
-   "no",
-   "np",
-   "nr",
-   "nu",
-   "nz",
-   "om",
-   "pa",
-   "pe",
-   "pf",
-   "pg",
-   "ph",
-   "pk",
-   "pl",
-   "pm",
-   "pn",
-   "pr",
-   "ps",
-   "pt",
-   "pw",
-   "py",
-   "qa",
-   "re",
-   "ro",
-   "rs",
-   "rw",
-   "sa",
-   "sb",
-   "sc",
-   "se",
-   "sg",
-   "sh",
-   "si",
-   "sj",
-   "sk",
-   "sl",
-   "sm",
-   "sn",
-   "sr",
-   "st",
-   "sv",
-   "sx",
-   "sz",
-   "tc",
-   "td",
-   "tf",
-   "tg",
-   "th",
-   "tj",
-   "tk",
-   "tl",
-   "tm",
-   "tn",
-   "to",
-   "tr",
-   "tt",
-   "tv",
-   "tw",
-   "tz",
-   "ug",
-   "um",
-   "us",
-   "uy",
-   "uz",
-   "va",
-   "vc",
-   "vg",
-   "vi",
-   "vn",
-   "vu",
-   "wf",
-   "ws",
-   "yt",
-   "za",
-   "zm"
+   "global"
   ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "audio",
+   "api-credits",
    "free-credits"
   ],
   "score": null,
@@ -15399,7 +13400,7 @@
     "value": "1,000,000 tokens",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -15415,7 +13416,7 @@
   "starts_at": null,
   "ends_at": null,
   "region": [
-   "cn"
+   "china"
   ],
   "mode": null,
   "location": null,
@@ -15449,7 +13450,7 @@
     "value": "10,000,000 tokens",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -15464,7 +13465,9 @@
   "validity": "每週重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -15497,7 +13500,7 @@
     "value": "$5 of free AI credit every week",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -15520,8 +13523,8 @@
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "free-tier"
   ],
   "score": null,
@@ -15548,7 +13551,7 @@
     "value": "1,000 credits/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -15571,8 +13574,8 @@
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "free-tier"
   ],
   "score": null,
@@ -15599,7 +13602,7 @@
     "value": "1,000 credits/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -15622,8 +13625,8 @@
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "free-trial"
   ],
   "score": null,
@@ -15650,7 +13653,7 @@
     "value": "1,000 credits",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -15665,14 +13668,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": false,
   "tags": [
-   "fully-free",
-   "video"
+   "video",
+   "fully-free"
   ],
   "score": null,
   "prize_usd": null,
@@ -15698,7 +13703,7 @@
     "value": "Unlimited free 5-second AI clips, no sign-up",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -15748,7 +13753,7 @@
     "value": "Free trial API key for AI Singapore's Southeast Asian SEA-LION models",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -15763,14 +13768,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "free-credits"
   ],
   "score": null,
@@ -15797,7 +13804,7 @@
     "value": "100 requests",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -15847,7 +13854,7 @@
     "value": "Semantic Scholar API: free scholarly data, keys start at 1 request a second",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -15863,7 +13870,7 @@
   "starts_at": null,
   "ends_at": null,
   "region": [
-   "cn"
+   "china"
   ],
   "mode": null,
   "location": null,
@@ -15895,7 +13902,7 @@
     "value": "Token Plan completely free during public beta",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -15910,7 +13917,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -15943,7 +13952,7 @@
     "value": "$5,000",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -15958,14 +13967,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "free-credits"
   ],
   "score": null,
@@ -15992,7 +14003,7 @@
     "value": "2,500 requests",
     "verified_at": "2026-11-06",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -16007,14 +14018,15 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-tier",
-   "other"
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -16040,7 +14052,7 @@
     "value": "3 GB",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -16055,7 +14067,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -16088,7 +14102,7 @@
     "value": "12 months of Shortcut's Business Plan free for eligible startups",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -16103,7 +14117,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -16137,7 +14153,7 @@
     "value": "$1",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -16160,8 +14176,7 @@
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-tier",
-   "other"
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -16187,7 +14202,7 @@
     "value": "200 credits/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -16202,14 +14217,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "free-credits"
   ],
   "score": null,
@@ -16237,7 +14254,7 @@
     "value": "$1",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -16252,7 +14269,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -16285,7 +14304,7 @@
     "value": "Free Snowflake usage on your first contract for eligible startups",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -16300,7 +14319,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -16333,7 +14354,7 @@
     "value": "Free AI text rewrites up to 500 characters",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -16348,14 +14369,16 @@
   "validity": "每日重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-tier",
-   "image"
+   "image",
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -16381,7 +14404,7 @@
     "value": "2 requests/天",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -16396,14 +14419,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "audio",
+   "api-credits",
    "free-credits"
   ],
   "score": null,
@@ -16430,7 +14455,7 @@
     "value": "$100",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -16445,16 +14470,18 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "audio",
-   "free-credits",
-   "image"
+   "api-credits",
+   "image",
+   "free-credits"
   ],
   "score": null,
   "prize_usd": null,
@@ -16480,7 +14507,7 @@
     "value": "25 credits",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -16530,7 +14557,7 @@
     "value": "Stable Audio Open: free open weights for 47-second stereo audio clips",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -16545,7 +14572,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -16578,7 +14607,7 @@
     "value": "Venture-backed startups get Stripe fee credits plus a 0.4% Invoicing cap",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -16593,7 +14622,9 @@
   "validity": "每日重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -16626,7 +14657,7 @@
     "value": "50 credits/天",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -16641,7 +14672,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -16674,7 +14707,7 @@
     "value": "0.5 GB",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -16689,14 +14722,16 @@
   "validity": "每日重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-tier",
-   "image"
+   "image",
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -16722,7 +14757,7 @@
     "value": "25 credits/天",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -16745,8 +14780,8 @@
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-tier",
-   "video"
+   "video",
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -16772,7 +14807,7 @@
     "value": "10 分鐘/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -16787,15 +14822,17 @@
   "validity": "每月重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
+   "video",
    "assistant",
-   "startup-program",
-   "video"
+   "startup-program"
   ],
   "score": null,
   "prize_usd": null,
@@ -16821,7 +14858,7 @@
     "value": "20,000 分鐘/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -16836,14 +14873,16 @@
   "validity": "每月重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "free-credits"
   ],
   "score": null,
@@ -16870,7 +14909,7 @@
     "value": "1,000 credits/月",
     "verified_at": "2026-11-06",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -16885,14 +14924,15 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-credits",
-   "other"
+   "free-credits"
   ],
   "score": null,
   "prize_usd": null,
@@ -16918,7 +14958,7 @@
     "value": "€250 T Cloud Public cloud credit when you sign up, valid two months",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -16933,14 +14973,15 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-tier",
-   "other"
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -16966,7 +15007,7 @@
     "value": "30+ free trials for new Tencent Cloud users, including CVM and storage",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -16981,7 +15022,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -17015,7 +15058,7 @@
     "value": "$50,000",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -17025,19 +15068,21 @@
   "provider": "tokenharbor.ai",
   "description": "A $0/month plan with a free allowance that resets on a rolling 7-day period starting with your first free request, covering DeepSeek V4.1 Flash and MiMo V2.6 Flash (free model IDs end in :free) plus promotional models, through one OpenAI-compatible API. No card required. 注意：The free allowance size is not published, it resets on a rolling 7-day period, and the lineup rotates. TH-Rudder is Rudder.chat-only - its routing cannot be called with an API key. Free models: DeepSeek V4.1 Flash (deepseek-v4.1-flash:free), MiMo V2.6 Flash (mimo-v2.6-flash:free) (rotating lineup); The 7-day window starts with your first free request; free routes stop accepting requests once the allowance is used; Free routes follow a separate opt-in data retention policy: prompts may be logged for diagnostics and service improvement; Paid passes auto-renew",
   "value": "Free weekly allowance of DeepSeek V4.1 Flash and MiMo V2.6 Flash",
-  "url": "https://tokenharbor.ai/login?invite=TH-8XBE-48GY",
+  "url": "https://tokenharbor.ai/login",
   "claim_deadline": null,
   "validity": "每週重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "free-tier"
   ],
   "score": null,
@@ -17065,7 +15110,7 @@
     "value": "Free weekly allowance of DeepSeek V4.1 Flash and MiMo V2.6 Flash",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -17080,7 +15125,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -17113,7 +15160,7 @@
     "value": "Free transcription of public videos up to 3 minutes, no sign-up",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -17163,7 +15210,7 @@
     "value": "60 分鐘/月",
     "verified_at": "2026-11-06",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -17178,7 +15225,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -17211,7 +15260,7 @@
     "value": "Free Spanish audio transcription under 30 minutes",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -17226,7 +15275,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -17259,7 +15310,7 @@
     "value": "$20",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -17274,7 +15325,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -17307,7 +15360,7 @@
     "value": "5 GB",
     "verified_at": "2026-11-06",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -17357,7 +15410,7 @@
     "value": "10 credits/天",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -17372,14 +15425,16 @@
   "validity": "每日重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": false,
   "tags": [
-   "free-tier",
-   "image"
+   "image",
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -17405,7 +15460,7 @@
     "value": "1 requests/天",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -17421,7 +15476,7 @@
   "starts_at": null,
   "ends_at": null,
   "region": [
-   "cn"
+   "china"
   ],
   "mode": null,
   "location": null,
@@ -17453,7 +15508,7 @@
     "value": "U2-Decision model API limited-time free (0 yuan)",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -17468,14 +15523,15 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": true,
   "signup": true,
   "tags": [
-   "free-trial",
-   "other"
+   "free-trial"
   ],
   "score": null,
   "prize_usd": null,
@@ -17501,7 +15557,7 @@
     "value": "$10",
     "verified_at": "2026-11-27",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -17524,8 +15580,8 @@
   "requires_card": false,
   "signup": false,
   "tags": [
-   "fully-free",
-   "image"
+   "image",
+   "fully-free"
   ],
   "score": null,
   "prize_usd": null,
@@ -17551,7 +15607,7 @@
     "value": "Free open-source AI image upscaler for Windows, macOS and Linux",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -17566,7 +15622,9 @@
   "validity": "每日重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -17599,7 +15657,7 @@
     "value": "10,000 requests/天",
     "verified_at": "2026-11-06",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -17622,8 +15680,8 @@
   "requires_card": false,
   "signup": true,
   "tags": [
-   "assistant",
    "coding",
+   "assistant",
    "free-tier"
   ],
   "score": null,
@@ -17650,7 +15708,7 @@
     "value": "v0 Free: Vercel's AI app builder at $0, 7 messages per day",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -17665,7 +15723,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -17699,7 +15759,7 @@
     "value": "$5",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -17714,15 +15774,17 @@
   "validity": "每日重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
+   "image",
    "api-credits",
-   "free-tier",
-   "image"
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -17748,7 +15810,7 @@
     "value": "15 images/天",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -17763,14 +15825,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": true,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "free-tier"
   ],
   "score": null,
@@ -17798,7 +15862,7 @@
     "value": "$5",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -17848,7 +15912,7 @@
     "value": "1,000,000 requests/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -17863,7 +15927,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -17896,7 +15962,7 @@
     "value": "$30,000",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -17911,14 +15977,15 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-credits",
-   "other"
+   "free-credits"
   ],
   "score": null,
   "prize_usd": null,
@@ -17944,7 +16011,7 @@
     "value": "Verda grants free, non-expiring GPU credits for publishing Verda content",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -17959,15 +16026,17 @@
   "validity": "每月重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
+   "video",
    "assistant",
-   "free-tier",
-   "video"
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -17993,7 +16062,7 @@
     "value": "3 requests/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -18008,14 +16077,16 @@
   "validity": "每月重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-tier",
-   "video"
+   "video",
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -18041,7 +16112,7 @@
     "value": "30 free seconds of video cleanup each month",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -18056,15 +16127,17 @@
   "validity": "每日重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-tier",
+   "video",
    "image",
-   "video"
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -18090,7 +16163,7 @@
     "value": "Free AI video and image creation with signup and daily login credits",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -18105,7 +16178,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -18138,7 +16213,7 @@
     "value": "$10",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -18188,7 +16263,7 @@
     "value": "2 requests/天",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -18203,7 +16278,9 @@
   "validity": "每月重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -18236,7 +16313,7 @@
     "value": "120 分鐘/月",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -18251,7 +16328,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -18285,7 +16364,7 @@
     "value": "200,000,000 tokens",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -18300,7 +16379,9 @@
   "validity": "每月重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -18333,7 +16414,7 @@
     "value": "120 分鐘/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -18383,7 +16464,7 @@
     "value": "Free dev tools + Azure credits",
     "verified_at": "2026-10-13",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -18398,14 +16479,15 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-tier",
-   "other"
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -18431,7 +16513,7 @@
     "value": "Vultr's Free Tier Program grants selected applicants a permanently free VM",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -18446,14 +16528,15 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": true,
   "signup": true,
   "tags": [
-   "free-credits",
-   "other"
+   "free-credits"
   ],
   "score": null,
   "prize_usd": null,
@@ -18479,7 +16562,7 @@
     "value": "$300",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -18529,7 +16612,7 @@
     "value": "Free W&B experiment tracking and Weave LLM tracing for personal projects",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -18544,7 +16627,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -18577,7 +16662,7 @@
     "value": "Always-free managed Weaviate cluster: 100K objects, embeddings included",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -18592,7 +16677,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -18625,7 +16712,7 @@
     "value": "7 AI summary modes for any URL, no signup",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -18650,8 +16737,8 @@
   "tags": [
    "api-credits",
    "image",
-   "startup-program",
-   "video"
+   "video",
+   "startup-program"
   ],
   "score": null,
   "prize_usd": null,
@@ -18677,7 +16764,7 @@
     "value": "$5,000",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -18692,7 +16779,9 @@
   "validity": "每月重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -18725,7 +16814,7 @@
     "value": "2 credits/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -18740,7 +16829,9 @@
   "validity": "每月重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -18773,7 +16864,7 @@
     "value": "100 credits/月",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -18788,14 +16879,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "free-credits"
   ],
   "score": null,
@@ -18822,7 +16915,7 @@
     "value": "1,000 credits",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -18837,7 +16930,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -18868,7 +16963,7 @@
     "value": "MiMo TTS models limited-time free on the MiMo API",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -18883,13 +16978,14 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "other",
    "startup-program"
   ],
   "score": null,
@@ -18916,7 +17012,7 @@
     "value": "$20,000",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -18931,14 +17027,16 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "free-credits"
   ],
   "score": null,
@@ -18966,7 +17064,7 @@
     "value": "$5",
     "verified_at": "2026-11-22",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -18981,7 +17079,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -19012,7 +17112,7 @@
     "value": "$100",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -19027,16 +17127,18 @@
   "validity": "每日重置",
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
   "signup": true,
   "tags": [
-   "audio",
-   "free-tier",
+   "video",
    "image",
-   "video"
+   "audio",
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -19062,7 +17164,7 @@
     "value": "10 credits/天",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -19077,7 +17179,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -19111,7 +17215,7 @@
     "value": "Free API inference on select GLM text and vision Flash models",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -19134,8 +17238,7 @@
   "requires_card": false,
   "signup": true,
   "tags": [
-   "free-tier",
-   "other"
+   "free-tier"
   ],
   "score": null,
   "prize_usd": null,
@@ -19161,7 +17264,7 @@
     "value": "Zapier Free: 100 tasks a month, unlimited two-step Zaps, no card",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -19176,7 +17279,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -19209,7 +17314,7 @@
     "value": "Free Zeabur plan with server monitoring and build CI, no credit card",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -19232,8 +17337,8 @@
   "requires_card": false,
   "signup": true,
   "tags": [
-   "api-credits",
    "coding",
+   "api-credits",
    "free-tier"
   ],
   "score": null,
@@ -19260,7 +17365,7 @@
     "value": "5,000 credits/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  },
@@ -19275,7 +17380,9 @@
   "validity": null,
   "starts_at": null,
   "ends_at": null,
-  "region": [],
+  "region": [
+   "unknown"
+  ],
   "mode": null,
   "location": null,
   "requires_card": false,
@@ -19308,7 +17415,7 @@
     "value": "5 GB",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T07:34:23Z"
+    "fetched_at": "2026-11-30T08:42:18Z"
    }
   ]
  }

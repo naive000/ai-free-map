@@ -4,7 +4,8 @@
 
 const CAT_LABEL = Object.fromEntries(CATS.map((c) => [c.key, c.label]));
 const DEC_LABEL = { take: "收下", skip: "略過", later: "明天再看" };
-const TR = { dec: {}, folder: "week", cat: "all", q: "", sel: null, reading: false, shown: 150 };
+const TR = { dec: {}, folder: null, cat: "all", q: "", sel: null, reading: false, shown: 150 };
+const TD = { open: {} };
 const DR = { prov: null, cat: "all", q: "", reading: false };
 
 async function loadTriage() {
@@ -17,7 +18,7 @@ const dLeft = (it) => (it.claim_deadline ? daysBetween(TODAY, it.claim_deadline)
 function decOf(it) {
   const d = TR.dec[it.id];
   if (!d) return null;
-  if (d.decision === "later" && d.until && d.until <= TODAY) return null;   // 明天到了，回收件匣
+  if (d.decision === "later" && d.until && d.until <= localDay()) return null;   // 本機日期到了就回收件匣（資料延遲也不受影響）
   return d.decision;
 }
 function dlShort(it) {
@@ -57,16 +58,75 @@ const narrow = () => window.matchMedia("(max-width: 760px)").matches;
 function renderView(view) {
   const root = $("viewRoot");
   root.className = "view-root v-" + view;
-  root.innerHTML = view === "inbox" ? inboxHTML() : view === "dir" ? dirHTML() : "";
+  root.innerHTML = view === "today" ? todayHTML() : view === "inbox" ? inboxHTML() : view === "dir" ? dirHTML() : "";
   if (view === "inbox") root.querySelector(".rw.on")?.scrollIntoView({ block: "nearest" });
+}
+
+/* ---------- 今天（每日首頁） ---------- */
+const soonKey = (it) => KEY_CATS.has(it.category) && dLeft(it) !== null && dLeft(it) >= 0 && dLeft(it) <= 7;
+
+function tdRow(it) {
+  const d = decOf(it);
+  return `<button type="button" class="tl" data-act="detail" data-id="${esc(it.id)}">
+    <span class="cdot c-${it.category}" title="${CAT_LABEL[it.category]}"></span>
+    <span class="tt">${esc(it.title)}</span>
+    <span class="dd ${dlCls(it)}">${dlShort(it)}</span>
+    <span class="sub">${esc(it.provider)}${it.value ? " · " + esc(it.value) : ""}${d ? ` · <b>${DEC_LABEL[d]}</b>` : ""}</span>
+  </button>`;
+}
+
+function tdSection(key, title, hint, list, folder, limit = 8) {
+  if (!list.length) return "";
+  const open = TD.open[key], shown = open ? list : list.slice(0, limit);
+  return `<section class="td-sec" data-sec="${key}">
+    <header><h3>${title}<em>${list.length}</em></h3>${hint ? `<span class="hint">${hint}</span>` : ""}
+      ${folder ? `<button type="button" class="linkbtn" data-act="td-inbox" data-v="${folder}">到收件匣處理 →</button>` : ""}</header>
+    <div class="tl-list">${shown.map(tdRow).join("")}</div>
+    ${list.length > limit ? `<button type="button" class="linkbtn more" data-act="td-more" data-v="${key}">${open ? "收合" : `顯示全部 ${list.length} 筆`}</button>` : ""}
+  </section>`;
+}
+
+function todayHTML() {
+  const live = (it) => isLive(it) && decOf(it) !== "skip";
+  const added = ITEMS.filter((it) => live(it) && isNew(it)).sort(byUrgency);
+  const gone = ITEMS.filter(isGoneToday);
+  const soon = ITEMS.filter((it) => live(it) && soonKey(it) && decOf(it) !== "take").sort(byUrgency);
+  const mine = ITEMS.filter((it) => decOf(it) === "take").sort(byUrgency);
+  const mineSoon = mine.filter((it) => it.status !== "active" || (dLeft(it) !== null && dLeft(it) <= 7));
+  const later = ITEMS.filter((it) => TR.dec[it.id]?.decision === "later" && !decOf(it) && live(it)).length;
+  const dealSoon = ITEMS.filter((it) => live(it) && it.category === "deal" && dLeft(it) !== null && dLeft(it) >= 0 && dLeft(it) <= 7).length;
+  const since = BASE === plusDays(TODAY, -1) ? "昨天" : BASE.slice(5).replace("-", "/");
+  const byCat = CATS.map((c) => [c, added.filter((it) => it.category === c.key)]).filter(([, a]) => a.length);
+  const pill = (n, label, cls = "") => `<span class="td-pill ${cls}"><b>${n}</b>${label}</span>`;
+  const note = DIFF_READY ? "" : `<div class="td-note"><b>今天是首次建立資料。</b>所有項目都是第一次出現，所以先不列「新增」。
+      每天 08:30 自動更新後，這裡會列出從你上次打開到現在的新增與消失。</div>`;
+  const newBlock = !DIFF_READY ? "" : added.length
+    ? `<section class="td-sec" data-sec="new"><header><h3>新出現<em>${added.length}</em></h3><span class="hint">自 ${esc(since)} 之後</span>
+        <button type="button" class="linkbtn" data-act="td-inbox" data-v="new">到收件匣處理 →</button></header>
+        ${byCat.map(([c, a]) => `<h4 class="td-cat"><span class="cdot c-${c.key}"></span>${c.label}<em>${a.length}</em></h4>
+          <div class="tl-list">${(TD.open["new-" + c.key] ? a : a.slice(0, 6)).map(tdRow).join("")}</div>
+          ${a.length > 6 ? `<button type="button" class="linkbtn more" data-act="td-more" data-v="new-${c.key}">${TD.open["new-" + c.key] ? "收合" : `顯示全部 ${a.length} 筆`}</button>` : ""}`).join("")}
+      </section>`
+    : `<section class="td-sec"><header><h3>新出現<em>0</em></h3><span class="hint">自 ${esc(since)} 之後沒有新項目</span></header></section>`;
+  return `<div class="td-hero">
+      <div><h2>今天 ${esc(localDay().slice(5).replace("-", "/"))}</h2>
+        <p>${DIFF_READY ? `從你上次看到的資料（${esc(since)}）到現在的變化` : "第一次使用：先看即將截止的項目"}</p></div>
+      <div class="td-pills">${pill(DIFF_READY ? added.length : "—", "新出現", "new")}${pill(gone.length, "消失")}${pill(soon.length, "7 天內截止", "soon")}${pill(mine.length, "我收下")}${later ? pill(later, "明天再看回來了") : ""}</div>
+    </div>
+    ${note}
+    ${tdSection("mine", "我收下、快到期", "收下的項目 7 天內截止或已失效", mineSoon, "take")}
+    ${newBlock}
+    ${tdSection("soon", "即將截止", "免費額度、新創、黑客松，7 天內", soon, "week")}
+    ${tdSection("gone", "從來源消失", "可能已結束或被下架", gone, "gone", 5)}
+    ${dealSoon ? `<p class="td-foot">另有 <b>${dealSoon}</b> 筆付費折扣 7 天內到期（多為限時促銷），在<button type="button" class="linkbtn" data-act="td-cards" data-v="deal">折扣分頁</button>看。</p>` : ""}`;
 }
 
 /* ---------- 分流收件匣 ---------- */
 const FOLDERS = [
   ["due", "今天截止", (it) => isLive(it) && !decOf(it) && dLeft(it) === 0],
   ["week", "7 天內截止", (it) => isLive(it) && !decOf(it) && dLeft(it) !== null && dLeft(it) >= 0 && dLeft(it) <= 7],
-  ["new", "今日新增", (it) => isLive(it) && !decOf(it) && isNew(it)],
-  ["gone", "今日消失", (it) => isGoneToday(it)],
+  ["new", "新出現", (it) => isLive(it) && !decOf(it) && isNew(it)],
+  ["gone", "消失", (it) => isGoneToday(it)],
   ["inbox", "全部待決定", (it) => isLive(it) && !decOf(it)],
   ["take", "已收下", (it) => decOf(it) === "take"],
   ["later", "明天再看", (it) => decOf(it) === "later"],
@@ -74,6 +134,9 @@ const FOLDERS = [
 ];
 
 function inboxRows() {
+  if (!TR.folder) {   // 預設：有新出現就先看新的，否則今天截止，再否則 7 天內
+    TR.folder = ["new", "due", "week"].find((k) => ITEMS.some(FOLDERS.find((f) => f[0] === k)[2])) || "inbox";
+  }
   const f = FOLDERS.find((x) => x[0] === TR.folder) || FOLDERS[1];
   return ITEMS.filter((it) => (TR.cat === "all" || it.category === TR.cat) && f[2](it) && matchQ(it, TR.q)).sort(byUrgency);
 }
@@ -151,7 +214,7 @@ async function triageDecide(decision) {
   if (!it) return;
   const before = inboxRows().map((r) => r.id);
   const prev = TR.dec[it.id];
-  const until = decision === "later" ? plusDays(TODAY, 1) : null;
+  const until = decision === "later" ? plusDays(localDay(), 1) : null;
   if (decision) TR.dec[it.id] = { decision, until, at: new Date().toISOString() };
   else delete TR.dec[it.id];
   // 下一筆：原清單中這筆之後、仍未決定的第一筆
@@ -278,6 +341,9 @@ document.addEventListener("click", (e) => {
     case "tr-back": TR.reading = false; break;
     case "tr-more": TR.shown += 150; break;
     case "tr-dec": triageDecide(v || null); return;
+    case "td-more": TD.open[v] = !TD.open[v]; break;
+    case "td-inbox": S.view = "inbox"; TR.folder = v; TR.cat = "all"; TR.sel = null; TR.shown = 150; history.replaceState(null, "", "#inbox"); break;
+    case "td-cards": S.view = "cards"; S.tab = v; S.quick = ""; history.replaceState(null, "", "#" + v); break;
     case "dr-cat": DR.cat = v; DR.prov = null; break;
     case "dr-prov": DR.prov = v; DR.reading = narrow(); break;
     case "dr-back": DR.reading = false; break;

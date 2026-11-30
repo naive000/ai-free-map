@@ -29,7 +29,21 @@ TRIAGE = ROOT / "triage.json"          # 分流決定：只留本機（.gitignor
 DECISIONS = {"take", "skip", "later"}
 STATUSES = {"pending", "verified", "stale", "broken"}
 LOCK = threading.Lock()
-STATE = {"last": time.time(), "push": True, "git_msg": None}
+STATE = {"last": time.time(), "push": True, "git_msg": None, "pull": None}
+HISTORY = ROOT / "data" / "history"
+
+
+def history_meta(days=14):
+    """最近 N 天的每日差異摘要（前端用來算「自上次造訪以來」與排除首次建立日）。"""
+    out = []
+    for f in sorted(HISTORY.glob("*.json"))[-days:]:
+        try:
+            h = json.loads(f.read_text())
+        except (OSError, json.JSONDecodeError):
+            continue
+        out.append({"date": h.get("date", f.stem), "bootstrap": bool(h.get("bootstrap")),
+                    "added": len(h.get("added") or []), "gone": len(h.get("gone") or [])})
+    return out
 
 
 def git(*args, timeout=60):
@@ -120,7 +134,7 @@ class Handler(BaseHTTPRequestHandler):
         STATE["last"] = time.time()
         path = self.path.split("?")[0]
         if path == "/api/ping":
-            return self._send(200, {"ok": True, "git": STATE["git_msg"]})
+            return self._send(200, {"ok": True, "git": STATE["git_msg"], "pull": STATE["pull"]})
         if path == "/api/data":
             try:
                 data = json.loads(DATA.read_text())
@@ -131,6 +145,8 @@ class Handler(BaseHTTPRequestHandler):
                 r = reviews.get(it["id"])
                 if r:
                     it["review"] = r
+            data["meta"]["history"] = history_meta()
+            data["meta"]["pull"] = STATE["pull"]
             return self._send(200, data)
         if path == "/api/triage":
             return self._send(200, load_triage())
@@ -198,6 +214,8 @@ def main():
     url = f"http://127.0.0.1:{a.port}/"
     if not a.no_pull and has_remote():
         code, out = git("pull", "--ff-only", "--autostash", timeout=90)
+        STATE["pull"] = {"ok": code == 0, "msg": (out.splitlines()[-1] if out else "")[:200],
+                         "at": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
         print(f"git pull：{'OK' if code == 0 else '失敗'} {out.splitlines()[-1] if out else ''}", flush=True)
     try:
         httpd = ThreadingHTTPServer(("127.0.0.1", a.port), Handler)

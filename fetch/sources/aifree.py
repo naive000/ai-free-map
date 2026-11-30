@@ -1,11 +1,10 @@
 """aifree.dev 官方 JSON API（CC BY 4.0，需標出處）。"""
-import re
-
-from ..common import get_json, make_item
+from ..common import get_json, make_item, is_student_only, is_student_eligibility
 
 NAME = "aifree"
 API = "https://aifree.dev/api/v1/offers?limit=50&page={}"
 SKIP_TYPES = {"student-program"}
+EDU_AUDIENCES = {"students", "educators", "teachers"}
 UNIT = {"credits": "credits", "tokens": "tokens", "usd": "USD", "requests": "requests", "minutes": "分鐘"}
 
 
@@ -26,13 +25,6 @@ def _amount(o):
     return f"{num}{per}"
 
 
-def _clean_url(u):
-    # 去掉推薦碼／追蹤參數，避免把別人的 referral 當官方連結
-    if not u:
-        return u
-    return re.sub(r"[?&](referrer_id|ref|via|utm_[a-z]+|aff[a-z_]*)=[^&#]*", "", u).rstrip("?&")
-
-
 def fetch(fetched_at):
     out, page, pages = [], 1, 1
     while page <= pages and page <= 20:
@@ -40,19 +32,21 @@ def fetch(fetched_at):
         pages = d.get("meta", {}).get("pages", 1)
         for o in d.get("data", []):
             aud = set(o.get("audiences") or [])
-            if o.get("freeType") in SKIP_TYPES or aud == {"students"}:
+            if o.get("freeType") in SKIP_TYPES or (aud and aud <= EDU_AUDIENCES):
+                continue
+            if is_student_only(o.get("name")) or is_student_eligibility((o.get("eligibility") or {}).get("summary")):
                 continue
             if o.get("riskStatus") not in (None, "", "ok", "none", "clean"):
                 continue
             cat = "startup" if o.get("freeType") == "startup-program" or aud == {"startups"} else "credit"
             el = o.get("eligibility") or {}
-            regions = ["global" if r in ("global", "worldwide") else r.lower() for r in (el.get("regions") or [])]
+            regions = el.get("regions") or []     # 國碼收斂交給 common.normalize_regions（≥150 國 → global）
             desc = "\n\n".join(x for x in [o.get("whatYouGet"), o.get("theCatch") and "注意：" + o["theCatch"],
                                             "; ".join(o.get("limits") or [])] if x)
             out.append(make_item(
                 source=NAME, ref=o["slug"], category=cat,
                 title=o.get("name"), provider=o.get("provider"),
-                url=_clean_url(o.get("vendorUrl")) or o.get("url"), src_url=o.get("url"),
+                url=o.get("vendorUrl") or o.get("url"), src_url=o.get("url"),
                 value=_amount(o), description=desc,
                 claim_deadline=o.get("expiryDate"),
                 validity={"daily": "每日重置", "monthly": "每月重置", "weekly": "每週重置"}.get(_period(o.get("resets"))),

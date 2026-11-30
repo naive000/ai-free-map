@@ -1,37 +1,61 @@
 """黑客松：SEPURI-SAI-KRISHNA/Hackathon-Radar（Devpost/Devfolio/Unstop/MLH 彙整）；失敗時改抓 Devpost 官方 JSON。"""
 import re
 
-from ..common import get_json, raw_gh, make_item, to_date, clean
+from ..common import get_json, raw_gh, make_item, to_date, clean, is_student_only
 
 NAME = "hackathons"
+# 測試／內部活動不收
+TITLE_BLACKLIST = re.compile(r"\btest\b|debugging|internal hackathon", re.I)
+_LOC_REGION = [
+    ("india", re.compile(r"\bindia\b|\b(mumbai|delhi|bengaluru|bangalore|chennai|hyderabad|pune|kolkata)\b", re.I)),
+    ("us", re.compile(r"\busa\b|\bunited states\b|\bu\.s\.a?\b", re.I)),
+    ("canada", re.compile(r"\bcanada\b", re.I)),
+    ("uk", re.compile(r"\b(uk|united kingdom|england|scotland)\b", re.I)),
+    ("taiwan", re.compile(r"taiwan|台灣|臺灣", re.I)),
+]
+
+
+def _loc_region(loc):
+    """地點文字 → 國家；認不出來回 other。"""
+    for name, rx in _LOC_REGION:
+        if rx.search(loc):
+            return name
+    return "other"
+
+
+def _skip_title(title):
+    return bool(TITLE_BLACKLIST.search(title or "")) or is_student_only(title, edu=False)
 
 
 def _from_radar(fetched_at):
     d = get_json(raw_gh("SEPURI-SAI-KRISHNA/Hackathon-Radar", "public/data/hackathons.json", "master"))
     out = []
     for h in d["hackathons"]:
-        if h.get("status") == "ended":
+        if h.get("status") == "ended" or _skip_title(h.get("title")):
             continue
+        if (h.get("eligibility") or {}).get("studentOnly"):
+            continue                      # 限學生的活動直接排除（SPEC：V2 不收學生）
         prize = h.get("prize") or {}
         usd = prize.get("usd")
         value = f"獎金 {prize['raw']}" if usd else None
         el = h.get("eligibility") or {}
         notes = []
-        if el.get("studentOnly"):
-            notes.append("限學生")
         if el.get("womenOnly"):
             notes.append("限女性")
         if el.get("countries"):
             notes.append("限 " + "、".join(el["countries"]))
         platforms = [s.get("source") for s in h.get("sources", []) if s.get("source")]
         loc = h.get("location") or ""
-        region = ["global"] if h.get("mode") == "online" else []
-        if re.search(r"\bindia\b", loc, re.I):
-            region.append("india")
-        elif re.search(r"taiwan|台灣|臺灣", loc, re.I):
-            region.append("taiwan")
-        elif loc and h.get("mode") != "online":
-            region.append("other")
+        if platforms and set(platforms) == {"unstop"}:
+            region = ["india"]            # Unstop 是印度平台，活動預設印度
+        elif el.get("countries"):
+            region = list(el["countries"])      # common.normalize_regions 會統一寫法
+        elif h.get("mode") == "online":
+            region = ["global"]
+        elif loc.strip():
+            region = [_loc_region(loc)]
+        else:
+            region = ["unknown"]          # 線下但沒給地點（MLH 等）
         out.append(make_item(
             source=NAME, ref=h["id"], category="hackathon",
             title=h.get("title"), provider=(h.get("sources") or [{}])[0].get("sourceName") or "Hackathon",
@@ -58,6 +82,8 @@ def _from_devpost(fetched_at):
     for page in range(1, 9):
         d = get_json(f"https://devpost.com/api/hackathons?status[]=open&status[]=upcoming&page={page}")
         for h in d.get("hackathons", []):
+            if _skip_title(h.get("title")):
+                continue
             raw = clean(h.get("prize_amount"))
             digits = re.sub(r"[^\d]", "", raw or "")
             loc = (h.get("displayed_location") or {}).get("location") or ""
@@ -69,7 +95,7 @@ def _from_devpost(fetched_at):
                 prize_usd=int(digits) if digits else None,
                 claim_deadline=to_date(h.get("submission_period_dates", "")),  # 粗略；Devpost 只給文字區間
                 mode="online" if online else "offline", location=loc,
-                region=["global"] if online else ["other"],
+                region=["global"] if online else [_loc_region(loc)],
                 tags=[t["name"] for t in h.get("themes", [])] + ["devpost"],
                 extra={"participants": h.get("registrations_count"),
                        "period": h.get("submission_period_dates")},

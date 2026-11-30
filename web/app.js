@@ -6,7 +6,7 @@ const CATS = [
   { key: "deal", label: "折扣" },
   { key: "checkin", label: "中國平台積分" },
 ];
-const REGION_LABEL = { global: "全球／線上", taiwan: "台灣", india: "印度", china: "中國", us: "美國", other: "其他地區" };
+const REGION_LABEL = { global: "全球／線上", taiwan: "台灣", india: "印度", china: "中國", us: "美國", canada: "加拿大", uk: "英國", multi: "多國（限部分國家）", other: "其他地區", unknown: "未標示" };
 const REVIEW_LABEL = { verified: "有效", pending: "待確認", stale: "資訊過時", broken: "失效" };
 const SORTS = {
   deadline: "截止日（近→遠）",
@@ -22,18 +22,22 @@ const store = {
 };
 
 let DATA = null, ITEMS = [], TODAY = "";
-const VIEWS = ["cards", "inbox", "dir"];
+let BASE = "", BOOT = new Set(), DIFF_READY = false;   // 「自上次造訪以來」的基準日；首次建立日（不算新增）
+const VIEWS = ["today", "cards", "inbox", "dir"];
+const KEY_CATS = new Set(["credit", "startup", "hackathon"]);   // 「即將截止」只看這三類，折扣多為限時促銷
+const H0 = location.hash.slice(1);
 const S = {
-  view: VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : store.get("view", "cards"),
-  tab: (CATS.some((c) => c.key === location.hash.slice(1)) ? location.hash.slice(1) : store.get("tab", "credit")),
+  view: VIEWS.includes(H0) ? H0 : CATS.some((c) => c.key === H0) ? "cards" : "today",   // 每天打開預設「今天」
+  tab: (CATS.some((c) => c.key === H0) ? H0 : store.get("tab", "credit")),
   q: "", region: "", mode: "", sort: "deadline", nocard: false,
-  showOld: false, showBroken: false, tags: new Set(), quick: "", shown: PAGE,
+  showOld: false, showBroken: false, showSkip: false, tags: new Set(), quick: "", shown: PAGE,
 };
 let current = null;
 
 function esc(s) { return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 function daysBetween(a, b) { return Math.round((Date.parse(b) - Date.parse(a)) / 86400000); }
 function plusDays(d, n) { const t = new Date(d + "T00:00:00Z"); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); }
+function localDay() { return new Date().toLocaleDateString("sv-SE"); }   // 本機日期 YYYY-MM-DD（不受資料延遲影響）
 function relTime(iso) {
   const m = Math.round((Date.now() - Date.parse(iso)) / 60000);
   if (m < 60) return `${Math.max(m, 1)} 分鐘前`;
@@ -50,14 +54,34 @@ async function load() {
   for (const it of ITEMS) {
     it._hay = [it.title, it.provider, it.value, it.description, (it.tags || []).join(" "), it.location].join(" ").toLowerCase();
   }
+  computeBaseline();
 }
 
+/* 基準日 = 上次造訪時看到的資料日期；同一天重開沿用前一次的基準，最多回看 7 天（消失項目只保留 7 天） */
+function computeBaseline() {
+  const hist = DATA.meta.history || [];
+  BOOT = new Set(hist.filter((h) => h.bootstrap).map((h) => h.date));
+  if (DATA.meta.bootstrap) BOOT.add(TODAY);
+  const last = store.get("lastDay", null), prev = store.get("prevDay", null);
+  let base;
+  if (last && last > TODAY) base = TODAY;   // 拿到比上次更舊的資料（pull 失敗等）：不倒退基準
+  else if (last && last !== TODAY) { base = last; store.set("prevDay", base); store.set("lastDay", TODAY); }
+  else if (last === TODAY) base = prev || plusDays(TODAY, -1);
+  else { base = plusDays(TODAY, -1); store.set("prevDay", base); store.set("lastDay", TODAY); }
+  const floor = plusDays(TODAY, -7);
+  BASE = base < floor ? floor : base;
+  DIFF_READY = hist.some((h) => !h.bootstrap && h.date > BASE && h.date <= TODAY) || (!BOOT.has(TODAY) && !hist.length);
+}
+function sinceLabel() { return BASE === plusDays(TODAY, -1) ? "今日" : `${BASE.slice(5).replace("-", "/")} 之後`; }
+
 function isSoon(it) { return it.status === "active" && it.claim_deadline && it.claim_deadline <= plusDays(TODAY, 7); }
-function isNew(it) { return it.first_seen_at === TODAY && !DATA.meta.bootstrap; }
-function isGoneToday(it) { return it.status === "gone" && it.gone_at === TODAY; }
+function isNew(it) { return it.first_seen_at > BASE && it.first_seen_at <= TODAY && !BOOT.has(it.first_seen_at); }
+function isGoneToday(it) { return it.status === "gone" && !!it.gone_at && it.gone_at > BASE; }   // 自基準日後消失
+const decided = (it) => (typeof decOf === "function" ? decOf(it) : null);
 
 function baseFilter(it) {
   if (!S.showBroken && it.review?.status === "broken") return false;
+  if (!S.showSkip && decided(it) === "skip") return false;   // 分流略過的，卡片檢視也不再出現
   if (S.quick === "gone") return isGoneToday(it);
   if (!S.showOld && it.status !== "active") return false;
   if (S.quick === "new") return isNew(it);
@@ -108,7 +132,9 @@ function card(it) {
   if (it.mode) meta.push(`<span class="pill">${it.mode === "online" ? "線上" : it.mode === "offline" ? "線下" : "混合"}</span>`);
   if (it.requires_card === false) meta.push(`<span class="pill">免信用卡</span>`);
   if (it.sources.length > 1) meta.push(`<span class="pill">${it.sources.length} 個來源</span>`);
-  const badge = it.status === "gone" ? `<span class="badge gone">已消失</span>` : isNew(it) ? `<span class="badge new">NEW</span>` : "";
+  const d = decided(it);
+  const badge = (it.status === "gone" ? `<span class="badge gone">已消失</span>` : isNew(it) ? `<span class="badge new">NEW</span>` : "")
+    + (d === "take" ? `<span class="badge take">已收下</span>` : d === "skip" ? `<span class="badge gone">已略過</span>` : "");
   return `<article class="card ${it.status !== "active" ? "dim" : ""}" tabindex="0" data-id="${esc(it.id)}">
     <div class="c-top"><span class="dot ${rs}" title="覆核：${REVIEW_LABEL[rs]}"></span><span class="c-prov">${esc(it.provider)}</span>${badge}</div>
     <h3 class="c-title">${esc(it.title)}</h3>
@@ -122,12 +148,26 @@ function card(it) {
 function renderHeader() {
   const m = DATA.meta;
   $("updated").textContent = `資料更新於 ${relTime(m.generated_at)}（${new Date(m.generated_at).toLocaleString("zh-TW", { hour12: false })}）· 共 ${m.total} 筆`;
-  const soon = ITEMS.filter(isSoon).length;
-  const added = ITEMS.filter(isNew).length;
+  const soon = ITEMS.filter((it) => isSoon(it) && KEY_CATS.has(it.category) && decided(it) !== "skip").length;
+  const added = ITEMS.filter((it) => isNew(it) && it.status === "active" && decided(it) !== "skip").length;
   const gone = ITEMS.filter(isGoneToday).length;
-  const stat = (k, n, label) => `<button class="stat ${k} ${S.quick === k ? "on" : ""}" data-quick="${k}"><b>${n}</b><span>${label}</span></button>`;
-  $("stats").innerHTML = stat("new", m.bootstrap ? "—" : added, m.bootstrap ? "今日新增（首次建立）" : "今日新增")
-    + stat("gone", gone, "今日消失") + stat("soon", soon, "7 天內截止");
+  const stat = (k, n, label) => `<button class="stat ${k} ${S.quick === k ? "on" : ""}" data-quick="${k}" aria-pressed="${S.quick === k}"><b>${n}</b><span>${label}</span></button>`;
+  $("stats").innerHTML = stat("new", DIFF_READY ? added : "—", DIFF_READY ? `${sinceLabel()}新增` : "新增（首次建立）")
+    + stat("gone", gone, `${sinceLabel()}消失`) + stat("soon", soon, "7 天內截止");
+  renderBanner();
+}
+
+/* 新鮮度警示：資料太舊、來源失敗、啟動時 pull 失敗、品質警告 */
+function renderBanner() {
+  const m = DATA.meta, msgs = [];
+  const ageH = (Date.now() - Date.parse(m.generated_at)) / 3.6e6;
+  if (ageH > 26) msgs.push(`資料已 ${Math.round(ageH)} 小時沒更新（每天 08:30 由 GitHub Actions 更新，可能延遲或失敗）`);
+  const bad = (m.sources || []).filter((s) => s.status !== "ok");
+  if (bad.length) msgs.push(`${bad.length} 個來源這次抓取失敗，沿用上一份資料：${bad.map((s) => s.name).join("、")}`);
+  if (m.pull && !m.pull.ok) msgs.push(`啟動時 git pull 失敗，看到的可能不是最新資料（${m.pull.msg || "原因不明"}）`);
+  for (const w of m.warnings || []) msgs.push(typeof w === "string" ? w : w.msg || JSON.stringify(w));
+  $("banner").hidden = !msgs.length;
+  $("banner").innerHTML = msgs.map((x) => `<div>⚠ ${esc(x)}</div>`).join("");
   $("tabs").innerHTML = CATS.map((c) => {
     const n = ITEMS.filter((it) => it.category === c.key && baseFilter(it)).length;
     return `<button class="tab" role="tab" aria-selected="${S.tab === c.key}" data-tab="${c.key}">${c.label}<span class="n">${n}</span></button>`;
@@ -150,7 +190,7 @@ function renderControls() {
   const top = Object.entries(freq).filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]).slice(0, 16).map(([t]) => t);
   for (const t of [...S.tags]) if (!top.includes(t)) top.unshift(t);
   $("tagbar").innerHTML = top.map((t) => `<button class="tagbtn ${S.tags.has(t) ? "on" : ""}" data-tag="${esc(t)}">${esc(t)}</button>`).join("");
-  const qf = { new: "只顯示今日新增", gone: "只顯示今日消失", soon: "只顯示 7 天內截止" }[S.quick];
+  const qf = { new: `只顯示${sinceLabel()}新增`, gone: `只顯示${sinceLabel()}消失`, soon: "只顯示 7 天內截止" }[S.quick];
   $("activeFilter").hidden = !qf;
   if (qf) $("activeFilter").innerHTML = `<span>${qf}</span><button data-clear>清除</button>`;
 }
@@ -174,7 +214,6 @@ function renderFoot() {
 
 function render() {
   store.set("tab", S.tab);
-  store.set("view", S.view);
   document.querySelectorAll("#views .view").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === S.view)));
   const cards = S.view === "cards";
   $("cardsView").hidden = !cards;
@@ -258,6 +297,7 @@ function bind() {
   $("nocard").addEventListener("change", (e) => { S.nocard = e.target.checked; S.shown = PAGE; renderGrid(); });
   $("showOld").addEventListener("change", (e) => { S.showOld = e.target.checked; S.shown = PAGE; render(); });
   $("showBroken").addEventListener("change", (e) => { S.showBroken = e.target.checked; S.shown = PAGE; render(); });
+  $("showSkip").addEventListener("change", (e) => { S.showSkip = e.target.checked; S.shown = PAGE; render(); });
   $("more").addEventListener("click", () => { S.shown += PAGE; renderGrid(); });
   $("views").addEventListener("click", (e) => {
     const b = e.target.closest("[data-view]"); if (!b) return;
@@ -289,7 +329,14 @@ function bind() {
     const c = e.target.closest(".card"); if (c) openDetail(c.dataset.id);
   });
   $("grid").addEventListener("keydown", (e) => {
-    if (e.key === "Enter" && e.target.classList.contains("card")) openDetail(e.target.dataset.id);
+    if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("card")) { e.preventDefault(); openDetail(e.target.dataset.id); }
+  });
+  window.addEventListener("hashchange", () => {   // 書籤／連結切換檢視或分頁
+    const h = location.hash.slice(1);
+    if (VIEWS.includes(h)) S.view = h;
+    else if (CATS.some((c) => c.key === h)) { S.view = "cards"; S.tab = h; }
+    else return;
+    if (DATA) render();
   });
   $("dSave").addEventListener("click", saveReview);
   $("detail").addEventListener("click", (e) => { if (e.target === $("detail")) $("detail").close(); });

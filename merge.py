@@ -5,7 +5,7 @@ from pathlib import Path
 
 import yaml
 
-from fetch.common import slugify
+from fetch.common import slugify, merge_tags, normalize_regions
 
 ROOT = Path(__file__).resolve().parent
 PRIORITY = ["freetokens", "aifree", "sourcey", "free_llm", "mnfst", "tokenation",
@@ -77,8 +77,8 @@ def _absorb(base, it):
             base[k] = it[k]
     if it.get("score") is not None:
         base["score"] = max(base.get("score") or 0, it["score"])
-    base["region"] = sorted(set(base["region"]) | set(it["region"]))
-    base["tags"] = sorted(set(base["tags"]) | set(it["tags"]))[:14]
+    base["region"] = normalize_regions(base["region"] + it["region"])
+    base["tags"] = merge_tags(base["tags"], it["tags"], limit=14)
     base["refs"] = sorted(set(base["refs"]) | set(it["refs"]))
     base["sources"] += it["sources"]
     for k, v in it.get("extra", {}).items():
@@ -181,6 +181,7 @@ def carry_gone(items, prev_items, today, failed_sources):
 
 def finalize(items, today, reviews):
     for it in items:
+        it["region"] = normalize_regions(it.get("region"))      # 保證非空、詞彙固定
         it.pop("_generic", None)
         it.pop("_source", None)
         if it.get("status") != "gone":

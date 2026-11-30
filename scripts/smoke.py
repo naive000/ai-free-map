@@ -58,8 +58,25 @@ def main():
                 errors = []
                 pg.on("pageerror", lambda e: errors.append(str(e)))
                 pg.goto(url)
-                pg.wait_for_selector(".card", timeout=10000)
+                pg.wait_for_selector(".td-hero", timeout=10000)
                 if scheme == "light":
+                    # ===== 今天（預設首頁） =====
+                    ok("預設開「今天」", pg.locator('[data-view="today"][aria-selected="true"]').count() == 1)
+                    pg.screenshot(path=str(SHOTS / "today.png"), full_page=True)
+                    n_new = pg.evaluate("""() => {   // 模擬隔天：今天不是首次建立日、有 3 筆新出現
+                        BOOT = new Set(); DIFF_READY = true; BASE = plusDays(TODAY, -1);
+                        ITEMS.forEach((it) => { if (it.first_seen_at === TODAY) it.first_seen_at = plusDays(TODAY, -3); });
+                        ITEMS.filter((it) => it.status === 'active').slice(0, 3).forEach((it) => { it.first_seen_at = TODAY; });
+                        render(); return document.querySelectorAll('[data-sec="new"] .tl').length; }""")
+                    ok("今天首頁列出自上次以來的新出現", n_new == 3, f"{n_new} 筆")
+                    ok("今天首頁「即將截止」不含折扣", pg.locator('[data-sec="soon"] .cdot.c-deal').count() == 0)
+                    pg.evaluate("() => { DATA.meta.generated_at = '2020-01-01T00:00:00Z'; renderBanner(); }")
+                    ok("資料過舊 → 頂部黃條", pg.locator("#banner").is_visible() and "沒更新" in pg.locator("#banner").inner_text())
+                    pg.screenshot(path=str(SHOTS / "today-sim.png"))
+                    pg.reload()
+                    pg.wait_for_selector(".td-hero")
+                    pg.click('[data-view="cards"]')
+                    pg.wait_for_selector(".card")
                     for tab in ("credit", "hackathon", "startup", "deal", "checkin"):
                         pg.click(f'[data-tab="{tab}"]')
                         pg.wait_for_timeout(250)
@@ -140,6 +157,11 @@ def main():
                     pg.wait_for_timeout(700)
                     tri = json.loads((ROOT / "triage.json").read_text())
                     ok("按 l → 明天再看（帶 until）", any(v["decision"] == "later" and v.get("until") for v in tri.values()))
+                    skip_id = pg.locator(".rw.on").get_attribute("data-id")
+                    pg.keyboard.press("n")
+                    pg.wait_for_timeout(700)
+                    tri = json.loads((ROOT / "triage.json").read_text())
+                    ok("按 n → 略過", tri.get(skip_id, {}).get("decision") == "skip", str(skip_id))
                     pg.click('[data-act="tr-folder"][data-v="take"]')
                     pg.wait_for_timeout(300)
                     ok("「已收下」資料夾有剛剛那筆", pg.locator(f'.rw[data-id="{first}"]').count() == 1)
@@ -165,7 +187,17 @@ def main():
                     ok("點優惠 → 開詳情", pg.locator("dialog[open]").count() == 1)
                     pg.keyboard.press("Escape")
                     pg.click('[data-view="cards"]')
+                    pg.wait_for_selector(".card")
+                    js = "id => { S.tab = ITEMS.find((x) => x.id === id).category; return filtered().some((x) => x.id === id); }"
+                    ok("略過的項目不再出現在卡片檢視", pg.evaluate(js, skip_id) is False)
+                    pg.check("#showSkip")
+                    ok("勾「顯示已略過」才看得到", pg.evaluate(js, skip_id) is True)
+                    pg.uncheck("#showSkip")
+                    pg.click('[data-view="today"]')
+                    pg.wait_for_selector(".td-hero")
+                    ok("收下的項目算進「我收下」", "1我收下" in pg.locator(".td-pills").inner_text().replace("\n", "").replace(" ", ""))
                 else:
+                    pg.screenshot(path=str(SHOTS / "dark-today.png"), full_page=True)
                     pg.click('[data-view="inbox"]')
                     pg.wait_for_selector(".ib .rw")
                     pg.screenshot(path=str(SHOTS / "dark-inbox.png"))
@@ -180,6 +212,11 @@ def main():
             # 手機寬度
             m = b.new_page(viewport={"width": 375, "height": 812}, device_scale_factor=2, is_mobile=True)
             m.goto(url)
+            m.wait_for_selector(".td-hero")
+            sw = m.evaluate("document.documentElement.scrollWidth")
+            ok("手機「今天」不橫向捲動", sw <= 375, f"scrollWidth={sw}")
+            m.screenshot(path=str(SHOTS / "mobile-today.png"), full_page=True)
+            m.goto(url + "#credit")
             m.wait_for_selector(".card")
             sw = m.evaluate("document.documentElement.scrollWidth")
             ok("375px 不橫向捲動", sw <= 375, f"scrollWidth={sw}")

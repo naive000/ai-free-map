@@ -34,7 +34,7 @@
           "validity": {"type": ["string", "null"]},
           "starts_at": {"type": ["string", "null"]},
           "ends_at": {"type": ["string", "null"]},
-          "region": {"type": "array", "items": {"type": "string"}},
+          "region": {"type": "array", "minItems": 1, "maxItems": 5, "items": {"enum": ["global", "china", "india", "us", "canada", "uk", "taiwan", "multi", "other", "unknown"]}},
           "mode": {"enum": ["online", "offline", "hybrid", null]},
           "location": {"type": ["string", "null"]},
           "requires_card": {"type": ["boolean", "null"]},

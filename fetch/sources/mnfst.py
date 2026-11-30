@@ -1,5 +1,5 @@
 """mnfst/awesome-free-llm-apis：data.json（只收永久免費的 LLM API）。"""
-from ..common import get_json, raw_gh, make_item
+from ..common import get_json, raw_gh, make_item, card_required
 
 NAME = "mnfst"
 
@@ -16,7 +16,7 @@ def fetch(fetched_at):
             url=p.get("url"), src_url="https://github.com/mnfst/awesome-free-llm-apis",
             value=desc.split(". ")[1] if desc.count(". ") >= 1 and len(desc.split(". ")[0]) < 30 else desc,
             description=desc + (f"\n\n模型：{', '.join(models)}" if models else ""),
-            requires_card=True if "card" in desc.lower() and "no card" not in desc.lower() else None,
+            requires_card=card_required(desc),
             tags=[(p.get("category") or "").replace("_", "-"), "permanent"],
             verified_at=d.get("lastUpdated"),
             extra={"api_base": p.get("baseUrl"), "country": p.get("country")},

@@ -16,8 +16,10 @@
     </div>
     <div class="stats" id="stats"></div>
   </div>
+  <div class="wrap"><div class="banner" id="banner" role="status" hidden></div></div>
   <div class="wrap viewbar">
     <div class="views" id="views" role="tablist" aria-label="檢視方式">
+      <button class="view" data-view="today" role="tab">今天</button>
       <button class="view" data-view="cards" role="tab">卡片</button>
       <button class="view" data-view="inbox" role="tab">分流收件匣</button>
       <button class="view" data-view="dir" role="tab">供應商名錄</button>
@@ -37,6 +39,7 @@
     <label class="chk" id="cardWrap"><input type="checkbox" id="nocard"> 免信用卡</label>
     <label class="chk"><input type="checkbox" id="showOld"> 顯示已截止／已消失</label>
     <label class="chk"><input type="checkbox" id="showBroken"> 顯示失效</label>
+    <label class="chk"><input type="checkbox" id="showSkip"> 顯示已略過</label>
   </section>
   <div class="tags" id="tagbar"></div>
   <div class="active-filter" id="activeFilter" hidden></div>
