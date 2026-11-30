@@ -16,10 +16,19 @@
     </div>
     <div class="stats" id="stats"></div>
   </div>
+  <div class="wrap viewbar">
+    <div class="views" id="views" role="tablist" aria-label="檢視方式">
+      <button class="view" data-view="cards" role="tab">卡片</button>
+      <button class="view" data-view="inbox" role="tab">分流收件匣</button>
+      <button class="view" data-view="dir" role="tab">供應商名錄</button>
+    </div>
+  </div>
   <nav class="wrap tabs" id="tabs" role="tablist"></nav>
 </header>
 
 <main class="wrap">
+  <section id="viewRoot" hidden></section>
+  <div id="cardsView">
   <section class="toolbar" aria-label="篩選">
     <input id="q" type="search" placeholder="搜尋標題、供應商、標籤…" autocomplete="off">
     <select id="region" aria-label="地區"></select>
@@ -34,7 +43,9 @@
   <p class="resultline" id="resultline"></p>
   <section class="grid" id="grid" aria-live="polite"></section>
   <div class="more"><button id="more" class="btn" hidden>載入更多</button></div>
+  </div>
 </main>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <footer class="wrap foot" id="foot"></footer>
 
@@ -74,5 +85,6 @@
   </form>
 </dialog>
 <script src="app.js"></script>
+<script src="views.js"></script>
 </body>
 </html>

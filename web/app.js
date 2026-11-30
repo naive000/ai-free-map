@@ -22,8 +22,10 @@ const store = {
 };
 
 let DATA = null, ITEMS = [], TODAY = "";
+const VIEWS = ["cards", "inbox", "dir"];
 const S = {
-  tab: (location.hash.slice(1) || store.get("tab", "credit")),
+  view: VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : store.get("view", "cards"),
+  tab: (CATS.some((c) => c.key === location.hash.slice(1)) ? location.hash.slice(1) : store.get("tab", "credit")),
   q: "", region: "", mode: "", sort: "deadline", nocard: false,
   showOld: false, showBroken: false, tags: new Set(), quick: "", shown: PAGE,
 };
@@ -172,7 +174,15 @@ function renderFoot() {
 
 function render() {
   store.set("tab", S.tab);
-  renderHeader(); renderControls(); renderGrid();
+  store.set("view", S.view);
+  document.querySelectorAll("#views .view").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === S.view)));
+  const cards = S.view === "cards";
+  $("cardsView").hidden = !cards;
+  $("viewRoot").hidden = cards;
+  $("tabs").hidden = !cards;
+  renderHeader();
+  if (cards) { renderControls(); renderGrid(); }
+  else if (typeof renderView === "function") renderView(S.view);
 }
 
 function openDetail(id) {
@@ -249,6 +259,11 @@ function bind() {
   $("showOld").addEventListener("change", (e) => { S.showOld = e.target.checked; S.shown = PAGE; render(); });
   $("showBroken").addEventListener("change", (e) => { S.showBroken = e.target.checked; S.shown = PAGE; render(); });
   $("more").addEventListener("click", () => { S.shown += PAGE; renderGrid(); });
+  $("views").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-view]"); if (!b) return;
+    S.view = b.dataset.view;
+    history.replaceState(null, "", "#" + (S.view === "cards" ? S.tab : S.view)); render();
+  });
   $("tabs").addEventListener("click", (e) => {
     const b = e.target.closest("[data-tab]"); if (!b) return;
     S.tab = b.dataset.tab; S.tags.clear(); S.region = ""; S.mode = ""; S.shown = PAGE;
@@ -257,6 +272,7 @@ function bind() {
   $("stats").addEventListener("click", (e) => {
     const b = e.target.closest("[data-quick]"); if (!b) return;
     S.quick = S.quick === b.dataset.quick ? "" : b.dataset.quick; S.shown = PAGE;
+    if (S.view !== "cards") { S.view = "cards"; history.replaceState(null, "", "#" + S.tab); }
     if (S.quick) { // 跳到有資料的第一個分頁
       const has = (k) => ITEMS.some((it) => it.category === k && baseFilter(it));
       if (!has(S.tab)) { const c = CATS.find((c) => has(c.key)); if (c) S.tab = c.key; }
@@ -286,6 +302,7 @@ function bind() {
   bind();
   try {
     await load();
+    if (typeof loadTriage === "function") await loadTriage();
     render(); renderFoot();
   } catch (e) {
     $("grid").innerHTML = `<div class="empty">載入失敗：${esc(e.message)}</div>`;

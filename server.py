@@ -5,6 +5,7 @@
 - GET  /                 web/index.html
 - GET  /api/data         data/data.json，並即時套上 review.json
 - POST /api/review       {"id","status","note"} → 寫 review.json → 背景 commit + push
+- GET/POST /api/triage   分流決定 {"id","decision":take|skip|later|null,"until"} → triage.json（只留本機）
 - GET  /api/ping         頁面開著時每分鐘打一次，維持存活
 - 閒置 IDLE_MIN 分鐘沒有任何請求就自動結束
 
@@ -24,6 +25,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 WEB, DATA, REVIEW = ROOT / "web", ROOT / "data" / "data.json", ROOT / "review.json"
+TRIAGE = ROOT / "triage.json"          # 分流決定：只留本機（.gitignore），不推到公開 repo
+DECISIONS = {"take", "skip", "later"}
 STATUSES = {"pending", "verified", "stale", "broken"}
 LOCK = threading.Lock()
 STATE = {"last": time.time(), "push": True, "git_msg": None}
@@ -58,6 +61,26 @@ def save_review(iid, status, note):
         tmp.write_text(json.dumps(reviews, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
         os.replace(tmp, REVIEW)
         return reviews[iid]
+
+
+def load_triage():
+    try:
+        return json.loads(TRIAGE.read_text())
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {}
+
+
+def save_triage(iid, decision, until):
+    with LOCK:
+        t = load_triage()
+        if decision is None:
+            t.pop(iid, None)
+        else:
+            t[iid] = {"decision": decision, "until": until, "at": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
+        tmp = TRIAGE.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(t, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+        os.replace(tmp, TRIAGE)
+        return t.get(iid)
 
 
 def commit_and_push(iid, status):
@@ -109,6 +132,8 @@ class Handler(BaseHTTPRequestHandler):
                 if r:
                     it["review"] = r
             return self._send(200, data)
+        if path == "/api/triage":
+            return self._send(200, load_triage())
         if path == "/healthz":
             return self._send(200, {"ok": True})
         rel = "index.html" if path in ("/", "") else path.lstrip("/")
@@ -122,10 +147,23 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):  # noqa: N802
         STATE["last"] = time.time()
-        if self.path != "/api/review":
+        if self.path not in ("/api/review", "/api/triage"):
             return self._send(404, {"error": "not found"})
         if self.headers.get("X-AIIntel") != "1":       # 擋掉跨站表單
             return self._send(403, {"error": "missing header"})
+        if self.path == "/api/triage":
+            try:
+                n = int(self.headers.get("Content-Length", "0"))
+                body = json.loads(self.rfile.read(min(n, 10000)) or b"{}")
+                iid, dec = str(body["id"]), body.get("decision")
+                if dec is not None and dec not in DECISIONS:
+                    raise ValueError("decision 不合法")
+                until = body.get("until")
+                if until is not None and not (isinstance(until, str) and len(until) == 10):
+                    raise ValueError("until 要是 YYYY-MM-DD")
+            except Exception as e:  # noqa: BLE001
+                return self._send(400, {"error": str(e)})
+            return self._send(200, {"ok": True, "triage": save_triage(iid, dec, until)})
         try:
             n = int(self.headers.get("Content-Length", "0"))
             body = json.loads(self.rfile.read(min(n, 10000)) or b"{}")

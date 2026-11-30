@@ -1,0 +1,328 @@
+"use strict";
+/* 分流收件匣 + 供應商名錄。依賴 app.js 的全域：ITEMS、TODAY、S、$、esc、daysBetween、plusDays、
+   isNew、isGoneToday、openDetail、render、CATS。 */
+
+const CAT_LABEL = Object.fromEntries(CATS.map((c) => [c.key, c.label]));
+const DEC_LABEL = { take: "收下", skip: "略過", later: "明天再看" };
+const TR = { dec: {}, folder: "week", cat: "all", q: "", sel: null, reading: false, shown: 150 };
+const DR = { prov: null, cat: "all", q: "", reading: false };
+
+async function loadTriage() {
+  try { TR.dec = await (await fetch("/api/triage", { cache: "no-store" })).json(); } catch { TR.dec = {}; }
+}
+
+/* ---------- 共用 ---------- */
+const isLive = (it) => it.status === "active" && it.review?.status !== "broken";
+const dLeft = (it) => (it.claim_deadline ? daysBetween(TODAY, it.claim_deadline) : null);
+function decOf(it) {
+  const d = TR.dec[it.id];
+  if (!d) return null;
+  if (d.decision === "later" && d.until && d.until <= TODAY) return null;   // 明天到了，回收件匣
+  return d.decision;
+}
+function dlShort(it) {
+  if (it.status === "gone") return "已消失";
+  const n = dLeft(it);
+  if (n === null) return it.category === "hackathon" ? "" : "無截止";
+  if (n < 0) return "已截止";
+  if (n === 0) return "今天截止";
+  return `剩 ${n} 天`;
+}
+function dlCls(it) {
+  const n = dLeft(it);
+  if (it.status !== "active") return "dlx past";
+  if (n === null) return "dlx";
+  return n <= 1 ? "dl0" : n <= 7 ? "dl7" : "dlx";
+}
+function worth(it) { return (it.category === "hackathon" || it.category === "startup" ? it.prize_usd : it.score) ?? -1; }
+function byUrgency(a, b) {
+  const da = dLeft(a), db = dLeft(b);
+  return (da ?? 9999) - (db ?? 9999) || worth(b) - worth(a) || a.title.localeCompare(b.title);
+}
+function matchQ(it, q) {
+  const ws = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  return !ws.length || ws.every((w) => it._hay.includes(w));
+}
+function catChips(cur, act) {
+  return `<div class="chips">${["all", ...CATS.map((c) => c.key)].map((c) =>
+    `<button type="button" class="chip ${cur === c ? "on" : ""}" data-act="${act}" data-v="${c}">${c === "all" ? "全部" : CAT_LABEL[c]}</button>`).join("")}</div>`;
+}
+function toast(msg) {
+  const t = $("toast");
+  t.textContent = msg; t.hidden = false;
+  clearTimeout(toast._t); toast._t = setTimeout(() => { t.hidden = true; }, 1800);
+}
+const narrow = () => window.matchMedia("(max-width: 760px)").matches;
+
+function renderView(view) {
+  const root = $("viewRoot");
+  root.className = "view-root v-" + view;
+  root.innerHTML = view === "inbox" ? inboxHTML() : view === "dir" ? dirHTML() : "";
+  if (view === "inbox") root.querySelector(".rw.on")?.scrollIntoView({ block: "nearest" });
+}
+
+/* ---------- 分流收件匣 ---------- */
+const FOLDERS = [
+  ["due", "今天截止", (it) => isLive(it) && !decOf(it) && dLeft(it) === 0],
+  ["week", "7 天內截止", (it) => isLive(it) && !decOf(it) && dLeft(it) !== null && dLeft(it) >= 0 && dLeft(it) <= 7],
+  ["new", "今日新增", (it) => isLive(it) && !decOf(it) && isNew(it)],
+  ["gone", "今日消失", (it) => isGoneToday(it)],
+  ["inbox", "全部待決定", (it) => isLive(it) && !decOf(it)],
+  ["take", "已收下", (it) => decOf(it) === "take"],
+  ["later", "明天再看", (it) => decOf(it) === "later"],
+  ["skip", "已略過", (it) => decOf(it) === "skip"],
+];
+
+function inboxRows() {
+  const f = FOLDERS.find((x) => x[0] === TR.folder) || FOLDERS[1];
+  return ITEMS.filter((it) => (TR.cat === "all" || it.category === TR.cat) && f[2](it) && matchQ(it, TR.q)).sort(byUrgency);
+}
+
+function inboxHTML() {
+  const rows = inboxRows();
+  if (!TR.sel || !rows.some((r) => r.id === TR.sel)) TR.sel = rows[0]?.id || null;
+  const sel = ITEMS.find((x) => x.id === TR.sel);
+  const pool = ITEMS.filter((it) => isLive(it) && dLeft(it) !== null && dLeft(it) >= 0 && dLeft(it) <= 7 && (TR.cat === "all" || it.category === TR.cat));
+  const done = pool.filter((it) => decOf(it)).length;
+  const nTake = ITEMS.filter((it) => decOf(it) === "take").length;
+  const cnt = (f) => ITEMS.filter((it) => (TR.cat === "all" || it.category === TR.cat) && f[2](it)).length;
+  const fb = (f) => `<button type="button" class="fd ${TR.folder === f[0] ? "on" : ""}" data-act="tr-folder" data-v="${f[0]}"><span>${f[1]}</span><em>${cnt(f)}</em></button>`;
+  const shown = rows.slice(0, TR.shown);
+  const pct = pool.length ? Math.round((done / pool.length) * 100) : 100;
+  return `<div class="ib-bar">
+      <div class="ib-prog"><span>7 天內截止 <b>${pool.length}</b> 筆・已決定 <b>${done}</b>・收下 <b>${nTake}</b></span>
+        <span class="track" aria-hidden="true"><i style="width:${pct}%"></i></span></div>
+      <span class="keys">鍵盤 <kbd>j</kbd><kbd>k</kbd> 上下 · <kbd>y</kbd> 收下 · <kbd>n</kbd> 略過 · <kbd>l</kbd> 明天 · <kbd>o</kbd> 開官網 · <kbd>Enter</kbd> 詳情</span>
+    </div>
+    ${catChips(TR.cat, "tr-cat")}
+    <div class="ib ${TR.reading ? "reading" : ""}">
+      <nav class="ib-fold" aria-label="資料夾"><h4>今天</h4>${FOLDERS.slice(0, 4).map(fb).join("")}<h4>處理</h4>${FOLDERS.slice(4).map(fb).join("")}</nav>
+      <div class="ib-list">
+        <div class="ib-ctl"><input type="search" id="trQ" placeholder="在這個資料夾搜尋…" value="${esc(TR.q)}" autocomplete="off"></div>
+        <div class="ib-rows" role="listbox" aria-label="${esc((FOLDERS.find((f) => f[0] === TR.folder) || [])[1] || "")}">
+          ${shown.map((it) => {
+            const d = decOf(it);
+            return `<button type="button" class="rw ${it.id === TR.sel ? "on" : ""} ${d ? "dec" : ""}" role="option" aria-selected="${it.id === TR.sel}" data-act="tr-sel" data-id="${esc(it.id)}">
+              <span class="cdot c-${it.category}" title="${CAT_LABEL[it.category]}"></span>
+              <span class="tt">${esc(it.title)}</span>
+              <span class="dd ${dlCls(it)}">${dlShort(it)}</span>
+              <span class="sub">${esc(it.provider)}${it.value ? " · " + esc(it.value) : ""}</span>
+              ${d ? `<span class="tag">${DEC_LABEL[d]}</span>` : ""}
+            </button>`;
+          }).join("") || `<div class="empty">這個資料夾清空了 🎉</div>`}
+          ${rows.length > shown.length ? `<button type="button" class="btn more-rows" data-act="tr-more">再顯示 ${Math.min(150, rows.length - shown.length)} 筆（共 ${rows.length}）</button>` : ""}
+        </div>
+      </div>
+      <div class="ib-read">${sel ? readPane(sel) : `<div class="empty">左邊選一筆</div>`}</div>
+    </div>`;
+}
+
+function readPane(it) {
+  const d = decOf(it);
+  const facts = [
+    [it.category === "hackathon" ? "報名截止" : "領取截止", it.claim_deadline ? `${it.claim_deadline}（${dlShort(it)}）` : (it.category === "hackathon" ? null : "無截止日")],
+    ["分類", CAT_LABEL[it.category]],
+    ["形式", it.mode && { online: "線上", offline: "線下", hybrid: "混合" }[it.mode]],
+    ["地點", it.location],
+    ["資格", it.eligibility],
+    ["信用卡", it.requires_card == null ? null : it.requires_card ? "需要" : "不需要"],
+    ["AA 評分", it.score != null ? it.score.toFixed(1) : null],
+    ["來源", it.sources.map((s) => s.name).join("、")],
+    ["覆核", { verified: "有效", pending: "待確認", stale: "資訊過時", broken: "失效" }[it.review?.status || "pending"] + (it.review?.note ? "：" + it.review.note : "")],
+  ].filter(([, v]) => v);
+  return `<button type="button" class="btn back" data-act="tr-back">← 回清單</button>
+    <div class="acts">
+      <button type="button" class="take ${d === "take" ? "on" : ""}" data-act="tr-dec" data-v="take">收下<kbd>y</kbd></button>
+      <button type="button" class="${d === "later" ? "on" : ""}" data-act="tr-dec" data-v="later">明天再看<kbd>l</kbd></button>
+      <button type="button" class="${d === "skip" ? "on" : ""}" data-act="tr-dec" data-v="skip">略過<kbd>n</kbd></button>
+    </div>
+    ${d ? `<button type="button" class="linkbtn" data-act="tr-dec" data-v="">撤銷決定（${DEC_LABEL[d]}）</button>` : ""}
+    <p class="rp-prov">${esc(it.provider)} · ${CAT_LABEL[it.category]}</p>
+    <h2 class="rp-title">${esc(it.title)}</h2>
+    ${it.value ? `<p class="rp-value">${esc(it.value)}</p>` : ""}
+    <dl class="facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+    ${it.description ? `<p class="desc">${esc(it.description)}</p>` : ""}
+    <div class="rp-go"><a class="btn primary" href="${esc(it.url)}" target="_blank" rel="noopener">前往官方頁面 ↗</a>
+      <button type="button" class="btn" data-act="detail" data-id="${esc(it.id)}">完整詳情／覆核</button></div>`;
+}
+
+async function triageDecide(decision) {
+  const it = ITEMS.find((x) => x.id === TR.sel);
+  if (!it) return;
+  const before = inboxRows().map((r) => r.id);
+  const prev = TR.dec[it.id];
+  const until = decision === "later" ? plusDays(TODAY, 1) : null;
+  if (decision) TR.dec[it.id] = { decision, until, at: new Date().toISOString() };
+  else delete TR.dec[it.id];
+  // 下一筆：原清單中這筆之後、仍未決定的第一筆
+  const i = before.indexOf(it.id);
+  const next = before.slice(i + 1).find((id) => !decOf(ITEMS.find((x) => x.id === id))) ||
+               before.find((id) => id !== it.id && !decOf(ITEMS.find((x) => x.id === id)));
+  if (decision && !["take", "later", "skip"].includes(TR.folder)) TR.sel = next || null;
+  if (narrow() && decision) TR.reading = !!TR.sel;
+  render();
+  toast(decision ? `${DEC_LABEL[decision]}：${it.title.slice(0, 28)}` : "已撤銷");
+  try {
+    const r = await fetch("/api/triage", {
+      method: "POST", headers: { "Content-Type": "application/json", "X-AIIntel": "1" },
+      body: JSON.stringify({ id: it.id, decision: decision || null, until }),
+    });
+    if (!r.ok) throw new Error((await r.json()).error || r.statusText);
+  } catch (e) {
+    if (prev) TR.dec[it.id] = prev; else delete TR.dec[it.id];
+    render();
+    toast("儲存失敗：" + e.message);
+  }
+}
+
+/* ---------- 供應商名錄 ---------- */
+function letterOf(name) {
+  const c = (name.replace(/^[^\p{L}\p{N}]+/u, "")[0] || "?").toUpperCase();
+  return /[A-Z]/.test(c) ? c : /[0-9]/.test(c) ? "#" : "中";
+}
+function monoColor(n) { let h = 0; for (const ch of n) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return `hsl(${h % 360} 42% 40%)`; }
+function initials(n) {
+  const w = n.replace(/^[^\p{L}\p{N}]+/u, "").split(/[\s\-_.]+/).filter(Boolean);
+  const a = [...(w[0] || "?")][0], b = w[1] ? [...w[1]][0] : "";
+  return (a + (/[A-Za-z]/.test(a) ? b : "")).toUpperCase();
+}
+function providers() {
+  const map = new Map();
+  for (const it of ITEMS) {
+    if (!isLive(it)) continue;
+    if (DR.cat !== "all" && it.category !== DR.cat) continue;
+    let g = map.get(it.provider_key);
+    if (!g) { g = { key: it.provider_key, names: {}, items: [] }; map.set(it.provider_key, g); }
+    g.names[it.provider] = (g.names[it.provider] || 0) + 1;
+    g.items.push(it);
+  }
+  const q = DR.q.trim().toLowerCase();
+  const out = [];
+  for (const g of map.values()) {
+    g.name = Object.entries(g.names).sort((a, b) => b[1] - a[1] || a[0].length - b[0].length)[0][0];
+    if (q && !g.name.toLowerCase().includes(q) && !g.items.some((it) => matchQ(it, q))) continue;
+    g.L = letterOf(g.name);
+    g.cats = [...new Set(g.items.map((it) => it.category))];
+    const ds = g.items.map(dLeft).filter((d) => d !== null && d >= 0);
+    g.soon = ds.length ? Math.min(...ds) : null;
+    g.items.sort(byUrgency);
+    out.push(g);
+  }
+  const rank = (L) => (L === "#" ? "0" : L === "中" ? "~" : L);
+  for (const g of out) g.hit = q ? (g.name.toLowerCase().includes(q) || g.key.includes(q.replace(/\s+/g, ""))) : false;
+  // 搜尋時：公司名稱符合的排前面，只在描述裡提到的排後面
+  return out.sort((a, b) => (b.hit - a.hit) || rank(a.L).localeCompare(rank(b.L)) || a.name.localeCompare(b.name, "zh-Hant"));
+}
+
+function dirHTML() {
+  const provs = providers();
+  if (!DR.prov || !provs.some((p) => p.key === DR.prov)) {
+    DR.prov = (DR.q.trim() ? provs[0] : provs.slice().sort((a, b) => b.items.length - a.items.length)[0] || {})?.key || null;
+  }
+  const nHit = provs.filter((p) => p.hit).length;
+  const P = provs.find((p) => p.key === DR.prov);
+  const letters = ["#", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ", "中"];
+  const has = new Set(provs.map((p) => p.L));
+  const multi = provs.filter((p) => p.items.length > 1).length;
+  let last = null, section = null;
+  const list = provs.map((p, i) => {
+    let head = "";
+    if (DR.q.trim() && nHit && section !== p.hit) {
+      section = p.hit;
+      head = `<div class="lt">${p.hit ? "名稱符合" : "內容提到「" + esc(DR.q.trim()) + "」"}</div>`;
+      last = null;
+    } else if (!DR.q.trim() || !nHit) {
+      head = p.L !== last ? `<div class="lt" id="L-${p.L === "#" ? "num" : p.L === "中" ? "zh" : p.L}">${p.L}</div>` : "";
+      last = p.L;
+    }
+    const soon = p.soon === null ? "無截止" : p.soon === 0 ? "今天截止" : `${p.soon} 天`;
+    return `${head}<button type="button" class="pv ${P && P.key === p.key ? "on" : ""}" data-act="dr-prov" data-v="${esc(p.key)}">
+      <span class="mono" style="background:${monoColor(p.name)}">${esc(initials(p.name))}</span>
+      <span class="pv-main"><span class="nm">${esc(p.name)}</span>
+        <span class="ct">${p.cats.map((c) => `<span class="cdot c-${c}"></span>${CAT_LABEL[c]}`).join(" ")} · ${p.items.length} 筆</span></span>
+      <span class="rt ${p.soon !== null && p.soon <= 7 ? "dl7" : ""} ${p.soon === 0 ? "dl0" : ""}">${soon}</span>
+    </button>`;
+  }).join("");
+  return `<div class="dr-head"><div><h2>供應商名錄</h2><p>${provs.length} 家供應商，其中 ${multi} 家有多筆優惠。同一家的免費層、試用金、新創方案、黑客松收在一起。</p></div>
+      <input type="search" id="drQ" placeholder="搜尋公司或優惠…" value="${esc(DR.q)}" autocomplete="off"></div>
+    ${catChips(DR.cat, "dr-cat")}
+    <div class="dr ${DR.reading ? "reading" : ""}">
+      <nav class="rail" aria-label="字母索引">${letters.map((l) => `<button type="button" data-act="dr-jump" data-v="${l}" ${has.has(l) ? "" : "disabled"}>${l}</button>`).join("")}</nav>
+      <div class="book">${list || `<div class="empty">沒有符合的供應商</div>`}</div>
+      <aside class="pp">${P ? provPanel(P) : `<div class="empty">選一家供應商</div>`}</aside>
+    </div>`;
+}
+
+function provPanel(P) {
+  const groups = CATS.map((c) => [c, P.items.filter((it) => it.category === c.key)]).filter(([, a]) => a.length);
+  return `<button type="button" class="btn back" data-act="dr-back">← 回名錄</button>
+    <div class="ph"><span class="mono big" style="background:${monoColor(P.name)}">${esc(initials(P.name))}</span>
+      <div><h3>${esc(P.name)}</h3><p>${P.items.length} 筆有效優惠${Object.keys(P.names).length > 1 ? ` · 也寫作 ${esc(Object.keys(P.names).filter((n) => n !== P.name).slice(0, 3).join("、"))}` : ""}</p></div></div>
+    ${groups.map(([c, a]) => `<h4>${c.label}<em>${a.length}</em></h4><div class="offs">${a.map((it) => `
+      <button type="button" class="off" data-act="detail" data-id="${esc(it.id)}">
+        <span class="tt">${esc(it.title)}</span><span class="dd ${dlCls(it)}">${dlShort(it)}</span>
+        <small>${esc(it.value || "詳見官方頁面")}${it.sources.length > 1 ? ` · ${it.sources.length} 個來源` : ""}</small>
+        ${decOf(it) ? `<span class="tag">${DEC_LABEL[decOf(it)]}</span>` : ""}
+      </button>`).join("")}</div>`).join("")}`;
+}
+
+/* ---------- 事件 ---------- */
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("#viewRoot [data-act]");
+  if (!b) return;
+  const v = b.dataset.v, id = b.dataset.id;
+  switch (b.dataset.act) {
+    case "tr-folder": TR.folder = v; TR.sel = null; TR.shown = 150; TR.reading = false; break;
+    case "tr-cat": TR.cat = v; TR.sel = null; TR.shown = 150; break;
+    case "tr-sel": TR.sel = id; TR.reading = narrow(); break;
+    case "tr-back": TR.reading = false; break;
+    case "tr-more": TR.shown += 150; break;
+    case "tr-dec": triageDecide(v || null); return;
+    case "dr-cat": DR.cat = v; DR.prov = null; break;
+    case "dr-prov": DR.prov = v; DR.reading = narrow(); break;
+    case "dr-back": DR.reading = false; break;
+    case "dr-jump": {
+      const el = document.getElementById("L-" + (v === "#" ? "num" : v === "中" ? "zh" : v));
+      el?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    case "detail": openDetail(id); return;
+    default: return;
+  }
+  render();
+  if (narrow() && (TR.reading || DR.reading)) window.scrollTo({ top: $("viewRoot").offsetTop - 8 });
+});
+
+let qTimer;
+document.addEventListener("input", (e) => {
+  if (e.target.id !== "trQ" && e.target.id !== "drQ") return;
+  const id = e.target.id, val = e.target.value;
+  clearTimeout(qTimer);
+  qTimer = setTimeout(() => {
+    if (id === "trQ") { TR.q = val; TR.sel = null; } else { DR.q = val; DR.prov = null; }
+    const pos = e.target.selectionStart;
+    render();
+    const inp = $(id);   // 重繪後把焦點與游標放回去
+    if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+  }, 150);
+});
+
+document.addEventListener("keydown", (e) => {
+  if (S.view !== "inbox" || e.metaKey || e.ctrlKey || e.altKey) return;
+  if ($("detail").open || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || "")) return;
+  const k = e.key.toLowerCase();
+  if (k === "y" || k === "n" || k === "l") { e.preventDefault(); triageDecide({ y: "take", n: "skip", l: "later" }[k]); }
+  else if (k === "j" || k === "k") {
+    e.preventDefault();
+    const ids = inboxRows().slice(0, TR.shown).map((r) => r.id);
+    const i = ids.indexOf(TR.sel);
+    const n = ids[Math.max(0, Math.min(ids.length - 1, i + (k === "j" ? 1 : -1)))];
+    if (n) { TR.sel = n; render(); }
+  } else if (k === "o") {
+    const it = ITEMS.find((x) => x.id === TR.sel);
+    if (it?.url) window.open(it.url, "_blank", "noopener");
+  } else if (k === "enter" && TR.sel) { e.preventDefault(); openDetail(TR.sel); }
+});
+
+// 覆核存檔後，名錄／收件匣的覆核文字也要更新
+$("detail").addEventListener("close", () => { if (S.view !== "cards") render(); });
