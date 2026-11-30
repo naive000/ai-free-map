@@ -109,7 +109,8 @@ def main():
     ids_now = {i["id"] for i in items}
     added_today = sorted({i["id"] for i in items if i["first_seen_at"] == day} | (set(hist["added"]) & ids_now))
     gone_today = sorted({i["id"] for i in items if i.get("gone_at") == day} | set(hist["gone"]))
-    bootstrap = not prev_items
+    # 首次建立的那一天都算 bootstrap（同日重跑不會把全部標成「今日新增」）
+    bootstrap = not prev_items or bool(hist.get("bootstrap"))
 
     counts = {}
     for it in items:

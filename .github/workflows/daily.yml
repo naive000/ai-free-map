@@ -1,0 +1,36 @@
+name: daily-fetch
+on:
+  schedule:
+    - cron: "30 0 * * *"      # UTC 00:30 = 台灣 08:30
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: daily-fetch
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: fetch
+        run: python3 fetch.py
+      - name: validate
+        run: python3 scripts/validate.py
+      - name: commit data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "沒有變化"; exit 0; fi
+          git commit -m "data: daily fetch $(TZ=Asia/Taipei date +%F)"
+          for i in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep 5
+          done
+          exit 1

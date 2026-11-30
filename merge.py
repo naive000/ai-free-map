@@ -44,8 +44,15 @@ def _base_key(name):
 
 
 def provider_key(name, aliases):
+    """「Cognition (Devin)」「Qoder（阿里）」這類寫法：括號內外任一個在別名表裡就用它。"""
     k = _base_key(name)
-    return aliases.get(k, k) or "unknown"
+    if k in aliases:
+        return aliases[k]
+    for inner in re.findall(r"[(（]([^)）]+)[)）]", name or ""):
+        ik = _base_key(inner)
+        if ik in aliases:
+            return aliases[ik]
+    return k or "unknown"
 
 
 def _tokens(title, provider):

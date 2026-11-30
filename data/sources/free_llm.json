@@ -48,7 +48,7 @@
     "value": "Not published",
     "verified_at": null,
     "status": "truly_free",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -103,7 +103,7 @@
     "value": "No fixed cap (volunteer capacity)",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -161,7 +161,7 @@
     "value": "100 requests/day and 1M tokens/day per account (500 RPD on some, e.g. glm-4.7-flash-free, coding-minimax-m3-free)",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -214,7 +214,7 @@
     "value": "Daily free credit allowance (amount not published by Aion Labs)",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -271,7 +271,7 @@
     "value": "Daily cap in points (pts), per account; resets 00:00 UTC+8",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -327,7 +327,7 @@
     "value": "None specified",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -381,7 +381,7 @@
     "value": "See provider",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -436,7 +436,7 @@
     "value": "See provider",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -493,7 +493,7 @@
     "value": "See provider",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -547,7 +547,7 @@
     "value": "60 weighted units/day (120 with credit), resets 00:00 UTC",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -592,7 +592,7 @@
     "value": "Free trial on sign-up, then pay-per-use",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -639,7 +639,7 @@
     "value": "$1 free credits, refreshed every 4 weeks",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -691,7 +691,7 @@
     "value": "$5 after adding a verified payment method (expires after 30 days)",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -737,7 +737,7 @@
     "value": "No sign-up credit shown on the pricing page (Hobby plan: free platform, compute billed per second)",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -788,7 +788,7 @@
     "value": "See provider",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -850,7 +850,7 @@
     "value": "10,000 neurons/day",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -910,7 +910,7 @@
     "value": "1,000 API calls/month (trial key)",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -963,7 +963,7 @@
     "value": "No daily cap: one-time 100M token promotion",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -1020,7 +1020,7 @@
     "value": "Free starter credit for new accounts (amount no longer stated by Fireworks; historically $1)",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -1073,7 +1073,7 @@
     "value": "No published daily cap",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -1126,7 +1126,7 @@
     "value": "Trial credits at onboarding (amount not published)",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -1179,7 +1179,7 @@
     "value": "Monthly free token grant after SMS verification (does not accumulate)",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -1237,7 +1237,7 @@
     "value": "Varies by model (shown in AI Studio). Free: Gemini 4 Hydrogen, Gemini 3.x Flash / Flash-Lite and Gemma 4; Gemini 3.x Pro and the other Gemini 4 models are paid",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -1291,7 +1291,7 @@
     "value": "Free-tier quota access, no billing account",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -1342,7 +1342,7 @@
     "value": "Unlimited",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -1398,7 +1398,7 @@
     "value": "1,000 requests/day and 200K tokens/day on gpt-oss / Qwen (varies by model)",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -1454,7 +1454,7 @@
     "value": "50 requests/day (provider's published figure)",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -1506,7 +1506,7 @@
     "value": "No daily cap published (free while the API is experimental); a Hetzner account with billing details is required and Hetzner may ask for a card or ID to verify it",
     "verified_at": null,
     "status": "truly_free",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -1557,7 +1557,7 @@
     "value": "$2 free voucher on signup ($4 with an invite code, per third-party list)",
     "verified_at": null,
     "status": "trial_credits",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -1612,7 +1612,7 @@
     "value": "$1 after phone verification (Free Tier)",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -1666,7 +1666,7 @@
     "value": "300,000 tokens/month + 20 CUH/month",
     "verified_at": null,
     "status": "truly_free",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -1717,7 +1717,7 @@
     "value": "Not published (Lite is free)",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -1770,7 +1770,7 @@
     "value": "100M tokens",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -1824,7 +1824,7 @@
     "value": "$0.50 of managed model usage per day; 5,000 requests per month",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -1881,7 +1881,7 @@
     "value": "Unlimited",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -1936,7 +1936,7 @@
     "value": "Free tokens on an auto-generated key (amount not stated on page)",
     "verified_at": null,
     "status": "trial_credits",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -1997,7 +1997,7 @@
     "value": "Default free models only",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -2050,7 +2050,7 @@
     "value": "50 requests/day per account shared across free models, reset 07:00 WIB",
     "verified_at": null,
     "status": "truly_free",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -2099,7 +2099,7 @@
     "value": "Unlimited",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -2148,7 +2148,7 @@
     "value": "Unlimited",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -2199,7 +2199,7 @@
     "value": "Unlimited",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -2254,7 +2254,7 @@
     "value": "Not published",
     "verified_at": null,
     "status": "truly_free",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -2313,7 +2313,7 @@
     "value": "Per-model daily allowance (e.g. 200K tokens/day on dated previews)",
     "verified_at": null,
     "status": "truly_free",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -2371,7 +2371,7 @@
     "value": "Unlimited",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -2431,7 +2431,7 @@
     "value": "Tier 1: 50-500 free-model requests/day (varies by model)",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -2482,7 +2482,7 @@
     "value": "Not published",
     "verified_at": null,
     "status": "truly_free",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -2535,7 +2535,7 @@
     "value": "100 free calls/day per user (free experience access token)",
     "verified_at": null,
     "status": "truly_free",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -2589,7 +2589,7 @@
     "value": "See provider",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -2651,7 +2651,7 @@
     "value": "Counted in Magicubes: about 0.5, 1 or 2 per call depending on model size",
     "verified_at": null,
     "status": "truly_free",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -2704,7 +2704,7 @@
     "value": "See provider",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -2759,7 +2759,7 @@
     "value": "$0 plan, but a payment method is required at sign-up (Stripe $0 checkout)",
     "verified_at": null,
     "status": "truly_free",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -2813,7 +2813,7 @@
     "value": "No automatic sign-up credit; $10 per referral (both sides)",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -2875,7 +2875,7 @@
     "value": "No published credit amount: free, rate-limited trial endpoints for development",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -2935,7 +2935,7 @@
     "value": "Unlimited",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -2997,7 +2997,7 @@
     "value": "50 requests/day (up to 1000 with $10 topup)",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -3049,7 +3049,7 @@
     "value": "No daily cap published",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -3104,7 +3104,7 @@
     "value": "50 requests/day without top-up (Hy4 preview: 250/day), reset at 00:00 UTC",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -3166,7 +3166,7 @@
     "value": "Unspecified",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -3218,7 +3218,7 @@
     "value": "500 requests/day (about 100/day for accounts created from 2 Nov 2026)",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -3273,7 +3273,7 @@
     "value": "Free usage paid from Quest Pollen earned in the dashboard",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -3327,7 +3327,7 @@
     "value": "~1M tokens per model, 90 days (Singapore; newer models only since Oct 29, 2026)",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -3383,7 +3383,7 @@
     "value": "30-day trial, 1M tokens/day, no card",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -3429,7 +3429,7 @@
     "value": "Limited free runs on select models",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -3487,7 +3487,7 @@
     "value": "200 requests/day (new orgs) / 1,000/day (paying orgs), shared across free models",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -3538,7 +3538,7 @@
     "value": "200 requests/day",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -3593,7 +3593,7 @@
     "value": "See provider",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -3649,7 +3649,7 @@
     "value": "$5 free credits every month (payment method attached)",
     "verified_at": null,
     "status": "trial_credits",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -3701,7 +3701,7 @@
     "value": "INR 100 free credits on signup",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -3763,7 +3763,7 @@
     "value": "1M tokens (+60 min audio transcription), all serverless models",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -3817,7 +3817,7 @@
     "value": "Not published",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -3868,7 +3868,7 @@
     "value": "Not published (\\\"限时放量\\\" during public beta)",
     "verified_at": null,
     "status": "truly_free",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -3925,7 +3925,7 @@
     "value": "$1",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -3977,7 +3977,7 @@
     "value": "Free-model hourly/daily request and token allowances (values per account, not published)",
     "verified_at": null,
     "status": "truly_free",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -4024,7 +4024,7 @@
     "value": "1M free tokens per language model, once per account per model",
     "verified_at": null,
     "status": "trial_credits",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -4073,7 +4073,7 @@
     "value": "Unlimited",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -4126,7 +4126,7 @@
     "value": "Free allowance, resets on a rolling 7-day period",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -4173,7 +4173,7 @@
     "value": "$10 sign-up credit (announced by Upstage; not shown on the pricing page, verify)",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -4233,7 +4233,7 @@
     "value": "$5/month",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -4288,7 +4288,7 @@
     "value": "100 free credits on sign-up (~$1, at $0.01/credit)",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -4341,7 +4341,7 @@
     "value": "See provider",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -4397,7 +4397,7 @@
     "value": "First 200M tokens free per model (voyage-4 family, rerank-2.5); 50M on domain models",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -4450,7 +4450,7 @@
     "value": "~1,000 requests/day (Flash tier)",
     "verified_at": null,
     "status": "truly_free",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -4506,7 +4506,7 @@
     "value": "Not published",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  },
@@ -4557,7 +4557,7 @@
     "value": "Resets every day (Flash models only)",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T07:26:21Z"
+    "fetched_at": "2026-11-30T07:27:02Z"
    }
   ]
  }
