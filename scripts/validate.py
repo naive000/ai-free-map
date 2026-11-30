@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from fetch.common import (is_student_only, is_grant_student_only, is_student_eligibility, is_domain_provider, has_tracking,  # noqa: E402
+from fetch.common import (audience_of, is_domain_provider, has_tracking,  # noqa: E402
                           registrable_domain, TITLE_BLACKLIST)
 
 TYPES = {
@@ -73,7 +73,7 @@ def validate(data):
 
 
 NO_CARD_TEXT = re.compile(r"no credit card", re.I)
-CJK_STUDENT_ELIG = re.compile(r"僅限(學生|教師)|限(學生|教師)")
+CJK_STUDENT_ELIG = re.compile(r"(?<!不)限學生")
 
 
 def hard_assertions(items):
@@ -88,13 +88,14 @@ def hard_assertions(items):
     bad = [i["id"] for i in items if len(i.get("region") or []) > 50]
     if bad:
         errs.append(f"斷言2 region 長度 > 50 的有 {len(bad)} 筆：{bad[:5]}")
-    # 3. 只限學生、教師、K-12
-    bad = [i["id"] for i in items
-           if (is_grant_student_only(i.get("title")) if i.get("category") == "grant"
-               else is_student_only(i.get("title"), edu=i.get("category") != "hackathon"))
-           or is_student_eligibility(i.get("eligibility")) or CJK_STUDENT_ELIG.search(i.get("eligibility") or "")]
+    # 3. 只限教師、K-12 的不收；只限學生的要標 student_only（前端靠它預設隱藏）
+    bad = [i["id"] for i in items if audience_of(i) == "exclude"]
     if bad:
-        errs.append(f"斷言3 學生／教師／K-12 項目 {len(bad)} 筆：{bad[:5]}")
+        errs.append(f"斷言3 教師／K-12 項目 {len(bad)} 筆：{bad[:5]}")
+    bad = [i["id"] for i in items if not i.get("student_only")
+           and (audience_of(i) == "student" or CJK_STUDENT_ELIG.search(i.get("eligibility") or ""))]
+    if bad:
+        errs.append(f"斷言3b 只限學生卻沒標 student_only {len(bad)} 筆：{bad[:5]}")
     return errs
 
 

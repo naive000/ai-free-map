@@ -176,6 +176,7 @@ def _absorb(base, it):
         base["extra"].setdefault(k, v)
     if it["review"]["status"] == "verified":
         base["review"]["status"] = "verified"
+    base["student_only"] = bool(base.get("student_only") or it.get("student_only"))
     base["_generic"] = base["_generic"] and it["_generic"]
     base["_origins"] |= it["_origins"]
 
@@ -213,23 +214,24 @@ def dedupe(items, aliases):
         it["_toks"] = _tokens(it["title"], it["provider"])
 
     out = []
-    buckets = collections.defaultdict(list)    # (category, provider_key) -> [merged]
-    by_url = collections.defaultdict(list)     # (category, url_key) -> [merged]，跨供應商
+    buckets = collections.defaultdict(list)    # (category, provider_key, student_only) -> [merged]
+    by_url = collections.defaultdict(list)     # (category, url_key, student_only) -> [merged]，跨供應商
     by_title = collections.defaultdict(list)   # 黑客松：標題 -> [merged]，跨平台
 
     def register(t, it_):
         u = _url_key(it_["url"])
-        if u and t not in by_url[(t["category"], u)]:
-            by_url[(t["category"], u)].append(t)
+        if u and t not in by_url[(t["category"], u, bool(t.get("student_only")))]:
+            by_url[(t["category"], u, bool(t.get("student_only")))].append(t)
 
     for it in items:
         cat, uk = it["category"], _url_key(it["url"])
-        bucket = buckets[(cat, it["provider_key"])]
+        so = bool(it.get("student_only"))      # 學生版與一般版不互併（否則一般方案會被當成限學生而預設隱藏）
+        bucket = buckets[(cat, it["provider_key"], so)]
         toks = it["_toks"]
         target = None
         # 1. 網址相同（跨供應商；同一來源的不同條目不互併）
         if uk:
-            target = next((b for b in by_url[(cat, uk)]
+            target = next((b for b in by_url[(cat, uk, so)]
                            if not (b["_origins"] & it["_origins"]) and _related_keys(b["provider_key"], it["provider_key"])), None)
         # 2. 黑客松：正規化標題相同，且開始日或結束日相同（devfolio ↔ unstop ↔ devpost）
         if target is None and cat == "hackathon" and len(_htitle(it["title"]).split()) >= 2:
@@ -373,6 +375,7 @@ def carry_gone(items, prev_items, today, failed_sources):
 def finalize(items, today, reviews):
     for it in items:
         it["region"] = normalize_regions(it.get("region"))      # 保證非空、詞彙固定
+        it["student_only"] = bool(it.get("student_only"))
         for k in ("_generic", "_source", "_origins", "_toks"):
             it.pop(k, None)
         if it.get("status") != "gone":

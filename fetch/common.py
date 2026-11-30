@@ -162,7 +162,7 @@ STUDENT_ELIG = re.compile(
     r"\b(students?|teachers?|educators?|k-?12|faculty)( and (students?|teachers?|educators?|faculty))? (only|exclusively)\b|"
     r"\b(only|exclusively|limited to|restricted to|must be|available to|open to)( (an?|the|verified|current|enrolled|active|eligible|full-time))* "
     r"(students?|teachers?|educators?|k-?12|faculty)\b|"
-    r"(僅|仅)?限(學生|学生|教師|教师|老師|老师)", re.I)
+    r"(?<!不)(僅|仅)?限(學生|学生|教師|教师|老師|老师)", re.I)
 
 
 def is_student_only(*texts, edu=True):
@@ -195,12 +195,41 @@ def is_grant_student_only(*texts):
     return any(t and GRANT_STUDENT_ONLY.search(t) for t in texts)
 
 
-def is_excluded_item(it):
-    """轉接器輸出的 item 是否該排除（fetch.py 對所有來源統一套用）。"""
+STUDENT_WORD = re.compile(r"\bstudents?\b|學生|学生|\b(undergraduate|graduate|doctoral|ph\.?d\.?)\b", re.I)
+
+
+def _edu_restricted(it):
+    """item 是否只限學生／教師／K-12（舊規則：命中就整筆排除）。"""
     if it.get("category") == "grant":
         return is_grant_student_only(it.get("title"), it.get("eligibility")) or is_student_eligibility(it.get("eligibility"))
     edu = it.get("category") != "hackathon"
     return is_student_only(it.get("title"), it.get("value"), edu=edu) or is_student_eligibility(it.get("eligibility"))
+
+
+def _restriction_spans(it):
+    """觸發受眾限制的那幾段文字：資格句有命中就只看資格句，否則看標題／價值。"""
+    el = it.get("eligibility") or ""
+    regs = [STUDENT_ELIG] + ([GRANT_STUDENT_ONLY] if it.get("category") == "grant" else [])
+    spans = [m.group(0) for r in regs for m in r.finditer(el)]
+    if spans:
+        return spans
+    regs = [GRANT_STUDENT_ONLY] if it.get("category") == "grant" else [STUDENT_CORE, EDU_PLAN]
+    return [m.group(0) for r in regs for k in ("title", "value") for m in r.finditer(it.get(k) or "")]
+
+
+def audience_of(it):
+    """受眾判斷（2026-12-01 起）：
+    - None：一般項目
+    - "student"：限制本身點名學生（「限學生」「for students」「graduate fellowship」）→ 收錄，標 student_only，前端預設隱藏
+    - "exclude"：只限教師、K-12、教育機構 → 照舊排除（「教師可帶學生使用」這類句子不算學生方案）"""
+    if not _edu_restricted(it):
+        return None
+    return "student" if any(STUDENT_WORD.search(s) for s in _restriction_spans(it)) else "exclude"
+
+
+def is_excluded_item(it):
+    """轉接器輸出的 item 是否該排除（fetch.py 對所有來源統一套用）。"""
+    return audience_of(it) == "exclude"
 
 
 # ---- 信用卡判斷 ----

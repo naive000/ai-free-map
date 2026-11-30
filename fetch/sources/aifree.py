@@ -1,10 +1,9 @@
 """aifree.dev 官方 JSON API（CC BY 4.0，需標出處）。"""
-from ..common import get_json, make_item, is_student_only, is_student_eligibility
+from ..common import get_json, make_item
 
 NAME = "aifree"
 API = "https://aifree.dev/api/v1/offers?limit=50&page={}"
-SKIP_TYPES = {"student-program"}
-EDU_AUDIENCES = {"students", "educators", "teachers"}
+TEACHER_AUDIENCES = {"educators", "teachers"}   # 只給教師的排除；學生方案收錄（fetch.audience_filter 標 student_only）
 UNIT = {"credits": "credits", "tokens": "tokens", "usd": "USD", "requests": "requests", "minutes": "分鐘"}
 
 
@@ -32,10 +31,9 @@ def fetch(fetched_at):
         pages = d.get("meta", {}).get("pages", 1)
         for o in d.get("data", []):
             aud = set(o.get("audiences") or [])
-            if o.get("freeType") in SKIP_TYPES or (aud and aud <= EDU_AUDIENCES):
+            if aud and aud <= TEACHER_AUDIENCES:
                 continue
-            if is_student_only(o.get("name")) or is_student_eligibility((o.get("eligibility") or {}).get("summary")):
-                continue
+            student = o.get("freeType") == "student-program" or (aud and aud <= TEACHER_AUDIENCES | {"students"})
             if o.get("riskStatus") not in (None, "", "ok", "none", "clean"):
                 continue
             cat = "startup" if o.get("freeType") == "startup-program" or aud == {"startups"} else "credit"
@@ -52,7 +50,7 @@ def fetch(fetched_at):
                 validity={"daily": "每日重置", "monthly": "每月重置", "weekly": "每週重置"}.get(_period(o.get("resets"))),
                 region=regions, requires_card=o.get("cardRequired"), signup=o.get("signupRequired"),
                 tags=[o.get("category") or ""] + (o.get("secondaryCategories") or []) + [o.get("freeType") or ""],
-                eligibility=el.get("summary"),
+                eligibility="；".join(x for x in ["限學生" if student else None, el.get("summary")] if x) or None,
                 verified_at=(o.get("verifiedAt") or "")[:10] or None,
                 src_status=o.get("status"),
                 review_status="verified" if o.get("status") == "verified" else "pending",

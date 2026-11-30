@@ -1,5 +1,5 @@
 """luongnv89/freetokens：index.json（額度 offers + 付費折扣 deals）。"""
-from ..common import get_json, raw_gh, make_item, is_student_only
+from ..common import get_json, raw_gh, make_item
 
 NAME = "freetokens"
 HOME = "https://freetokens.custats.info/"
@@ -14,7 +14,7 @@ def fetch(fetched_at):
         if o.get("status") != "active":
             continue
         cat = CAT.get(o.get("category"), "credit")
-        if cat is None or is_student_only(o.get("title"), o.get("amount")):
+        if cat is None:
             continue
         out.append(make_item(
             source=NAME, ref=o["slug"], category=cat,

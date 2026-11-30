@@ -44,6 +44,7 @@
           "score": {"type": ["number", "null"]},
           "prize_usd": {"type": ["number", "null"]},
           "eligibility": {"type": ["string", "null"]},
+          "student_only": {"type": "boolean"},
           "extra": {"type": "object"},
           "refs": {"type": "array", "items": {"type": "string"}},
           "sources": {

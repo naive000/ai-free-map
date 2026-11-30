@@ -15,7 +15,7 @@ import time
 from pathlib import Path
 
 import merge
-from fetch.common import now_iso, today, is_excluded_item
+from fetch.common import now_iso, today, audience_of
 from scripts.validate import validate, quality_warnings, coverage
 
 ROOT = Path(__file__).resolve().parent
@@ -55,8 +55,15 @@ def load_json(path, default):
 
 
 def audience_filter(items):
-    """所有轉接器共用：學生、教師、K-12 方案一律排除（轉接器自己先濾一次，這裡是保險）。"""
-    return [i for i in items if not is_excluded_item(i)]
+    """所有轉接器共用：教師、K-12 方案排除；只限學生的收錄並標 student_only（前端預設隱藏）。"""
+    out = []
+    for i in items:
+        aud = audience_of(i)
+        if aud == "exclude":
+            continue
+        i["student_only"] = aud == "student"
+        out.append(i)
+    return out
 
 
 def main():

@@ -1,7 +1,7 @@
 """黑客松：SEPURI-SAI-KRISHNA/Hackathon-Radar（Devpost/Devfolio/Unstop/MLH 彙整）；失敗時改抓 Devpost 官方 JSON。"""
 import re
 
-from ..common import get_json, raw_gh, make_item, to_date, clean, is_student_only, TITLE_BLACKLIST
+from ..common import get_json, raw_gh, make_item, to_date, clean, TITLE_BLACKLIST
 
 NAME = "hackathons"
 _LOC_REGION = [
@@ -22,7 +22,7 @@ def _loc_region(loc):
 
 
 def _skip_title(title):
-    return bool(TITLE_BLACKLIST.search(title or "")) or is_student_only(title, edu=False)
+    return bool(TITLE_BLACKLIST.search(title or ""))
 
 
 def _from_radar(fetched_at):
@@ -31,13 +31,11 @@ def _from_radar(fetched_at):
     for h in d["hackathons"]:
         if h.get("status") == "ended" or _skip_title(h.get("title")):
             continue
-        if (h.get("eligibility") or {}).get("studentOnly"):
-            continue                      # 限學生的活動直接排除（SPEC：V2 不收學生）
         prize = h.get("prize") or {}
         usd = prize.get("usd")
         value = f"獎金 {prize['raw']}" if usd else None
         el = h.get("eligibility") or {}
-        notes = []
+        notes = ["限學生"] if el.get("studentOnly") else []   # 收錄但標 student_only（fetch.audience_filter）
         if el.get("womenOnly"):
             notes.append("限女性")
         if el.get("countries"):
