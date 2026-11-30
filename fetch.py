@@ -61,18 +61,26 @@ def main():
 
     raw, status, failed = [], [], set()
     for name in SOURCES:
+        snap = DATA / "sources" / f"{name}.json"
         if name not in wanted:
-            failed.add(name)       # 沒跑的來源視同「沿用上一版」
+            last = load_json(snap, None)       # 沒跑的來源：用上一份原始輸出照常合併
+            if last:
+                raw += last
+            else:
+                failed.add(name)
             if name in prev_run:
                 status.append(dict(prev_run[name], skipped=True))
             continue
         s0 = time.time()
         try:
+            if name in os.environ.get("AIINTEL_FAIL", "").split(","):   # 測試用：模擬某來源掛掉
+                raise RuntimeError("AIINTEL_FAIL 模擬失敗")
             mod = importlib.import_module(f"fetch.sources.{name}")
             got = mod.fetch(fetched_at)
             if not got:
                 raise RuntimeError("回傳 0 筆")
             raw += got
+            atomic_write(snap, got)
             status.append({"name": name, "status": "ok", "count": len(got),
                            "ms": int((time.time() - s0) * 1000), "at": fetched_at})
             print(f"  ✓ {name:14s} {len(got):5d} 筆  {time.time() - s0:5.1f}s")
@@ -82,7 +90,12 @@ def main():
                            "ms": int((time.time() - s0) * 1000), "at": fetched_at,
                            "last_ok": prev_run.get(name, {}).get("at") if prev_run.get(name, {}).get("status") == "ok"
                            else prev_run.get(name, {}).get("last_ok")})
-            print(f"  ✗ {name:14s} 失敗：{e}")
+            last = load_json(snap, None)
+            if last:                           # 有上一份原始輸出 → 照常合併，不會被誤判成消失
+                raw += last
+                failed.discard(name)
+                status[-1]["used_snapshot"] = len(last)
+            print(f"  ✗ {name:14s} 失敗：{e}{'（改用上一份 ' + str(len(last)) + ' 筆）' if last else ''}")
 
     aliases = merge.load_aliases()
     items = merge.dedupe(raw, aliases)
@@ -124,15 +137,16 @@ def main():
     atomic_write(hist_path, {"date": day, "bootstrap": bootstrap,
                              "added": [] if bootstrap else added_today, "gone": gone_today})
 
+    failed_names = sorted(x["name"] for x in status if x["status"] == "failed")
     soon = sum(1 for i in items if i["status"] == "active" and i.get("claim_deadline")
                and i["claim_deadline"] <= _plus(day, 7))
     print(f"\n摘要 {day}：共 {len(items)} 筆｜本次新增 {len(new_ids) if prev_items else '首次建立'}"
-          f"｜本次消失 {len(gone_ids)}｜7 天內截止 {soon}｜失敗來源 {sorted(failed & set(wanted)) or '無'}"
+          f"｜本次消失 {len(gone_ids)}｜7 天內截止 {soon}｜失敗來源 {failed_names or '無'}"
           f"｜{time.time() - t0:.1f}s")
     for cat, c in sorted(counts.items()):
         print(f"   {cat:10s} 有效 {c['active']:4d}  過期 {c['expired']:4d}  消失 {c['gone']:3d}")
-    if failed & set(wanted):
-        sys.exit(2 if len(failed & set(wanted)) == len(wanted) else 0)
+    if failed_names and len(failed_names) == len(wanted):
+        sys.exit(2)          # 全部來源都失敗才回非 0
 
 
 def _plus(day, n):

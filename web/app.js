@@ -184,7 +184,7 @@ function openDetail(id) {
   $("dValue").textContent = it.value || "";
   const f = [];
   const add = (k, v) => { if (v != null && v !== "" && !(Array.isArray(v) && !v.length)) f.push(`<dt>${k}</dt><dd>${esc(v)}</dd>`); };
-  add(it.category === "hackathon" ? "報名截止" : "領取截止", it.claim_deadline ? `${it.claim_deadline}（${daysBetween(TODAY, it.claim_deadline) >= 0 ? "剩 " + daysBetween(TODAY, it.claim_deadline) + " 天" : "已截止"}）` : (it.category === "hackathon" ? null : "無截止日"));
+  add(it.category === "hackathon" ? "報名截止" : "領取截止", it.claim_deadline ? `${it.claim_deadline}（${((n) => n > 0 ? "剩 " + n + " 天" : n === 0 ? "今天截止" : "已截止")(daysBetween(TODAY, it.claim_deadline))}）` : (it.category === "hackathon" ? null : "無截止日"));
   add("額度有效期", it.validity);
   if (it.starts_at) add("活動期間", `${it.starts_at.slice(0, 10)} → ${(it.ends_at || "").slice(0, 10)}`);
   add("形式", it.mode && ({ online: "線上", offline: "線下", hybrid: "混合" }[it.mode]));

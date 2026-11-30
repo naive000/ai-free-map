@@ -1,19 +1,61 @@
 {
- "generated_at": "2026-11-30T07:18:08Z",
+ "generated_at": "2026-11-30T07:26:21Z",
  "sources": [
   {
    "name": "freetokens",
    "status": "ok",
    "count": 429,
-   "ms": 18,
-   "at": "2026-11-30T07:18:08Z"
+   "ms": 45,
+   "at": "2026-11-30T07:26:21Z"
+  },
+  {
+   "name": "aifree",
+   "status": "ok",
+   "count": 354,
+   "ms": 54,
+   "at": "2026-11-30T07:26:21Z"
+  },
+  {
+   "name": "sourcey",
+   "status": "ok",
+   "count": 683,
+   "ms": 3753,
+   "at": "2026-11-30T07:26:21Z"
+  },
+  {
+   "name": "free_llm",
+   "status": "ok",
+   "count": 84,
+   "ms": 9,
+   "at": "2026-11-30T07:26:21Z"
+  },
+  {
+   "name": "mnfst",
+   "status": "ok",
+   "count": 16,
+   "ms": 2,
+   "at": "2026-11-30T07:26:21Z"
+  },
+  {
+   "name": "tokenation",
+   "status": "ok",
+   "count": 12,
+   "ms": 3,
+   "at": "2026-11-30T07:26:21Z"
   },
   {
    "name": "hackathons",
    "status": "ok",
    "count": 445,
-   "ms": 22,
-   "at": "2026-11-30T07:18:08Z"
+   "ms": 40,
+   "at": "2026-11-30T07:26:21Z"
+  },
+  {
+   "name": "freebie_radar",
+   "status": "ok",
+   "count": 78,
+   "ms": 6,
+   "at": "2026-11-30T07:26:21Z"
   }
  ]
 }

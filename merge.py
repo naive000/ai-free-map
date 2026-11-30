@@ -166,7 +166,7 @@ def carry_gone(items, prev_items, today, failed_sources):
         if (t - dt.date.fromisoformat(gone_at)).days > GONE_KEEP_DAYS:
             continue
         p = dict(p, status="gone", gone_at=gone_at)
-        if gone_at == today:
+        if gone_at == today and p.get("status") != "gone":
             gone_ids.add(p["id"])
         items.append(p)
     return items, gone_ids

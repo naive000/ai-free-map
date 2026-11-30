@@ -1,0 +1,645 @@
+[
+ {
+  "category": "credit",
+  "title": "Google Gemini API 免費層",
+  "provider": "Google Gemini API",
+  "description": "最高分模型 gemini-4-hydrogen：Google's Gemini 4 flagship with a 1M-token context 可用模型：gemini-4-hydrogen, gemini-3.8-flash",
+  "value": "Gemini 4 Hydrogen and 3.8 Flash…",
+  "url": "https://aistudio.google.com/apikey",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "evergreen",
+   "llm"
+  ],
+  "score": 96.07,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "models": [
+    "gemini-4-hydrogen",
+    "gemini-3.8-flash"
+   ]
+  },
+  "refs": [
+   "tokenation:evergreen:Google Gemini API"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": true,
+  "_source": "tokenation",
+  "sources": [
+   {
+    "name": "tokenation",
+    "url": "https://github.com/precis1onz/tokenation/blob/main/EVERGREEN.md",
+    "ref": "evergreen:Google Gemini API",
+    "value": "Gemini 4 Hydrogen and 3.8 Flash…",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-11-30T07:26:21Z"
+   }
+  ]
+ },
+ {
+  "category": "credit",
+  "title": "AMD Radeon Cloud 免費層",
+  "provider": "AMD Radeon Cloud",
+  "description": "最高分模型 deepseek-v4.1-flash：October 2026 snapshot of DeepSeek V4.1 Flash 可用模型：deepseek-v4.1-flash, qwen3.8-flash-next, glm-5.3-flash, mimo-v2.6-flash, qwen3.8-27b, deepseek-v4-flash, gemma-4-31b-it, minicpm-v-4.7-35b-a3b",
+  "value": "15 hosted models",
+  "url": "https://developer.amd.com.cn/radeon/tokenfactory",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "evergreen",
+   "llm"
+  ],
+  "score": 81.6,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "models": [
+    "deepseek-v4.1-flash",
+    "qwen3.8-flash-next",
+    "glm-5.3-flash",
+    "mimo-v2.6-flash",
+    "qwen3.8-27b",
+    "deepseek-v4-flash",
+    "gemma-4-31b-it",
+    "minicpm-v-4.7-35b-a3b"
+   ]
+  },
+  "refs": [
+   "tokenation:evergreen:AMD Radeon Cloud"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": true,
+  "_source": "tokenation",
+  "sources": [
+   {
+    "name": "tokenation",
+    "url": "https://github.com/precis1onz/tokenation/blob/main/EVERGREEN.md",
+    "ref": "evergreen:AMD Radeon Cloud",
+    "value": "15 hosted models; daily point cap…",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-11-30T07:26:21Z"
+   }
+  ]
+ },
+ {
+  "category": "credit",
+  "title": "Together AI 免費層",
+  "provider": "Together AI",
+  "description": "最高分模型 prism-ml/ternary-bonsai-27b：27B ternary-quantized open model, 262K context. 可用模型：prism-ml/ternary-bonsai-27b",
+  "value": "Ternary Bonsai 27B free in/out",
+  "url": "https://www.together.ai/pricing",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "evergreen",
+   "llm"
+  ],
+  "score": 67.6,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "models": [
+    "prism-ml/ternary-bonsai-27b"
+   ]
+  },
+  "refs": [
+   "tokenation:evergreen:Together AI"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": true,
+  "_source": "tokenation",
+  "sources": [
+   {
+    "name": "tokenation",
+    "url": "https://github.com/precis1onz/tokenation/blob/main/EVERGREEN.md",
+    "ref": "evergreen:Together AI",
+    "value": "Ternary Bonsai 27B free in/out",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-11-30T07:26:21Z"
+   }
+  ]
+ },
+ {
+  "category": "credit",
+  "title": "Zhipu AI (BigModel) 免費層",
+  "provider": "Zhipu AI (BigModel)",
+  "description": "最高分模型 glm-4-flash-250414：Zhipu free text model, 128K context. 可用模型：glm-4-flash-250414, glm-4.1v-thinking-flash, glm-4.6v-flash, glm-4.7-flash, glm-4v-flash",
+  "value": "Several Flash models free in/out",
+  "url": "https://open.bigmodel.cn/",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "evergreen",
+   "llm"
+  ],
+  "score": 67.6,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "models": [
+    "glm-4-flash-250414",
+    "glm-4.1v-thinking-flash",
+    "glm-4.6v-flash",
+    "glm-4.7-flash",
+    "glm-4v-flash"
+   ]
+  },
+  "refs": [
+   "tokenation:evergreen:Zhipu AI (BigModel)"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": true,
+  "_source": "tokenation",
+  "sources": [
+   {
+    "name": "tokenation",
+    "url": "https://github.com/precis1onz/tokenation/blob/main/EVERGREEN.md",
+    "ref": "evergreen:Zhipu AI (BigModel)",
+    "value": "Several Flash models free in/out; rate …",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-11-30T07:26:21Z"
+   }
+  ]
+ },
+ {
+  "category": "credit",
+  "title": "AiHubMix 免費層",
+  "provider": "AiHubMix",
+  "description": "最高分模型 xiaomi-mimo-v2.6-pro-free：Xiaomi MiMo V2.6 Pro flagship 可用模型：xiaomi-mimo-v2.6-pro-free, qwen3.8-max-free, coding-glm-5.3-free, coding-glm-5.3-flash-free, gemini-3.8-flash-free, xiaomi-mimo-v2.6-flash-free, hy3-free, gemini-3.5-flash-lite-free, coding-glm-4.6-free, coding-glm-4.7-free, coding-glm-5-free, coding-glm-5-turbo-free, coding-glm-5.1-free, coding-glm-5.2-free, coding-glm-5.4-free",
+  "value": "77 models at $0",
+  "url": "https://aihubmix.com/models/free",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "evergreen",
+   "llm"
+  ],
+  "score": 53.47,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "models": [
+    "xiaomi-mimo-v2.6-pro-free",
+    "qwen3.8-max-free",
+    "coding-glm-5.3-free",
+    "coding-glm-5.3-flash-free",
+    "gemini-3.8-flash-free",
+    "xiaomi-mimo-v2.6-flash-free",
+    "hy3-free",
+    "gemini-3.5-flash-lite-free",
+    "coding-glm-4.6-free",
+    "coding-glm-4.7-free",
+    "coding-glm-5-free",
+    "coding-glm-5-turbo-free",
+    "coding-glm-5.1-free",
+    "coding-glm-5.2-free",
+    "coding-glm-5.4-free"
+   ]
+  },
+  "refs": [
+   "tokenation:evergreen:AiHubMix"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": true,
+  "_source": "tokenation",
+  "sources": [
+   {
+    "name": "tokenation",
+    "url": "https://github.com/precis1onz/tokenation/blob/main/EVERGREEN.md",
+    "ref": "evergreen:AiHubMix",
+    "value": "77 models at $0; 100 req/day, 1M tokens…",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-11-30T07:26:21Z"
+   }
+  ]
+ },
+ {
+  "category": "credit",
+  "title": "OpenRouter 免費層",
+  "provider": "OpenRouter",
+  "description": "最高分模型 baidu/ernie-5.5-flash-preview:free：Baidu ERNIE 5.5 Flash Preview, 280B parameters. 可用模型：baidu/ernie-5.5-flash-preview:free, google/gemma-4-26b-a4b-it:free, inclusionai/ling-3.2-flash:free, liquid/lfm-3-1.7b:free, particle-ai/particle-1:free, recursive/flint-v1.0:free",
+  "value": ":free models $0, 20 RPM, 50 RPD",
+  "url": "https://openrouter.ai/collections/free-models",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "evergreen",
+   "llm"
+  ],
+  "score": 41.75,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "models": [
+    "baidu/ernie-5.5-flash-preview:free",
+    "google/gemma-4-26b-a4b-it:free",
+    "inclusionai/ling-3.2-flash:free",
+    "liquid/lfm-3-1.7b:free",
+    "particle-ai/particle-1:free",
+    "recursive/flint-v1.0:free"
+   ]
+  },
+  "refs": [
+   "tokenation:evergreen:OpenRouter"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": true,
+  "_source": "tokenation",
+  "sources": [
+   {
+    "name": "tokenation",
+    "url": "https://github.com/precis1onz/tokenation/blob/main/EVERGREEN.md",
+    "ref": "evergreen:OpenRouter",
+    "value": ":free models $0, 20 RPM, 50 RPD",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-11-30T07:26:21Z"
+   }
+  ]
+ },
+ {
+  "category": "credit",
+  "title": "GroqCloud 免費層",
+  "provider": "GroqCloud",
+  "description": "最高分模型 qwen/qwen3.8-27b：Open-weight dense vision-language model from Qwen. 可用模型：qwen/qwen3.8-27b",
+  "value": "30 RPM, 1,000 RPD, 200K TPD",
+  "url": "https://console.groq.com/keys",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "evergreen",
+   "llm"
+  ],
+  "score": 24.28,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "models": [
+    "qwen/qwen3.8-27b"
+   ]
+  },
+  "refs": [
+   "tokenation:evergreen:GroqCloud"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": true,
+  "_source": "tokenation",
+  "sources": [
+   {
+    "name": "tokenation",
+    "url": "https://github.com/precis1onz/tokenation/blob/main/EVERGREEN.md",
+    "ref": "evergreen:GroqCloud",
+    "value": "30 RPM, 1,000 RPD, 200K TPD",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-11-30T07:26:21Z"
+   }
+  ]
+ },
+ {
+  "category": "credit",
+  "title": "OpenCode Zen 限時免費",
+  "provider": "OpenCode Zen",
+  "description": "最高分模型 deepseek-v4.1-flash-free：DeepSeek V4.1 Flash free for a limited time 可用模型：deepseek-v4.1-flash-free, mimo-v2.6-flash-free, big-pickle, hy4-flash-free, seaglass-alpha-free, tidepool-alpha-free",
+  "value": "12 limited-time free models",
+  "url": "https://opencode.ai/docs/zen/",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "limited-time",
+   "llm"
+  ],
+  "score": 81.6,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "models": [
+    "deepseek-v4.1-flash-free",
+    "mimo-v2.6-flash-free",
+    "big-pickle",
+    "hy4-flash-free",
+    "seaglass-alpha-free",
+    "tidepool-alpha-free"
+   ]
+  },
+  "refs": [
+   "tokenation:limited-time:OpenCode Zen"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": true,
+  "_source": "tokenation",
+  "sources": [
+   {
+    "name": "tokenation",
+    "url": "https://github.com/precis1onz/tokenation/blob/main/LIMIT-TIME.md",
+    "ref": "limited-time:OpenCode Zen",
+    "value": "12 limited-time free models; OpenCode…",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-11-30T07:26:21Z"
+   }
+  ]
+ },
+ {
+  "category": "credit",
+  "title": "OpenCode Go 限時免費",
+  "provider": "OpenCode Go",
+  "description": "最高分模型 beam-free：Beam open-weight model, 501B total 可用模型：beam-free, hungerg-free, hy4-flash-free, iceman-contributor-free",
+  "value": "4 limited-time free models",
+  "url": "https://opencode.ai/docs/go/",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "limited-time",
+   "llm"
+  ],
+  "score": 80.2,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "models": [
+    "beam-free",
+    "hungerg-free",
+    "hy4-flash-free",
+    "iceman-contributor-free"
+   ]
+  },
+  "refs": [
+   "tokenation:limited-time:OpenCode Go"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": true,
+  "_source": "tokenation",
+  "sources": [
+   {
+    "name": "tokenation",
+    "url": "https://github.com/precis1onz/tokenation/blob/main/LIMIT-TIME.md",
+    "ref": "limited-time:OpenCode Go",
+    "value": "4 limited-time free models; outside the…",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-11-30T07:26:21Z"
+   }
+  ]
+ },
+ {
+  "category": "credit",
+  "title": "Vercel AI Gateway 限時免費",
+  "provider": "Vercel AI Gateway",
+  "description": "最高分模型 reflection/beam-free：Beam open-weight model with ~501B total parameters 可用模型：reflection/beam-free, stealth/glyph-cluster",
+  "value": "4 free models rendered",
+  "url": "https://vercel.com/ai-gateway",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "limited-time",
+   "llm"
+  ],
+  "score": 80.2,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "models": [
+    "reflection/beam-free",
+    "stealth/glyph-cluster"
+   ]
+  },
+  "refs": [
+   "tokenation:limited-time:Vercel AI Gateway"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": true,
+  "_source": "tokenation",
+  "sources": [
+   {
+    "name": "tokenation",
+    "url": "https://github.com/precis1onz/tokenation/blob/main/LIMIT-TIME.md",
+    "ref": "limited-time:Vercel AI Gateway",
+    "value": "4 free models rendered (23 promo slots …",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-11-30T07:26:21Z"
+   }
+  ]
+ },
+ {
+  "category": "credit",
+  "title": "Qoder 限時免費",
+  "provider": "Qoder",
+  "description": "最高分模型 hungerg：Qoder stealth model, identity undisclosed; free until Nov 30 可用模型：hungerg, efficient",
+  "value": "Efficient tier free of Credits",
+  "url": "https://docs.qoder.com/events/efficientunlimited.md",
+  "claim_deadline": "2026-11-30",
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "limited-time",
+   "llm"
+  ],
+  "score": 67.6,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "models": [
+    "hungerg",
+    "efficient"
+   ]
+  },
+  "refs": [
+   "tokenation:limited-time:Qoder"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": true,
+  "_source": "tokenation",
+  "sources": [
+   {
+    "name": "tokenation",
+    "url": "https://github.com/precis1onz/tokenation/blob/main/LIMIT-TIME.md",
+    "ref": "limited-time:Qoder",
+    "value": "Efficient tier free of Credits; HungerG…",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-11-30T07:26:21Z"
+   }
+  ]
+ },
+ {
+  "category": "credit",
+  "title": "AutoClaw (Z.ai / Zhipu) 限時免費",
+  "provider": "AutoClaw (Z.ai / Zhipu)",
+  "description": "最高分模型 glm-5.3：Z.ai reasoning model for software engineering and long-horizon agent tasks. 可用模型：glm-5.3, glm-5.3-flash, glm-5-turbo",
+  "value": "50M intl / 100M CN tokens",
+  "url": "https://autoclaw.z.ai/",
+  "claim_deadline": "2026-11-29",
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "limited-time",
+   "llm"
+  ],
+  "score": 57.12,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "models": [
+    "glm-5.3",
+    "glm-5.3-flash",
+    "glm-5-turbo"
+   ]
+  },
+  "refs": [
+   "tokenation:limited-time:AutoClaw (Z.ai / Zhipu)"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": true,
+  "_source": "tokenation",
+  "sources": [
+   {
+    "name": "tokenation",
+    "url": "https://github.com/precis1onz/tokenation/blob/main/LIMIT-TIME.md",
+    "ref": "limited-time:AutoClaw (Z.ai / Zhipu)",
+    "value": "50M intl / 100M CN tokens; Nov 29",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-11-30T07:26:21Z"
+   }
+  ]
+ }
+]
