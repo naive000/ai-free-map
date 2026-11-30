@@ -1,0 +1,19 @@
+{
+ "generated_at": "2026-11-30T07:18:08Z",
+ "sources": [
+  {
+   "name": "freetokens",
+   "status": "ok",
+   "count": 429,
+   "ms": 18,
+   "at": "2026-11-30T07:18:08Z"
+  },
+  {
+   "name": "hackathons",
+   "status": "ok",
+   "count": 445,
+   "ms": 22,
+   "at": "2026-11-30T07:18:08Z"
+  }
+ ]
+}

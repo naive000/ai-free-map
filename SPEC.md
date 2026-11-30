@@ -1,0 +1,82 @@
+# AI 情報儀表板 — 規格 v2
+
+> 取代 Obsidian `Grok/00-Inbox/ai-intel-dashboard-spec.md`（v1，保留不動）。
+> 目標：每天自動彙整「可以白拿的 AI 資源」——免費額度、黑客松、新創方案、折扣、中國平台積分——在本機頁面一次看完，並能人工覆核。
+
+## 1. 已定案的決策（2026-11-30）
+
+| 項目 | 決定 |
+|---|---|
+| 抓取思路 | 聚合「別人已整理好的聚合器」，不自己爬原始網站 |
+| 語言 | Python 3（server 純標準庫；fetch 只依賴 PyYAML） |
+| 排程 | GitHub Actions 每日 UTC 00:30（台灣 08:30），commit `data/` |
+| repo | GitHub **public**（覆核備註也會公開，別寫私人資訊） |
+| 打開方式 | 本地 server `127.0.0.1:7808`，用到才開，啟動時 `git pull`，閒置 15 分鐘自動結束 |
+| 覆核存檔 | `review.json`，server 寫入後自動 commit + push |
+| 收錄 | 額度、黑客松（含限地區/線下）、新創雲端方案、付費折扣 deals、中國平台簽到積分 |
+| 排除 | 學生方案（V2 不收）、台灣在地（下一版）、推播通知（之後再說） |
+
+## 2. 架構
+
+```
+GitHub Actions (每日)                       本機
+fetch.py                                     server.py :7808
+ ├ fetch/sources/*.py  轉接器（各來源→統一 schema）   ├ 啟動時 git pull
+ ├ merge.py   正規化→去重→沿用舊 id→標記消失→套覆核  ├ GET  /api/data    data.json + review.json
+ └ 寫 data/data.json（原子寫入）                     ├ POST /api/review  寫 review.json → commit/push
+      data/history/YYYY-MM-DD.json（當日差異）       └ 靜態檔 web/
+      data/run.json（各來源狀態）
+```
+
+## 3. 資料來源
+
+| 轉接器 | 來源 | 進哪個分類 | 備註 |
+|---|---|---|---|
+| `freetokens` | luongnv89/freetokens `index.json` | credit / startup / deal | 主力；學生方案濾掉 |
+| `aifree` | aifree.dev `/api/v1/offers` | credit / startup | CC BY 4.0，需標出處；學生方案濾掉 |
+| `free_llm` | nejib1/Free-LLM `data/providers.json` | credit | 供應商層級 |
+| `mnfst` | mnfst/awesome-free-llm-apis `data.json` | credit | 永久免費權威清單 |
+| `tokenation` | precis1onz/tokenation `EVERGREEN.md`/`LIMIT-TIME.md` | credit | 補 AA 評分；限時項目可獨立成筆 |
+| `hackathons` | SEPURI-SAI-KRISHNA/Hackathon-Radar `hackathons.json` | hackathon | 失敗時備援 Devpost `/api/hackathons` |
+| `sourcey` | sourcey/startup-credits（tarball） | startup | 每家公司一個 YAML |
+| `freebie_radar` | haiying-ai/ai-freebie-radar `activities.json` | checkin | 中國平台每日簽到／額度 |
+
+單一來源失敗不影響其他來源；失敗的來源沿用上一次的資料並在 `run.json` 標 `failed`。
+
+## 4. 統一 schema（每一筆 item）
+
+見 `schema.json`。重點欄位：
+
+- `id`：`{category}:{provider_key}:{title-slug}`；之後只要任一來源 ref 對得上就沿用舊 id（覆核不會掉）
+- `category`：`credit | hackathon | startup | deal | checkin`
+- `claim_deadline`：**領取／報名截止日**（YYYY-MM-DD）；`validity`：**額度有效期**（文字）——兩者分開
+- `sources[]`：每個來源各自的說法（name、url、value、verified_at、status、ref）
+- `review`：初始值來自來源（來源已驗證→`verified`，否則 `pending`），`review.json` 覆蓋它
+- `first_seen_at` / `last_seen_at`：第一次／最後一次出現；`status`：`active | expired | gone`
+- `gone_at`：從所有來源消失的日期；消失的項目保留 7 天供「今日消失」顯示
+
+## 5. 去重規則
+
+1. `provider_key` = 供應商名稱正規化（小寫、去標點與 `ai/api/inc/labs` 等尾綴）→ 再查 `aliases.yaml`
+2. 同 `category` + 同 `provider_key` 下，標題去掉停用詞後的 token Jaccard ≥ 0.5，或網址相同 → 合併
+3. 供應商層級來源（標題只剩停用詞）：該供應商只有一筆時併入；否則併入標題最泛用的那筆；都沒有就獨立
+4. 合併後欄位取優先序最高的來源：freetokens > aifree > sourcey > free_llm > mnfst > tokenation > 其他；缺的欄位由後面補
+5. `score` 取最大值
+
+## 6. UI（大眾版）
+
+- 頂部：標題、最後更新、總筆數、今日新增／今日消失／7 天內截止
+- 分頁：額度、比賽、新創雲端、折扣、中國平台積分
+- 篩選：搜尋、地區、線上/線下（比賽）、免信用卡、tags、顯示已過期/已消失/broken
+- 排序：截止日（預設）、評分/金額、最近更新、最新加入
+- 卡片：標題、供應商、價值、截止日（7 天內紅、過期灰刪除線）、tags、前往、覆核點
+- 詳情：完整描述、各來源說法、覆核狀態＋備註編輯（存到 server → review.json）
+- broken 預設隱藏（可切換顯示），不從資料刪除，方便改回來
+
+## 7. 開發 Phase
+
+0 骨架 → 1 freetokens + hackathons → 2 合併與差異 → 3 server 與頁面 → 4 搜尋篩選排序 → 5 覆核 → 6 其餘來源 → 7 GitHub Actions（建 public repo 前先確認）→ 8 捷徑與收尾
+
+## 8. 不在範圍
+
+登入／多使用者、資料庫、自動領取額度（法律風險）、台灣在地（下一版）、推播（之後再說）。
