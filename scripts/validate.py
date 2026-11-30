@@ -4,6 +4,7 @@
 用法：python3 scripts/validate.py [data/data.json]
 """
 import json
+import collections
 import re
 import sys
 from pathlib import Path
@@ -102,6 +103,8 @@ DUP_PAIR_LIMIT = 5          # 同主網域＋標題相似的重複對數
 DOMAIN_PROVIDER_LIMIT = 10  # 網域寫法的 provider 筆數
 SOURCE_DROP = 0.30          # 來源筆數比上次少這個比例就警告
 COVERAGE_DROP = 10          # 覆蓋率掉超過這個百分點就警告
+MIN_SOURCE_BASE = 20        # 上次筆數少於這個的小來源不比（少 1 筆就超過 30%，會天天誤報）
+MIN_CAT_SIZE = 30           # 筆數少於這個的分類不比覆蓋率（一筆就差 10 個百分點以上）
 CAT_NAME = {"credit": "額度", "hackathon": "比賽", "startup": "新創雲端", "deal": "折扣", "checkin": "中國平台積分", "grant": "補助"}
 # 這些網域是聚合平台，同網域不代表同一件事（每個黑客松各有自己的頁面）
 HOST_PLATFORMS = ("unstop.com", "devpost.com", "devfolio.co", "github.com", "mlh.io", "kaggle.com", "lu.ma", "hackerearth.com",
@@ -170,12 +173,15 @@ def quality_warnings(items, prev_meta=None, cur_sources=None):
     cur_src = {s["name"]: s for s in cur_sources or []}
     for name, cur in cur_src.items():
         old = prev_src.get(name)
-        if not old or old.get("status") != "ok" or cur.get("status") != "ok" or not old.get("count"):
+        if not old or old.get("status") != "ok" or cur.get("status") != "ok" or (old.get("count") or 0) < MIN_SOURCE_BASE:
             continue          # 失敗的來源前端已另外顯示；沒有基準就不比
         if cur["count"] < old["count"] * (1 - SOURCE_DROP):
             w.append(f"來源 {name} 筆數從 {old['count']} 掉到 {cur['count']}，少了 {round(100 * (1 - cur['count'] / old['count']))}%")
     old_cov, cov = prev_meta.get("coverage") or {}, coverage(items)
+    size = collections.Counter(i["category"] for i in items)
     for cat, fields in cov.items():
+        if size[cat] < MIN_CAT_SIZE:
+            continue
         for f, pct in fields.items():
             before = (old_cov.get(cat) or {}).get(f)
             if before is not None and before - pct > COVERAGE_DROP:

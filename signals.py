@@ -90,7 +90,8 @@ def main():
     picked = []
     for kind, lst in by_kind.items():
         lst.sort(key=lambda c: (-c["score"], c["published_at"] or "", c["id"]))
-        picked += lst[: max(0, PER_KIND - today_kind.get(kind, 0))]
+        # 優先類型不套每類上限：state 會照常更新，被截掉的訊號之後不會再出現
+        picked += lst if kind in PRIORITY_KINDS else lst[: max(0, PER_KIND - today_kind.get(kind, 0))]
     picked.sort(key=lambda c: (-c["score"], c["id"]))
     # 免費模型上下架、降價、方案頁變動是「可行動」訊號：只受每類上限，不佔每日總量
     must = [c for c in picked if c["kind"] in PRIORITY_KINDS]
