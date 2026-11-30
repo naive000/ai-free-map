@@ -2,6 +2,8 @@
 
 **English** | [繁體中文](README.zh-TW.md)
 
+**Live (read-only): https://naive000.github.io/ai-free-map/** — rebuilt after every daily fetch. Your triage choices there stay in your browser only.
+
 A daily-updated map of **free AI resources you can actually claim**: free LLM API credits, hackathons, startup cloud programs, AI tool deals, grants, and check-in credits on Chinese AI platforms — merged from 11 upstream sources, de-duplicated, and browsable on a small local dashboard with manual review.
 
 - **~1,700 live items** across 6 categories, refreshed every day by GitHub Actions (23:30 UTC)
@@ -24,7 +26,7 @@ A daily-updated map of **free AI resources you can actually claim**: free LLM AP
 | `checkin` | Daily check-in credits on Chinese AI platforms | 75 |
 | `grant` | AI-related government grants (Grants.gov, NSF) | 9 |
 
-Student-only and teacher-only programs are intentionally excluded.
+Student-only programs are included but hidden by default (turn them on in ⚙ Preferences); teacher-only and K-12 programs are excluded.
 
 ## Quick start
 
