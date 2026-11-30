@@ -20,9 +20,10 @@ from fetch.common import now_iso, today
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "data" / "signals.json"
 STATE = ROOT / "data" / "signals_state"
-SOURCES = ["openrouter", "anthropic", "openai", "olshansk", "hf", "hn"]
+SOURCES = ["openrouter", "anthropic", "openai", "olshansk", "hf", "hn", "pages"]
 KEEP_DAYS = 30
 PER_KIND, PER_DAY = 5, 15
+PRIORITY_KINDS = {"free_added", "free_removed", "price_drop", "page_change"}
 FIRST_RUN_OFFICIAL_H = 168
 
 
@@ -91,10 +92,15 @@ def main():
         lst.sort(key=lambda c: (-c["score"], c["published_at"] or "", c["id"]))
         picked += lst[: max(0, PER_KIND - today_kind.get(kind, 0))]
     picked.sort(key=lambda c: (-c["score"], c["id"]))
-    budget = max(0, PER_DAY - sum(today_kind.values()))
-    for c in picked[:budget]:
+    # 免費模型上下架、降價、方案頁變動是「可行動」訊號：只受每類上限，不佔每日總量
+    must = [c for c in picked if c["kind"] in PRIORITY_KINDS]
+    rest = [c for c in picked if c["kind"] not in PRIORITY_KINDS]
+    used = sum(n for k, n in today_kind.items() if k not in PRIORITY_KINDS)
+    budget = max(0, PER_DAY - used)
+    chosen = must + rest[:budget]
+    for c in chosen:
         items[c["id"]] = c
-    added = min(len(picked), budget)
+    added = len(chosen)
 
     ordered = sorted(items.values(), key=lambda i: (i["date"], i["score"], i["id"]), reverse=True)
 
@@ -108,7 +114,7 @@ def main():
         n = r["name"]
         status = "failed" if r["error"] else ("stale" if r["stale"] else "ok")
         last = r["last_item_at"] or (prev_src.get(n, {}).get("last_item_at") if r["error"] else None) or newest.get(n)
-        sources.append({"name": n, "status": status, "count": counts.get(n, 0), "error": r["error"], "last_item_at": last})
+        sources.append({"name": n, "status": status, "count": counts.get(n, 0), "error": r["error"] or r.get("warn"), "last_item_at": last})
         if r["state"]:
             states.append(r["state"])
 

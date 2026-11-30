@@ -74,9 +74,9 @@ async function loadSignals() {
 const KIND = {
   free_added: ["免費模型上架", "free"], free_removed: ["免費模型下架", "gone"], price_drop: ["降價", "price"],
   model_new: ["新模型", "model"], expiring: ["即將下架", "warn"], official: ["官方公告", "official"],
-  trending: ["熱門模型", "trend"], community: ["社群熱議", "community"],
+  trending: ["熱門模型", "trend"], community: ["社群熱議", "community"], page_change: ["方案頁變動", "price"],
 };
-const SRC_LABEL = { openrouter: "OpenRouter", anthropic: "Anthropic", openai: "OpenAI", hf: "Hugging Face", hn: "Hacker News" };
+const SRC_LABEL = { openrouter: "OpenRouter", anthropic: "Anthropic", openai: "OpenAI", hf: "Hugging Face", hn: "Hacker News", pages: "大廠方案頁" };
 const srcName = (s) => SRC_LABEL[s] || (s || "").replace(/^olshansk:/, "").replace(/_/g, " ");
 function sigRow(s) {
   const k = KIND[s.kind] || [s.kind, "x"];

@@ -6,7 +6,7 @@ import xml.etree.ElementTree as ET
 
 from fetch.common import TZ, clean
 
-KINDS = ("model_new", "price_drop", "free_added", "free_removed", "expiring", "official", "trending", "community")
+KINDS = ("model_new", "price_drop", "free_added", "free_removed", "expiring", "official", "trending", "community", "page_change")
 
 # 官方公告標題規則（openai、olshansk 共用）
 INCLUDE = re.compile(r"\b(release|launch|introduc|model|pricing|deprecat|apis?\b|free|available)", re.I)
