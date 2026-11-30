@@ -1,0 +1,294 @@
+"use strict";
+const CATS = [
+  { key: "credit", label: "免費額度" },
+  { key: "hackathon", label: "黑客松" },
+  { key: "startup", label: "新創雲端" },
+  { key: "deal", label: "折扣" },
+  { key: "checkin", label: "中國平台積分" },
+];
+const REGION_LABEL = { global: "全球／線上", taiwan: "台灣", india: "印度", china: "中國", us: "美國", other: "其他地區" };
+const REVIEW_LABEL = { verified: "有效", pending: "待確認", stale: "資訊過時", broken: "失效" };
+const SORTS = {
+  deadline: "截止日（近→遠）",
+  value: "評分／獎金（高→低）",
+  newest: "最新加入",
+  verified: "最近驗證",
+};
+const PAGE = 60;
+const $ = (id) => document.getElementById(id);
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("aiintel:" + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("aiintel:" + k, JSON.stringify(v)); } catch { /* 無痕模式等 */ } },
+};
+
+let DATA = null, ITEMS = [], TODAY = "";
+const S = {
+  tab: (location.hash.slice(1) || store.get("tab", "credit")),
+  q: "", region: "", mode: "", sort: "deadline", nocard: false,
+  showOld: false, showBroken: false, tags: new Set(), quick: "", shown: PAGE,
+};
+let current = null;
+
+function esc(s) { return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function daysBetween(a, b) { return Math.round((Date.parse(b) - Date.parse(a)) / 86400000); }
+function plusDays(d, n) { const t = new Date(d + "T00:00:00Z"); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); }
+function relTime(iso) {
+  const m = Math.round((Date.now() - Date.parse(iso)) / 60000);
+  if (m < 60) return `${Math.max(m, 1)} 分鐘前`;
+  if (m < 1440) return `${Math.round(m / 60)} 小時前`;
+  return `${Math.round(m / 1440)} 天前`;
+}
+
+async function load() {
+  const r = await fetch("/api/data", { cache: "no-store" });
+  if (!r.ok) throw new Error((await r.json()).error || r.statusText);
+  DATA = await r.json();
+  ITEMS = DATA.items;
+  TODAY = DATA.meta.today;
+  for (const it of ITEMS) {
+    it._hay = [it.title, it.provider, it.value, it.description, (it.tags || []).join(" "), it.location].join(" ").toLowerCase();
+  }
+}
+
+function isSoon(it) { return it.status === "active" && it.claim_deadline && it.claim_deadline <= plusDays(TODAY, 7); }
+function isNew(it) { return it.first_seen_at === TODAY && !DATA.meta.bootstrap; }
+function isGoneToday(it) { return it.status === "gone" && it.gone_at === TODAY; }
+
+function baseFilter(it) {
+  if (!S.showBroken && it.review?.status === "broken") return false;
+  if (S.quick === "gone") return isGoneToday(it);
+  if (!S.showOld && it.status !== "active") return false;
+  if (S.quick === "new") return isNew(it);
+  if (S.quick === "soon") return isSoon(it);
+  return true;
+}
+
+function filtered() {
+  const q = S.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const list = ITEMS.filter((it) => {
+    if (it.category !== S.tab) return false;
+    if (!baseFilter(it)) return false;
+    if (q.length && !q.every((w) => it._hay.includes(w))) return false;
+    if (S.region && !(it.region || []).includes(S.region)) return false;
+    if (S.mode && it.mode !== S.mode) return false;
+    if (S.nocard && it.requires_card !== false) return false;
+    for (const t of S.tags) if (!(it.tags || []).includes(t)) return false;
+    return true;
+  });
+  const dl = (it) => it.claim_deadline || "9999-12-31";
+  const val = (it) => (it.category === "hackathon" ? it.prize_usd : it.score) ?? -1;
+  const ver = (it) => it.sources.map((s) => s.verified_at || "").sort().pop() || "";
+  const cmp = {
+    deadline: (a, b) => (b.status === "active") - (a.status === "active") || dl(a).localeCompare(dl(b)) || val(b) - val(a),
+    value: (a, b) => val(b) - val(a) || dl(a).localeCompare(dl(b)),
+    newest: (a, b) => b.first_seen_at.localeCompare(a.first_seen_at) || dl(a).localeCompare(dl(b)),
+    verified: (a, b) => ver(b).localeCompare(ver(a)),
+  }[S.sort];
+  return list.sort(cmp);
+}
+
+function deadlinePill(it) {
+  const d = it.claim_deadline;
+  if (it.status === "gone") return `<span class="pill dl past">已從來源消失</span>`;
+  if (!d) return it.category === "hackathon" ? "" : `<span class="pill dl open">無截止日</span>`;
+  const n = daysBetween(TODAY, d);
+  const label = it.category === "hackathon" ? "報名截止" : "截止";
+  if (n < 0) return `<span class="pill dl past">${label} ${d}</span>`;
+  if (n === 0) return `<span class="pill dl soon">今天${label}</span>`;
+  if (n <= 7) return `<span class="pill dl soon">剩 ${n} 天</span>`;
+  return `<span class="pill dl">${label} ${d}</span>`;
+}
+
+function card(it) {
+  const rs = it.review?.status || "pending";
+  const meta = [deadlinePill(it)];
+  if (it.score != null) meta.push(`<span class="pill score">AA ${Math.round(it.score)}</span>`);
+  if (it.mode) meta.push(`<span class="pill">${it.mode === "online" ? "線上" : it.mode === "offline" ? "線下" : "混合"}</span>`);
+  if (it.requires_card === false) meta.push(`<span class="pill">免信用卡</span>`);
+  if (it.sources.length > 1) meta.push(`<span class="pill">${it.sources.length} 個來源</span>`);
+  const badge = it.status === "gone" ? `<span class="badge gone">已消失</span>` : isNew(it) ? `<span class="badge new">NEW</span>` : "";
+  return `<article class="card ${it.status !== "active" ? "dim" : ""}" tabindex="0" data-id="${esc(it.id)}">
+    <div class="c-top"><span class="dot ${rs}" title="覆核：${REVIEW_LABEL[rs]}"></span><span class="c-prov">${esc(it.provider)}</span>${badge}</div>
+    <h3 class="c-title">${esc(it.title)}</h3>
+    <div class="c-value ${it.value ? "" : "none"}">${esc(it.value || (it.category === "hackathon" ? "獎金未公布" : "詳見官方頁面"))}</div>
+    <div class="c-meta">${meta.join("")}</div>
+    <div class="c-foot"><span class="c-tags">${esc((it.tags || []).slice(0, 4).join(" · "))}</span>
+      <a class="btn go" href="${esc(it.url)}" target="_blank" rel="noopener" data-go>前往 ↗</a></div>
+  </article>`;
+}
+
+function renderHeader() {
+  const m = DATA.meta;
+  $("updated").textContent = `資料更新於 ${relTime(m.generated_at)}（${new Date(m.generated_at).toLocaleString("zh-TW", { hour12: false })}）· 共 ${m.total} 筆`;
+  const soon = ITEMS.filter(isSoon).length;
+  const added = ITEMS.filter(isNew).length;
+  const gone = ITEMS.filter(isGoneToday).length;
+  const stat = (k, n, label) => `<button class="stat ${k} ${S.quick === k ? "on" : ""}" data-quick="${k}"><b>${n}</b><span>${label}</span></button>`;
+  $("stats").innerHTML = stat("new", m.bootstrap ? "—" : added, m.bootstrap ? "今日新增（首次建立）" : "今日新增")
+    + stat("gone", gone, "今日消失") + stat("soon", soon, "7 天內截止");
+  $("tabs").innerHTML = CATS.map((c) => {
+    const n = ITEMS.filter((it) => it.category === c.key && baseFilter(it)).length;
+    return `<button class="tab" role="tab" aria-selected="${S.tab === c.key}" data-tab="${c.key}">${c.label}<span class="n">${n}</span></button>`;
+  }).join("");
+}
+
+function renderControls() {
+  const inTab = ITEMS.filter((it) => it.category === S.tab && baseFilter(it));
+  const regions = [...new Set(inTab.flatMap((it) => it.region || []))].sort();
+  if (S.region && !regions.includes(S.region)) S.region = "";
+  $("region").innerHTML = `<option value="">所有地區</option>` + regions.map((r) => `<option value="${r}" ${S.region === r ? "selected" : ""}>${REGION_LABEL[r] || r}</option>`).join("");
+  $("region").hidden = regions.length < 2;
+  const modes = [...new Set(inTab.map((it) => it.mode).filter(Boolean))];
+  $("mode").hidden = modes.length < 2;
+  $("mode").innerHTML = `<option value="">線上＋線下</option><option value="online" ${S.mode === "online" ? "selected" : ""}>只看線上</option><option value="offline" ${S.mode === "offline" ? "selected" : ""}>只看線下</option>`;
+  $("cardWrap").hidden = !inTab.some((it) => it.requires_card === false);
+  $("sort").innerHTML = Object.entries(SORTS).map(([k, v]) => `<option value="${k}" ${S.sort === k ? "selected" : ""}>${v}</option>`).join("");
+  const freq = {};
+  for (const it of inTab) for (const t of it.tags || []) freq[t] = (freq[t] || 0) + 1;
+  const top = Object.entries(freq).filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]).slice(0, 16).map(([t]) => t);
+  for (const t of [...S.tags]) if (!top.includes(t)) top.unshift(t);
+  $("tagbar").innerHTML = top.map((t) => `<button class="tagbtn ${S.tags.has(t) ? "on" : ""}" data-tag="${esc(t)}">${esc(t)}</button>`).join("");
+  const qf = { new: "只顯示今日新增", gone: "只顯示今日消失", soon: "只顯示 7 天內截止" }[S.quick];
+  $("activeFilter").hidden = !qf;
+  if (qf) $("activeFilter").innerHTML = `<span>${qf}</span><button data-clear>清除</button>`;
+}
+
+function renderGrid() {
+  const list = filtered();
+  const slice = list.slice(0, S.shown);
+  $("grid").innerHTML = slice.length ? slice.map(card).join("") : `<div class="empty">沒有符合條件的項目，試試清除搜尋或篩選。</div>`;
+  $("resultline").textContent = `顯示 ${slice.length} / ${list.length} 筆`;
+  $("more").hidden = list.length <= S.shown;
+}
+
+function renderFoot() {
+  const m = DATA.meta;
+  const rows = (m.sources || []).map((s) => s.status === "ok"
+    ? `<span class="ok">● ${esc(s.name)} ${s.count}</span>`
+    : `<span class="bad" title="${esc(s.error || "")}">● ${esc(s.name)} 失敗${s.last_ok ? "（沿用 " + esc(s.last_ok.slice(0, 10)) + "）" : ""}</span>`).join("");
+  const attr = (m.attribution || []).map((a) => `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.name)}</a>${a.license ? `（${esc(a.license)}）` : ""}`).join("、");
+  $("foot").innerHTML = `<div>來源狀態</div><div class="srcrow">${rows}</div><div>資料來自 ${attr}。本頁只彙整與連結，條件以官方頁面為準。</div>`;
+}
+
+function render() {
+  store.set("tab", S.tab);
+  renderHeader(); renderControls(); renderGrid();
+}
+
+function openDetail(id) {
+  const it = ITEMS.find((x) => x.id === id);
+  if (!it) return;
+  current = it;
+  $("dProv").textContent = `${it.provider} · ${CATS.find((c) => c.key === it.category)?.label || ""}`;
+  $("dTitle").textContent = it.title;
+  $("dValue").textContent = it.value || "";
+  const f = [];
+  const add = (k, v) => { if (v != null && v !== "" && !(Array.isArray(v) && !v.length)) f.push(`<dt>${k}</dt><dd>${esc(v)}</dd>`); };
+  add(it.category === "hackathon" ? "報名截止" : "領取截止", it.claim_deadline ? `${it.claim_deadline}（${daysBetween(TODAY, it.claim_deadline) >= 0 ? "剩 " + daysBetween(TODAY, it.claim_deadline) + " 天" : "已截止"}）` : (it.category === "hackathon" ? null : "無截止日"));
+  add("額度有效期", it.validity);
+  if (it.starts_at) add("活動期間", `${it.starts_at.slice(0, 10)} → ${(it.ends_at || "").slice(0, 10)}`);
+  add("形式", it.mode && ({ online: "線上", offline: "線下", hybrid: "混合" }[it.mode]));
+  add("地點", it.location);
+  add("地區", (it.region || []).map((r) => REGION_LABEL[r] || r).join("、"));
+  add("參賽／申請資格", it.eligibility);
+  add("信用卡", it.requires_card == null ? null : it.requires_card ? "需要" : "不需要");
+  add("註冊", it.signup == null ? null : it.signup ? "需要帳號" : "免註冊");
+  add("AA 評分", it.score != null ? it.score.toFixed(1) : null);
+  if (it.extra?.participants) add("報名人數", it.extra.participants.toLocaleString());
+  if (it.extra?.price) add("價格", it.extra.price);
+  if (it.extra?.promo_code) add("優惠碼", it.extra.promo_code);
+  add("標籤", (it.tags || []).join("、"));
+  add("首次出現", it.first_seen_at + (it.gone_at ? `；${it.gone_at} 從來源消失` : ""));
+  $("dFacts").innerHTML = f.join("");
+  $("dDesc").textContent = it.description || "（來源沒有提供描述）";
+  $("dDesc").hidden = !it.description;
+  $("dSrcs").innerHTML = it.sources.map((s) => `<li><b>${esc(s.name)}</b>${s.status ? ` <span class="sm">· ${esc(s.status)}</span>` : ""}${s.verified_at ? ` <span class="sm">· 驗證 ${esc(s.verified_at)}</span>` : ""}
+    ${s.value ? `<span class="sv">${esc(s.value)}</span>` : ""}${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url.replace(/^https?:\/\//, "").slice(0, 70))}</a>` : ""}</li>`).join("");
+  const rs = it.review?.status || "pending";
+  document.querySelectorAll('input[name="rs"]').forEach((r) => { r.checked = r.value === rs; });
+  $("dNote").value = it.review?.note || "";
+  $("dSaved").textContent = it.review?.reviewed_at ? `上次覆核：${it.review.reviewed_at.slice(0, 16).replace("T", " ")}` : "";
+  $("dSaved").className = "saved";
+  $("dGo").href = it.url;
+  $("detail").showModal();
+}
+
+async function saveReview() {
+  const status = document.querySelector('input[name="rs"]:checked')?.value;
+  if (!current || !status) return;
+  $("dSave").disabled = true;
+  try {
+    const r = await fetch("/api/review", {
+      method: "POST", headers: { "Content-Type": "application/json", "X-AIIntel": "1" },
+      body: JSON.stringify({ id: current.id, status, note: $("dNote").value }),
+    });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || r.statusText);
+    current.review = j.review;
+    $("dSaved").textContent = "已儲存，正在 commit…";
+    $("dSaved").className = "saved";
+    setTimeout(async () => {
+      try { const p = await (await fetch("/api/ping")).json(); if (p.git) $("dSaved").textContent = `已儲存（${p.git}）`; } catch { /* 忽略 */ }
+    }, 2500);
+    render();
+  } catch (e) {
+    $("dSaved").textContent = "儲存失敗：" + e.message;
+    $("dSaved").className = "saved err";
+  } finally {
+    $("dSave").disabled = false;
+  }
+}
+
+function bind() {
+  let qt;
+  $("q").addEventListener("input", (e) => { clearTimeout(qt); qt = setTimeout(() => { S.q = e.target.value; S.shown = PAGE; renderGrid(); }, 120); });
+  $("region").addEventListener("change", (e) => { S.region = e.target.value; S.shown = PAGE; renderGrid(); });
+  $("mode").addEventListener("change", (e) => { S.mode = e.target.value; S.shown = PAGE; renderGrid(); });
+  $("sort").addEventListener("change", (e) => { S.sort = e.target.value; store.set("sort", S.sort); renderGrid(); });
+  $("nocard").addEventListener("change", (e) => { S.nocard = e.target.checked; S.shown = PAGE; renderGrid(); });
+  $("showOld").addEventListener("change", (e) => { S.showOld = e.target.checked; S.shown = PAGE; render(); });
+  $("showBroken").addEventListener("change", (e) => { S.showBroken = e.target.checked; S.shown = PAGE; render(); });
+  $("more").addEventListener("click", () => { S.shown += PAGE; renderGrid(); });
+  $("tabs").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-tab]"); if (!b) return;
+    S.tab = b.dataset.tab; S.tags.clear(); S.region = ""; S.mode = ""; S.shown = PAGE;
+    history.replaceState(null, "", "#" + S.tab); render();
+  });
+  $("stats").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-quick]"); if (!b) return;
+    S.quick = S.quick === b.dataset.quick ? "" : b.dataset.quick; S.shown = PAGE;
+    if (S.quick) { // 跳到有資料的第一個分頁
+      const has = (k) => ITEMS.some((it) => it.category === k && baseFilter(it));
+      if (!has(S.tab)) { const c = CATS.find((c) => has(c.key)); if (c) S.tab = c.key; }
+    }
+    render();
+  });
+  $("activeFilter").addEventListener("click", (e) => { if (e.target.closest("[data-clear]")) { S.quick = ""; render(); } });
+  $("tagbar").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-tag]"); if (!b) return;
+    const t = b.dataset.tag; S.tags.has(t) ? S.tags.delete(t) : S.tags.add(t); S.shown = PAGE; renderControls(); renderGrid();
+  });
+  $("grid").addEventListener("click", (e) => {
+    if (e.target.closest("[data-go]")) return;
+    const c = e.target.closest(".card"); if (c) openDetail(c.dataset.id);
+  });
+  $("grid").addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && e.target.classList.contains("card")) openDetail(e.target.dataset.id);
+  });
+  $("dSave").addEventListener("click", saveReview);
+  $("detail").addEventListener("click", (e) => { if (e.target === $("detail")) $("detail").close(); });
+  setInterval(() => fetch("/api/ping").catch(() => {}), 60000);   // 頁面開著就維持 server 存活
+}
+
+(async function init() {
+  S.sort = store.get("sort", "deadline");
+  if (!CATS.some((c) => c.key === S.tab)) S.tab = "credit";
+  bind();
+  try {
+    await load();
+    render(); renderFoot();
+  } catch (e) {
+    $("grid").innerHTML = `<div class="empty">載入失敗：${esc(e.message)}</div>`;
+    $("updated").textContent = "無法載入資料";
+  }
+})();

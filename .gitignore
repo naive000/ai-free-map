@@ -31,3 +31,4 @@ __pycache__/
 *.tmp
 docs/screenshots/*.png
 !docs/screenshots/.keep
+/.claude/

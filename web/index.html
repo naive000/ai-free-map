@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 情報儀表板</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232563eb'/><path d='M9 22l5-12h4l5 12h-4l-1-3h-4l-1 3z' fill='white'/></svg>">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <div class="brand">
+      <h1>AI 情報儀表板</h1>
+      <p class="sub" id="updated">載入中…</p>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+  <nav class="wrap tabs" id="tabs" role="tablist"></nav>
+</header>
+
+<main class="wrap">
+  <section class="toolbar" aria-label="篩選">
+    <input id="q" type="search" placeholder="搜尋標題、供應商、標籤…" autocomplete="off">
+    <select id="region" aria-label="地區"></select>
+    <select id="mode" aria-label="線上或線下"></select>
+    <select id="sort" aria-label="排序"></select>
+    <label class="chk" id="cardWrap"><input type="checkbox" id="nocard"> 免信用卡</label>
+    <label class="chk"><input type="checkbox" id="showOld"> 顯示已截止／已消失</label>
+    <label class="chk"><input type="checkbox" id="showBroken"> 顯示失效</label>
+  </section>
+  <div class="tags" id="tagbar"></div>
+  <div class="active-filter" id="activeFilter" hidden></div>
+  <p class="resultline" id="resultline"></p>
+  <section class="grid" id="grid" aria-live="polite"></section>
+  <div class="more"><button id="more" class="btn" hidden>載入更多</button></div>
+</main>
+
+<footer class="wrap foot" id="foot"></footer>
+
+<dialog id="detail" aria-labelledby="dTitle">
+  <form method="dialog" class="dlg">
+    <header class="dlg-head">
+      <div>
+        <p class="dlg-prov" id="dProv"></p>
+        <h2 id="dTitle"></h2>
+      </div>
+      <button class="x" value="close" aria-label="關閉">×</button>
+    </header>
+    <div class="dlg-body">
+      <p class="dlg-value" id="dValue"></p>
+      <dl class="facts" id="dFacts"></dl>
+      <p class="desc" id="dDesc"></p>
+      <h3>來源說法</h3>
+      <ul class="srcs" id="dSrcs"></ul>
+      <h3>人工覆核</h3>
+      <div class="review" id="dReview">
+        <div class="seg" role="radiogroup" aria-label="覆核狀態">
+          <label><input type="radio" name="rs" value="verified"><span>✓ 有效</span></label>
+          <label><input type="radio" name="rs" value="pending"><span>待確認</span></label>
+          <label><input type="radio" name="rs" value="stale"><span>資訊過時</span></label>
+          <label><input type="radio" name="rs" value="broken"><span>✕ 失效</span></label>
+        </div>
+        <textarea id="dNote" rows="2" placeholder="備註（repo 是公開的，別寫私人資訊）"></textarea>
+        <div class="review-row">
+          <button type="button" class="btn primary" id="dSave">儲存覆核</button>
+          <span class="saved" id="dSaved"></span>
+        </div>
+      </div>
+    </div>
+    <footer class="dlg-foot">
+      <a class="btn primary" id="dGo" target="_blank" rel="noopener">前往官方頁面 ↗</a>
+    </footer>
+  </form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
