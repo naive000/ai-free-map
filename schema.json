@@ -13,7 +13,8 @@
         "today": {"type": "string"},
         "counts": {"type": "object"},
         "sources": {"type": "array"},
-        "attribution": {"type": "array"}
+        "attribution": {"type": "array"},
+        "warnings": {"type": "array", "items": {"type": "string"}}
       }
     },
     "items": {

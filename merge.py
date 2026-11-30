@@ -1,20 +1,26 @@
 """合併各來源 item：供應商正規化 → 去重 → 沿用舊 id → 標記過期/消失 → 套用覆核。"""
+import collections
+import datetime as dt
 import re
 import unicodedata
 from pathlib import Path
 
 import yaml
 
-from fetch.common import slugify, merge_tags, normalize_regions
+from fetch.common import (slugify, merge_tags, normalize_regions, parse_domain, brand_domains,
+                          to_date, today)
 
 ROOT = Path(__file__).resolve().parent
 PRIORITY = ["freetokens", "aifree", "sourcey", "free_llm", "mnfst", "tokenation",
             "hackathons", "devpost", "freebie_radar"]
 GONE_KEEP_DAYS = 7
 SUFFIX = re.compile(r"\b(ai|api|apis|inc|labs?|cloud|studio|platform|technologies|tech|io|dev|hq|co|com|llc|ltd)\b")
+GLUED_SUFFIX = re.compile(r"(labs?|cloud|studio|platform|api|ai|hq|dev|tech)$")   # 網域主名黏在一起的尾綴（inceptionlabs）
 STOP = set("""free tier tiers plan plans credit credits trial api apis access model models the a an of for and
 with to on in new user users account accounts signup sign up limited time offer offers program programs
 starter developer developers 免费 免費 额度 額度 每日 签到 簽到 · — - ai llm""".split())
+SERIES_RE = re.compile(r"^(.*?)\s*[\(（]([^()（）]+)[\)）]\s*$")
+YAML = ROOT / "aliases.yaml"
 
 
 def _norm(s):
@@ -24,11 +30,15 @@ def _norm(s):
     return re.sub(r"\s+", " ", s).strip()
 
 
+def _load_yaml():
+    return (yaml.safe_load(YAML.read_text()) if YAML.exists() else None) or {}
+
+
 def load_aliases():
-    p = ROOT / "aliases.yaml"
-    table = yaml.safe_load(p.read_text()) if p.exists() else {}
     m = {}
-    for key, names in (table or {}).items():
+    for key, names in _load_yaml().items():
+        if key.startswith("_"):          # _domains 是顯示名稱表，不是別名
+            continue
         k = _base_key(str(key))
         m[k] = k
         for n in names or []:
@@ -36,15 +46,34 @@ def load_aliases():
     return m
 
 
+def load_domain_names():
+    """aliases.yaml 的 _domains：網域（含子網域）→ 可讀的公司名，例如 cloud.google.com → Google Cloud。"""
+    return {str(k).lower(): str(v) for k, v in (_load_yaml().get("_domains") or {}).items()}
+
+
 def _base_key(name):
     s = _norm(name)
-    s2 = SUFFIX.sub(" ", s)
-    s2 = re.sub(r"\s+", " ", s2).strip()
-    return (s2 or s).replace(" ", "")
+    s2 = re.sub(r"\s+", " ", SUFFIX.sub(" ", s)).strip()
+    if len(s2.replace(" ", "")) < 3:      # 剝完剩不到 3 個字（b、y、lm）就不剝，避免撞名
+        return s.replace(" ", "")
+    return s2.replace(" ", "")
 
 
-def provider_key(name, aliases):
-    """「Cognition (Devin)」「Qoder（阿里）」這類寫法：括號內外任一個在別名表裡就用它。"""
+def provider_key(name, aliases, known=None):
+    """供應商名稱 → 穩定 key。
+    網域寫法（docs.cloud.google.com、console.groq.com）：拆子網域、去 TLD、取主名再查別名表。
+    「Cognition (Devin)」「Qoder（阿里）」這類寫法：括號內外任一個在別名表裡就用它。
+    known = 已出現的非網域寫法 key 集合；主名黏著尾綴（inceptionlabs）時用來還原成 inception。"""
+    dom = parse_domain(name)
+    if dom:
+        main = dom[0]
+        for cand in (main, _base_key(main), GLUED_SUFFIX.sub("", main)):
+            if cand in aliases:
+                return aliases[cand]
+        stripped = GLUED_SUFFIX.sub("", main)
+        if known is not None and len(stripped) >= 3 and stripped in known:
+            return stripped
+        return _base_key(main) if len(main) >= 3 else _base_key(".".join(dom[1].split(".")[-2:]).replace(".", " "))
     k = _base_key(name)
     if k in aliases:
         return aliases[k]
@@ -55,18 +84,80 @@ def provider_key(name, aliases):
     return k or "unknown"
 
 
+def _display_name(it, key, domains, shown):
+    """網域寫法的供應商 → 可讀名稱。順序：品牌本名表 → _domains 表 → 同 key 的其他寫法（最常見者）→ 主名首字大寫。
+    回傳 (名稱, 是否來自 _domains 表)；來自表的名稱要重新算 key（Grafana Labs → grafana，不是 typeform）。"""
+    name = it["provider"].strip()
+    if name.lower() in brand_domains():
+        return brand_domains()[name.lower()], False
+    main, host = parse_domain(name)
+    for d, label in sorted(domains.items(), key=lambda kv: -len(kv[0])):
+        if host == d or host.endswith("." + d):
+            return label, True
+    if shown.get(key):
+        return shown[key].most_common(1)[0][0], False
+    first = name.split(".")[0]
+    if first.lower() == main and first != main:      # 原本就有大小寫（Fly.io、OCR.space）→ 沿用品牌寫法的主名
+        return first, False
+    return "-".join(p[:1].upper() + p[1:] for p in main.split("-")), False
+
+
+def _stem(t):
+    """簡單單複數處理：agents→agent、startups→startup、policies→policy。"""
+    if len(t) > 4 and t.endswith("ies"):
+        return t[:-3] + "y"
+    if len(t) > 3 and t.endswith("s") and not t.endswith(("ss", "us", "is")):
+        return t[:-1]
+    return t
+
+
 def _tokens(title, provider):
-    pt = set(_norm(provider).split())
-    return {t for t in _norm(title).split() if t not in STOP and t not in pt and len(t) > 1}
+    pt = {_stem(t) for t in _norm(provider).split()}
+    out = set()
+    for t in _norm(title).split():
+        st = _stem(t)
+        if t in STOP or st in STOP or st in pt or len(st) <= 1:
+            continue
+        out.add(st)
+    return out
+
+
+def _htitle(title):
+    """黑客松跨平台比對用的標題：大小寫、標點、單複數都抹平，括號內容保留（分站不同不能合）。"""
+    s = unicodedata.normalize("NFKC", title or "").lower()
+    return " ".join(_stem(t) for t in re.sub(r"[^\w一-鿿]+", " ", s).split())
 
 
 def _url_key(u):
-    u = re.sub(r"^https?://(www\.)?", "", (u or "").lower()).split("?")[0].rstrip("/")
+    u = re.sub(r"^https?://(www\.)?", "", (u or "").lower()).split("?")[0].split("#")[0].rstrip("/")
     return u if "/" in u else None   # 只有網域不算（太多不同 offer 共用首頁）
 
 
 def _prio(src):
     return PRIORITY.index(src) if src in PRIORITY else len(PRIORITY)
+
+
+def _origin(it):
+    """同一來源不互併；黑客松的來源是聚合器，所以以「來源＋平台」為單位（devfolio 與 unstop 才能互併）。"""
+    return (it["_source"], it["provider"] if it["category"] == "hackathon" else "")
+
+
+def _related_keys(a, b):
+    """跨供應商用網址併項目時，兩家的 key 必須相同或一個是另一個的開頭（linear / linearapp）；
+    否則同一個頁面上的別家優惠（PostHog 頁面上的 Chroma 額度）會被誤併。"""
+    return a == b or (min(len(a), len(b)) >= 3 and (a.startswith(b) or b.startswith(a)))
+
+
+def _dates_match(a, b):
+    """同一場活動：開始日或結束日相同；或開始日相差不到 150 天
+    （Unstop 的 startsAt 常是報名開放日，比 Devfolio 的活動開始日早兩三個月；同名活動每年一屆，相隔約 365 天）。"""
+    sa, sb = to_date(a.get("starts_at")), to_date(b.get("starts_at"))
+    ea, eb = to_date(a.get("ends_at")), to_date(b.get("ends_at"))
+    if (sa and sa == sb) or (ea and ea == eb):
+        return True
+    if sa and sb:
+        return abs((dt.date.fromisoformat(sa) - dt.date.fromisoformat(sb)).days) < 150
+    return False
 
 
 def _absorb(base, it):
@@ -86,46 +177,143 @@ def _absorb(base, it):
     if it["review"]["status"] == "verified":
         base["review"]["status"] = "verified"
     base["_generic"] = base["_generic"] and it["_generic"]
+    base["_origins"] |= it["_origins"]
+
+
+def _find_generic_target(it, bucket):
+    """標題只剩泛用字（或供應商層級來源）的項目：該供應商只有一個候選就併入；多個就找泛用的或字最少的。"""
+    cands = [b for b in bucket if not (b["_origins"] & it["_origins"])]
+    if len(cands) == 1:
+        return cands[0]
+    if cands:
+        return next((b for b in cands if b["_generic"]), None) or min(cands, key=lambda b: len(b["_toks"]))
+    return None
 
 
 def dedupe(items, aliases):
     items = sorted(items, key=lambda x: _prio(x["_source"]))
-    groups = {}   # (category, provider_key) -> [merged items]
+    domains = load_domain_names()
+
+    # 先決定每筆的 provider_key；網域寫法要等非網域寫法都算完（可用來還原 inceptionlabs → inception、取可讀名稱）
+    known, shown = set(), collections.defaultdict(collections.Counter)
     for it in items:
-        it["provider_key"] = provider_key(it["provider"], aliases)
-        bucket = groups.setdefault((it["category"], it["provider_key"]), [])
-        toks, uk = _tokens(it["title"], it["provider"]), _url_key(it["url"])
+        if not parse_domain(it["provider"]):
+            it["provider_key"] = provider_key(it["provider"], aliases)
+            known.add(it["provider_key"])
+            shown[it["provider_key"]][it["provider"]] += 1
+    for it in items:
+        if parse_domain(it["provider"]):
+            it["provider_key"] = provider_key(it["provider"], aliases, known)
+            label, from_table = _display_name(it, it["provider_key"], domains, shown)
+            if from_table:
+                it["provider_key"] = provider_key(label, aliases, known)
+            it["provider"] = label
+    for it in items:
+        it["_origins"] = {_origin(it)}
+        it["_toks"] = _tokens(it["title"], it["provider"])
+
+    out = []
+    buckets = collections.defaultdict(list)    # (category, provider_key) -> [merged]
+    by_url = collections.defaultdict(list)     # (category, url_key) -> [merged]，跨供應商
+    by_title = collections.defaultdict(list)   # 黑客松：標題 -> [merged]，跨平台
+
+    def register(t, it_):
+        u = _url_key(it_["url"])
+        if u and t not in by_url[(t["category"], u)]:
+            by_url[(t["category"], u)].append(t)
+
+    for it in items:
+        cat, uk = it["category"], _url_key(it["url"])
+        bucket = buckets[(cat, it["provider_key"])]
+        toks = it["_toks"]
         target = None
-        if it["category"] == "hackathon":
-            target = next((b for b in bucket if uk and _url_key(b["url"]) == uk), None)
-        elif it["_generic"] or not toks:
-            cands = [b for b in bucket if b["_source"] != it["_source"]]
-            if len(cands) == 1:
-                target = cands[0]
-            elif cands:
-                target = next((b for b in cands if b["_generic"]), None) or \
-                         min(cands, key=lambda b: len(_tokens(b["title"], b["provider"])))
-        else:
-            best, best_j = None, 0.0
-            for b in bucket:
-                if b["_source"] == it["_source"]:
-                    continue        # 同一來源的不同條目不互併
-                if uk and _url_key(b["url"]) == uk:
-                    best, best_j = b, 1.0
-                    break
-                bt = _tokens(b["title"], b["provider"])
-                if not bt:
-                    continue
-                j = len(toks & bt) / len(toks | bt)
-                if j > best_j:
-                    best, best_j = b, j
-            if best_j >= 0.5:
-                target = best
+        # 1. 網址相同（跨供應商；同一來源的不同條目不互併）
+        if uk:
+            target = next((b for b in by_url[(cat, uk)]
+                           if not (b["_origins"] & it["_origins"]) and _related_keys(b["provider_key"], it["provider_key"])), None)
+        # 2. 黑客松：正規化標題相同，且開始日或結束日相同（devfolio ↔ unstop ↔ devpost）
+        if target is None and cat == "hackathon" and len(_htitle(it["title"]).split()) >= 2:
+            target = next((b for b in by_title[_htitle(it["title"])]
+                           if not (b["_origins"] & it["_origins"]) and _dates_match(b, it)), None)
+        # 3. 其餘類別：同供應商下標題 token Jaccard ≥ 0.5，或泛用標題併入
+        if target is None and cat != "hackathon":
+            if it["_generic"] or not toks:
+                target = _find_generic_target(it, bucket)
+            else:
+                best, best_j = None, 0.0
+                for b in bucket:
+                    if b["_origins"] & it["_origins"] or not b["_toks"]:
+                        continue
+                    j = len(toks & b["_toks"]) / len(toks | b["_toks"])
+                    if j > best_j:
+                        best, best_j = b, j
+                if best_j >= 0.5:
+                    target = best
+                else:
+                    # 泛用標題（剩下 0 個有意義字）的既有項目也能被併入，但每個泛用項目只收一個具體標題
+                    gen = [b for b in bucket if not b["_toks"] and not (b["_origins"] & it["_origins"])]
+                    if len(gen) == 1 and not any(b["_toks"] and not (b["_origins"] & it["_origins"]) for b in bucket):
+                        target = gen[0]
+                        target["_toks"] = set(toks)      # 之後的項目拿具體標題去比，不會再整批被泛用項目吞掉
         if target is None:
             bucket.append(it)
+            out.append(it)
+            target = it
+            if cat == "hackathon":
+                by_title[_htitle(it["title"])].append(it)
         else:
             _absorb(target, it)
-    return [x for b in groups.values() for x in b]
+        register(target, it)
+    return merge_series(out)
+
+
+def _series_organizer(it):
+    return _norm((it.get("extra") or {}).get("organizer") or it["provider"])
+
+
+def merge_series(items):
+    """同主辦方、同系列名、括號裡只差城市／分站的黑客松 → 合併成一筆，分站放 extra.editions。
+    括號內有數字（年份、獎金、第幾屆）不當分站；至少兩個不同分站才合併。"""
+    groups = collections.defaultdict(list)
+    for it in items:
+        if it["category"] != "hackathon":
+            continue
+        m = SERIES_RE.match(it["title"])
+        if m and len(m.group(1)) >= 3 and not re.search(r"\d", m.group(2)):
+            groups[(_norm(m.group(1)), _series_organizer(it))].append((it, m.group(1).strip(), m.group(2).strip()))
+    drop = set()
+    t = today()
+    for members in groups.values():
+        if len({x[2].lower() for x in members}) < 2:
+            continue
+        members.sort(key=lambda x: (x[0]["claim_deadline"] or "9999", x[0]["title"]))
+        base = members[0][0]
+        series = members[0][1]
+        its = [x[0] for x in members]
+        eds = [{"title": x[0]["title"], "url": x[0]["url"], "location": x[0].get("location"),
+                "claim_deadline": x[0]["claim_deadline"]} for x in members]
+        top = max(its, key=lambda x: x.get("prize_usd") or 0)
+        for o in its[1:]:
+            _absorb(base, o)
+            drop.add(id(o))
+        base["title"] = series
+        if top.get("prize_usd"):
+            base["value"], base["prize_usd"] = top["value"], top["prize_usd"]
+        dls = sorted(x["claim_deadline"] for x in its if x["claim_deadline"])
+        base["claim_deadline"] = next((d for d in dls if d >= t), dls[-1] if dls else None)
+        starts = [x["starts_at"] for x in its if x.get("starts_at")]
+        ends = [x["ends_at"] for x in its if x.get("ends_at")]
+        base["starts_at"], base["ends_at"] = (min(starts) if starts else None), (max(ends) if ends else None)
+        locs = {x.get("location") for x in its}
+        base["location"] = locs.pop() if len(locs) == 1 else None
+        modes = {x.get("mode") for x in its}
+        base["mode"] = modes.pop() if len(modes) == 1 else None
+        base["url"] = next((e["url"] for e in eds if e["claim_deadline"] == base["claim_deadline"]), base["url"])
+        parts = [x["extra"].get("participants") for x in its if x["extra"].get("participants")]
+        base["extra"]["editions"] = eds
+        if parts:
+            base["extra"]["participants"] = sum(parts)
+    return [x for x in items if id(x) not in drop]
 
 
 def assign_ids(items, prev_items, today):
@@ -160,11 +348,14 @@ def carry_gone(items, prev_items, today, failed_sources):
     """前一版有、這次沒有的項目：來源失敗→原樣沿用；否則標 gone，保留 GONE_KEEP_DAYS 天。"""
     import datetime as dt
     have = {i["id"] for i in items}
+    have_refs = {r for i in items for r in i.get("refs", [])}
     gone_ids = set()
     t = dt.date.fromisoformat(today)
     for p in prev_items:
         if p["id"] in have:
             continue
+        if p.get("refs") and set(p["refs"]) <= have_refs:
+            continue                   # 被別筆合併掉了（去重規則變嚴、黑客松分站併成系列），不算消失
         srcs = {s["name"] for s in p.get("sources", [])}
         if srcs and srcs <= failed_sources:
             items.append(p)            # 來源掛了，不算消失
@@ -182,8 +373,8 @@ def carry_gone(items, prev_items, today, failed_sources):
 def finalize(items, today, reviews):
     for it in items:
         it["region"] = normalize_regions(it.get("region"))      # 保證非空、詞彙固定
-        it.pop("_generic", None)
-        it.pop("_source", None)
+        for k in ("_generic", "_source", "_origins", "_toks"):
+            it.pop(k, None)
         if it.get("status") != "gone":
             dl = it.get("claim_deadline")
             it["status"] = "expired" if dl and dl < today else "active"

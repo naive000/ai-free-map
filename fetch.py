@@ -16,7 +16,7 @@ from pathlib import Path
 
 import merge
 from fetch.common import now_iso, today, is_excluded_item
-from scripts.validate import validate
+from scripts.validate import validate, quality_warnings, coverage
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
@@ -62,7 +62,8 @@ def main():
     prev = load_json(DATA / "data.json", {"items": []})
     prev_items = prev.get("items", [])
     reviews = load_json(ROOT / "review.json", {})
-    prev_run = {s["name"]: s for s in load_json(DATA / "run.json", {}).get("sources", [])}
+    prev_run_all = load_json(DATA / "run.json", {})
+    prev_run = {s["name"]: s for s in prev_run_all.get("sources", [])}
 
     raw, status, failed = [], [], set()
     for name in SOURCES:
@@ -121,13 +122,14 @@ def main():
     for it in items:
         c = counts.setdefault(it["category"], {"active": 0, "expired": 0, "gone": 0})
         c[it["status"]] += 1
+    warnings = quality_warnings(items, prev_run_all, status)
     data = {
         "meta": {
             "generated_at": fetched_at, "version": 2, "today": day, "bootstrap": bootstrap,
             "counts": counts, "total": len(items),
             "added_today": len(added_today) if not bootstrap else 0,
             "gone_today": len(gone_today),
-            "sources": status, "attribution": ATTRIBUTION,
+            "sources": status, "attribution": ATTRIBUTION, "warnings": warnings,
         },
         "items": items,
     }
@@ -139,7 +141,8 @@ def main():
         sys.exit(1)
 
     atomic_write(DATA / "data.json", data)
-    atomic_write(DATA / "run.json", {"generated_at": fetched_at, "sources": status})
+    atomic_write(DATA / "run.json", {"generated_at": fetched_at, "sources": status, "warnings": warnings,
+                                     "coverage": coverage(items)})
     atomic_write(hist_path, {"date": day, "bootstrap": bootstrap,
                              "added": [] if bootstrap else added_today, "gone": gone_today})
 
@@ -149,6 +152,8 @@ def main():
     print(f"\n摘要 {day}：共 {len(items)} 筆｜本次新增 {len(new_ids) if prev_items else '首次建立'}"
           f"｜本次消失 {len(gone_ids)}｜7 天內截止 {soon}｜失敗來源 {failed_names or '無'}"
           f"｜{time.time() - t0:.1f}s")
+    for w in warnings:
+        print(f"   ⚠ {w}")
     for cat, c in sorted(counts.items()):
         print(f"   {cat:10s} 有效 {c['active']:4d}  過期 {c['expired']:4d}  消失 {c['gone']:3d}")
     if failed_names and len(failed_names) == len(wanted):

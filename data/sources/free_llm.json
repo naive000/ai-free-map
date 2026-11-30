@@ -1,10 +1,10 @@
 [
  {
   "category": "credit",
-  "title": "Agnes AI 免費 API",
+  "title": "Agnes AI：Agnes 3.0 Flash、Agnes 2.5 Flash、Agnes Image 2.1 Flash (image)",
   "provider": "Agnes AI",
   "description": "免費類型：truly_free；速率限制：About 30 RPM per account (video 2 RPM), per third-party listings；每日上限：Not published；OpenAI 相容 base URL：https://apihub.agnes-ai.com/v1；模型：Agnes 3.0 Flash, Agnes 2.5 Flash, Agnes Image 2.1 Flash (image)",
-  "value": "Not published",
+  "value": "About 30 RPM per account",
   "url": "https://agnes-ai.com",
   "claim_deadline": null,
   "validity": null,
@@ -47,16 +47,16 @@
     "name": "free_llm",
     "url": "https://free-llm.com/provider/agnes-ai",
     "ref": "agnes-ai",
-    "value": "Not published",
+    "value": "About 30 RPM per account (video 2 RPM), per third-party listings",
     "verified_at": null,
     "status": "truly_free",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "AI Horde (OpenAI-compatible front) 免費 API",
+  "title": "AI Horde (OpenAI-compatible front)：No fixed cap (volunteer capacity)",
   "provider": "AI Horde (OpenAI-compatible front)",
   "description": "免費類型：truly_free；速率限制：Queue-based; anonymous requests have the lowest priority, registered users earn kudos for priority；每日上限：No fixed cap (volunteer capacity)；OpenAI 相容 base URL：https://oai.aihorde.net/v1；模型：Gemma 4 E4B IT, Qwen3 4B, Llama 3.2 1B Instruct, L3 8B Stheno v3.2, Rocinante XL 16B",
   "value": "No fixed cap",
@@ -107,13 +107,13 @@
     "value": "No fixed cap (volunteer capacity)",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "AIHubMix (free models) 免費 API",
+  "title": "AIHubMix (free models)：Coding GLM 5.3 (free)、Coding GLM 5.3 Flash (free)、Coding Kimi K3 (free)",
   "provider": "AIHubMix (free models)",
   "description": "免費類型：truly_free；速率限制：5 RPM per account on most *-free routes；每日上限：100 requests/day and 1M tokens/day per account (500 RPD on some, e.g. glm-4.7-flash-free, coding-minimax-m3-free)；OpenAI 相容 base URL：https://aihubmix.com/v1；模型：Coding GLM 5.3 (free), Coding GLM 5.3 Flash (free), Coding Kimi K3 (free), Coding MiniMax M3 (free), Xiaomi MiMo V2.6 Pro (free), Nemotron 3 Ultra 550B A55B (free), Gemma 4 31B IT (free), GLM 4.7 Flash (free)",
   "value": "100 requests/day and 1M tokens/day per account",
@@ -167,13 +167,13 @@
     "value": "100 requests/day and 1M tokens/day per account (500 RPD on some, e.g. glm-4.7-flash-free, coding-minimax-m3-free)",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Aion Labs 免費 API",
+  "title": "Aion Labs：Aion 2.0、Aion 3.0 Mini、Aion 3.5 Mini",
   "provider": "Aion Labs",
   "description": "免費類型：truly_free；速率限制：Not published (daily credit allowance)；每日上限：Daily free credit allowance (amount not published by Aion Labs)；OpenAI 相容 base URL：https://api.aionlabs.ai/v1；模型：Aion 2.0, Aion 3.0 Mini, Aion 3.5 Mini",
   "value": "Daily free credit allowance",
@@ -222,13 +222,13 @@
     "value": "Daily free credit allowance (amount not published by Aion Labs)",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "AMD Radeon Cloud (Token Factory) 免費 API",
+  "title": "AMD Radeon Cloud (Token Factory)：Daily cap in points (pts), per account; resets 00:00 UTC+8",
   "provider": "AMD Radeon Cloud (Token Factory)",
   "description": "免費類型：truly_free；速率限制：20 RPM per account, 30 RPM per API key, 120 RPM per IP, 8 concurrent requests per key；每日上限：Daily cap in points (pts), per account; resets 00:00 UTC+8；OpenAI 相容 base URL：https://developer.amd.com.cn/radeon/api/v1；模型：GLM-5.3-Flash, MiMo-V2.6-Flash, Qwen3.8-Flash-Next, DeepSeek-V4.1-Flash, MiniCPM-V-4.7-35B-A3B, Gemma-4-31B-IT, Qwen3.8-27B",
   "value": "Daily cap in points",
@@ -281,16 +281,16 @@
     "value": "Daily cap in points (pts), per account; resets 00:00 UTC+8",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "AMD Token Lab 免費 API",
+  "title": "AMD Token Lab：20 requests/minute per key",
   "provider": "AMD Token Lab",
   "description": "免費類型：trial_credits；速率限制：20 requests/minute per key；每日上限：None specified；OpenAI 相容 base URL：https://api.tokenlab.amd.com/v1；模型：Gemma-4-31B-IT, DeepSeek-V4.1-Flash, DeepSeek-V4-Flash, Qwen3.8-27B, MiniCPM-V-4.7-35B-A3B, MiniCPM5-2B",
-  "value": "None specified",
+  "value": "20 requests/minute per key",
   "url": "https://developer.amd.com/member-perks/",
   "claim_deadline": null,
   "validity": null,
@@ -304,8 +304,7 @@
   "requires_card": null,
   "signup": true,
   "tags": [
-   "trial_credit",
-   "trial credits",
+   "trial-credit",
    "openai-compatible"
   ],
   "score": null,
@@ -336,19 +335,19 @@
     "name": "free_llm",
     "url": "https://free-llm.com/provider/amd-token-lab",
     "ref": "amd-token-lab",
-    "value": "None specified",
+    "value": "20 requests/minute per key",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "AxForge 免費 API",
+  "title": "AxForge：Qwen3.8 27B、Qwen3.8 Flash Next、GLM-5.3-Flash",
   "provider": "AxForge",
   "description": "免費類型：truly_free；速率限制：120 calls/minute per key for each kind of call; 1 concurrent call on free accounts；每日上限：See provider；OpenAI 相容 base URL：https://api.axforge.ai/v1；模型：Qwen3.8 27B, Qwen3.8 Flash Next, GLM-5.3-Flash, MiMo-V2.6-Flash",
-  "value": "See provider",
+  "value": "120 calls/minute per key for each kind of call",
   "url": "https://axforge.ai/",
   "claim_deadline": null,
   "validity": null,
@@ -392,19 +391,19 @@
     "name": "free_llm",
     "url": "https://free-llm.com/provider/axforge",
     "ref": "axforge",
-    "value": "See provider",
+    "value": "120 calls/minute per key for each kind of call; 1 concurrent call on free accounts",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Baichuan AI 免費 API",
+  "title": "Baichuan AI：Baichuan-M3-Plus、Baichuan-M3、Baichuan4-Turbo",
   "provider": "Baichuan AI",
   "description": "免費類型：trial_credits；速率限制：See provider；每日上限：See provider；OpenAI 相容 base URL：https://api.baichuan-ai.com/v1；模型：Baichuan-M3-Plus, Baichuan-M3, Baichuan4-Turbo, Baichuan4-Air, Baichuan4, Baichuan3-Turbo-128k",
-  "value": "See provider",
+  "value": null,
   "url": "https://platform.baichuan-ai.com/",
   "claim_deadline": null,
   "validity": null,
@@ -418,7 +417,7 @@
   "requires_card": null,
   "signup": true,
   "tags": [
-   "trial credits",
+   "trial-credit",
    "openai-compatible"
   ],
   "score": null,
@@ -449,19 +448,19 @@
     "name": "free_llm",
     "url": "https://free-llm.com/provider/baichuan",
     "ref": "baichuan",
-    "value": "See provider",
+    "value": null,
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Baseten 免費 API",
+  "title": "Baseten：GLM 5.3、GLM 5.3 Flash、DeepSeek V4.1 Flash",
   "provider": "Baseten",
   "description": "免費類型：trial_credits；速率限制：15 RPM (Basic unverified); 120 RPM (Basic verified); may vary by model；每日上限：See provider；OpenAI 相容 base URL：https://inference.baseten.co/v1；模型：GLM 5.3, GLM 5.3 Flash, DeepSeek V4.1 Flash, DeepSeek V4 Pro 0813, Kimi K3, Nemotron 3 Ultra, GPT OSS 120B",
-  "value": "See provider",
+  "value": "15 RPM",
   "url": "https://www.baseten.co/",
   "claim_deadline": null,
   "validity": null,
@@ -475,8 +474,7 @@
   "requires_card": null,
   "signup": false,
   "tags": [
-   "trial_credit",
-   "trial credits",
+   "trial-credit",
    "openai-compatible"
   ],
   "score": null,
@@ -508,16 +506,16 @@
     "name": "free_llm",
     "url": "https://free-llm.com/provider/baseten",
     "ref": "baseten",
-    "value": "See provider",
+    "value": "15 RPM (Basic unverified); 120 RPM (Basic verified); may vary by model",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "BazaarLink 免費 API",
+  "title": "BazaarLink：60 weighted units/day (120 with credit), resets 00:00 UTC",
   "provider": "BazaarLink",
   "description": "免費類型：truly_free；速率限制：10 RPM (20 RPM with any credit), 2 concurrent requests；每日上限：60 weighted units/day (120 with credit), resets 00:00 UTC；OpenAI 相容 base URL：https://api.bazaarlink.ai/v1；模型：Qwen3.7 Flash, Nemotron 3.5 Lightning (free), DeepSeek V4 Flash 0731 (free), Glyph Cluster (stealth)",
   "value": "60 weighted units/day",
@@ -567,13 +565,13 @@
     "value": "60 weighted units/day (120 with credit), resets 00:00 UTC",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "BentoML 免費 API",
+  "title": "BentoML：Free trial on sign-up, then pay-per-use",
   "provider": "BentoML",
   "description": "免費類型：trial_credits；速率限制：Depends on the compute you deploy；每日上限：Free trial on sign-up, then pay-per-use",
   "value": "Free trial on sign-up, then pay-per-use",
@@ -614,13 +612,13 @@
     "value": "Free trial on sign-up, then pay-per-use",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Bytez 免費 API",
+  "title": "Bytez：$1 free credits, refreshed every 4 weeks",
   "provider": "Bytez",
   "description": "免費類型：truly_free；速率限制：1 concurrent request (open models); 10 requests/second (closed models)；每日上限：Credit-based ($1 every 4 weeks)；OpenAI 相容 base URL：https://api.bytez.com/models/v2/openai/v1",
   "value": "$1 free credits, refreshed every 4 weeks",
@@ -663,13 +661,13 @@
     "value": "$1 free credits, refreshed every 4 weeks",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Cerebras 免費 API",
+  "title": "Cerebras：GPT OSS 120B、Qwen 3.8 27B",
   "provider": "Cerebras",
   "description": "免費類型：trial_credits；速率限制：5 RPM, 30K uncached / 90K total TPM, 1M tokens per hour and per day (Free Trial)；每日上限：1M tokens/day；OpenAI 相容 base URL：https://api.cerebras.ai/v1；模型：GPT OSS 120B, Qwen 3.8 27B",
   "value": "$5 after adding a verified payment method",
@@ -686,7 +684,7 @@
   "requires_card": null,
   "signup": true,
   "tags": [
-   "trial_credit",
+   "trial-credit",
    "api",
    "openai-compatible"
   ],
@@ -717,7 +715,7 @@
     "value": "$5 after adding a verified payment method (expires after 30 days)",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -740,8 +738,7 @@
   "requires_card": null,
   "signup": true,
   "tags": [
-   "trial_credit",
-   "trial credits"
+   "trial-credit"
   ],
   "score": null,
   "prize_usd": null,
@@ -765,16 +762,16 @@
     "value": "No sign-up credit shown on the pricing page (Hobby plan: free platform, compute billed per second)",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "CheapLLM 免費 API",
+  "title": "CheapLLM：No per-key RPM/TPM cap; one request at a time per account",
   "provider": "CheapLLM",
   "description": "免費類型：truly_free；速率限制：No per-key RPM/TPM cap; one request at a time per account；每日上限：See provider；OpenAI 相容 base URL：https://cheapllm.shop/v1；模型：DeepSeek V4.1 Flash 1017",
-  "value": "See provider",
+  "value": "No per-key RPM/TPM cap",
   "url": "https://cheapllm.shop/",
   "claim_deadline": null,
   "validity": null,
@@ -815,16 +812,16 @@
     "name": "free_llm",
     "url": "https://free-llm.com/provider/cheapllm",
     "ref": "cheapllm",
-    "value": "See provider",
+    "value": "No per-key RPM/TPM cap; one request at a time per account",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Cloudflare Workers AI 免費 API",
+  "title": "Cloudflare Workers AI：10,000 neurons/day",
   "provider": "Cloudflare Workers AI",
   "description": "免費類型：truly_free；速率限制：Varies by model；每日上限：10,000 neurons/day；OpenAI 相容 base URL：https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1；模型：FLUX.2 Dev (image), Whisper Large v3 Turbo, EuroLLM 9B, Apertus v1.5 8B, Granite 4.0 H Micro, Gemma SEA-LION v4 27B, DeepSeek R1 Distill Qwen 32B, Qwen2.5 Coder 32B, QwQ 32B, Llama 3.2 11B Vision, Llama 3.1 8B Instruct (fp8), Llama 3.3 70B Instruct (fp8 fast)",
   "value": "10,000 neurons/day",
@@ -882,13 +879,13 @@
     "value": "10,000 neurons/day",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Cohere 免費 API",
+  "title": "Cohere：1,000 API calls/month (trial key)",
   "provider": "Cohere",
   "description": "免費類型：truly_free；速率限制：20 requests/minute；每日上限：1,000 API calls/month (trial key)；OpenAI 相容 base URL：https://api.cohere.ai/compatibility/v1；模型：Command A (111B), Command A Translate, Command A Vision, North Mini Code, Command A Reasoning, Command R+ (08-2024), Command R (08-2024), Command R7B (12-2024), Command A+, Aya Expanse 32B",
   "value": "1,000 API calls/month",
@@ -944,13 +941,13 @@
     "value": "1,000 API calls/month (trial key)",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Dahl Inference 免費 API",
+  "title": "Dahl Inference：No daily cap: one-time 100M token promotion",
   "provider": "Dahl Inference",
   "description": "免費類型：trial_credits；速率限制：Not published；每日上限：No daily cap: one-time 100M token promotion；OpenAI 相容 base URL：https://inference.dahl.global/v1；模型：GLM-5.3 Flash, MiniMax M2.7, DeepSeek V4 Flash 0731",
   "value": "No daily cap: one-time 100M token promotion",
@@ -967,7 +964,7 @@
   "requires_card": null,
   "signup": true,
   "tags": [
-   "trial_credit",
+   "trial-credit",
    "api",
    "openai-compatible"
   ],
@@ -999,13 +996,13 @@
     "value": "No daily cap: one-time 100M token promotion",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Fireworks AI 免費 API",
+  "title": "Fireworks AI：Nemotron 3.5 Lightning 30B A3B、MiniMax M3、GPT-OSS 120B",
   "provider": "Fireworks AI",
   "description": "免費類型：trial_credits；速率限制：10 RPM (no payment method) / up to 6,000 RPM (with card + credits)；每日上限：Credit-based；OpenAI 相容 base URL：https://api.fireworks.ai/inference/v1；模型：Nemotron 3.5 Lightning 30B A3B, MiniMax M3, GPT-OSS 120B, GLM 5.3 Flash, GLM 5.3, DeepSeek V4.1 Flash, Kimi K3",
   "value": "Free starter credit for new accounts",
@@ -1022,8 +1019,7 @@
   "requires_card": null,
   "signup": true,
   "tags": [
-   "trial_credit",
-   "trial credits",
+   "trial-credit",
    "openai-compatible"
   ],
   "score": null,
@@ -1058,13 +1054,13 @@
     "value": "Free starter credit for new accounts (amount no longer stated by Fireworks; historically $1)",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "FreeInference 免費 API",
+  "title": "FreeInference：No published daily cap",
   "provider": "FreeInference",
   "description": "免費類型：truly_free；速率限制：Not published (\"generous quota\"; HTTP 429 when rate-limited)；每日上限：No published daily cap；OpenAI 相容 base URL：https://freeinference.org/v1；模型：DeepSeek V4 Flash, Qwen3.6 35B A3B, BGE-M3 (embeddings)",
   "value": "No published daily cap",
@@ -1113,13 +1109,13 @@
     "value": "No published daily cap",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Friendli AI 免費 API",
+  "title": "Friendli AI：Trial credits at onboarding (amount not published)",
   "provider": "Friendli AI",
   "description": "免費類型：trial_credits；速率限制：Tier 0: adaptive (60 RPM from Tier 1)；每日上限：Credit-based；OpenAI 相容 base URL：https://inference.friendli.ai/v1；模型：GLM-5.1, Gemma 4 31B, GLM 5.3 Flash",
   "value": "Trial credits at onboarding",
@@ -1136,8 +1132,7 @@
   "requires_card": null,
   "signup": true,
   "tags": [
-   "trial_credit",
-   "trial credits",
+   "trial-credit",
    "openai-compatible"
   ],
   "score": null,
@@ -1168,13 +1163,13 @@
     "value": "Trial credits at onboarding (amount not published)",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Gonka Broker 免費 API",
+  "title": "Gonka Broker：GLM-5.3 Flash、DeepSeek V4 Flash 0731、MiniMax M2.7",
   "provider": "Gonka Broker",
   "description": "免費類型：truly_free；速率限制：Network limits (see docs.gonkabroker.com Limits & Quotas)；每日上限：Monthly free token grant after SMS verification (does not accumulate)；OpenAI 相容 base URL：https://proxy.gonkabroker.com/v1；模型：GLM-5.3 Flash, DeepSeek V4 Flash 0731, MiniMax M2.7",
   "value": "Monthly free token grant after SMS verification",
@@ -1223,13 +1218,13 @@
     "value": "Monthly free token grant after SMS verification (does not accumulate)",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Google AI Studio 免費 API",
+  "title": "Google AI Studio：Gemini 3.8 Flash、Gemma 4 26B A4B IT、Gemma 4 31B IT",
   "provider": "Google AI Studio",
   "description": "免費類型：truly_free；速率限制：Varies by model (per-model limits are now shown only inside AI Studio)；每日上限：Varies by model (shown in AI Studio). Free: Gemini 4 Hydrogen, Gemini 3.x Flash / Flash-Lite and Gemma 4; Gemini 3.x Pro and the other Gemini 4 models are paid；OpenAI 相容 base URL：https://generativelanguage.googleapis.com/v1beta/openai；模型：Gemini 3.8 Flash, Gemma 4 26B A4B IT, Gemma 4 31B IT, Gemini 3 Flash Preview, Gemini 3.1 Flash-Lite, Gemini 3.5 Flash-Lite, Gemini 3.6 Flash, Gemini 4 Hydrogen",
   "value": "Varies by model",
@@ -1283,13 +1278,13 @@
     "value": "Varies by model (shown in AI Studio). Free: Gemini 4 Hydrogen, Gemini 3.x Flash / Flash-Lite and Gemma 4; Gemini 3.x Pro and the other Gemini 4 models are paid",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Google Vertex AI express mode (Gemini Enterprise Agent Platform) 免費 API",
+  "title": "Google Vertex AI express mode (Gemini Enterprise Agent Platform)：Free-tier quota access, no billing account",
   "provider": "Google Vertex AI express mode (Gemini Enterprise Agent Platform)",
   "description": "免費類型：trial_credits；速率限制：Gemini 2.5 models: 10 RPM; Gemini 3 models: dynamic limits；每日上限：Free-tier quotas (per model)；模型：Gemini 3.1 Pro Preview, Gemini 3 Flash Preview, Gemini 2.5 Pro, Gemini 2.5 Flash, Gemini 2.5 Flash-Lite",
   "value": "Free-tier quota access, no billing account",
@@ -1306,8 +1301,7 @@
   "requires_card": null,
   "signup": true,
   "tags": [
-   "trial_credit",
-   "trial credits"
+   "trial-credit"
   ],
   "score": null,
   "prize_usd": null,
@@ -1339,13 +1333,13 @@
     "value": "Free-tier quota access, no billing account",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "GPT4All 免費 API",
+  "title": "GPT4All：Unlimited",
   "provider": "GPT4All",
   "description": "免費類型：truly_free；速率限制：Hardware dependent；每日上限：Unlimited；模型：Snoozy, Llama 3 8B Quant, Nomic Embed",
   "value": "Unlimited",
@@ -1392,13 +1386,13 @@
     "value": "Unlimited",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Groq 免費 API",
+  "title": "Groq：GPT-OSS 120B、Qwen3.8 27B、Whisper Large v3",
   "provider": "Groq",
   "description": "免費類型：truly_free；速率限制：30 RPM; 8K TPM on most chat models (varies by model)；每日上限：1,000 requests/day and 200K tokens/day on gpt-oss / Qwen (varies by model)；OpenAI 相容 base URL：https://api.groq.com/openai/v1；模型：GPT-OSS 120B, Qwen3.8 27B, Whisper Large v3, Whisper Large v3 Turbo, GPT-OSS 20B, GPT-OSS Safeguard 20B",
   "value": "1,000 requests/day and 200K tokens/day on gpt-oss / Qwen",
@@ -1450,13 +1444,13 @@
     "value": "1,000 requests/day and 200K tokens/day on gpt-oss / Qwen (varies by model)",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Hanzo AI 免費 API",
+  "title": "Hanzo AI：50 requests/day (provider's published figure)",
   "provider": "Hanzo AI",
   "description": "免費類型：truly_free；速率限制：See provider；每日上限：50 requests/day (provider's published figure)；OpenAI 相容 base URL：https://api.hanzo.ai/v1；模型：Hanzo Zen, Zen Coder, Zen VL, Kimi K3.1 Pro, Nemotron 3 Ultra, Nemotron 3.5 Lightning 30B",
   "value": "50 requests/day",
@@ -1508,13 +1502,13 @@
     "value": "50 requests/day (provider's published figure)",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Hetzner Inference API 免費 API",
+  "title": "Hetzner Inference API：Qwen3.8 27B、Qwen3.6 35B A3B",
   "provider": "Hetzner Inference API",
   "description": "免費類型：truly_free；速率限制：10 requests, 4M input / 100K output tokens per 60s (per API key)；每日上限：No daily cap published (free while the API is experimental); a Hetzner account with billing details is required and Hetzner may ask for a card or ID to verify it；OpenAI 相容 base URL：https://inference.hetzner.com/api/v1；模型：Qwen3.8 27B, Qwen3.6 35B A3B",
   "value": "No daily cap published",
@@ -1562,13 +1556,13 @@
     "value": "No daily cap published (free while the API is experimental); a Hetzner account with billing details is required and Hetzner may ask for a card or ID to verify it",
     "verified_at": null,
     "status": "truly_free",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "HPC-AI Model APIs 免費 API",
+  "title": "HPC-AI Model APIs：Kimi K2.7 Code",
   "provider": "HPC-AI Model APIs",
   "description": "免費類型：trial_credits；速率限制：Not published；每日上限：Credit-based；OpenAI 相容 base URL：https://api.hpc-ai.com/inference/v1；模型：Kimi K2.7 Code",
   "value": "$2 free voucher on signup",
@@ -1585,8 +1579,7 @@
   "requires_card": null,
   "signup": true,
   "tags": [
-   "trial_credit",
-   "trial credits",
+   "trial-credit",
    "openai-compatible"
   ],
   "score": null,
@@ -1615,13 +1608,13 @@
     "value": "$2 free voucher on signup ($4 with an invite code, per third-party list)",
     "verified_at": null,
     "status": "trial_credits",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Hyperbolic 免費 API",
+  "title": "Hyperbolic：$1 after phone verification (Free Tier)",
   "provider": "Hyperbolic",
   "description": "免費類型：trial_credits；速率限制：300 requests/minute per API key；每日上限：Credit-based；OpenAI 相容 base URL：https://api.hyperbolic.ai/inference/v1；模型：DeepSeek V4 Flash 0731, Qwen3.8 27B, MiMo V2.6 Flash, GLM-5.3 Flash, DeepSeek V4.1 Flash",
   "value": "$1 after phone verification",
@@ -1638,8 +1631,7 @@
   "requires_card": null,
   "signup": true,
   "tags": [
-   "trial_credit",
-   "trial credits",
+   "trial-credit",
    "openai-compatible"
   ],
   "score": null,
@@ -1672,13 +1664,13 @@
     "value": "$1 after phone verification (Free Tier)",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "IBM watsonx.ai (Lite plan) 免費 API",
+  "title": "IBM watsonx.ai (Lite plan)：300,000 tokens/month + 20 CUH/month",
   "provider": "IBM watsonx.ai (Lite plan)",
   "description": "免費類型：truly_free；速率限制：About 2 requests/second (Lite)；每日上限：300,000 tokens/month + 20 CUH/month；模型：Granite 4 H Small, Llama 3.3 70B Instruct, Llama 4 Maverick, GPT-OSS 120B, Mistral Small 3.1 24B",
   "value": "300,000 tokens/month + 20 CUH/month",
@@ -1728,13 +1720,13 @@
     "value": "300,000 tokens/month + 20 CUH/month",
     "verified_at": null,
     "status": "truly_free",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "iFlytek Spark Lite 免費 API",
+  "title": "iFlytek Spark Lite：Not published (Lite is free)",
   "provider": "iFlytek Spark Lite",
   "description": "免費類型：truly_free；速率限制：Not published on the HTTP doc；每日上限：Not published (Lite is free)；OpenAI 相容 base URL：https://spark-api-open.xf-yun.com/v1；模型：Spark Lite",
   "value": "Not published",
@@ -1781,13 +1773,13 @@
     "value": "Not published (Lite is free)",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Inception Labs 免費 API",
+  "title": "Inception Labs：100M tokens",
   "provider": "Inception Labs",
   "description": "免費類型：trial_credits；速率限制：1,000 RPM, 1M input tokens/min, 100K output tokens/min (Free Tier)；每日上限：No daily cap: one-time 100M token grant；OpenAI 相容 base URL：https://api.inceptionlabs.ai/v1；模型：Mercury 3, Mercury 2.5, Mercury 2",
   "value": "100M tokens",
@@ -1804,7 +1796,7 @@
   "requires_card": null,
   "signup": true,
   "tags": [
-   "trial_credit",
+   "trial-credit",
    "api",
    "openai-compatible"
   ],
@@ -1836,13 +1828,13 @@
     "value": "100M tokens",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Inferbase 免費 API",
+  "title": "Inferbase：GPT-OSS 120B、DeepSeek V4 Flash、Qwen3.6 27B",
   "provider": "Inferbase",
   "description": "免費類型：truly_free；速率限制：100 managed requests per day；每日上限：$0.50 of managed model usage per day; 5,000 requests per month；OpenAI 相容 base URL：https://api.inferbase.ai/v1；模型：GPT-OSS 120B, DeepSeek V4 Flash, Qwen3.6 27B, Gemma 4 31B IT",
   "value": "$0.50 of managed model usage per day",
@@ -1892,13 +1884,13 @@
     "value": "$0.50 of managed model usage per day; 5,000 requests per month",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Jan.ai 免費 API",
+  "title": "Jan.ai：Unlimited",
   "provider": "Jan.ai",
   "description": "免費類型：truly_free；速率限制：Hardware dependent；每日上限：Unlimited；模型：GPT-OSS 20B (GGUF), LFM3 1.7B (GGUF), Flint 40B (GGUF), Ternary Bonsai 2 27B (GGUF), Gemma 4 12B, Qwen3.8 27B (GGUF), Llama 3 (Local), Mistral (Local), Gemma 2 (Local)",
   "value": "Unlimited",
@@ -1951,13 +1943,13 @@
     "value": "Unlimited",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Jina AI (Embeddings / Reader API) 免費 API",
+  "title": "Jina AI (Embeddings / Reader API)：Jina Embeddings v5 Text Small、Jina Embeddings v5 Text Nano、Jina Embeddings v5 Omni Small",
   "provider": "Jina AI (Embeddings / Reader API)",
   "description": "免費類型：trial_credits；速率限制：Free key: 100 RPM, 100K TPM (embeddings); IP limit 10,000 req/60s；每日上限：Token-based；OpenAI 相容 base URL：https://api.jina.ai/v1；模型：Jina Embeddings v5 Text Small, Jina Embeddings v5 Text Nano, Jina Embeddings v5 Omni Small, Jina Embeddings v3, Jina ColBERT v2",
   "value": "Free tokens on an auto-generated key",
@@ -1974,8 +1966,7 @@
   "requires_card": null,
   "signup": false,
   "tags": [
-   "trial_credit",
-   "trial credits",
+   "trial-credit",
    "openai-compatible"
   ],
   "score": null,
@@ -2008,13 +1999,13 @@
     "value": "Free tokens on an auto-generated key (amount not stated on page)",
     "verified_at": null,
     "status": "trial_credits",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Kilo AI Gateway 免費 API",
+  "title": "Kilo AI Gateway：Default free models only",
   "provider": "Kilo AI Gateway",
   "description": "免費類型：truly_free；速率限制：200 requests/hour per IP on free models (anonymous use allowed)；每日上限：Default free models only；OpenAI 相容 base URL：https://ai-gateway.kilo.ai/api/v1；模型：Nemotron 3.5 Lightning, Nemotron 3 Nano Omni Reasoning, Reflection Beam 1.0, Nemotron 3.5 Super VL, Nemotron 3 Ultra 550B A55B, Kilo Auto (Free), Glyph Cluster (stealth), ERNIE 5.5 Flash Preview, LFM3 1.7B, Particle-1, Recursive Flint v1.0",
   "value": "Default free models only",
@@ -2071,13 +2062,13 @@
     "value": "Default free models only",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Kiosapi.id 免費 API",
+  "title": "Kiosapi.id：GLM 4.7 Flash、Gemma 4 26B、SEA-LION 27B",
   "provider": "Kiosapi.id",
   "description": "免費類型：truly_free；速率限制：5 requests/minute (free models)；每日上限：50 requests/day per account shared across free models, reset 07:00 WIB；OpenAI 相容 base URL：https://api.kiosapi.id/v1；模型：GLM 4.7 Flash, Gemma 4 26B, SEA-LION 27B",
   "value": "50 requests/day per account shared across free models, reset 07:00 WIB",
@@ -2126,13 +2117,13 @@
     "value": "50 requests/day per account shared across free models, reset 07:00 WIB",
     "verified_at": null,
     "status": "truly_free",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "KoboldCpp 免費 API",
+  "title": "KoboldCpp：Unlimited",
   "provider": "KoboldCpp",
   "description": "免費類型：truly_free；速率限制：Hardware dependent；每日上限：Unlimited；模型：Any GGUF Model",
   "value": "Unlimited",
@@ -2177,13 +2168,13 @@
     "value": "Unlimited",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "llama.cpp 免費 API",
+  "title": "llama.cpp：Unlimited",
   "provider": "llama.cpp",
   "description": "免費類型：truly_free；速率限制：Hardware dependent；每日上限：Unlimited；模型：Any GGUF Model",
   "value": "Unlimited",
@@ -2228,13 +2219,13 @@
     "value": "Unlimited",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "llamafile 免費 API",
+  "title": "llamafile：Unlimited",
   "provider": "llamafile",
   "description": "免費類型：truly_free；速率限制：Hardware dependent；每日上限：Unlimited；模型：LLaVA 1.5, Mistral 7B, TinyLlama",
   "value": "Unlimited",
@@ -2281,16 +2272,16 @@
     "value": "Unlimited",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "LLM.kiwi 免費 API",
+  "title": "LLM.kiwi：Baseline rate limits (figures not published)",
   "provider": "LLM.kiwi",
   "description": "免費類型：truly_free；速率限制：Baseline rate limits (figures not published)；每日上限：Not published；OpenAI 相容 base URL：https://api.llm.kiwi/v1；模型：Auto router, MiniMax M3, Nemotron 3 Ultra, Nemotron 3 Super, MiniMax M2.5",
-  "value": "Not published",
+  "value": "Baseline rate limits",
   "url": "https://llm.kiwi/pricing",
   "claim_deadline": null,
   "validity": null,
@@ -2335,16 +2326,16 @@
     "name": "free_llm",
     "url": "https://free-llm.com/provider/llm-kiwi",
     "ref": "llm-kiwi",
-    "value": "Not published",
+    "value": "Baseline rate limits (figures not published)",
     "verified_at": null,
     "status": "truly_free",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "LLMTR 免費 API",
+  "title": "LLMTR：Nemotron 3 Ultra 550B、Nemotron 3.5 Super VL (free)、Qwen3.8 27B (free)",
   "provider": "LLMTR",
   "description": "免費類型：truly_free；速率限制：Not published; lower allowance in an account's first 24h；每日上限：Per-model daily allowance (e.g. 200K tokens/day on dated previews)；OpenAI 相容 base URL：https://llmtr.com/v1；模型：Nemotron 3 Ultra 550B, Nemotron 3.5 Super VL (free), Qwen3.8 27B (free), GPT-OSS Safeguard 20B, DeepSeek V4.1 Flash, GLM-5.3, Gemma 4 31B, Qwen3.8 Flash Next, K-EXAONE 2.5",
   "value": "Per-model daily allowance",
@@ -2399,13 +2390,13 @@
     "value": "Per-model daily allowance (e.g. 200K tokens/day on dated previews)",
     "verified_at": null,
     "status": "truly_free",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "LM Studio 免費 API",
+  "title": "LM Studio：Unlimited",
   "provider": "LM Studio",
   "description": "免費類型：truly_free；速率限制：Hardware limited；每日上限：Unlimited；模型：GPT-OSS 20B (GGUF), LFM3 1.7B (GGUF), Flint 40B (GGUF), Ternary Bonsai 2 27B (GGUF), Gemma 4 12B, Qwen3.8 27B (GGUF), Llama 3.1 (Any Size), Gemma 2 (Any Size), Mistral (Any version), Phi-3 (Any version)",
   "value": "Unlimited",
@@ -2459,13 +2450,13 @@
     "value": "Unlimited",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "MegaNova AI 免費 API",
+  "title": "MegaNova AI：Tier 1: 50-500 free-model requests/day (varies by model)",
   "provider": "MegaNova AI",
   "description": "免費類型：truly_free；速率限制：Tier 1 (free): 20-200 RPM；每日上限：Tier 1: 50-500 free-model requests/day (varies by model)；OpenAI 相容 base URL：https://api.meganova.ai/v1；模型：Manta Pro 1.0, Manta Flash 1.0, Manta Mini 1.0, Mistral Small 3.2 24B, L3.3 MS Nevoria 70B, L3 70B Euryale v2.1, GLM 4.7 Flash (needs $1 top-up per third-party list), L3 8B Stheno v3.2, Sapphira L3.3 70B, MN Violet Lotus 12B",
   "value": "Tier 1: 50-500 free-model requests/day",
@@ -2521,16 +2512,16 @@
     "value": "Tier 1: 50-500 free-model requests/day (varies by model)",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Mixlayer 免費 API",
+  "title": "Mixlayer：Qwen3.5 4B (free)",
   "provider": "Mixlayer",
   "description": "免費類型：truly_free；速率限制：Per-organization, per-model RPM/TPM (values shown in console only)；每日上限：Not published；OpenAI 相容 base URL：https://models.mixlayer.ai/v1；模型：Qwen3.5 4B (free)",
-  "value": "Not published",
+  "value": "Per-organization, per-model RPM/TPM",
   "url": "https://docs.mixlayer.com/credits-and-limits",
   "claim_deadline": null,
   "validity": null,
@@ -2571,16 +2562,16 @@
     "name": "free_llm",
     "url": "https://free-llm.com/provider/mixlayer",
     "ref": "mixlayer",
-    "value": "Not published",
+    "value": "Per-organization, per-model RPM/TPM (values shown in console only)",
     "verified_at": null,
     "status": "truly_free",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Moark (Gitee AI) 免費 API",
+  "title": "Moark (Gitee AI)：100 free calls/day per user (free experience access token)",
   "provider": "Moark (Gitee AI)",
   "description": "免費類型：truly_free；速率限制：Not published；每日上限：100 free calls/day per user (free experience access token)；OpenAI 相容 base URL：https://api.moark.com/v1；模型：DeepSeek V4 Flash 0731, GLM 5.3 Flash, Qwen3.8 27B",
   "value": "100 free calls/day per user",
@@ -2629,16 +2620,16 @@
     "value": "100 free calls/day per user (free experience access token)",
     "verified_at": null,
     "status": "truly_free",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Modal 免費 API",
+  "title": "Modal：No per-token quota; Starter allows up to 10 concurrent GPUs",
   "provider": "Modal",
   "description": "免費類型：truly_free；速率限制：No per-token quota; Starter allows up to 10 concurrent GPUs；每日上限：See provider；模型：GPT-OSS 120B, Qwen3.6 27B, Gemma 4 26B A4B IT, Qwen3.5 9B, Qwen3.5 4B",
-  "value": "See provider",
+  "value": "No per-token quota",
   "url": "https://modal.com/",
   "claim_deadline": null,
   "validity": null,
@@ -2682,16 +2673,16 @@
     "name": "free_llm",
     "url": "https://free-llm.com/provider/modal",
     "ref": "modal",
-    "value": "See provider",
+    "value": "No per-token quota; Starter allows up to 10 concurrent GPUs",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "ModelScope 免費 API",
+  "title": "ModelScope：Qwen3.8 27B、Nex N2.5 Pro、LongCat Flash Lite",
   "provider": "ModelScope",
   "description": "免費類型：truly_free；速率限制：Concurrency limited dynamically according to platform load；每日上限：Counted in Magicubes: about 0.5, 1 or 2 per call depending on model size；OpenAI 相容 base URL：https://api-inference.modelscope.cn/v1；模型：Qwen3.8 27B, Nex N2.5 Pro, LongCat Flash Lite, ERNIE 4.5 300B A47B, Intern-S2 Preview, InternVL3.5 241B A28B, GLM-4.7 Flash, Step 3.5 Flash, Qwen3.5 122B A10B, Qwen3.5 35B A3B, Qwen3.5 27B, Qwen3.8 Flash Next",
   "value": "Counted in Magicubes: about 0.5, 1 or 2 per call depending on model size",
@@ -2749,16 +2740,16 @@
     "value": "Counted in Magicubes: about 0.5, 1 or 2 per call depending on model size",
     "verified_at": null,
     "status": "truly_free",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "NLP Cloud 免費 API",
+  "title": "NLP Cloud：Variable, very limited throughput; 2 parallel requests",
   "provider": "NLP Cloud",
   "description": "免費類型：truly_free；速率限制：Variable, very limited throughput; 2 parallel requests；每日上限：See provider；OpenAI 相容 base URL：https://api.nlpcloud.io/v1；模型：GPT-OSS 120B, Fine-tuned LLaMA 3.3 70B, ChatDolphin",
-  "value": "See provider",
+  "value": "Variable, very limited throughput",
   "url": "https://nlpcloud.com/",
   "claim_deadline": null,
   "validity": null,
@@ -2801,16 +2792,16 @@
     "name": "free_llm",
     "url": "https://free-llm.com/provider/nlp-cloud",
     "ref": "nlp-cloud",
-    "value": "See provider",
+    "value": "Variable, very limited throughput; 2 parallel requests",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Nous Portal 免費 API",
+  "title": "Nous Portal：StepFun Step 3.7 Flash、Upstage Solar Mini 4、Qwen4 Max",
   "provider": "Nous Portal",
   "description": "免費類型：truly_free；速率限制：Standard rate limits (figures not published)；每日上限：Free models only (no monthly credit)；OpenAI 相容 base URL：https://inference-api.nousresearch.com/v1；模型：StepFun Step 3.7 Flash, Upstage Solar Mini 4, Qwen4 Max, LongCat 2.5, Hunyuan Hy4 Flash",
   "value": "$0 plan, but a payment method is required at sign-up",
@@ -2861,13 +2852,13 @@
     "value": "$0 plan, but a payment method is required at sign-up (Stripe $0 checkout)",
     "verified_at": null,
     "status": "truly_free",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Novita AI 免費 API",
+  "title": "Novita AI：No automatic sign-up credit; $10 per referral (both sides)",
   "provider": "Novita AI",
   "description": "免費類型：trial_credits；速率限制：60 RPM；每日上限：Credit-based；OpenAI 相容 base URL：https://api.novita.ai/v3/openai；模型：GLM 5.3, Kimi K3, Qwen3.8 27B, Llama 3.3 70B Instruct",
   "value": "No automatic sign-up credit",
@@ -2884,8 +2875,7 @@
   "requires_card": null,
   "signup": true,
   "tags": [
-   "trial_credit",
-   "trial credits",
+   "trial-credit",
    "openai-compatible"
   ],
   "score": null,
@@ -2917,13 +2907,13 @@
     "value": "No automatic sign-up credit; $10 per referral (both sides)",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "NVIDIA NIM 免費 API",
+  "title": "NVIDIA NIM：GLM-5.3 Flash、Riva Translate 4B v2、Cosmos Reason 2 8B",
   "provider": "NVIDIA NIM",
   "description": "免費類型：truly_free；速率限制：~40 RPM (varies per model, not published)；每日上限：-；OpenAI 相容 base URL：https://integrate.api.nvidia.com/v1；模型：GLM-5.3 Flash, Riva Translate 4B v2, Cosmos Reason 2 8B, Muse Glimmer 30B, Gemma 3 12B IT, Nemotron 3.5 Bolt E4B (vision), Nemotron 3 Nano Omni 30B (reasoning), Gemma 4 31B IT, MiniMax M3.1 Flash, Mistral Large 4, Step 5 Preview, Nemotron 3.5 Super VL",
   "value": "No published credit amount: free, rate-limited trial endpoints for development",
@@ -2941,7 +2931,7 @@
   "signup": true,
   "tags": [
    "permanent",
-   "trial credits",
+   "trial-credit",
    "openai-compatible"
   ],
   "score": null,
@@ -2981,13 +2971,13 @@
     "value": "No published credit amount: free, rate-limited trial endpoints for development",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Ollama 免費 API",
+  "title": "Ollama：Unlimited",
   "provider": "Ollama",
   "description": "免費類型：truly_free；速率限制：Hardware limited；每日上限：Unlimited；模型：Gemma 4 (E4B / 12B / 26B / 31B), GPT-OSS 20B, GPT-OSS 120B, Nemotron 3.5 Super 120B, Flint 40B (coding MoE), Nemotron 3.5 Bolt E4B (vision), LFM3 1.7B, MiMo V2.6 9B, Ministral 3 8B, Bonsai 2 9B, Qwen3.6 35B, Qwen3.8 27B",
   "value": "Unlimited",
@@ -3043,13 +3033,13 @@
     "value": "Unlimited",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "OpenRouter 免費 API",
+  "title": "OpenRouter：50 requests/day (up to 1000 with $10 topup)",
   "provider": "OpenRouter",
   "description": "免費類型：truly_free；速率限制：20 requests/minute；每日上限：50 requests/day (up to 1000 with $10 topup)；OpenAI 相容 base URL：https://openrouter.ai/api/v1；模型：Gemma 4 31B IT, NVIDIA Nemotron 3 Ultra, Recursive Flint v1.0 (free), Nemotron 3.5 Super VL, Nemotron 3 Nano Omni 30B A3B Reasoning, Gemma 4 26B A4B IT, Cohere North Mini Code, Dots3-Note Preview, NVIDIA Nemotron 3.5 Lightning, ERNIE 5.5 Flash Preview, Ling 3.2 Flash, LFM3 1.7B",
   "value": "50 requests/day",
@@ -3107,13 +3097,13 @@
     "value": "50 requests/day (up to 1000 with $10 topup)",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "OpenTyphoon (Typhoon API) 免費 API",
+  "title": "OpenTyphoon (Typhoon API)：No daily cap published",
   "provider": "OpenTyphoon (Typhoon API)",
   "description": "免費類型：truly_free；速率限制：5 requests/second, 200 RPM (text models); 20 RPM for OCR；每日上限：No daily cap published；OpenAI 相容 base URL：https://api.opentyphoon.ai/v1；模型：Typhoon 2.5 30B A3B Instruct, Typhoon OCR 1.5",
   "value": "No daily cap published",
@@ -3161,13 +3151,13 @@
     "value": "No daily cap published",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "OrcaRouter 免費 API",
+  "title": "OrcaRouter：DeepSeek V4.1 Flash (Free)、DeepSeek V4 Flash (Free)、GLM 5.3 Flash (Free)",
   "provider": "OrcaRouter",
   "description": "免費類型：truly_free；速率限制：10 RPM without top-up (Hy4 preview: 50 RPM)；每日上限：50 requests/day without top-up (Hy4 preview: 250/day), reset at 00:00 UTC；OpenAI 相容 base URL：https://api.orcarouter.ai/v1；模型：DeepSeek V4.1 Flash (Free), DeepSeek V4 Flash (Free), GLM 5.3 Flash (Free), Tencent Hy4 preview (Free), Tencent Hy3 (Free)",
   "value": "50 requests/day without top-up",
@@ -3218,13 +3208,13 @@
     "value": "50 requests/day without top-up (Hy4 preview: 250/day), reset at 00:00 UTC",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "OVH AI Endpoints 免費 API",
+  "title": "OVH AI Endpoints：Unspecified",
   "provider": "OVH AI Endpoints",
   "description": "免費類型：truly_free；速率限制：2 RPM per IP per model (anonymous, free); 400 RPM with a key (pay-as-you-go)；每日上限：Unspecified；OpenAI 相容 base URL：https://oai.endpoints.kepler.ai.cloud.ovh.net/v1；模型：GPT OSS 120B, BGE-M3 (embeddings), Whisper Large v3 Turbo, Qwen2.5 VL 72B Instruct, Mistral Small 3.2 24B, Llama 3.3 70B Instruct, GPT OSS 20B, Qwen3.5 9B, Qwen3.5 397B A17B, Qwen3.6 27B, Qwen3.8 27B, Qwen3Guard-Gen-0.6B (Beta)",
   "value": "Unspecified",
@@ -3282,13 +3272,13 @@
     "value": "Unspecified",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Plugsky 免費 API",
+  "title": "Plugsky：plugsky-micro、plugsky-lite",
   "provider": "Plugsky",
   "description": "免費類型：truly_free；速率限制：30 RPM；每日上限：500 requests/day (about 100/day for accounts created from 2 Nov 2026)；OpenAI 相容 base URL：https://api.plugsky.com/v1；模型：plugsky-micro, plugsky-lite",
   "value": "500 requests/day",
@@ -3336,13 +3326,13 @@
     "value": "500 requests/day (about 100/day for accounts created from 2 Nov 2026)",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Pollinations.ai 免費 API",
+  "title": "Pollinations.ai：Free usage paid from Quest Pollen earned in the dashboard",
   "provider": "Pollinations.ai",
   "description": "免費類型：truly_free；速率限制：API key required (anonymous access removed); no card；每日上限：Free usage paid from Quest Pollen earned in the dashboard；OpenAI 相容 base URL：https://gen.pollinations.ai/v1；模型：GPT-OSS 20B, Mistral Large 3, Kimi K2.6, GLM 5.3 Flash, DeepSeek V4 Flash",
   "value": "Free usage paid from Quest Pollen earned in the dashboard",
@@ -3393,13 +3383,13 @@
     "value": "Free usage paid from Quest Pollen earned in the dashboard",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Qwen (Alibaba) 免費 API",
+  "title": "Qwen (Alibaba)：Qwen3.8 Flash、Qwen3.7 Plus、Qwen3.8 Max",
   "provider": "Qwen (Alibaba)",
   "description": "免費類型：trial_credits；速率限制：60 RPM；每日上限：Credit-based；OpenAI 相容 base URL：https://dashscope-intl.aliyuncs.com/compatible-mode/v1；模型：Qwen3.8 Flash, Qwen3.7 Plus, Qwen3.8 Max, Qwen3.7 Max",
   "value": "~1M tokens per model, 90 days",
@@ -3416,8 +3406,7 @@
   "requires_card": null,
   "signup": true,
   "tags": [
-   "trial_credit",
-   "trial credits",
+   "trial-credit",
    "openai-compatible"
   ],
   "score": null,
@@ -3449,13 +3438,13 @@
     "value": "~1M tokens per model, 90 days (Singapore; newer models only since Oct 29, 2026)",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Regolo.ai 免費 API",
+  "title": "Regolo.ai：30-day trial, 1M tokens/day, no card",
   "provider": "Regolo.ai",
   "description": "免費類型：trial_credits；速率限制：Not published (trial)；每日上限：1M tokens per day during the 30-day trial；OpenAI 相容 base URL：https://api.regolo.ai/v1；模型：GPT-OSS 120B, Qwen3.8 27B, Gemma 4 31B, GLM-5.2, Mistral Small 4 119B, Apertus 70B",
   "value": "30-day trial, 1M tokens/day, no card",
@@ -3472,8 +3461,7 @@
   "requires_card": null,
   "signup": true,
   "tags": [
-   "trial_credit",
-   "trial credits",
+   "trial-credit",
    "openai-compatible"
   ],
   "score": null,
@@ -3507,13 +3495,13 @@
     "value": "30-day trial, 1M tokens/day, no card",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Replicate 免費 API",
+  "title": "Replicate：Limited free runs on select models",
   "provider": "Replicate",
   "description": "免費類型：trial_credits；速率限制：Varies by model；每日上限：Credit-based",
   "value": "Limited free runs on select models",
@@ -3530,8 +3518,7 @@
   "requires_card": null,
   "signup": true,
   "tags": [
-   "trial_credit",
-   "trial credits"
+   "trial-credit"
   ],
   "score": null,
   "prize_usd": null,
@@ -3555,13 +3542,13 @@
     "value": "Limited free runs on select models",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Requesty 免費 API",
+  "title": "Requesty：Gemma 4 31B IT、Nemotron 3 Nano Omni Reasoning、Nemotron 3 Nano 30B A3B",
   "provider": "Requesty",
   "description": "免費類型：truly_free；速率限制：20 RPM on free models (60 RPM for paying orgs)；每日上限：200 requests/day (new orgs) / 1,000/day (paying orgs), shared across free models；OpenAI 相容 base URL：https://router.requesty.ai/v1；模型：Gemma 4 31B IT, Nemotron 3 Nano Omni Reasoning, Nemotron 3 Nano 30B A3B, Mistral Leanstral 1.5, Meta Muse Glimmer 30B, inclusionAI Ling 3.1 Flash, Nemotron 3.5 Lightning 30B A3B, NVIDIA Nemotron 3 Ultra",
   "value": "200 requests/day",
@@ -3615,13 +3602,13 @@
     "value": "200 requests/day (new orgs) / 1,000/day (paying orgs), shared across free models",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Routeway 免費 API",
+  "title": "Routeway：200 requests/day",
   "provider": "Routeway",
   "description": "免費類型：truly_free；速率限制：5 RPM on :free models；每日上限：200 requests/day；OpenAI 相容 base URL：https://api.routeway.ai/v1；模型：MiniMax M3.1 Flash (free)",
   "value": "200 requests/day",
@@ -3668,16 +3655,16 @@
     "value": "200 requests/day",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Runcrate (free inference) 免費 API",
+  "title": "Runcrate (free inference)：DeepSeek V4.1 Flash、GLM 5.3 Flash、GLM 5.3",
   "provider": "Runcrate (free inference)",
   "description": "免費類型：truly_free；速率限制：See provider；每日上限：See provider；OpenAI 相容 base URL：https://api.runcrate.ai/v1；模型：DeepSeek V4.1 Flash, GLM 5.3 Flash, GLM 5.3, gpt-oss 120B, Qwen3.8 Flash",
-  "value": "See provider",
+  "value": null,
   "url": "https://www.runcrate.ai/inference/free",
   "claim_deadline": null,
   "validity": null,
@@ -3722,16 +3709,16 @@
     "name": "free_llm",
     "url": "https://free-llm.com/provider/runcrate",
     "ref": "runcrate",
-    "value": "See provider",
+    "value": null,
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Sail Research 免費 API",
+  "title": "Sail Research：$5 free credits every month (payment method attached)",
   "provider": "Sail Research",
   "description": "免費類型：trial_credits；速率限制：Not published for Free plan (most relaxed on flex window)；每日上限：Credit-based；OpenAI 相容 base URL：https://api.sailresearch.com/v1；模型：Kimi K3, GLM 5.3, GLM 5.3 Flash, DeepSeek V4.1 Flash 1017, DeepSeek V4 Pro 0813, Gemma 4 31B IT",
   "value": "$5 free credits every month",
@@ -3749,7 +3736,7 @@
   "signup": true,
   "tags": [
    "renewable",
-   "trial credits",
+   "trial-credit",
    "openai-compatible"
   ],
   "score": null,
@@ -3783,13 +3770,13 @@
     "value": "$5 free credits every month (payment method attached)",
     "verified_at": null,
     "status": "trial_credits",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Sarvam AI 免費 API",
+  "title": "Sarvam AI：INR 100 free credits on signup",
   "provider": "Sarvam AI",
   "description": "免費類型：trial_credits；速率限制：Not published (higher on Enterprise)；每日上限：Credit-based；OpenAI 相容 base URL：https://api.sarvam.ai/v1；模型：Sarvam 105B, Sarvam 105B Conversations",
   "value": "INR 100 free credits on signup",
@@ -3806,8 +3793,7 @@
   "requires_card": null,
   "signup": true,
   "tags": [
-   "trial_credit",
-   "trial credits",
+   "trial-credit",
    "openai-compatible"
   ],
   "score": null,
@@ -3837,13 +3823,13 @@
     "value": "INR 100 free credits on signup",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Scaleway Generative APIs 免費 API",
+  "title": "Scaleway Generative APIs：GPT-OSS 120B、Whisper Large v3、Voxtral Small 24B",
   "provider": "Scaleway Generative APIs",
   "description": "免費類型：trial_credits；速率限制：Organization quota in tokens/minute (see console)；每日上限：Credit-based；OpenAI 相容 base URL：https://api.scaleway.ai/v1；模型：GPT-OSS 120B, Whisper Large v3, Voxtral Small 24B, Holo2 30B A3B, Pixtral 12B, Gemma 3 27B IT, Qwen3 Coder 30B A3B, Devstral 2 123B, DeepSeek V4.1 Flash (1017), Qwen3 235B A22B Instruct 2507, GLM 5.3, Gemma 4 26B A4B IT",
   "value": "1M tokens",
@@ -3860,8 +3846,7 @@
   "requires_card": null,
   "signup": true,
   "tags": [
-   "trial_credit",
-   "trial credits",
+   "trial-credit",
    "openai-compatible"
   ],
   "score": null,
@@ -3901,16 +3886,16 @@
     "value": "1M tokens (+60 min audio transcription), all serverless models",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "SEA-LION API 免費 API",
+  "title": "SEA-LION API：Qwen SEA-LION v4.5 27B Instruct、Llama SEA-LION v3.5 70B Reasoning、SEA-Guard (safety)",
   "provider": "SEA-LION API",
   "description": "免費類型：truly_free；速率限制：10 requests/minute per user (increase on request: sealion@aisingapore.org)；每日上限：Not published；OpenAI 相容 base URL：https://api.sea-lion.ai/v1；模型：Qwen SEA-LION v4.5 27B Instruct, Llama SEA-LION v3.5 70B Reasoning, SEA-Guard (safety), SEA-LION Embedding 600M",
-  "value": "Not published",
+  "value": "10 requests/minute per user",
   "url": "https://docs.sea-lion.ai/guides/inferencing/api",
   "claim_deadline": null,
   "validity": null,
@@ -3954,16 +3939,16 @@
     "name": "free_llm",
     "url": "https://free-llm.com/provider/sea-lion",
     "ref": "sea-lion",
-    "value": "Not published",
+    "value": "10 requests/minute per user (increase on request: sealion@aisingapore.org)",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "SenseNova (SenseTime) 免費 API",
+  "title": "SenseNova (SenseTime)：Not published (\\\"限时放量\\\" during public beta)",
   "provider": "SenseNova (SenseTime)",
   "description": "免費類型：truly_free；速率限制：Not published；每日上限：Not published (\\\"限时放量\\\" during public beta)；OpenAI 相容 base URL：https://token.sensenova.cn/v1；模型：SenseNova 6.8 Flash Lite",
   "value": "Not published",
@@ -4010,13 +3995,13 @@
     "value": "Not published (\\\"限时放量\\\" during public beta)",
     "verified_at": null,
     "status": "truly_free",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "SiliconFlow 免費 API",
+  "title": "SiliconFlow：$1",
   "provider": "SiliconFlow",
   "description": "免費類型：truly_free；速率限制：Fixed limits on free models, shown in the console after login；每日上限：Not published on the public site；OpenAI 相容 base URL：https://api.siliconflow.cn/v1；模型：GLM-Z1 9B, Qwen2.5 7B Instruct, Xing4.0 29B A4B, GLM-4 9B 0414, DeepSeek R1 0528 Qwen3 8B, Qwen3.5 4B, Qwen3 8B",
   "value": "$1",
@@ -4069,13 +4054,13 @@
     "value": "$1",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "SimpleLLM 免費 API",
+  "title": "SimpleLLM：Llama 3.1 8B Free、Gemma E4B Free",
   "provider": "SimpleLLM",
   "description": "免費類型：truly_free；速率限制：Account-specific (read via GET /v1/rate-limit)；每日上限：Free-model hourly/daily request and token allowances (values per account, not published)；OpenAI 相容 base URL：https://api.simplellm.eu/v1；模型：Llama 3.1 8B Free, Gemma E4B Free",
   "value": "Free-model hourly/daily request and token allowances",
@@ -4123,7 +4108,7 @@
     "value": "Free-model hourly/daily request and token allowances (values per account, not published)",
     "verified_at": null,
     "status": "truly_free",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4146,8 +4131,7 @@
   "requires_card": null,
   "signup": true,
   "tags": [
-   "trial_credit",
-   "trial credits",
+   "trial-credit",
    "openai-compatible"
   ],
   "score": null,
@@ -4172,13 +4156,13 @@
     "value": "1M free tokens per language model, once per account per model",
     "verified_at": null,
     "status": "trial_credits",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Text Generation WebUI 免費 API",
+  "title": "Text Generation WebUI：Unlimited",
   "provider": "Text Generation WebUI",
   "description": "免費類型：truly_free；速率限制：Hardware dependent；每日上限：Unlimited；模型：Any Local Model",
   "value": "Unlimited",
@@ -4223,13 +4207,13 @@
     "value": "Unlimited",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Token Harbor 免費 API",
+  "title": "Token Harbor：Free allowance, resets on a rolling 7-day period",
   "provider": "Token Harbor",
   "description": "免費類型：truly_free；速率限制：60 requests/min and 1,800/hour per account (100/min, 3,000/hour per IP)；每日上限：Free allowance, resets on a rolling 7-day period；OpenAI 相容 base URL：https://tokenharbor.ai/v1；模型：DeepSeek V4.1 Flash, MiMo V2.6 Flash, TH-Rudder",
   "value": "Free allowance, resets on a rolling 7-day period",
@@ -4278,7 +4262,7 @@
     "value": "Free allowance, resets on a rolling 7-day period",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4301,8 +4285,7 @@
   "requires_card": null,
   "signup": true,
   "tags": [
-   "trial_credit",
-   "trial credits",
+   "trial-credit",
    "openai-compatible"
   ],
   "score": null,
@@ -4327,13 +4310,13 @@
     "value": "$10 sign-up credit (announced by Upstage; not shown on the pricing page, verify)",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Vercel AI Gateway 免費 API",
+  "title": "Vercel AI Gateway：$5/month",
   "provider": "Vercel AI Gateway",
   "description": "免費類型：truly_free；速率限制：Lower per-model limits than the paid tier (429 on excess)；每日上限：$5 monthly credit; Free Tier eligible models only；OpenAI 相容 base URL：https://ai-gateway.vercel.sh/v1；模型：Nemotron 3.5 Lightning (free), Llama 3.3 70B, MiniMax M3.1 Flash, GLM-4.7 Flash, Gemini 2.5 Flash, GPT-OSS 120B, Beam 1.0 (free), Ampersand v0.1, Recursive Flint v1.0, Glyph Cluster",
   "value": "$5/month",
@@ -4389,13 +4372,13 @@
     "value": "$5/month",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "VLM Run Gateway 免費 API",
+  "title": "VLM Run Gateway：100 free credits on sign-up (~$1, at $0.01/credit)",
   "provider": "VLM Run Gateway",
   "description": "免費類型：trial_credits；速率限制：Anonymous: 10/min, 30/hr per IP; with free key: 240/min, 10,000/hr；每日上限：Anonymous: 100 requests/day per IP；OpenAI 相容 base URL：https://gateway.vlm.run/v1/openai；模型：Qwen3.8 27B, Gemma 4 26B A4B IT, Qwen3.5 0.8B, DiffusionGemma 26B A4B, GLM OCR",
   "value": "100 free credits on sign-up",
@@ -4412,7 +4395,7 @@
   "requires_card": null,
   "signup": false,
   "tags": [
-   "trial_credit",
+   "trial-credit",
    "api",
    "openai-compatible"
   ],
@@ -4446,16 +4429,16 @@
     "value": "100 free credits on sign-up (~$1, at $0.01/credit)",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Volcengine Ark (ByteDance Doubao) 免費 API",
+  "title": "Volcengine Ark (ByteDance Doubao)：Doubao Seed 2.1 Pro、Doubao Seed 2.1 Turbo、Doubao Seed Evolving",
   "provider": "Volcengine Ark (ByteDance Doubao)",
   "description": "免費類型：trial_credits；速率限制：Up to 500 RPM and 1M TPM for the listed models (not guaranteed)；每日上限：See provider；OpenAI 相容 base URL：https://ark.cn-beijing.volces.com/api/v3；模型：Doubao Seed 2.1 Pro, Doubao Seed 2.1 Turbo, Doubao Seed Evolving",
-  "value": "See provider",
+  "value": "Up to 500 RPM and 1M TPM for the listed models",
   "url": "https://www.volcengine.com/product/ark",
   "claim_deadline": null,
   "validity": null,
@@ -4469,8 +4452,7 @@
   "requires_card": null,
   "signup": true,
   "tags": [
-   "trial_credit",
-   "trial credits",
+   "trial-credit",
    "openai-compatible"
   ],
   "score": null,
@@ -4498,16 +4480,16 @@
     "name": "free_llm",
     "url": "https://free-llm.com/provider/volcengine-ark",
     "ref": "volcengine-ark",
-    "value": "See provider",
+    "value": "Up to 500 RPM and 1M TPM for the listed models (not guaranteed)",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Voyage AI (embeddings & rerankers) 免費 API",
+  "title": "Voyage AI (embeddings & rerankers)：Voyage 4 Large、Voyage 4、Voyage 4 Lite",
   "provider": "Voyage AI (embeddings & rerankers)",
   "description": "免費類型：trial_credits；速率限制：Reduced until a payment method is added (Tier 1 = 2000 RPM, 2M-16M TPM)；每日上限：Token-based；OpenAI 相容 base URL：https://api.voyageai.com/v1；模型：Voyage 4 Large, Voyage 4, Voyage 4 Lite, Voyage Code 3, Rerank 2.5, Voyage Multimodal 3.5",
   "value": "First 200M tokens free per model",
@@ -4524,8 +4506,7 @@
   "requires_card": null,
   "signup": true,
   "tags": [
-   "trial_credit",
-   "trial credits",
+   "trial-credit",
    "openai-compatible"
   ],
   "score": null,
@@ -4559,13 +4540,13 @@
     "value": "First 200M tokens free per model (voyage-4 family, rerank-2.5); 50M on domain models",
     "verified_at": null,
     "status": "trial_credits/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Z.AI (GLM) 免費 API",
+  "title": "Z.AI (GLM)：~1,000 requests/day (Flash tier)",
   "provider": "Z.AI (GLM)",
   "description": "免費類型：truly_free；速率限制：~1 request/second (Flash models)；每日上限：~1,000 requests/day (Flash tier)；OpenAI 相容 base URL：https://api.z.ai/api/paas/v4；模型：GLM-4.6V-Flash (vision), GLM-4.5-Flash, GLM-4.7-Flash",
   "value": "~1,000 requests/day",
@@ -4614,16 +4595,16 @@
     "value": "~1,000 requests/day (Flash tier)",
     "verified_at": null,
     "status": "truly_free",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Zhipu BigModel (China) 免費 API",
+  "title": "Zhipu BigModel (China)：GLM-4.7-Flash、GLM-4.5-Flash、GLM-4-Flash-250414",
   "provider": "Zhipu BigModel (China)",
   "description": "免費類型：truly_free；速率限制：Low concurrency on free Flash models (GLM-4.7-Flash reported at 1 concurrent request)；每日上限：Not published；OpenAI 相容 base URL：https://open.bigmodel.cn/api/paas/v4；模型：GLM-4.7-Flash, GLM-4.5-Flash, GLM-4-Flash-250414, GLM-4.6V-Flash (vision), GLM-4.1V-Thinking-Flash, GLM-4V-Flash",
-  "value": "Not published",
+  "value": "Low concurrency on free Flash models",
   "url": "https://docs.bigmodel.cn/cn/guide/start/model-overview",
   "claim_deadline": null,
   "validity": null,
@@ -4669,16 +4650,16 @@
     "name": "free_llm",
     "url": "https://free-llm.com/provider/zhipu-bigmodel",
     "ref": "zhipu-bigmodel",
-    "value": "Not published",
+    "value": "Low concurrency on free Flash models (GLM-4.7-Flash reported at 1 concurrent request)",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Zro (MoonMath) 免費 API",
+  "title": "Zro (MoonMath)：Resets every day (Flash models only)",
   "provider": "Zro (MoonMath)",
   "description": "免費類型：truly_free；速率限制：Daily usage allowance (amount not published)；每日上限：Resets every day (Flash models only)；OpenAI 相容 base URL：https://zro.moonmath.ai/v1；模型：DeepSeek V4.1 Flash",
   "value": "Resets every day",
@@ -4725,7 +4706,7 @@
     "value": "Resets every day (Flash models only)",
     "verified_at": null,
     "status": "truly_free/verified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  }

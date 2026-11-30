@@ -1,0 +1,19 @@
+# tags 同義詞表：左邊是正規 tag，右邊是要併進來的其他寫法。
+# 比對時不分大小寫，且空白、底線、連字號視為相同（trial_credit = trial credit = trial-credit）。
+# 其餘 tag 會把底線換成連字號後原樣保留。
+ai: [ai/ml, machine learning/ai, ai-ml, ai ml, machine learning, ml, artificial intelligence]
+health: [healthcare, healthtech, medical, medtech]
+trial-credit: [trial credits, trial credit]
+free-credits: [free credit]
+api-credits: [api credit]
+free-tier: [free tier]
+web: [web dev, web development]
+web3: [blockchain]
+iot: [iot/hardware]
+no-code: [low/no code, low code, nocode]
+social impact: [social good, social-impact]
+devtools: [devtools-other, developer tools]
+commerce: [e-commerce/retail, e-commerce, ecommerce]
+voice: [voice skills]
+# 無意義標籤：直接丟掉
+_drop: [all, other, others, misc, n/a, none, uncategorized]

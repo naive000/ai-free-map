@@ -85,10 +85,20 @@ def to_date(s):
     return f"{m.group(1)}-{m.group(2)}-{m.group(3)}" if m else None
 
 
-def short_value(s, maxlen=90):
-    """長的額度說明 → 卡片用的短句：取第一個分號／括號前的片段。"""
+PLACEHOLDER_VALUE = re.compile(
+    r"^\W*(not (yet )?(published|available|specified|disclosed)|see (the )?provider(\W.*)?|none specified|"
+    r"n/?a|unknown|tbd|tba|varies( by \w+)?|check (the )?(website|site|provider)|-+|—+)\W*$", re.I)
+
+
+def is_placeholder(s):
+    """「Not published」「See provider」這類沒有資訊的佔位文字。"""
+    return not s or bool(PLACEHOLDER_VALUE.match(str(s).strip()))
+
+
+def short_value(s, maxlen=200):
+    """長的額度說明 → 卡片用的短句：取第一個分號／括號前的片段（最多 200 字）；佔位文字回 None。"""
     s = clean(s)
-    if not s:
+    if not s or is_placeholder(s):
         return None
     head = re.split(r"\s*(?:;|；| \(|（| — | - )\s*", s, maxsplit=1)[0]
     return clean(head if len(head) >= 4 else s, maxlen)
@@ -220,7 +230,43 @@ PLATFORM_TAGS = ("devpost", "unstop", "devfolio", "mlh", "kaggle", "dorahacks", 
 IDENTITY_TAGS = {"undergraduate", "postgraduate", "graduate", "engineering students", "law", "medical", "management",
                  "arts, commerce, sciences & others", "school students", "students", "student", "fresher", "freshers",
                  "experienced professionals", "professionals", "working professionals"}
-JUNK_TAGS = {"all", "other", "others", "n/a", "none"}
+
+_TAG_CACHE = {}
+
+
+def _tag_tables():
+    """讀 tags.yaml：同義詞 → 正規 tag；_drop 清單 = 無意義標籤。"""
+    if not _TAG_CACHE:
+        import yaml
+        p = ROOT / "tags.yaml"
+        table = (yaml.safe_load(p.read_text()) if p.exists() else None) or {}
+        drop = {str(x).strip().lower() for x in table.get("_drop") or []}
+        syn = {}
+        for canon, names in table.items():
+            if canon == "_drop":
+                continue
+            canon = str(canon).strip().lower()
+            syn[_tag_key(canon)] = canon
+            for n in names or []:
+                syn[_tag_key(str(n))] = canon
+        _TAG_CACHE.update(drop=drop, syn=syn)
+    return _TAG_CACHE
+
+
+def _tag_key(t):
+    return re.sub(r"[\s_\-]+", " ", (t or "").strip().lower())
+
+
+def normalize_tag(t):
+    """單一 tag → 正規寫法；無意義標籤回 None。"""
+    k = (t or "").strip().lower()
+    tab = _tag_tables()
+    if not k or k in tab["drop"] or _tag_key(k) in tab["drop"]:
+        return None
+    canon = tab["syn"].get(_tag_key(k))
+    if canon:
+        return canon
+    return k.replace("_", "-")
 
 
 def merge_tags(*lists, limit=12):
@@ -228,7 +274,7 @@ def merge_tags(*lists, limit=12):
     seen, tags = set(), []
     for lst in lists:
         for t in lst or []:
-            t = (t or "").strip().lower()
+            t = normalize_tag(t)
             if t and t not in seen:
                 seen.add(t)
                 tags.append(t)
@@ -241,10 +287,76 @@ def split_tags(tags):
     keep, ident = [], []
     for t in tags or []:
         k = (t or "").strip().lower()
-        if not k or k in JUNK_TAGS:
+        if not k:
             continue
-        (ident if k in IDENTITY_TAGS else keep).append(k)
+        if k in IDENTITY_TAGS:
+            ident.append(k)
+            continue
+        k = normalize_tag(k)
+        if k:
+            keep.append(k)
     return keep, ident
+
+
+# ---- 網域寫法的供應商名稱 ----
+_HOST = re.compile(r"^(?:https?://)?([a-z0-9][a-z0-9-]*(?:\.[a-z0-9][a-z0-9-]*)+)/?$", re.I)
+_TLDS = set("""com ai io dev net org app co bot pro tech id gg new space online video bond xyz cloud me us uk de fr eu cn in jp
+kr tw hk sg ca au nz br ru it es nl se ch at no fi cc tv so sh to is ly fm ws im page site live studio network systems info
+biz edu gov""".split())
+_SLD = {"co", "com", "org", "net", "gov", "edu", "ac"}
+
+
+def parse_domain(name):
+    """供應商名稱若是網域寫法（無空白、尾端是常見 TLD）→ (主名, 完整 host 小寫)；否則 None。
+    子網域（docs、app、console、platform、www、shop、cloud、api、studio…）一律拆掉，只取註冊網域的主名。"""
+    m = _HOST.match((name or "").strip())
+    if not m:
+        return None
+    labels = m.group(1).lower().split(".")
+    if labels[-1] not in _TLDS:
+        return None
+    body = labels[:-2] if len(labels) >= 3 and labels[-2] in _SLD and len(labels[-1]) == 2 else labels[:-1]
+    if not body:
+        return None
+    return body[-1], ".".join(labels)
+
+
+_BRAND_CACHE = {}
+
+
+def brand_domains():
+    """aliases.yaml 的 _brand_domains：品牌本名就是網域寫法（You.com、Free.ai），不改寫、也不算警告。
+    回傳 {小寫: 正式寫法}。"""
+    if "v" not in _BRAND_CACHE:
+        import yaml
+        p = ROOT / "aliases.yaml"
+        table = (yaml.safe_load(p.read_text()) if p.exists() else None) or {}
+        _BRAND_CACHE["v"] = {str(x).strip().lower(): str(x).strip() for x in table.get("_brand_domains") or []}
+    return _BRAND_CACHE["v"]
+
+
+def is_domain_provider(name):
+    """供應商名稱還是網域寫法（docs.cloud.google.com、Fly.io）。_brand_domains 列的品牌本名不算。"""
+    n = (name or "").strip()
+    return bool(parse_domain(n)) and n.lower() not in brand_domains()
+
+
+# 測試／內部活動不收
+TITLE_BLACKLIST = re.compile(r"\btest\b|debugging|internal hackathon", re.I)
+
+
+def registrable_domain(url):
+    """網址 → 註冊網域（小寫、無 www）；hackathon 平台子網域另計由呼叫端處理。"""
+    host = urllib.parse.urlsplit(url or "").netloc.lower().split("@")[-1].split(":")[0]
+    host = re.sub(r"^www\.", "", host)
+    labels = host.split(".")
+    if len(labels) >= 3 and labels[-2] in _SLD and len(labels[-1]) == 2:
+        return ".".join(labels[-3:])
+    return ".".join(labels[-2:]) if len(labels) >= 2 else host
+
+
+def has_tracking(url):
+    return bool(url) and clean_url(url) != url
 
 
 def make_item(*, source, ref, category, title, provider, url, fetched_at,
@@ -288,7 +400,7 @@ def make_item(*, source, ref, category, title, provider, url, fetched_at,
             "name": source,
             "url": src_url or url,
             "ref": str(ref),
-            "value": clean(value, 220),
+            "value": None if is_placeholder(value) else clean(value, 220),
             "verified_at": verified_at,
             "status": src_status,
             "fetched_at": fetched_at,

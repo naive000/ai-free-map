@@ -50,7 +50,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -105,7 +105,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -129,8 +129,8 @@
   "signup": null,
   "tags": [
    "devfolio",
-   "healthcare",
-   "ai/ml",
+   "health",
+   "ai",
    "social impact",
    "data"
   ],
@@ -164,7 +164,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -188,8 +188,7 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
-   "machine learning/ai",
+   "ai",
    "open ended",
    "web"
   ],
@@ -202,7 +201,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/996/562/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "Zyrelyx"
   },
   "refs": [
    "hackathons:14a962430bb0"
@@ -222,7 +222,7 @@
     "value": "獎金 $ 15,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -260,7 +260,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/578/109/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "COLORSTACKatFIU"
   },
   "refs": [
    "hackathons:5b46c672ded7"
@@ -280,7 +281,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -304,11 +305,10 @@
   "signup": null,
   "tags": [
    "devfolio",
-   "ai/ml",
+   "ai",
    "design",
    "sustainability",
-   "social impact",
-   "ai"
+   "social impact"
   ],
   "score": null,
   "prize_usd": null,
@@ -340,7 +340,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -377,7 +377,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/988/980/datas/medium_square.jpg",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "Zero-G CAD"
   },
   "refs": [
    "hackathons:47c1f9a0bee7"
@@ -397,7 +398,7 @@
     "value": "獎金 $ 120",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -421,10 +422,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
-   "machine learning/ai",
+   "ai",
    "beginner friendly",
-   "low/no code"
+   "no-code"
   ],
   "score": null,
   "prize_usd": null,
@@ -435,7 +435,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/855/318/datas/medium_square.jpg",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "LoveHack"
   },
   "refs": [
    "hackathons:2fbfaf5b9e1d"
@@ -455,7 +456,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -479,8 +480,7 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
-   "machine learning/ai",
+   "ai",
    "productivity"
   ],
   "score": null,
@@ -492,7 +492,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/792/650/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "Stan"
   },
   "refs": [
    "hackathons:ef576cc56c03"
@@ -512,7 +513,7 @@
     "value": "獎金 $CAD 23,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -536,11 +537,10 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "social impact",
    "beginner friendly",
-   "education",
-   "machine learning/ai"
+   "education"
   ],
   "score": null,
   "prize_usd": null,
@@ -551,7 +551,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/631/271/datas/medium_square.jpg",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "CS4ALL"
   },
   "refs": [
    "hackathons:d3ff0c81cc61"
@@ -571,7 +572,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -606,7 +607,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/774/255/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "HackSussex"
   },
   "refs": [
    "hackathons:b9635a39495d"
@@ -626,7 +628,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -650,9 +652,8 @@
   "signup": null,
   "tags": [
    "devpost",
-   "iot/hardware",
-   "beginner friendly",
    "iot",
+   "beginner friendly",
    "open ended"
   ],
   "score": null,
@@ -664,7 +665,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/119/040/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "Hack Club Monterrey and High Coders MTY"
   },
   "refs": [
    "hackathons:69e6c1b0b428"
@@ -684,7 +686,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -708,8 +710,8 @@
   "signup": null,
   "tags": [
    "devfolio",
-   "ai/ml",
-   "web dev"
+   "ai",
+   "web"
   ],
   "score": null,
   "prize_usd": null,
@@ -741,7 +743,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -765,9 +767,8 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
-   "beginner friendly",
-   "machine learning/ai"
+   "ai",
+   "beginner friendly"
   ],
   "score": null,
   "prize_usd": 2830,
@@ -778,7 +779,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/970/903/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "Hackstead"
   },
   "refs": [
    "hackathons:19e7bcffa841"
@@ -798,7 +800,7 @@
     "value": "獎金 $ 2,830",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -833,7 +835,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/007/225/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "TecharenaX"
   },
   "refs": [
    "hackathons:08688626c2e2"
@@ -853,7 +856,7 @@
     "value": "獎金 $ 50",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -877,10 +880,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "ar/vr",
-   "beginner friendly",
-   "machine learning/ai"
+   "beginner friendly"
   ],
   "score": null,
   "prize_usd": 10000,
@@ -891,7 +893,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/994/680/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "AI SKILLS LAB KIET"
   },
   "refs": [
    "hackathons:441e99ad30a5"
@@ -911,7 +914,7 @@
     "value": "獎金 $ 10,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -935,7 +938,7 @@
   "signup": null,
   "tags": [
    "devfolio",
-   "ai/ml"
+   "ai"
   ],
   "score": null,
   "prize_usd": null,
@@ -967,7 +970,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -991,12 +994,11 @@
   "signup": null,
   "tags": [
    "devfolio",
-   "healthcare",
-   "ai/ml",
+   "health",
+   "ai",
    "web3",
    "cybersecurity",
-   "fintech",
-   "healthtech"
+   "fintech"
   ],
   "score": null,
   "prize_usd": null,
@@ -1028,7 +1030,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -1066,7 +1068,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/975/028/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "ryze"
   },
   "refs": [
    "hackathons:01c8eddd5051"
@@ -1086,7 +1089,7 @@
     "value": "獎金 $ 3,260",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -1112,8 +1115,7 @@
    "devpost",
    "social impact",
    "beginner friendly",
-   "education",
-   "social good"
+   "education"
   ],
   "score": null,
   "prize_usd": null,
@@ -1124,7 +1126,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/828/797/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "Arioron"
   },
   "refs": [
    "hackathons:94da36ec0b4b"
@@ -1144,7 +1147,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -1168,7 +1171,7 @@
   "signup": null,
   "tags": [
    "devfolio",
-   "ai/ml",
+   "ai",
    "social impact"
   ],
   "score": null,
@@ -1201,7 +1204,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -1256,7 +1259,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -1294,7 +1297,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/004/714/459/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "Absolute Robotics #4308"
   },
   "refs": [
    "hackathons:eea5843b720a"
@@ -1314,7 +1318,7 @@
     "value": "獎金 $CAD 100",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -1340,8 +1344,7 @@
    "devpost",
    "ar/vr",
    "social impact",
-   "beginner friendly",
-   "social good"
+   "beginner friendly"
   ],
   "score": null,
   "prize_usd": null,
@@ -1353,7 +1356,8 @@
    ],
    "duration_days": 12,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/016/115/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "GlobalInnovationLeague"
   },
   "refs": [
    "hackathons:3c22b6ccb257"
@@ -1373,7 +1377,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -1428,7 +1432,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -1452,11 +1456,10 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "fintech",
    "social impact",
-   "education",
-   "machine learning/ai"
+   "education"
   ],
   "score": null,
   "prize_usd": 545,
@@ -1467,7 +1470,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/019/765/datas/medium_square.jpg",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "women in data"
   },
   "refs": [
    "hackathons:95db7a3670eb"
@@ -1487,7 +1491,7 @@
     "value": "獎金 € 500",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -1542,7 +1546,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -1566,9 +1570,8 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "beginner friendly",
-   "machine learning/ai",
    "productivity"
   ],
   "score": null,
@@ -1580,7 +1583,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/901/622/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "Ovo Talent"
   },
   "refs": [
    "hackathons:ec7d8c8e7940"
@@ -1600,7 +1604,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -1638,7 +1642,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/001/987/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "Hyperlattice"
   },
   "refs": [
    "hackathons:d771dcbc96f1"
@@ -1658,7 +1663,7 @@
     "value": "獎金 $ 20",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -1684,7 +1689,7 @@
    "devfolio",
    "ar/vr",
    "social impact",
-   "web dev"
+   "web"
   ],
   "score": null,
   "prize_usd": null,
@@ -1716,7 +1721,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -1772,7 +1777,7 @@
     "value": "獎金 Winner - ₹1,25,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -1828,7 +1833,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -1883,7 +1888,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -1938,7 +1943,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -1962,9 +1967,9 @@
   "signup": null,
   "tags": [
    "devfolio",
-   "ai/ml",
+   "ai",
    "sustainability",
-   "iot/hardware"
+   "iot"
   ],
   "score": null,
   "prize_usd": null,
@@ -1996,7 +2001,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -2020,11 +2025,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
-   "healthcare",
-   "beginner friendly",
+   "ai",
    "health",
-   "machine learning/ai"
+   "beginner friendly"
   ],
   "score": null,
   "prize_usd": null,
@@ -2035,7 +2038,8 @@
     "devpost"
    ],
    "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "Steel City Codes"
   },
   "refs": [
    "hackathons:a86e054a6757"
@@ -2055,7 +2059,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -2079,11 +2083,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "healthcare",
-   "social impact",
-   "beginner friendly",
    "health",
-   "social good"
+   "social impact",
+   "beginner friendly"
   ],
   "score": null,
   "prize_usd": null,
@@ -2095,7 +2097,8 @@
    ],
    "duration_days": 7,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/890/449/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "HackTheCure"
   },
   "refs": [
    "hackathons:7234b425ec38"
@@ -2115,7 +2118,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -2170,7 +2173,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -2194,11 +2197,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "healthcare",
-   "social impact",
-   "education",
    "health",
-   "social good"
+   "social impact",
+   "education"
   ],
   "score": null,
   "prize_usd": null,
@@ -2210,7 +2211,8 @@
    ],
    "duration_days": 18,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/968/264/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "CodeTheCure"
   },
   "refs": [
    "hackathons:045ba05adbf3"
@@ -2230,7 +2232,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -2254,11 +2256,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "social impact",
-   "gaming",
-   "machine learning/ai",
-   "social good"
+   "gaming"
   ],
   "score": null,
   "prize_usd": 15560,
@@ -2269,7 +2269,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/966/540/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "Checkpoint"
   },
   "refs": [
    "hackathons:9d4c0d1396d0"
@@ -2289,7 +2290,7 @@
     "value": "獎金 $ 15,560",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -2313,11 +2314,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "social impact",
-   "education",
-   "machine learning/ai",
-   "social good"
+   "education"
   ],
   "score": null,
   "prize_usd": null,
@@ -2328,7 +2327,8 @@
     "devpost"
    ],
    "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "Computer Science and AI Circle @ IISH"
   },
   "refs": [
    "hackathons:f31adaeecd77"
@@ -2348,7 +2348,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -2404,7 +2404,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -2428,10 +2428,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "iot/hardware",
+   "iot",
    "devtools",
    "devops",
-   "iot",
    "robotic process automation"
   ],
   "score": null,
@@ -2443,7 +2442,8 @@
     "devpost"
    ],
    "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "HackStorm"
   },
   "refs": [
    "hackathons:8047af0b599c"
@@ -2463,7 +2463,7 @@
     "value": "獎金 $ 5,200",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -2518,7 +2518,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -2542,7 +2542,7 @@
   "signup": null,
   "tags": [
    "devfolio",
-   "ai/ml",
+   "ai",
    "cybersecurity"
   ],
   "score": null,
@@ -2574,7 +2574,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -2610,7 +2610,8 @@
    ],
    "duration_days": 34,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/854/379/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "Syntax Hacks Team"
   },
   "refs": [
    "hackathons:5331859aec59"
@@ -2630,7 +2631,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -2669,7 +2670,8 @@
    ],
    "duration_days": 30,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/321/162/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "Cosmo Hacks"
   },
   "refs": [
    "hackathons:f98b3f3939f0"
@@ -2689,7 +2691,7 @@
     "value": "獎金 $ 147,105",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -2713,7 +2715,7 @@
   "signup": null,
   "tags": [
    "devfolio",
-   "ai/ml",
+   "ai",
    "web3",
    "cybersecurity",
    "sustainability",
@@ -2748,7 +2750,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -2774,8 +2776,7 @@
    "devpost",
    "social impact",
    "beginner friendly",
-   "productivity",
-   "social good"
+   "productivity"
   ],
   "score": null,
   "prize_usd": 3600,
@@ -2786,7 +2787,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/283/061/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "NSBE-SHPE RPI"
   },
   "refs": [
    "hackathons:0be2ea7a80bc"
@@ -2806,7 +2808,7 @@
     "value": "獎金 $ 3,600",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -2830,11 +2832,10 @@
   "signup": null,
   "tags": [
    "devpost",
-   "healthcare",
+   "health",
    "social impact",
    "beginner friendly",
-   "education",
-   "health"
+   "education"
   ],
   "score": null,
   "prize_usd": 300,
@@ -2845,7 +2846,8 @@
     "devpost"
    ],
    "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "HKN (Eta Kappa Nu)"
   },
   "refs": [
    "hackathons:b9775c1793fd"
@@ -2865,7 +2867,7 @@
     "value": "獎金 $ 300",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -2889,9 +2891,8 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "beginner friendly",
-   "machine learning/ai",
    "productivity"
   ],
   "score": null,
@@ -2904,7 +2905,8 @@
    ],
    "duration_days": 7,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/997/404/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "SunnyHacks"
   },
   "refs": [
    "hackathons:2b1a985883b7"
@@ -2924,7 +2926,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -2962,7 +2964,8 @@
     "devpost"
    ],
    "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "IWU"
   },
   "refs": [
    "hackathons:7fa9b85f3c96"
@@ -2982,7 +2985,7 @@
     "value": "獎金 $ 10,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -3006,9 +3009,8 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "ar/vr",
-   "machine learning/ai",
    "open ended"
   ],
   "score": null,
@@ -3020,7 +3022,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/015/070/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "BurHacks"
   },
   "refs": [
    "hackathons:13857867fffb"
@@ -3040,7 +3043,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -3075,7 +3078,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/943/229/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "HackVA Team"
   },
   "refs": [
    "hackathons:5fb2d55dbb18"
@@ -3095,7 +3099,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -3119,11 +3123,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "social impact",
-   "beginner friendly",
-   "machine learning/ai",
-   "social good"
+   "beginner friendly"
   ],
   "score": null,
   "prize_usd": 10200,
@@ -3134,7 +3136,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/631/248/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "BASIS Independent Silicon Valley"
   },
   "refs": [
    "hackathons:893c7d3c88cc"
@@ -3154,7 +3157,7 @@
     "value": "獎金 $ 10,200",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -3178,11 +3181,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "social impact",
-   "beginner friendly",
-   "machine learning/ai",
-   "social good"
+   "beginner friendly"
   ],
   "score": null,
   "prize_usd": null,
@@ -3193,7 +3194,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/625/603/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "SpartaHack"
   },
   "refs": [
    "hackathons:f7463feff59c"
@@ -3213,7 +3215,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -3237,9 +3239,8 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
-   "beginner friendly",
-   "machine learning/ai"
+   "ai",
+   "beginner friendly"
   ],
   "score": null,
   "prize_usd": 10000,
@@ -3250,7 +3251,8 @@
     "devpost"
    ],
    "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "NTU Women In Tech"
   },
   "refs": [
    "hackathons:d8322c08923b"
@@ -3270,7 +3272,7 @@
     "value": "獎金 $ 10,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -3294,7 +3296,7 @@
   "signup": null,
   "tags": [
    "devfolio",
-   "ai/ml",
+   "ai",
    "web3",
    "ar/vr",
    "gaming",
@@ -3330,7 +3332,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -3354,11 +3356,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
-   "iot/hardware",
-   "enterprise",
+   "ai",
    "iot",
-   "machine learning/ai"
+   "enterprise"
   ],
   "score": null,
   "prize_usd": 6000,
@@ -3370,7 +3370,8 @@
    ],
    "duration_days": 17,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/004/828/557/datas/medium_square.jpg",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "DevNetwork"
   },
   "refs": [
    "hackathons:8f84c02b0a1e"
@@ -3390,7 +3391,7 @@
     "value": "獎金 $ 6,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -3414,9 +3415,8 @@
   "signup": null,
   "tags": [
    "devpost",
-   "healthcare",
-   "covid-19",
    "health",
+   "covid-19",
    "beginner friendly"
   ],
   "score": null,
@@ -3428,7 +3428,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/619/670/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "MegaHackathonLeague"
   },
   "refs": [
    "hackathons:666faaf61f8d"
@@ -3448,7 +3449,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -3484,7 +3485,8 @@
     "devpost"
    ],
    "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": ".devClub"
   },
   "refs": [
    "hackathons:07ce8f642fdd"
@@ -3504,7 +3506,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -3541,7 +3543,8 @@
     "devpost"
    ],
    "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "Software Engineering Club"
   },
   "refs": [
    "hackathons:dae0877cd4be"
@@ -3561,7 +3564,7 @@
     "value": "獎金 $ 2,500",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -3585,10 +3588,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "social impact",
    "databases",
-   "machine learning/ai",
    "web"
   ],
   "score": null,
@@ -3600,7 +3602,8 @@
     "devpost"
    ],
    "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "BU Spark!"
   },
   "refs": [
    "hackathons:8965d44fb421"
@@ -3620,7 +3623,7 @@
     "value": "獎金 $ 300",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -3657,7 +3660,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/625/288/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "university of virginia"
   },
   "refs": [
    "hackathons:2ffb479c4555"
@@ -3677,7 +3681,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -3702,8 +3706,7 @@
   "tags": [
    "devpost",
    "social impact",
-   "beginner friendly",
-   "social good"
+   "beginner friendly"
   ],
   "score": null,
   "prize_usd": null,
@@ -3714,7 +3717,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/942/393/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "Howard University"
   },
   "refs": [
    "hackathons:3fd9053d539e"
@@ -3734,7 +3738,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -3760,8 +3764,7 @@
    "devpost",
    "social impact",
    "beginner friendly",
-   "open ended",
-   "social good"
+   "open ended"
   ],
   "score": null,
   "prize_usd": 1500,
@@ -3773,7 +3776,8 @@
    ],
    "duration_days": 28,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/945/667/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "Launchly"
   },
   "refs": [
    "hackathons:a831e9ae7b23"
@@ -3793,7 +3797,7 @@
     "value": "獎金 $ 1,500",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -3817,7 +3821,6 @@
   "signup": null,
   "tags": [
    "devpost",
-   "iot/hardware",
    "iot",
    "open ended",
    "robotic process automation"
@@ -3831,7 +3834,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/756/685/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "UBC BizTech"
   },
   "refs": [
    "hackathons:763dcb37568b"
@@ -3851,7 +3855,7 @@
     "value": "獎金 $ 6,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -3886,7 +3890,8 @@
     "devpost"
    ],
    "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "Hook Em Hacks"
   },
   "refs": [
    "hackathons:0a3288e3d4da"
@@ -3906,7 +3911,7 @@
     "value": "獎金 $ 1,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -3943,7 +3948,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/729/239/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "HackTCNJ"
   },
   "refs": [
    "hackathons:a1357fff352f"
@@ -3963,7 +3969,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4000,7 +4006,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/500/480/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "OSC"
   },
   "refs": [
    "hackathons:cc0234cac2fe"
@@ -4020,7 +4027,7 @@
     "value": "獎金 $ 5,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4058,7 +4065,8 @@
    ],
    "duration_days": 59,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/018/192/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "JanHacks"
   },
   "refs": [
    "hackathons:aea29c6f92db"
@@ -4078,7 +4086,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4117,7 +4125,8 @@
    ],
    "duration_days": 2,
    "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "MLH"
   },
   "refs": [
    "hackathons:c38fbe235b76"
@@ -4137,7 +4146,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4163,8 +4172,7 @@
    "devpost",
    "social impact",
    "beginner friendly",
-   "education",
-   "social good"
+   "education"
   ],
   "score": null,
   "prize_usd": 450,
@@ -4175,7 +4183,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/004/303/066/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "bin to better"
   },
   "refs": [
    "hackathons:01bed2026ca5"
@@ -4195,7 +4204,7 @@
     "value": "獎金 $ 450",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4231,7 +4240,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/004/719/992/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "HacKSU"
   },
   "refs": [
    "hackathons:d284f01e2858"
@@ -4251,7 +4261,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4276,8 +4286,7 @@
   "tags": [
    "devpost",
    "social impact",
-   "beginner friendly",
-   "social good"
+   "beginner friendly"
   ],
   "score": null,
   "prize_usd": null,
@@ -4288,7 +4297,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/788/374/datas/medium_square.PNG",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "University of Delaware"
   },
   "refs": [
    "hackathons:c3b91e5ae540"
@@ -4308,7 +4318,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4345,7 +4355,8 @@
     "devpost"
    ],
    "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "simon fraser university"
   },
   "refs": [
    "hackathons:4a87b90b311c"
@@ -4365,7 +4376,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4389,11 +4400,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "social impact",
-   "beginner friendly",
-   "machine learning/ai",
-   "social good"
+   "beginner friendly"
   ],
   "score": null,
   "prize_usd": 250,
@@ -4404,7 +4413,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/787/164/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "INIT FGCU"
   },
   "refs": [
    "hackathons:7e38014a357d"
@@ -4424,7 +4434,7 @@
     "value": "獎金 $ 250",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4450,8 +4460,7 @@
    "devpost",
    "social impact",
    "beginner friendly",
-   "open ended",
-   "social good"
+   "open ended"
   ],
   "score": null,
   "prize_usd": 9112,
@@ -4462,7 +4471,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/833/597/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "Checkpoint"
   },
   "refs": [
    "hackathons:4de34604ad6d"
@@ -4482,7 +4492,7 @@
     "value": "獎金 $ 9,112",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4519,7 +4529,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/886/965/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "Ada's Team"
   },
   "refs": [
    "hackathons:fc6a11e49d0e"
@@ -4539,7 +4550,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4574,7 +4585,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/994/632/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "AI@UNCP"
   },
   "refs": [
    "hackathons:a7c6a12dd9f0"
@@ -4594,7 +4606,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4620,8 +4632,7 @@
    "devpost",
    "social impact",
    "beginner friendly",
-   "education",
-   "social good"
+   "education"
   ],
   "score": null,
   "prize_usd": 700,
@@ -4633,7 +4644,8 @@
    ],
    "duration_days": 59,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/700/868/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "Global NGO Executive Committee"
   },
   "refs": [
    "hackathons:2de6c79b6cdb"
@@ -4653,7 +4665,7 @@
     "value": "獎金 $ 700",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4678,10 +4690,8 @@
   "tags": [
    "devpost",
    "social impact",
-   "iot/hardware",
-   "beginner friendly",
    "iot",
-   "social good"
+   "beginner friendly"
   ],
   "score": null,
   "prize_usd": null,
@@ -4692,7 +4702,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/969/465/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "WPI ACM"
   },
   "refs": [
    "hackathons:24785c5bceca"
@@ -4712,7 +4723,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4736,10 +4747,10 @@
   "signup": null,
   "tags": [
    "devfolio",
-   "ai/ml",
+   "ai",
    "robotics",
    "sustainability",
-   "iot/hardware"
+   "iot"
   ],
   "score": null,
   "prize_usd": null,
@@ -4770,7 +4781,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4794,8 +4805,7 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
-   "machine learning/ai"
+   "ai"
   ],
   "score": null,
   "prize_usd": 10000,
@@ -4807,7 +4817,8 @@
    ],
    "duration_days": 89,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/988/522/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "Paramam"
   },
   "refs": [
    "hackathons:d72afc003460"
@@ -4827,7 +4838,7 @@
     "value": "獎金 $ 10,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4851,8 +4862,7 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
-   "machine learning/ai",
+   "ai",
    "web"
   ],
   "score": null,
@@ -4864,7 +4874,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/796/892/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "Kean University"
   },
   "refs": [
    "hackathons:f6f607e505eb"
@@ -4884,7 +4895,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4908,11 +4919,10 @@
   "signup": null,
   "tags": [
    "devpost",
-   "healthcare",
+   "health",
    "devtools",
    "design",
-   "devops",
-   "health"
+   "devops"
   ],
   "score": null,
   "prize_usd": 2,
@@ -4944,7 +4954,7 @@
     "value": "獎金 $ 2",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4968,10 +4978,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "beginner friendly",
-   "databases",
-   "machine learning/ai"
+   "databases"
   ],
   "score": null,
   "prize_usd": 100,
@@ -4982,7 +4991,8 @@
     "devpost"
    ],
    "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "UCF"
   },
   "refs": [
    "hackathons:e64555c7d34d"
@@ -5002,7 +5012,7 @@
     "value": "獎金 $ 100",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -5026,9 +5036,8 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "mobile",
-   "machine learning/ai",
    "web"
   ],
   "score": null,
@@ -5040,7 +5049,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/004/874/689/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "BearHacks"
   },
   "refs": [
    "hackathons:7f02e00be8a3"
@@ -5060,7 +5070,7 @@
     "value": "獎金 $CAD 10,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -5084,11 +5094,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "healthcare",
-   "social impact",
-   "beginner friendly",
    "health",
-   "social good"
+   "social impact",
+   "beginner friendly"
   ],
   "score": null,
   "prize_usd": 1000,
@@ -5099,7 +5107,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/185/253/datas/medium_square.png",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "NM Tech Talks"
   },
   "refs": [
    "hackathons:f372392464db"
@@ -5119,7 +5128,7 @@
     "value": "獎金 $ 1,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -5143,11 +5152,10 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "devtools",
    "devops",
-   "enterprise",
-   "machine learning/ai"
+   "enterprise"
   ],
   "score": null,
   "prize_usd": 12500,
@@ -5159,7 +5167,8 @@
    ],
    "duration_days": 17,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/959/088/datas/medium_square.jpg",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "DevNetwork"
   },
   "refs": [
    "hackathons:5357e0e0fe7b"
@@ -5179,7 +5188,7 @@
     "value": "獎金 $ 12,500",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -5203,12 +5212,10 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
-   "iot/hardware",
-   "devtools",
+   "ai",
    "iot",
-   "low/no code",
-   "machine learning/ai"
+   "devtools",
+   "no-code"
   ],
   "score": null,
   "prize_usd": 12500,
@@ -5219,7 +5226,8 @@
     "devpost"
    ],
    "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "DevNetwork"
   },
   "refs": [
    "hackathons:68571fd8620e"
@@ -5239,7 +5247,7 @@
     "value": "獎金 $ 12,500",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -5263,10 +5271,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "quantum",
-   "beginner friendly",
-   "machine learning/ai"
+   "beginner friendly"
   ],
   "score": null,
   "prize_usd": 250,
@@ -5277,7 +5284,8 @@
     "devpost"
    ],
    "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "Clemson Quantum"
   },
   "refs": [
    "hackathons:1656e23d70ff"
@@ -5297,7 +5305,7 @@
     "value": "獎金 $ 250",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -5321,9 +5329,8 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
-   "low/no code",
-   "machine learning/ai",
+   "ai",
+   "no-code",
    "web"
   ],
   "score": null,
@@ -5335,7 +5342,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/004/427/203/datas/medium_square.jpeg",
-   "hackathon_status": "open"
+   "hackathon_status": "open",
+   "organizer": "HARD MODE"
   },
   "refs": [
    "hackathons:50e5e88aaf4e"
@@ -5355,7 +5363,7 @@
     "value": "獎金 ₹ 100,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -5379,9 +5387,8 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "communication",
-   "machine learning/ai",
    "web"
   ],
   "score": null,
@@ -5393,7 +5400,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/494/543/datas/medium_square.jpg",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "InternWell-SLIET"
   },
   "refs": [
    "hackathons:ab0774b76aa0"
@@ -5413,7 +5421,7 @@
     "value": "獎金 ₹ 1,000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -5437,10 +5445,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "devtools",
    "devops",
-   "machine learning/ai",
    "productivity"
   ],
   "score": null,
@@ -5452,7 +5459,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/376/754/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "GitLab"
   },
   "refs": [
    "hackathons:9f35f11faaf5"
@@ -5472,7 +5480,7 @@
     "value": "獎金 $ 45,000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -5496,10 +5504,8 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
-   "social impact",
-   "machine learning/ai",
-   "social good"
+   "ai",
+   "social impact"
   ],
   "score": null,
   "prize_usd": null,
@@ -5510,7 +5516,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/522/077/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "IEEE Charlotte Section"
   },
   "refs": [
    "hackathons:a053aa64c996"
@@ -5530,7 +5537,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -5554,11 +5561,10 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "cybersecurity",
    "social impact",
-   "education",
-   "machine learning/ai"
+   "education"
   ],
   "score": null,
   "prize_usd": 2500,
@@ -5569,7 +5575,8 @@
     "devpost"
    ],
    "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "nanyang technological university"
   },
   "refs": [
    "hackathons:9eef792b139c"
@@ -5589,7 +5596,7 @@
     "value": "獎金 $ 2,500",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -5626,7 +5633,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/387/001/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "MS Ramaiah University of Applied Science"
   },
   "refs": [
    "hackathons:be09dc342890"
@@ -5646,7 +5654,7 @@
     "value": "獎金 ₹ 15,000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -5684,7 +5692,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/578/093/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "CODE CRUNCH"
   },
   "refs": [
    "hackathons:279e40bd5932"
@@ -5704,7 +5713,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -5728,9 +5737,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "beginner friendly",
-   "low/no code",
+   "no-code",
    "open ended"
   ],
   "score": null,
@@ -5742,7 +5751,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/571/491/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Juniper Websites"
   },
   "refs": [
    "hackathons:e9c00afd196d"
@@ -5762,7 +5772,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -5786,10 +5796,8 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "fintech",
-   "healthcare",
-   "machine learning/ai",
    "health"
   ],
   "score": null,
@@ -5801,7 +5809,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/578/562/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Code commit"
   },
   "refs": [
    "hackathons:66e9b848f187"
@@ -5821,7 +5830,7 @@
     "value": "獎金 ₹ 75,000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -5845,8 +5854,7 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
-   "machine learning/ai"
+   "ai"
   ],
   "score": null,
   "prize_usd": 3300,
@@ -5857,7 +5865,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/593/387/datas/medium_square.jpeg",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Sigma Eta Pi"
   },
   "refs": [
    "hackathons:d684d288424d"
@@ -5877,7 +5886,7 @@
     "value": "獎金 $ 3,300",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -5901,11 +5910,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "fintech",
-   "social impact",
-   "machine learning/ai",
-   "social good"
+   "social impact"
   ],
   "score": null,
   "prize_usd": null,
@@ -5916,7 +5923,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/591/280/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Jaseci Labs"
   },
   "refs": [
    "hackathons:aea12aa80a79"
@@ -5936,7 +5944,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -5960,10 +5968,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "social impact",
-   "machine learning/ai",
-   "voice skills",
+   "voice",
    "education"
   ],
   "score": null,
@@ -5975,7 +5982,8 @@
     "devpost"
    ],
    "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "NED"
   },
   "refs": [
    "hackathons:332255d4e7ef"
@@ -5995,7 +6003,7 @@
     "value": "獎金 $ 144",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -6020,7 +6028,7 @@
   "tags": [
    "devpost",
    "design",
-   "low/no code",
+   "no-code",
    "productivity"
   ],
   "score": null,
@@ -6032,7 +6040,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/594/316/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "sir padampat singhania university"
   },
   "refs": [
    "hackathons:6bcd5ea2d35d"
@@ -6052,7 +6061,7 @@
     "value": "獎金 ₹ 200",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -6077,9 +6086,8 @@
   "tags": [
    "devpost",
    "social impact",
-   "iot/hardware",
-   "education",
    "iot",
+   "education",
    "open ended"
   ],
   "score": null,
@@ -6091,7 +6099,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/573/752/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Alliance University"
   },
   "refs": [
    "hackathons:27400357f7d2"
@@ -6111,7 +6120,7 @@
     "value": "獎金 ₹ 55,000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -6136,9 +6145,8 @@
   "tags": [
    "devpost",
    "social impact",
-   "low/no code",
-   "open ended",
-   "social good"
+   "no-code",
+   "open ended"
   ],
   "score": null,
   "prize_usd": null,
@@ -6149,7 +6157,8 @@
     "devpost"
    ],
    "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "noclue"
   },
   "refs": [
    "hackathons:fd63df8cc310"
@@ -6169,7 +6178,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -6204,7 +6213,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/615/159/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Fuse Society"
   },
   "refs": [
    "hackathons:6f791729b7c8"
@@ -6224,7 +6234,7 @@
     "value": "獎金 $ 250",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -6259,7 +6269,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/602/626/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "pasadena city college"
   },
   "refs": [
    "hackathons:3bdc0e489745"
@@ -6279,7 +6290,7 @@
     "value": "獎金 $ 800",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -6303,11 +6314,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "web3",
-   "fintech",
-   "blockchain",
-   "machine learning/ai"
+   "fintech"
   ],
   "score": null,
   "prize_usd": null,
@@ -6318,7 +6327,8 @@
     "devpost"
    ],
    "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Telem AI"
   },
   "refs": [
    "hackathons:69f179357843"
@@ -6338,7 +6348,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -6362,11 +6372,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
-   "healthcare",
-   "design",
+   "ai",
    "health",
-   "machine learning/ai"
+   "design"
   ],
   "score": null,
   "prize_usd": 1022,
@@ -6377,7 +6385,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/622/830/datas/medium_square.jpg",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "mcgill university"
   },
   "refs": [
    "hackathons:18812e717e1a"
@@ -6397,7 +6406,7 @@
     "value": "獎金 $CAD 1,400",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -6435,7 +6444,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/578/105/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "GOOGLE DEVELOPER GROUP AT FIU"
   },
   "refs": [
    "hackathons:10fb98d9df91"
@@ -6455,7 +6465,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -6479,11 +6489,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
-   "healthcare",
-   "databases",
+   "ai",
    "health",
-   "machine learning/ai"
+   "databases"
   ],
   "score": null,
   "prize_usd": 8720,
@@ -6494,7 +6502,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/370/953/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "ETHCSTWIN"
   },
   "refs": [
    "hackathons:913b16c0f0bf"
@@ -6514,7 +6523,7 @@
     "value": "獎金 € 8,000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -6552,7 +6561,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/589/447/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "New York University"
   },
   "refs": [
    "hackathons:c5a2df7c7856"
@@ -6572,7 +6582,7 @@
     "value": "獎金 $ 1,000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -6609,7 +6619,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/825/096/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "IdeaLab"
   },
   "refs": [
    "hackathons:40f991d91607"
@@ -6629,7 +6640,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -6664,7 +6675,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/792/503/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "IBM"
   },
   "refs": [
    "hackathons:da09bd1d3f12"
@@ -6684,7 +6696,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -6708,11 +6720,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "social impact",
-   "beginner friendly",
-   "machine learning/ai",
-   "social good"
+   "beginner friendly"
   ],
   "score": null,
   "prize_usd": 28000,
@@ -6723,7 +6733,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/636/990/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "ADHAYAN"
   },
   "refs": [
    "hackathons:8774aca3399c"
@@ -6743,7 +6754,7 @@
     "value": "獎金 $ 28,000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -6767,11 +6778,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "healthcare",
-   "social impact",
-   "beginner friendly",
    "health",
-   "social good"
+   "social impact",
+   "beginner friendly"
   ],
   "score": null,
   "prize_usd": null,
@@ -6782,7 +6791,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/824/404/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Amador Valley Girls Who Code"
   },
   "refs": [
    "hackathons:d1914ba32f43"
@@ -6802,7 +6812,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -6837,7 +6847,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/798/938/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Wisconsin Quantum Computing Club"
   },
   "refs": [
    "hackathons:054b349b015c"
@@ -6857,7 +6868,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -6892,7 +6903,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/555/650/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Institute of Engineering & Management"
   },
   "refs": [
    "hackathons:033df7388c6f"
@@ -6912,7 +6924,7 @@
     "value": "獎金 ₹ 10,000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -6936,9 +6948,8 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "mobile",
-   "machine learning/ai",
    "web"
   ],
   "score": null,
@@ -6950,7 +6961,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/784/130/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Google"
   },
   "refs": [
    "hackathons:162f8aff5a78"
@@ -6970,7 +6982,7 @@
     "value": "獎金 $ 30,000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -6995,7 +7007,7 @@
   "tags": [
    "devpost",
    "beginner friendly",
-   "low/no code",
+   "no-code",
    "web"
   ],
   "score": null,
@@ -7007,7 +7019,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/727/171/datas/medium_square.PNG",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "HKBU Coding Club"
   },
   "refs": [
    "hackathons:6fd2f97f1b65"
@@ -7027,7 +7040,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -7051,11 +7064,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "social impact",
-   "beginner friendly",
-   "machine learning/ai",
-   "social good"
+   "beginner friendly"
   ],
   "score": null,
   "prize_usd": null,
@@ -7066,7 +7077,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/716/043/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Lynbrook Engineering Club"
   },
   "refs": [
    "hackathons:b3ef5f5dec2d"
@@ -7086,7 +7098,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -7110,8 +7122,7 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
-   "machine learning/ai"
+   "ai"
   ],
   "score": null,
   "prize_usd": null,
@@ -7122,7 +7133,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/853/475/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Imperial AI Society"
   },
   "refs": [
    "hackathons:c617dd2c18c0"
@@ -7142,7 +7154,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -7166,9 +7178,8 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "databases",
-   "machine learning/ai",
    "productivity"
   ],
   "score": null,
@@ -7180,7 +7191,8 @@
     "devpost"
    ],
    "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Kelab UMNO Korea"
   },
   "refs": [
    "hackathons:3c25ae842900"
@@ -7200,7 +7212,7 @@
     "value": "獎金 $ 800",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -7224,11 +7236,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "social impact",
-   "beginner friendly",
-   "machine learning/ai",
-   "social good"
+   "beginner friendly"
   ],
   "score": null,
   "prize_usd": null,
@@ -7239,7 +7249,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/004/826/556/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Bridge The Gap Hacks"
   },
   "refs": [
    "hackathons:5ec35dfec664"
@@ -7259,7 +7270,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -7283,7 +7294,7 @@
   "signup": null,
   "tags": [
    "devpost",
-   "low/no code"
+   "no-code"
   ],
   "score": null,
   "prize_usd": null,
@@ -7294,7 +7305,8 @@
     "devpost"
    ],
    "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "PRODUCT@TAMU"
   },
   "refs": [
    "hackathons:cb507b903afb"
@@ -7314,7 +7326,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -7352,7 +7364,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/556/137/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Roxten Studios"
   },
   "refs": [
    "hackathons:e2207ef80a56"
@@ -7372,7 +7385,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -7396,8 +7409,7 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
-   "machine learning/ai"
+   "ai"
   ],
   "score": null,
   "prize_usd": null,
@@ -7408,7 +7420,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/942/054/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "AI@ucf"
   },
   "refs": [
    "hackathons:1ea9d3eca231"
@@ -7428,7 +7441,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -7452,11 +7465,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "social impact",
-   "education",
-   "machine learning/ai",
-   "social good"
+   "education"
   ],
   "score": null,
   "prize_usd": 50,
@@ -7467,7 +7478,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/622/204/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "BTAJI CREW"
   },
   "refs": [
    "hackathons:1065214a300b"
@@ -7487,7 +7499,7 @@
     "value": "獎金 $ 50",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -7524,7 +7536,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/938/830/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Small Money, Big Plan"
   },
   "refs": [
    "hackathons:5ec5f729f90a"
@@ -7544,7 +7557,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -7569,7 +7582,7 @@
   "tags": [
    "devpost",
    "fintech",
-   "ai/ml",
+   "ai",
    "enterprise",
    "productivity"
   ],
@@ -7582,7 +7595,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/966/592/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Creators AI"
   },
   "refs": [
    "hackathons:54e4298c1829"
@@ -7602,7 +7616,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -7640,7 +7654,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/762/412/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Science Innovation Association of XJTLU"
   },
   "refs": [
    "hackathons:3e0bec6adedd"
@@ -7660,7 +7675,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -7684,8 +7699,7 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
-   "machine learning/ai"
+   "ai"
   ],
   "score": null,
   "prize_usd": null,
@@ -7696,7 +7710,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/631/283/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Refactor The World"
   },
   "refs": [
    "hackathons:0c9b512de223"
@@ -7716,7 +7731,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -7740,9 +7755,8 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "beginner friendly",
-   "machine learning/ai",
    "productivity"
   ],
   "score": null,
@@ -7754,7 +7768,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/970/056/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "ML@IIT"
   },
   "refs": [
    "hackathons:6c3efa22a379"
@@ -7774,7 +7789,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -7800,8 +7815,7 @@
    "devpost",
    "social impact",
    "beginner friendly",
-   "education",
-   "social good"
+   "education"
   ],
   "score": null,
   "prize_usd": 35,
@@ -7812,7 +7826,8 @@
     "devpost"
    ],
    "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Hack Club"
   },
   "refs": [
    "hackathons:bce5c709d965"
@@ -7832,7 +7847,7 @@
     "value": "獎金 $ 35",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -7869,7 +7884,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/978/534/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Bath Computer Science Society"
   },
   "refs": [
    "hackathons:388b3eacb79d"
@@ -7889,7 +7905,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -7927,7 +7943,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/991/456/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "gdg on campus OTU"
   },
   "refs": [
    "hackathons:675113413dc2"
@@ -7947,7 +7964,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -7984,7 +8001,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/976/037/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "BizTech"
   },
   "refs": [
    "hackathons:a8185683c52a"
@@ -8004,7 +8022,7 @@
     "value": "獎金 $CAD 1,500",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -8041,7 +8059,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/767/103/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "AWS Student Builders Group - Laurier"
   },
   "refs": [
    "hackathons:0e70f32b5fdd"
@@ -8061,7 +8080,7 @@
     "value": "獎金 $CAD 448,000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -8085,7 +8104,7 @@
   "signup": null,
   "tags": [
    "devpost",
-   "e-commerce/retail",
+   "commerce",
    "enterprise",
    "robotic process automation"
   ],
@@ -8098,7 +8117,8 @@
     "devpost"
    ],
    "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "AWS Student Builder Group - WLU"
   },
   "refs": [
    "hackathons:c54b26d953b6"
@@ -8118,7 +8138,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -8153,7 +8173,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/016/831/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Women in Computer Science @ De Anza"
   },
   "refs": [
    "hackathons:e9c2f767d6c2"
@@ -8173,7 +8194,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -8199,7 +8220,7 @@
    "unstop",
    "cybersecurity",
    "social impact",
-   "iot/hardware"
+   "iot"
   ],
   "score": null,
   "prize_usd": 2100,
@@ -8211,7 +8232,8 @@
    ],
    "duration_days": 12,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/6afe949bb3744_Screenshot_2023-12-13_at_12.37.47_PM.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Chandigarh University (CU), Ajitgarh, Punjab"
   },
   "refs": [
    "hackathons:c4a96b2e9d03"
@@ -8231,7 +8253,7 @@
     "value": "獎金 INR 175000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -8255,11 +8277,11 @@
   "signup": null,
   "tags": [
    "unstop",
-   "ai/ml",
+   "ai",
    "web3",
    "robotics",
    "cybersecurity",
-   "iot/hardware",
+   "iot",
    "devtools"
   ],
   "score": null,
@@ -8272,7 +8294,8 @@
    ],
    "duration_days": 24,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6aeb80e76959e_logo.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Droidecks"
   },
   "refs": [
    "hackathons:23b91d20baa7"
@@ -8292,7 +8315,7 @@
     "value": "獎金 INR 50000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -8327,7 +8350,8 @@
    ],
    "duration_days": 24,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6aeccfb1387e7_untitled_design_2.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Hoollow"
   },
   "refs": [
    "hackathons:c0da39d72021"
@@ -8347,7 +8371,7 @@
     "value": "獎金 Mobbin 6 month subscription",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -8402,7 +8426,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -8427,7 +8451,7 @@
   "tags": [
    "unstop",
    "devtools",
-   "ai/ml"
+   "ai"
   ],
   "score": null,
   "prize_usd": 1000,
@@ -8439,7 +8463,8 @@
    ],
    "duration_days": 292,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-69f2a80ba2005_amd_cloud_computind-unstop.jpg",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Jawaharlal Nehru Technological University (JNTUH), Hyderabad"
   },
   "refs": [
    "hackathons:b5eaae2cbe2d"
@@ -8459,7 +8484,7 @@
     "value": "獎金 $1,000 Adaption Credits per member for Top 3 Winning Teams & Certificate of Excellence",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -8483,7 +8508,7 @@
   "signup": null,
   "tags": [
    "unstop",
-   "ai/ml"
+   "ai"
   ],
   "score": null,
   "prize_usd": 80000,
@@ -8495,7 +8520,8 @@
    ],
    "duration_days": 63,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6aba0d4d76e30_logo.jpg",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Talentsec Technology (Hong Kong) Limited"
   },
   "refs": [
    "hackathons:bad2bc5db2b4"
@@ -8515,7 +8541,7 @@
     "value": "獎金 USD 80000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -8541,8 +8567,7 @@
    "devpost",
    "social impact",
    "beginner friendly",
-   "open ended",
-   "social good"
+   "open ended"
   ],
   "score": null,
   "prize_usd": 300,
@@ -8554,7 +8579,8 @@
    ],
    "duration_days": 32,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/557/957/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "The Webb Schools CSC"
   },
   "refs": [
    "hackathons:1d0caa36b34a"
@@ -8574,7 +8600,7 @@
     "value": "獎金 $ 300",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -8600,7 +8626,6 @@
    "devpost",
    "social impact",
    "open ended",
-   "social good",
    "beginner friendly"
   ],
   "score": null,
@@ -8633,7 +8658,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -8669,7 +8694,8 @@
    ],
    "duration_days": 23,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6ae85da662bbc_ignitron_2k26_circuit_emblem.jpg",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "GM University Davanagere"
   },
   "refs": [
    "hackathons:186bd4000d82"
@@ -8689,7 +8715,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -8713,8 +8739,8 @@
   "signup": null,
   "tags": [
    "unstop",
-   "ai/ml",
-   "iot/hardware",
+   "ai",
+   "iot",
    "data",
    "devtools"
   ],
@@ -8728,7 +8754,8 @@
    ],
    "duration_days": 8,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/6b05e589697bf_",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Indian Institute of Technology (IIT), Bombay"
   },
   "refs": [
    "hackathons:17ddeea9f1b1"
@@ -8748,7 +8775,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -8785,7 +8812,8 @@
    ],
    "duration_days": 71,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6aeb49d19922f_shaastra_2027_dice_logo.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Indian Institute of Technology (IIT), Madras"
   },
   "refs": [
    "hackathons:0c5f4379b0f4"
@@ -8805,7 +8833,7 @@
     "value": "獎金 INR 22500",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -8840,7 +8868,8 @@
    ],
    "duration_days": 93,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6abc91f2ae68c_chatgpt_image_sep_29_2026_02_36_59_pm.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Brainwaves"
   },
   "refs": [
    "hackathons:47d8fbbedc66"
@@ -8860,7 +8889,7 @@
     "value": "獎金 INR 2500",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -8886,8 +8915,7 @@
    "devpost",
    "social impact",
    "beginner friendly",
-   "open ended",
-   "social good"
+   "open ended"
   ],
   "score": null,
   "prize_usd": 200,
@@ -8899,7 +8927,8 @@
    ],
    "duration_days": 26,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/602/822/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "HackathonForEveryone"
   },
   "refs": [
    "hackathons:0159d7ccb1df"
@@ -8919,7 +8948,7 @@
     "value": "獎金 $ 200",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -8943,10 +8972,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "social impact",
    "education",
-   "machine learning/ai",
    "open ended"
   ],
   "score": null,
@@ -8959,7 +8987,8 @@
    ],
    "duration_days": 3,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/979/169/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "studentchakra"
   },
   "refs": [
    "hackathons:e8cfdc480e39"
@@ -8979,7 +9008,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -9017,7 +9046,8 @@
    ],
    "duration_days": 9,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/983/037/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Data Science Club @ DIU"
   },
   "refs": [
    "hackathons:c9774838f578"
@@ -9037,7 +9067,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -9062,8 +9092,7 @@
   "tags": [
    "devpost",
    "social impact",
-   "low/no code",
-   "social good",
+   "no-code",
    "web"
   ],
   "score": null,
@@ -9076,7 +9105,8 @@
    ],
    "duration_days": 4,
    "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "shrimat koti"
   },
   "refs": [
    "hackathons:fcdf0f375ced"
@@ -9096,7 +9126,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -9122,7 +9152,7 @@
    "devpost",
    "social impact",
    "beginner friendly",
-   "low/no code",
+   "no-code",
    "education"
   ],
   "score": null,
@@ -9135,7 +9165,8 @@
    ],
    "duration_days": 7,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/836/498/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Westside Coding Club"
   },
   "refs": [
    "hackathons:fd150b51cbaf"
@@ -9155,7 +9186,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -9179,11 +9210,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "social impact",
-   "beginner friendly",
-   "machine learning/ai",
-   "social good"
+   "beginner friendly"
   ],
   "score": null,
   "prize_usd": null,
@@ -9195,7 +9224,8 @@
    ],
    "duration_days": 31,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/767/299/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "ML Empowerment Foundation"
   },
   "refs": [
    "hackathons:4e79e6cfdc61"
@@ -9215,7 +9245,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -9239,8 +9269,7 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
-   "machine learning/ai"
+   "ai"
   ],
   "score": null,
   "prize_usd": null,
@@ -9252,7 +9281,8 @@
    ],
    "duration_days": 8,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/004/046/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "club"
   },
   "refs": [
    "hackathons:60dc1030af27"
@@ -9272,7 +9302,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -9296,9 +9326,8 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "beginner friendly",
-   "machine learning/ai",
    "open ended"
   ],
   "score": null,
@@ -9311,7 +9340,8 @@
    ],
    "duration_days": 35,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/585/149/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Kiro"
   },
   "refs": [
    "hackathons:fae90b23712e"
@@ -9331,7 +9361,7 @@
     "value": "獎金 $ 100,000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -9368,7 +9398,8 @@
    ],
    "duration_days": 49,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/592/065/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Hack4TodayOrg"
   },
   "refs": [
    "hackathons:9570d639ae58"
@@ -9388,7 +9419,7 @@
     "value": "獎金 $ 300",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -9424,7 +9455,8 @@
    ],
    "duration_days": 53,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/6adbc63c0e88f_IITRPR_logo.jpg",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Indian Institute of Technology (IIT), Ropar"
   },
   "refs": [
    "hackathons:899869f5c668"
@@ -9444,7 +9476,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -9468,8 +9500,7 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
-   "machine learning/ai"
+   "ai"
   ],
   "score": null,
   "prize_usd": null,
@@ -9481,7 +9512,8 @@
    ],
    "duration_days": 6,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/022/420/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Monta Vista"
   },
   "refs": [
    "hackathons:103db601796a"
@@ -9501,7 +9533,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -9525,10 +9557,8 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
-   "iot/hardware",
+   "ai",
    "iot",
-   "machine learning/ai",
    "enterprise"
   ],
   "score": null,
@@ -9541,7 +9571,8 @@
    ],
    "duration_days": 7,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/796/876/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Kaya AI"
   },
   "refs": [
    "hackathons:1d1a59009406"
@@ -9561,7 +9592,7 @@
     "value": "獎金 $ 3,000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -9585,9 +9616,9 @@
   "signup": null,
   "tags": [
    "unstop",
-   "ai/ml",
+   "ai",
    "sustainability",
-   "iot/hardware"
+   "iot"
   ],
   "score": null,
   "prize_usd": null,
@@ -9599,7 +9630,8 @@
    ],
    "duration_days": 58,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6b0281dcc23a6_hack2027_logo.jpg",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Saveetha University"
   },
   "refs": [
    "hackathons:81935e197509"
@@ -9619,7 +9651,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -9643,7 +9675,7 @@
   "signup": null,
   "tags": [
    "unstop",
-   "ai/ml"
+   "ai"
   ],
   "score": null,
   "prize_usd": 120,
@@ -9655,7 +9687,8 @@
    ],
    "duration_days": 35,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6ae96e30b401f_148357.jpg",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "DevHarbour"
   },
   "refs": [
    "hackathons:107c5f40569b"
@@ -9675,7 +9708,7 @@
     "value": "獎金 INR 10000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -9712,7 +9745,8 @@
    ],
    "duration_days": 109,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6afd9b4651da5_tauras.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Revat Crypto Fund"
   },
   "refs": [
    "hackathons:9e61dd5b93cc"
@@ -9732,7 +9766,7 @@
     "value": "獎金 USD 750",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -9756,10 +9790,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "design",
-   "machine learning/ai",
-   "low/no code"
+   "no-code"
   ],
   "score": null,
   "prize_usd": 25000,
@@ -9771,7 +9804,8 @@
    ],
    "duration_days": 27,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/779/699/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Google"
   },
   "refs": [
    "hackathons:c65ed99f8f76"
@@ -9791,7 +9825,7 @@
     "value": "獎金 $ 25,000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -9815,10 +9849,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "beginner friendly",
-   "open ended",
-   "machine learning/ai"
+   "open ended"
   ],
   "score": null,
   "prize_usd": 4500,
@@ -9830,7 +9863,8 @@
    ],
    "duration_days": 30,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/785/867/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "cite & slayy"
   },
   "refs": [
    "hackathons:7aed3045a918"
@@ -9850,7 +9884,7 @@
     "value": "獎金 $ 4,500",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -9874,10 +9908,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "ar/vr",
-   "design",
-   "machine learning/ai"
+   "design"
   ],
   "score": null,
   "prize_usd": 2500,
@@ -9889,7 +9922,8 @@
    ],
    "duration_days": 27,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/837/067/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Devpost"
   },
   "refs": [
    "hackathons:3de4c3724dca"
@@ -9909,7 +9943,7 @@
     "value": "獎金 $ 2,500",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -9948,7 +9982,8 @@
    ],
    "duration_days": 76,
    "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "university of pennsylvania"
   },
   "refs": [
    "hackathons:4e89cfb2f2cf"
@@ -9968,7 +10003,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -10003,7 +10038,8 @@
    ],
    "duration_days": 31,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6b048ee276095_logo.jpeg",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "LNCT Group of Colleges, Bhopal, Madhya Pradesh"
   },
   "refs": [
    "hackathons:8b56c8563d63"
@@ -10023,7 +10059,7 @@
     "value": "獎金 INR 20000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -10061,7 +10097,8 @@
    ],
    "duration_days": 14,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6b04bfe78d7ae_loho.jpg",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "blackpandalabs"
   },
   "refs": [
    "hackathons:303ae33ac603"
@@ -10081,7 +10118,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -10116,7 +10153,8 @@
    ],
    "duration_days": 21,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6afdfd65a78a2_screenshot_2026-11-19_at_12_27_22_am_copy.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Padmabhooshan Vasantdada Patil Institute of Technology (PVPIT), Pune"
   },
   "refs": [
    "hackathons:78d056604ab8"
@@ -10136,7 +10174,7 @@
     "value": "獎金 INR 30000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -10173,7 +10211,8 @@
    ],
    "duration_days": 27,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/533/494/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "reddit"
   },
   "refs": [
    "hackathons:e0424d5f9f2a"
@@ -10193,7 +10232,7 @@
     "value": "獎金 $ 35,000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -10202,7 +10241,7 @@
   "title": "Rack It Up 2026: 48-Hour Online Hackathon by Rack'Em",
   "provider": "Unstop",
   "description": "Rack It Up 2026 is a free, online 48-hour hackathon by Rack'Em , the cloud hosting venture of Karma Enterprises , a student-founded company from Bengaluru. Most hackathons end with slides and a demo video. Rack It Up asks for more: build something real in a weekend, deploy it, and have it live on the internet by the final whistle. Why join Join our official WhatsApp community for updates, reminders and finding teammates: https://chat.whatsapp.com/LRiFw5cUMoW3F5R6VhyeVH Free $1,250 in Adaption credits for every participant, no card needed. Claim here: https://adaptionlabs.ai/app/aut",
-  "value": "獎金 Perks worth $3,050+ per member: $1,000 in Adaption credits + Builder access + Adaption…",
+  "value": "獎金 Perks worth $3,050+ per member: $1,000 in Adaption credits + Builder access + Adaption goodies for each team member, on top of every participant's perks, judged by Adaption + winner certificates",
   "url": "https://unstop.com/hackathons/rack-it-up-2026-48-hour-online-hackathon-by-rackem-karma-enterprises-1777639",
   "claim_deadline": "2026-12-08",
   "validity": null,
@@ -10217,7 +10256,7 @@
   "signup": null,
   "tags": [
    "unstop",
-   "ai/ml",
+   "ai",
    "devtools"
   ],
   "score": null,
@@ -10230,7 +10269,8 @@
    ],
    "duration_days": 52,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6adf953095123_rackitup-unstop-logo.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Karma Enterprises"
   },
   "refs": [
    "hackathons:5cf1084414d6"
@@ -10250,7 +10290,7 @@
     "value": "獎金 Perks worth $3,050+ per member: $1,000 in Adaption credits + Builder access + Adaption goodies for each team member, on top of every participant's perks, judged by Adaption + winner certificates",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -10276,8 +10316,7 @@
    "devpost",
    "cybersecurity",
    "social impact",
-   "beginner friendly",
-   "social good"
+   "beginner friendly"
   ],
   "score": null,
   "prize_usd": 280,
@@ -10289,7 +10328,8 @@
    ],
    "duration_days": 53,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/602/787/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "SafeSpace"
   },
   "refs": [
    "hackathons:e4b9754dda0d"
@@ -10309,7 +10349,7 @@
     "value": "獎金 $ 280",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -10333,10 +10373,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "social impact",
    "education",
-   "machine learning/ai",
    "web"
   ],
   "score": null,
@@ -10349,7 +10388,8 @@
    ],
    "duration_days": 43,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/723/285/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Yasir Insights"
   },
   "refs": [
    "hackathons:b44c7faa0113"
@@ -10369,7 +10409,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -10394,7 +10434,7 @@
   "tags": [
    "unstop",
    "design",
-   "ai/ml",
+   "ai",
    "devtools"
   ],
   "score": null,
@@ -10407,7 +10447,8 @@
    ],
    "duration_days": 16,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/6b09775dd66f6_organisation_image-ZOX4WInmms1742705312JOFwHEhEBn.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Infriqa"
   },
   "refs": [
    "hackathons:e2820e0b3f16"
@@ -10427,7 +10468,7 @@
     "value": "獎金 INR 5000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -10451,7 +10492,7 @@
   "signup": null,
   "tags": [
    "unstop",
-   "ai/ml"
+   "ai"
   ],
   "score": null,
   "prize_usd": null,
@@ -10463,7 +10504,8 @@
    ],
    "duration_days": 14,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6b0a7ae5e64de_minimalist_atom_technology_logo_1.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Proton Solutions"
   },
   "refs": [
    "hackathons:23e6f69c5d52"
@@ -10483,7 +10525,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -10507,9 +10549,8 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "beginner friendly",
-   "machine learning/ai",
    "open ended"
   ],
   "score": null,
@@ -10522,7 +10563,8 @@
    ],
    "duration_days": 35,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/785/560/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "AI OpenBuild"
   },
   "refs": [
    "hackathons:1d79ebe0ce14"
@@ -10542,7 +10584,7 @@
     "value": "獎金 $ 150",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -10568,8 +10610,7 @@
    "devpost",
    "social impact",
    "sustainability",
-   "beginner friendly",
-   "social good"
+   "beginner friendly"
   ],
   "score": null,
   "prize_usd": 125,
@@ -10581,7 +10622,8 @@
    ],
    "duration_days": 53,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/618/250/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "HackathonForEveryone"
   },
   "refs": [
    "hackathons:c4213ef36f18"
@@ -10601,7 +10643,7 @@
     "value": "獎金 $ 125",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -10638,7 +10680,8 @@
    ],
    "duration_days": 54,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/618/083/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "HackathonForEveryone"
   },
   "refs": [
    "hackathons:730f62c702be"
@@ -10658,7 +10701,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -10695,7 +10738,8 @@
    ],
    "duration_days": 30,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/825/212/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "bayhacks"
   },
   "refs": [
    "hackathons:a8d2267f51e7"
@@ -10715,7 +10759,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -10751,7 +10795,8 @@
    ],
    "duration_days": 121,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6a91c04589d6e_register_be_a_part_of_the_innovation_1.jpg",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "TECHhelp4U"
   },
   "refs": [
    "hackathons:83b622161db1"
@@ -10771,7 +10816,7 @@
     "value": "獎金 INR 150000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -10806,7 +10851,8 @@
    ],
    "duration_days": 16,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6b0728aa580e2_unnamed_2.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "STAMPERS"
   },
   "refs": [
    "hackathons:01e743140885"
@@ -10826,7 +10872,7 @@
     "value": "獎金 INR 3000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -10850,8 +10896,7 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
-   "machine learning/ai",
+   "ai",
    "productivity",
    "web"
   ],
@@ -10865,7 +10910,8 @@
    ],
    "duration_days": 39,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/715/013/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "AWS"
   },
   "refs": [
    "hackathons:6c981089ca6e"
@@ -10885,7 +10931,7 @@
     "value": "獎金 $ 64,000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -10909,9 +10955,8 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "databases",
-   "machine learning/ai",
    "productivity"
   ],
   "score": null,
@@ -10924,7 +10969,8 @@
    ],
    "duration_days": 30,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/838/437/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Neo4j"
   },
   "refs": [
    "hackathons:68dcec2c9b5c"
@@ -10944,7 +10990,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -10979,7 +11025,8 @@
    ],
    "duration_days": 60,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/6b070c85dfee7_organisation_image-GHkYhx7N6r1906252255xLtz4GL1fh.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Decodep Community"
   },
   "refs": [
    "hackathons:def573195dea"
@@ -10999,7 +11046,7 @@
     "value": "獎金 INR 60000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -11023,7 +11070,7 @@
   "signup": null,
   "tags": [
    "unstop",
-   "ai/ml"
+   "ai"
   ],
   "score": null,
   "prize_usd": null,
@@ -11035,7 +11082,8 @@
    ],
    "duration_days": 22,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6b01fecd8c854_unstop-logo-pressstart.jpg",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "NERDCONF"
   },
   "refs": [
    "hackathons:a40312ad5771"
@@ -11055,7 +11103,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -11079,7 +11127,7 @@
   "signup": null,
   "tags": [
    "unstop",
-   "ai/ml"
+   "ai"
   ],
   "score": null,
   "prize_usd": null,
@@ -11091,7 +11139,8 @@
    ],
    "duration_days": 18,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/6b0887ec652b9_",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "ICFAI Business School (IBS), Hyderabad"
   },
   "refs": [
    "hackathons:6fd26ee7ab11"
@@ -11111,7 +11160,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -11148,7 +11197,8 @@
    ],
    "duration_days": 63,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6af9f2e5503f1_iitb_bhubaneswar_logo.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Indian Institute of Technology (IIT), Bhubaneswar"
   },
   "refs": [
    "hackathons:d2c3620b6e39"
@@ -11168,7 +11218,7 @@
     "value": "獎金 INR 100000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -11194,8 +11244,7 @@
    "devpost",
    "social impact",
    "beginner friendly",
-   "open ended",
-   "social good"
+   "open ended"
   ],
   "score": null,
   "prize_usd": null,
@@ -11207,7 +11256,8 @@
    ],
    "duration_days": 33,
    "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Girls Who Code"
   },
   "refs": [
    "hackathons:f7619b520127"
@@ -11227,7 +11277,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -11251,7 +11301,7 @@
   "signup": null,
   "tags": [
    "unstop",
-   "ai/ml"
+   "ai"
   ],
   "score": null,
   "prize_usd": null,
@@ -11263,7 +11313,8 @@
    ],
    "duration_days": 17,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6b0a7aeeaac03_minimalist_atom_technology_logo_1.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Proton Solutions"
   },
   "refs": [
    "hackathons:51daf4d02d4b"
@@ -11283,7 +11334,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -11307,7 +11358,7 @@
   "signup": null,
   "tags": [
    "unstop",
-   "ai/ml",
+   "ai",
    "cybersecurity"
   ],
   "score": null,
@@ -11320,7 +11371,8 @@
    ],
    "duration_days": 22,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6b03f2e84a02c_starlight-arena-icon.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Parsewave AI"
   },
   "refs": [
    "hackathons:346995f719c9"
@@ -11340,7 +11392,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -11366,7 +11418,7 @@
    "unstop",
    "web3",
    "cybersecurity",
-   "healthcare",
+   "health",
    "sustainability",
    "social impact"
   ],
@@ -11380,7 +11432,8 @@
    ],
    "duration_days": 43,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6aec40fd413a6_13_bracket_x_1x.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "SCHOOL OF COMPUTERS , IPS ACADEMY , INDORE"
   },
   "refs": [
    "hackathons:c48a15b09d12"
@@ -11400,7 +11453,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -11424,10 +11477,8 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
-   "iot/hardware",
+   "ai",
    "iot",
-   "machine learning/ai",
    "open ended"
   ],
   "score": null,
@@ -11440,7 +11491,8 @@
    ],
    "duration_days": 43,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/522/477/datas/medium_square.jpg",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "QNX"
   },
   "refs": [
    "hackathons:14964cf796c6"
@@ -11460,7 +11512,7 @@
     "value": "獎金 $ 50,000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -11486,7 +11538,7 @@
    "devpost",
    "open ended",
    "beginner friendly",
-   "low/no code"
+   "no-code"
   ],
   "score": null,
   "prize_usd": 500,
@@ -11498,7 +11550,8 @@
    ],
    "duration_days": 37,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/825/168/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Silicon Hacks Team"
   },
   "refs": [
    "hackathons:f5716b0519ca"
@@ -11518,7 +11571,7 @@
     "value": "獎金 $ 500",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -11553,7 +11606,8 @@
    ],
    "duration_days": 94,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6aee4841388f2_hacksmart-2-logo-1000x1000.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Geek Room"
   },
   "refs": [
    "hackathons:e779d0bcd0a6"
@@ -11573,7 +11627,7 @@
     "value": "獎金 INR 200000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -11597,9 +11651,9 @@
   "signup": null,
   "tags": [
    "unstop",
-   "ai/ml",
+   "ai",
    "cybersecurity",
-   "healthcare",
+   "health",
    "sustainability",
    "social impact",
    "devtools"
@@ -11614,7 +11668,8 @@
    ],
    "duration_days": 41,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6af1e2f753bec_logo.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Skill2Career"
   },
   "refs": [
    "hackathons:c373c410fc5e"
@@ -11634,7 +11689,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -11658,7 +11713,7 @@
   "signup": null,
   "tags": [
    "unstop",
-   "ai/ml",
+   "ai",
    "sustainability"
   ],
   "score": null,
@@ -11671,7 +11726,8 @@
    ],
    "duration_days": 69,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/6b0b20e5af012_organisation_image-n4FCytWDxs789928907Z9b8i4iU6j.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Hackhere"
   },
   "refs": [
    "hackathons:3818b4cb7902"
@@ -11691,7 +11747,7 @@
     "value": "獎金 INR 50000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -11715,9 +11771,8 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
-   "low/no code",
-   "machine learning/ai",
+   "ai",
+   "no-code",
    "productivity"
   ],
   "score": null,
@@ -11730,7 +11785,8 @@
    ],
    "duration_days": 44,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/366/043/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "HETIC"
   },
   "refs": [
    "hackathons:213f8c5a9e9b"
@@ -11750,7 +11806,7 @@
     "value": "獎金 € 1,000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -11789,7 +11845,8 @@
    ],
    "duration_days": 19,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/023/499/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "GlobalInnovationLeague"
   },
   "refs": [
    "hackathons:93ed1ee7e3db"
@@ -11809,7 +11866,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -11833,8 +11890,8 @@
   "signup": null,
   "tags": [
    "unstop",
-   "ai/ml",
-   "healthcare",
+   "ai",
+   "health",
    "sustainability"
   ],
   "score": null,
@@ -11847,7 +11904,8 @@
    ],
    "duration_days": 29,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6b02fc807f53f_logo.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Makers Need More (MnM)"
   },
   "refs": [
    "hackathons:7a24e16c00b2"
@@ -11867,7 +11925,7 @@
     "value": "獎金 INR 2000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -11893,8 +11951,7 @@
    "devpost",
    "social impact",
    "beginner friendly",
-   "education",
-   "social good"
+   "education"
   ],
   "score": null,
   "prize_usd": 225,
@@ -11906,7 +11963,8 @@
    ],
    "duration_days": 64,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/825/268/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "AccessEDnpo"
   },
   "refs": [
    "hackathons:1f5875b142fe"
@@ -11926,7 +11984,7 @@
     "value": "獎金 $ 225",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -11964,7 +12022,8 @@
    ],
    "duration_days": 27,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/987/844/datas/medium_square.jpeg",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Perceive"
   },
   "refs": [
    "hackathons:52d0bd7035e0"
@@ -11984,7 +12043,7 @@
     "value": "獎金 $ 50",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -12021,7 +12080,8 @@
    ],
    "duration_days": 172,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6a873bb5c1cf1_20260729_010736.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "International Institute of Information Technology (IIIT), Bhubaneswar"
   },
   "refs": [
    "hackathons:b9595db7870b"
@@ -12041,7 +12101,7 @@
     "value": "獎金 INR 15000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -12066,7 +12126,7 @@
   "tags": [
    "unstop",
    "devtools",
-   "web dev"
+   "web"
   ],
   "score": null,
   "prize_usd": null,
@@ -12078,7 +12138,8 @@
    ],
    "duration_days": 36,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6b029dcd26fb2_aws-logo-logo-png-transparent.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Rajiv Gandhi University of Knowledge Technologies (RGUKT), Nuzvid"
   },
   "refs": [
    "hackathons:b6e3aa412668"
@@ -12098,7 +12159,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -12122,9 +12183,8 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "beginner friendly",
-   "machine learning/ai",
    "open ended"
   ],
   "score": null,
@@ -12137,7 +12197,8 @@
    ],
    "duration_days": 62,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/004/995/823/datas/medium_square.jpg",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Arbiter"
   },
   "refs": [
    "hackathons:4ed3fbbc452c"
@@ -12157,7 +12218,7 @@
     "value": "獎金 $ 7,800",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -12192,7 +12253,8 @@
    ],
    "duration_days": 94,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6ad6254d588ee_q5.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Vasantdada Patil Pratishthan's College of Engineering and Visual Arts, Mumbai, Maharashtra"
   },
   "refs": [
    "hackathons:6b034a966f81"
@@ -12212,7 +12274,7 @@
     "value": "獎金 INR 30000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -12236,8 +12298,7 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
-   "machine learning/ai",
+   "ai",
    "enterprise",
    "productivity"
   ],
@@ -12251,7 +12312,8 @@
    ],
    "duration_days": 56,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/624/479/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Atlassian"
   },
   "refs": [
    "hackathons:755b05bf4b23"
@@ -12271,7 +12333,7 @@
     "value": "獎金 $ 120,000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -12307,7 +12369,8 @@
    ],
    "duration_days": 301,
    "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Mizzou Computing Association"
   },
   "refs": [
    "hackathons:7e9339556e61"
@@ -12327,7 +12390,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -12364,7 +12427,8 @@
    ],
    "duration_days": 41,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6af950768a425_elubuild_logo.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "EduLinkUp"
   },
   "refs": [
    "hackathons:4f6ea72e206d"
@@ -12384,7 +12448,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -12408,11 +12472,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
-   "iot/hardware",
-   "beginner friendly",
+   "ai",
    "iot",
-   "machine learning/ai"
+   "beginner friendly"
   ],
   "score": null,
   "prize_usd": 767,
@@ -12424,7 +12486,8 @@
    ],
    "duration_days": 55,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/989/370/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Shail & Sharaf"
   },
   "refs": [
    "hackathons:683510f41694"
@@ -12444,7 +12507,7 @@
     "value": "獎金 $CAD 1,050",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -12468,7 +12531,7 @@
   "signup": null,
   "tags": [
    "unstop",
-   "ai/ml",
+   "ai",
    "design"
   ],
   "score": null,
@@ -12481,7 +12544,8 @@
    ],
    "duration_days": 59,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6af73fe7c29ab_osmium_faceted_gem_logo.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Chandigarh University (CU), Ajitgarh, Punjab"
   },
   "refs": [
    "hackathons:75b33e304533"
@@ -12501,7 +12565,7 @@
     "value": "獎金 INR 500000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -12526,7 +12590,7 @@
   "tags": [
    "unstop",
    "design",
-   "web dev"
+   "web"
   ],
   "score": null,
   "prize_usd": 600,
@@ -12538,7 +12602,8 @@
    ],
    "duration_days": 35,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/6b0ae4de647e6_organisation_image-nruGdvc0Uo391133710dZYZ30FMho.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "InteractUp"
   },
   "refs": [
    "hackathons:0fe4809400a1"
@@ -12558,7 +12623,7 @@
     "value": "獎金 INR 50000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -12594,7 +12659,8 @@
    ],
    "duration_days": 71,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6ae60c81edaaa_untitled_design_2.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Hoollow"
   },
   "refs": [
    "hackathons:434c1831a0e2"
@@ -12614,7 +12680,7 @@
     "value": "獎金 INR 5000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -12638,7 +12704,7 @@
   "signup": null,
   "tags": [
    "unstop",
-   "ai/ml",
+   "ai",
    "web3",
    "cybersecurity",
    "fintech",
@@ -12655,7 +12721,8 @@
    ],
    "duration_days": 65,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6b0a7ad7af0b1_minimalist_atom_technology_logo_1.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Proton Solutions"
   },
   "refs": [
    "hackathons:bc62eea92f98"
@@ -12675,7 +12742,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -12699,7 +12766,7 @@
   "signup": null,
   "tags": [
    "unstop",
-   "ai/ml",
+   "ai",
    "sustainability"
   ],
   "score": null,
@@ -12712,7 +12779,8 @@
    ],
    "duration_days": 78,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/6af53f62ec4a2_organisation_image-Gb8Ann6No9197487207269uE95XlgB.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Goa Buildathon"
   },
   "refs": [
    "hackathons:ca3485543f1b"
@@ -12732,7 +12800,7 @@
     "value": "獎金 INR 1000000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -12757,7 +12825,7 @@
   "tags": [
    "unstop",
    "robotics",
-   "web dev"
+   "web"
   ],
   "score": null,
   "prize_usd": null,
@@ -12769,7 +12837,8 @@
    ],
    "duration_days": 91,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6abe366ec15ce_techkriti_logo.jpg",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Techkriti"
   },
   "refs": [
    "hackathons:1052a362f67e"
@@ -12789,7 +12858,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -12825,7 +12894,8 @@
    ],
    "duration_days": 91,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6abd7525cb15b_techkriti_logo.jpg",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Techkriti"
   },
   "refs": [
    "hackathons:83110b01039d"
@@ -12845,7 +12915,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -12881,7 +12951,8 @@
    ],
    "duration_days": 91,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6abd71333e9e3_techkriti_logo.jpg",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Techkriti"
   },
   "refs": [
    "hackathons:0101480d2b1a"
@@ -12901,7 +12972,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -12927,7 +12998,7 @@
    "unstop",
    "robotics",
    "design",
-   "web dev"
+   "web"
   ],
   "score": null,
   "prize_usd": null,
@@ -12939,7 +13010,8 @@
    ],
    "duration_days": 91,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6abd66dbc7024_techkriti_logo.jpg",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Techkriti"
   },
   "refs": [
    "hackathons:5b12f9ff52a7"
@@ -12959,7 +13031,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -12985,7 +13057,7 @@
    "devpost",
    "open source",
    "beginner friendly",
-   "low/no code",
+   "no-code",
    "open ended"
   ],
   "score": null,
@@ -12997,7 +13069,8 @@
    ],
    "duration_days": 32,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/031/238/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "elite coders"
   },
   "refs": [
    "hackathons:5f1c27eb0a6f"
@@ -13017,7 +13090,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -13054,7 +13127,8 @@
    ],
    "duration_days": 92,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6abe2181d9ca4_techkriti_logo.jpg",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Techkriti"
   },
   "refs": [
    "hackathons:693b82cce69d"
@@ -13074,7 +13148,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -13098,10 +13172,10 @@
   "signup": null,
   "tags": [
    "unstop",
-   "ai/ml",
+   "ai",
    "cybersecurity",
    "gaming",
-   "iot/hardware",
+   "iot",
    "design"
   ],
   "score": null,
@@ -13114,7 +13188,8 @@
    ],
    "duration_days": 92,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6abe152e855b7_techkriti_logo.jpg",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Techkriti"
   },
   "refs": [
    "hackathons:19a079fdf534"
@@ -13134,7 +13209,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -13172,7 +13247,8 @@
    ],
    "duration_days": 132,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/163/349/datas/medium_square.jpg",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Binnovative"
   },
   "refs": [
    "hackathons:0fb8ef07c919"
@@ -13192,7 +13268,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -13227,7 +13303,8 @@
    ],
    "duration_days": 68,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6aeb885eb1c89_retro_magenta_tn_pixel_badge.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Burhani College, Mumbai"
   },
   "refs": [
    "hackathons:d80f8aadaa44"
@@ -13247,7 +13324,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -13271,10 +13348,10 @@
   "signup": null,
   "tags": [
    "unstop",
-   "ai/ml",
+   "ai",
    "robotics",
    "cybersecurity",
-   "healthcare",
+   "health",
    "sustainability",
    "social impact"
   ],
@@ -13288,7 +13365,8 @@
    ],
    "duration_days": 185,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6a71df93028d0_whatsapp_image_2026-07-22_at_10.14.16_pm.jpeg",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Together We Solve"
   },
   "refs": [
    "hackathons:3440a86d6120"
@@ -13308,7 +13386,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -13343,7 +13421,8 @@
    ],
    "duration_days": 43,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6b0a50809d7e5_dsa_war_primary_logo.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "GLA University (GLAU), Uttar Pradesh"
   },
   "refs": [
    "hackathons:44039a277f1a"
@@ -13363,7 +13442,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -13387,11 +13466,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "social impact",
-   "machine learning/ai",
-   "web",
-   "social good"
+   "web"
   ],
   "score": null,
   "prize_usd": 10000,
@@ -13403,7 +13480,8 @@
    ],
    "duration_days": 61,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/839/029/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Cognizant"
   },
   "refs": [
    "hackathons:f4487c652adf"
@@ -13423,7 +13501,7 @@
     "value": "獎金 $ 10,000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -13447,10 +13525,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "gaming",
-   "databases",
-   "machine learning/ai"
+   "databases"
   ],
   "score": null,
   "prize_usd": 25000,
@@ -13462,7 +13539,8 @@
    ],
    "duration_days": 56,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/636/541/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Cloud9"
   },
   "refs": [
    "hackathons:49a6e191fb18"
@@ -13482,7 +13560,7 @@
     "value": "獎金 $ 25,000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -13506,10 +13584,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "devtools",
    "devops",
-   "machine learning/ai",
    "robotic process automation"
   ],
   "score": null,
@@ -13522,7 +13599,8 @@
    ],
    "duration_days": 180,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/004/929/208/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Student Organization"
   },
   "refs": [
    "hackathons:7245633f0da2"
@@ -13542,7 +13620,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -13566,10 +13644,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "social impact",
    "education",
-   "machine learning/ai",
    "web"
   ],
   "score": null,
@@ -13582,7 +13659,8 @@
    ],
    "duration_days": 183,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/004/909/585/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "nill"
   },
   "refs": [
    "hackathons:3e94a9800146"
@@ -13602,7 +13680,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -13628,8 +13706,7 @@
    "devpost",
    "social impact",
    "beginner friendly",
-   "education",
-   "social good"
+   "education"
   ],
   "score": null,
   "prize_usd": null,
@@ -13641,7 +13718,8 @@
    ],
    "duration_days": 71,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/928/718/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "VidOpt LLC"
   },
   "refs": [
    "hackathons:750d8284ba1b"
@@ -13661,7 +13739,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -13685,10 +13763,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "devtools",
    "devops",
-   "machine learning/ai",
    "web"
   ],
   "score": null,
@@ -13701,7 +13778,8 @@
    ],
    "duration_days": 63,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/734/193/datas/medium_square.jpg",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Mulearn MBCCET"
   },
   "refs": [
    "hackathons:707777b7510d"
@@ -13721,7 +13799,7 @@
     "value": "獎金 ₹ 1,000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -13745,9 +13823,8 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "ar/vr",
-   "machine learning/ai",
    "web"
   ],
   "score": null,
@@ -13760,7 +13837,8 @@
    ],
    "duration_days": 75,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/941/845/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "XR Bootcamp"
   },
   "refs": [
    "hackathons:f37fef5cb538"
@@ -13780,7 +13858,7 @@
     "value": "獎金 $ 50,000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -13806,8 +13884,7 @@
    "devpost",
    "quantum",
    "social impact",
-   "beginner friendly",
-   "social good"
+   "beginner friendly"
   ],
   "score": null,
   "prize_usd": 3000,
@@ -13819,7 +13896,8 @@
    ],
    "duration_days": 90,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/705/871/datas/medium_square.jpg",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "BranchOut!"
   },
   "refs": [
    "hackathons:bd930fdf64d3"
@@ -13839,7 +13917,7 @@
     "value": "獎金 $ 3,000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -13863,7 +13941,7 @@
   "signup": null,
   "tags": [
    "unstop",
-   "ai/ml",
+   "ai",
    "web3",
    "fintech",
    "open source"
@@ -13878,7 +13956,8 @@
    ],
    "duration_days": 125,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6af3497375707_swastik_1_optimized_50.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Swastik Community"
   },
   "refs": [
    "hackathons:72e37828ed0b"
@@ -13898,7 +13977,7 @@
     "value": "獎金 INR 419000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -13922,7 +14001,7 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "databases",
    "web",
    "beginner friendly"
@@ -13937,7 +14016,8 @@
    ],
    "duration_days": 92,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/903/863/datas/medium_square.jpg",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Teens in AI"
   },
   "refs": [
    "hackathons:e41bee2244ea"
@@ -13957,7 +14037,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -13982,7 +14062,7 @@
   "tags": [
    "unstop",
    "design",
-   "web dev"
+   "web"
   ],
   "score": null,
   "prize_usd": 180,
@@ -13994,7 +14074,8 @@
    ],
    "duration_days": 113,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6af1f78086ba9_solution_2k26.webp",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Army Institute of Technology (AIT), Pune"
   },
   "refs": [
    "hackathons:fe25bf6d5a98"
@@ -14014,7 +14095,7 @@
     "value": "獎金 INR 15000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -14049,7 +14130,8 @@
    ],
    "duration_days": 118,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6af1a4cc43578_solution_2k26.webp",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Army Institute of technology, Pune"
   },
   "refs": [
    "hackathons:32a7cc532925"
@@ -14069,7 +14151,7 @@
     "value": "獎金 INR 15000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -14104,7 +14186,8 @@
    ],
    "duration_days": 119,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6af1a7b020b9b_solution_2k26.webp",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Army Institute of technology, Pune"
   },
   "refs": [
    "hackathons:950ab92f1b19"
@@ -14124,7 +14207,7 @@
     "value": "獎金 INR 6000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -14159,7 +14242,8 @@
    ],
    "duration_days": 120,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6af1a4e14c17f_solution_2k26.webp",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Army Institute of Technology (AIT), Pune"
   },
   "refs": [
    "hackathons:74e3ad8f2769"
@@ -14179,7 +14263,7 @@
     "value": "獎金 INR 12000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -14203,9 +14287,8 @@
   "signup": null,
   "tags": [
    "devpost",
-   "healthcare",
-   "beginner friendly",
    "health",
+   "beginner friendly",
    "open ended"
   ],
   "score": null,
@@ -14218,7 +14301,8 @@
    ],
    "duration_days": 234,
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/788/274/datas/medium_square.png",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Binnovative"
   },
   "refs": [
    "hackathons:2ec1ddb6af82"
@@ -14238,7 +14322,7 @@
     "value": null,
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -14262,7 +14346,7 @@
   "signup": null,
   "tags": [
    "unstop",
-   "ai/ml",
+   "ai",
    "fintech",
    "devtools"
   ],
@@ -14276,7 +14360,8 @@
    ],
    "duration_days": 266,
    "image": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6aef2fb21258a_galuxium-logo.jpg",
-   "hackathon_status": "ongoing"
+   "hackathon_status": "ongoing",
+   "organizer": "Galuxium"
   },
   "refs": [
    "hackathons:70f61282d710"
@@ -14296,7 +14381,7 @@
     "value": "獎金 INR 750000",
     "verified_at": null,
     "status": "ongoing",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -14320,9 +14405,8 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "beginner friendly",
-   "machine learning/ai",
    "open ended"
   ],
   "score": null,
@@ -14334,7 +14418,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/271/420/datas/medium_square.png",
-   "hackathon_status": "upcoming"
+   "hackathon_status": "upcoming",
+   "organizer": "frontiercascadia.org"
   },
   "refs": [
    "hackathons:3ddaed56082f"
@@ -14354,7 +14439,7 @@
     "value": "獎金 $ 66,000",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -14389,7 +14474,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/031/641/datas/medium_square.png",
-   "hackathon_status": "upcoming"
+   "hackathon_status": "upcoming",
+   "organizer": "CUCaTS"
   },
   "refs": [
    "hackathons:64374bd5fb80"
@@ -14409,7 +14495,7 @@
     "value": "獎金 £ 2,400",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -14446,7 +14532,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/015/277/datas/medium_square.png",
-   "hackathon_status": "upcoming"
+   "hackathon_status": "upcoming",
+   "organizer": "Computer Science Course Union"
   },
   "refs": [
    "hackathons:14823a28d805"
@@ -14466,7 +14553,7 @@
     "value": "獎金 $CAD 3,100",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -14490,8 +14577,7 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
-   "machine learning/ai"
+   "ai"
   ],
   "score": null,
   "prize_usd": 2190,
@@ -14502,7 +14588,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/854/988/datas/medium_square.png",
-   "hackathon_status": "upcoming"
+   "hackathon_status": "upcoming",
+   "organizer": "Inference Labs"
   },
   "refs": [
    "hackathons:a1dd79701fbb"
@@ -14522,7 +14609,7 @@
     "value": "獎金 $CAD 3,000",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -14546,10 +14633,10 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "beginner friendly",
    "lifehacks",
-   "low/no code"
+   "no-code"
   ],
   "score": null,
   "prize_usd": 1800,
@@ -14560,7 +14647,8 @@
     "devpost"
    ],
    "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
-   "hackathon_status": "upcoming"
+   "hackathon_status": "upcoming",
+   "organizer": "agentic day"
   },
   "refs": [
    "hackathons:97cfd907878a"
@@ -14580,7 +14668,7 @@
     "value": "獎金 $ 1,800",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -14616,7 +14704,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/344/093/datas/medium_square.png",
-   "hackathon_status": "upcoming"
+   "hackathon_status": "upcoming",
+   "organizer": "Startup Ecosystem Canada"
   },
   "refs": [
    "hackathons:85ccf2bdfd08"
@@ -14636,7 +14725,7 @@
     "value": "獎金 $ 1,000",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -14661,8 +14750,7 @@
   "tags": [
    "devpost",
    "social impact",
-   "beginner friendly",
-   "social good"
+   "beginner friendly"
   ],
   "score": null,
   "prize_usd": 500,
@@ -14673,7 +14761,8 @@
     "devpost"
    ],
    "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
-   "hackathon_status": "upcoming"
+   "hackathon_status": "upcoming",
+   "organizer": "Society of Asian Scientists and Engineer"
   },
   "refs": [
    "hackathons:0de5bfab0d62"
@@ -14693,7 +14782,7 @@
     "value": "獎金 $ 500",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -14717,9 +14806,8 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "beginner friendly",
-   "machine learning/ai",
    "web"
   ],
   "score": null,
@@ -14731,7 +14819,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/013/992/datas/medium_square.png",
-   "hackathon_status": "upcoming"
+   "hackathon_status": "upcoming",
+   "organizer": "syntaxsquad"
   },
   "refs": [
    "hackathons:b62196a04481"
@@ -14751,7 +14840,7 @@
     "value": "獎金 ₹ 30,000",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -14775,10 +14864,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "beginner friendly",
-   "low/no code",
-   "machine learning/ai"
+   "no-code"
   ],
   "score": null,
   "prize_usd": 360,
@@ -14789,7 +14877,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/130/304/datas/medium_square.png",
-   "hackathon_status": "upcoming"
+   "hackathon_status": "upcoming",
+   "organizer": "AbhiyantiX"
   },
   "refs": [
    "hackathons:803c50916f05"
@@ -14809,7 +14898,7 @@
     "value": "獎金 ₹ 30,000",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -14845,7 +14934,8 @@
     "devpost"
    ],
    "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
-   "hackathon_status": "upcoming"
+   "hackathon_status": "upcoming",
+   "organizer": "BASIS Independent Silicon Valley"
   },
   "refs": [
    "hackathons:89da38762b3a"
@@ -14865,7 +14955,7 @@
     "value": "獎金 $ 250",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -14889,10 +14979,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "cybersecurity",
-   "beginner friendly",
-   "machine learning/ai"
+   "beginner friendly"
   ],
   "score": null,
   "prize_usd": 240,
@@ -14903,7 +14992,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/337/258/datas/medium_square.png",
-   "hackathon_status": "upcoming"
+   "hackathon_status": "upcoming",
+   "organizer": "pimpri chinchwad college of engineering"
   },
   "refs": [
    "hackathons:a53a669481cb"
@@ -14923,7 +15013,7 @@
     "value": "獎金 ₹ 20,000",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -14959,7 +15049,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/003/858/918/datas/medium_square.jpeg",
-   "hackathon_status": "upcoming"
+   "hackathon_status": "upcoming",
+   "organizer": "HoustonHacks2026"
   },
   "refs": [
    "hackathons:d3efb3c2c1aa"
@@ -14979,7 +15070,7 @@
     "value": "獎金 $ 150",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -15003,8 +15094,7 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
-   "machine learning/ai",
+   "ai",
    "web",
    "enterprise"
   ],
@@ -15017,7 +15107,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/824/481/datas/medium_square.png",
-   "hackathon_status": "upcoming"
+   "hackathon_status": "upcoming",
+   "organizer": "Pennovation Works"
   },
   "refs": [
    "hackathons:14b428bebc74"
@@ -15037,7 +15128,7 @@
     "value": "獎金 $ 100",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -15061,11 +15152,9 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "social impact",
-   "machine learning/ai",
-   "open ended",
-   "social good"
+   "open ended"
   ],
   "score": null,
   "prize_usd": null,
@@ -15076,7 +15165,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/638/027/datas/medium_square.png",
-   "hackathon_status": "upcoming"
+   "hackathon_status": "upcoming",
+   "organizer": "SpaceXSI"
   },
   "refs": [
    "hackathons:093f00854bd2"
@@ -15096,7 +15186,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -15120,8 +15210,7 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
-   "machine learning/ai"
+   "ai"
   ],
   "score": null,
   "prize_usd": null,
@@ -15132,7 +15221,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/624/050/datas/medium_square.png",
-   "hackathon_status": "upcoming"
+   "hackathon_status": "upcoming",
+   "organizer": "ACM@UCSD"
   },
   "refs": [
    "hackathons:b9b034a0d52b"
@@ -15152,7 +15242,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -15188,7 +15278,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/915/737/datas/medium_square.jpg",
-   "hackathon_status": "upcoming"
+   "hackathon_status": "upcoming",
+   "organizer": "Google Student Ambassador"
   },
   "refs": [
    "hackathons:6da30b837548"
@@ -15208,7 +15299,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -15233,7 +15324,7 @@
   "tags": [
    "devpost",
    "fintech",
-   "e-commerce/retail",
+   "commerce",
    "web"
   ],
   "score": null,
@@ -15245,7 +15336,8 @@
     "devpost"
    ],
    "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
-   "hackathon_status": "upcoming"
+   "hackathon_status": "upcoming",
+   "organizer": "Campus Hackers"
   },
   "refs": [
    "hackathons:d2e618c60e20"
@@ -15265,7 +15357,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -15289,9 +15381,8 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "beginner friendly",
-   "machine learning/ai",
    "open ended"
   ],
   "score": null,
@@ -15303,7 +15394,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/649/130/datas/medium_square.png",
-   "hackathon_status": "upcoming"
+   "hackathon_status": "upcoming",
+   "organizer": "LPCHacks"
   },
   "refs": [
    "hackathons:57001ce7a1f8"
@@ -15323,7 +15415,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -15360,7 +15452,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/933/100/datas/medium_square.png",
-   "hackathon_status": "upcoming"
+   "hackathon_status": "upcoming",
+   "organizer": "Google Student Ambassador"
   },
   "refs": [
    "hackathons:def650965e29"
@@ -15380,7 +15473,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -15417,7 +15510,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/712/709/datas/medium_square.png",
-   "hackathon_status": "upcoming"
+   "hackathon_status": "upcoming",
+   "organizer": "Universitas Gadjah Mada"
   },
   "refs": [
    "hackathons:871a9ae5ed28"
@@ -15437,7 +15531,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -15475,7 +15569,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/004/646/118/datas/medium_square.png",
-   "hackathon_status": "upcoming"
+   "hackathon_status": "upcoming",
+   "organizer": "Mappi Studio"
   },
   "refs": [
    "hackathons:de9ec52b5e2a"
@@ -15495,7 +15590,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -15520,8 +15615,8 @@
   "tags": [
    "devpost",
    "design",
-   "low/no code",
-   "voice skills"
+   "no-code",
+   "voice"
   ],
   "score": null,
   "prize_usd": null,
@@ -15532,7 +15627,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/565/339/datas/medium_square.png",
-   "hackathon_status": "upcoming"
+   "hackathon_status": "upcoming",
+   "organizer": "Stripe"
   },
   "refs": [
    "hackathons:0921fad03d46"
@@ -15552,7 +15648,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -15576,7 +15672,7 @@
   "signup": null,
   "tags": [
    "devpost",
-   "low/no code",
+   "no-code",
    "serverless",
    "web"
   ],
@@ -15589,7 +15685,8 @@
     "devpost"
    ],
    "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
-   "hackathon_status": "upcoming"
+   "hackathon_status": "upcoming",
+   "organizer": "Skagit Valley College"
   },
   "refs": [
    "hackathons:efdb74b155ac"
@@ -15609,7 +15706,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -15646,7 +15743,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/843/869/datas/medium_square.png",
-   "hackathon_status": "upcoming"
+   "hackathon_status": "upcoming",
+   "organizer": "Arcadia High School"
   },
   "refs": [
    "hackathons:bebe04591637"
@@ -15666,7 +15764,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -15690,9 +15788,8 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "mobile",
-   "machine learning/ai",
    "web"
   ],
   "score": null,
@@ -15704,7 +15801,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/798/755/datas/medium_square.png",
-   "hackathon_status": "upcoming"
+   "hackathon_status": "upcoming",
+   "organizer": "Women In Computer Science @ LSU"
   },
   "refs": [
    "hackathons:62dc7f77e2c3"
@@ -15724,7 +15822,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -15748,11 +15846,10 @@
   "signup": null,
   "tags": [
    "devpost",
-   "ai/ml",
+   "ai",
    "social impact",
    "beginner friendly",
-   "education",
-   "machine learning/ai"
+   "education"
   ],
   "score": null,
   "prize_usd": null,
@@ -15762,7 +15859,8 @@
     "devpost"
    ],
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/015/992/datas/medium_square.png",
-   "hackathon_status": "upcoming"
+   "hackathon_status": "upcoming",
+   "organizer": "Entrepreneurs First & 529 Labs"
   },
   "refs": [
    "hackathons:1e69cdeec0fc"
@@ -15782,7 +15880,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  }

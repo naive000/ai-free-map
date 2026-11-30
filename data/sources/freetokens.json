@@ -44,7 +44,7 @@
     "value": "$10 of credits a month in the CCode terminal coding agent on 7 open models (GLM 5.4, GLM 5.3, Kimi K3.1 Pro, Qwen 4 Max, Qwen 3.8 Max, DeepSeek V4.1 Flash, GLM 5.3 Flash), refilling $2 every 5 hours and $5 every week; c…",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -93,7 +93,7 @@
     "value": "$100 to $500 in OpenHands Cloud credits per maintainer (sized at review), with refills typically $100 to $300 scaled by usage; for maintainers with write access to a public GitHub repo with 100+ stars and 20+ merged PRs…",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -142,7 +142,7 @@
     "value": "Up to 250K tokens/day (Build orgs) or 1M (Launch/Grow orgs) on large models like gpt-5.5 and gpt-5.2, plus 2.5M or 10M on mini models, for eligible orgs that opt in to share API traffic with OpenAI; refreshes 00:00 UTC;…",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -191,7 +191,7 @@
     "value": "$1,000 credit grant (10 billion tokens at Nemotron 3 Ultra cached-input prices) for the NVIDIA Nemotron family, valid 12 months from approval, for NVIDIA Inception startups that raised $250K–$10M and were founded in the…",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -240,7 +240,7 @@
     "value": "1 million free inference tokens for builders who join the FAR AI early-access waitlist (access granted after use-case review)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -289,7 +289,7 @@
     "value": "Free OpenAI-compatible inference for one month at launch (DeepSeek V4.1 Flash NVFP4 and MiniMax M3.1 Flash with 1M context, Qwen2.5 1.5B Instruct with 32K context), then billed per 1M tokens; no card required; no publis…",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -338,7 +338,7 @@
     "value": "$100 in credits when a new AWS account is created + up to $100 more ($20 per activity, e.g. using a foundation model in the Amazon Bedrock playground); new AWS customers only; the Free account plan ends after 6 months o…",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -387,7 +387,7 @@
     "value": "Free Seaglass Alpha stealth model access in the OpenCode app (free input, output and cached reads; limited time); collected data is retained and used to improve the model",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -436,7 +436,7 @@
     "value": "Free training and sampling of Inkling 2 Mini on Tinker ($0 prefill, cached prefill, sample and train via model ID thinkingmachines/Inkling-2-Mini:peft:65536:free; 64K context limit, rate-limited; prepaid accounts must h…",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -485,7 +485,7 @@
     "value": "Free Tidepool Alpha stealth model access in the OpenCode app (free input, output and cached reads; limited time); collected data is retained and used to improve the model",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -534,7 +534,7 @@
     "value": "$5,000 in confidential compute credits, valid 12 months, no equity; for pre-seed to Series A teams building AI on sensitive data (health, financial, legal, personal or proprietary); application reviewed",
     "verified_at": "2026-11-30",
     "status": "verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -583,7 +583,7 @@
     "value": "Free use of the SWE-2.1 coding model in Devin Desktop and CLI through December 8, 2026 (usage limits and eligible plans not stated); discounted in Desktop, Cloud and CLI until January 30",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -632,7 +632,7 @@
     "value": "$250 in Parallel API credits for founders who apply directly (accelerator partner programs set their own amount); credits expire six months after issue",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -681,7 +681,7 @@
     "value": "Free HungerG stealth-model calls in Qoder and Qoder IDE (no Credits consumed, high daily fair-use limit that resets daily) for new and existing Qoder International individual users, Nov 23–30, 2026 (SGT); requests may q…",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -690,7 +690,7 @@
   "title": "Telnyx Pretrial Account — $25 AI Credits",
   "provider": "Telnyx",
   "description": "$25 in AI credits on sign-up, no credit card or payment setup, usable across the Telnyx AI product suite (Telnyx Inference, AI Assistants and more) plus one free US local number; pretrial accounts cannot top up and usage stops when the credit runs out or the time window shown in the portal ends",
-  "value": "$25 in AI credits on sign-up, no credit card or payment setup, usable across the Telnyx A…",
+  "value": "$25 in AI credits on sign-up, no credit card or payment setup, usable across the Telnyx AI product suite",
   "url": "https://support.telnyx.com/en/articles/14327893-telnyx-pretrial-accounts",
   "claim_deadline": null,
   "validity": null,
@@ -730,7 +730,7 @@
     "value": "$25 in AI credits on sign-up, no credit card or payment setup, usable across the Telnyx AI product suite (Telnyx Inference, AI Assistants and more) plus one free US local number; pretrial accounts cannot top up and usag…",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -779,7 +779,7 @@
     "value": "¥80 free credit for new accounts (equivalent to 10 million Baichuan 2-Turbo tokens), valid 3 months from registration",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -828,7 +828,7 @@
     "value": "1,000,000 free tokens on each of 17 preset models (incl. ERNIE-4.5-Turbo, DeepSeek-R1/V3.1, Qwen3, Qwen3-Coder, Kimi-K2-Instruct), valid 3 months from first activation; online inference only, not batch",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -877,7 +877,7 @@
     "value": "8 open-source models (e.g. Nemotron 3.5 Lightning, Nemotron 3 Nano Omni, Nemotron 3.5 Super 120B, Muse Glimmer 30B) free through the BlockRun API with no key and no wallet; free capacity is best-effort and may be served…",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -886,7 +886,7 @@
   "title": "Braintrust Starter — 10 Monthly Braintrust Credits",
   "provider": "Braintrust",
   "description": "10 Braintrust credits per month on the free Starter plan, for built-in models and AI features; unused credits do not roll over",
-  "value": "10 Braintrust credits per month on the free Starter plan, for built-in models and AI feat…",
+  "value": "10 Braintrust credits per month on the free Starter plan, for built-in models and AI features",
   "url": "https://www.braintrust.dev/pricing",
   "claim_deadline": null,
   "validity": null,
@@ -926,7 +926,7 @@
     "value": "10 Braintrust credits per month on the free Starter plan, for built-in models and AI features; unused credits do not roll over",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -975,7 +975,7 @@
     "value": "Current API models (ceres-1.0, ceres-1.0-pro, ganymede-1.1, pluto-1.1-flash, pluto-1.1-pro, pluto-1.2-flash, pluto-1.2-pro) free permanently via the API, no charge per request or per token; 30 requests/minute per API ke…",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -984,7 +984,7 @@
   "title": "Kimi K3.1 Pro Free on NVIDIA Build",
   "provider": "NVIDIA",
   "description": "Free Kimi K3.1 Pro inference endpoint on build.nvidia.com for NVIDIA Developer Program members (trial service governed by the NVIDIA API Trial Terms of Service; for prototyping)",
-  "value": "Free Kimi K3.1 Pro inference endpoint on build.nvidia.com for NVIDIA Developer Program me…",
+  "value": "Free Kimi K3.1 Pro inference endpoint on build.nvidia.com for NVIDIA Developer Program members",
   "url": "https://build.nvidia.com/moonshotai/kimi-k3_1-pro",
   "claim_deadline": null,
   "validity": null,
@@ -1024,7 +1024,7 @@
     "value": "Free Kimi K3.1 Pro inference endpoint on build.nvidia.com for NVIDIA Developer Program members (trial service governed by the NVIDIA API Trial Terms of Service; for prototyping)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -1073,7 +1073,7 @@
     "value": "One month of Vibe Pro free with code MISTRALVIBE (builders in Europe)",
     "verified_at": "2026-11-23",
     "status": "unverified/unverified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -1082,7 +1082,7 @@
   "title": "Ona for Open Source — Up to $200/Month in Credits",
   "provider": "Ona",
   "description": "Up to $200/month in free Ona credits for maintainers and core contributors of at least one active, well-established open-source project; amount depends on the degree of open-source contributions; application required",
-  "value": "Up to $200/month in free Ona credits for maintainers and core contributors of at least on…",
+  "value": "Up to $200/month in free Ona credits for maintainers and core contributors of at least one active, well-established open-source project",
   "url": "https://ona.com/open-source",
   "claim_deadline": null,
   "validity": null,
@@ -1122,7 +1122,7 @@
     "value": "Up to $200/month in free Ona credits for maintainers and core contributors of at least one active, well-established open-source project; amount depends on the degree of open-source contributions; application required",
     "verified_at": "2026-11-29",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -1171,7 +1171,7 @@
     "value": "Up to $15,000 in Exa API credits for eligible startups (pre-seed to Series A, new to Exa paid plans); $2.5k starting credits on approval plus a 1:1 reload match up to $5,000, or $5k starting plus a match up to $10k with…",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -1180,7 +1180,7 @@
   "title": "GMI Cloud SCALE — Equity-Free AI Startup Program Credits",
   "provider": "GMI Cloud",
   "description": "Up to $40K+ in structured credits for accepted AI-native startups: $500 MaaS credits on acceptance, 1:1 credit matching up to $4,500, plus partner credits; 100% equity-free (Cohort 3 credit terms will be confirmed before kickoff)",
-  "value": "Up to $40K+ in structured credits for accepted AI-native startups: $500 MaaS credits on a…",
+  "value": "Up to $40K+ in structured credits for accepted AI-native startups: $500 MaaS credits on acceptance, 1:1 credit matching up to $4,500, plus partner credits",
   "url": "https://www.gmicloud.ai/en/company/scale",
   "claim_deadline": null,
   "validity": null,
@@ -1220,7 +1220,7 @@
     "value": "Up to $40K+ in structured credits for accepted AI-native startups: $500 MaaS credits on acceptance, 1:1 credit matching up to $4,500, plus partner credits; 100% equity-free (Cohort 3 credit terms will be confirmed befor…",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -1269,7 +1269,7 @@
     "value": "10,000 free Context.dev API credits with code YAHIAISINFINLANDONHISBIRTHDAY10K (“10,000 web searches”, “10,000 web scrapes”, “5000 company searches”, “1000 people searches”, “so much more”)",
     "verified_at": "2026-11-19",
     "status": "unverified/unverified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -1318,7 +1318,7 @@
     "value": "up to $10,000 per account (10,000 accounts)",
     "verified_at": "2026-11-19",
     "status": "unverified/unverified",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -1367,7 +1367,7 @@
     "value": "Gemini 4 Hydrogen (gemini-4-hydrogen) input, output and context caching free of charge on the Gemini API Free tier. Rate limits are shown in Google AI Studio. Paid tier: $1.50 input / $7.50 output per 1M tokens.",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -1416,7 +1416,7 @@
     "value": "Free baidu/ernie-5.5-flash-preview:free inference at $0 prompt and completion (1,024,000-token context, up to 921,600 completion tokens; text input)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -1465,7 +1465,7 @@
     "value": "Free particle-ai/particle-1:free inference at $0 prompt and completion (1,048,576-token context, up to 943,718 completion tokens; agentic coding model)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -1514,7 +1514,7 @@
     "value": "Free inclusionai/ling-3.2-flash:free inference at $0 prompt and completion (1,048,576-token context, up to 262,144 completion tokens; text + image input)",
     "verified_at": "2026-11-27",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -1523,7 +1523,7 @@
   "title": "GonkaRouter — 1M Free Tokens for New Users",
   "provider": "GonkaRouter",
   "description": "1M free tokens for new accounts, used before your paid balance, on an OpenAI- and Anthropic-compatible router on the Gonka network; no credit card required",
-  "value": "1M free tokens for new accounts, used before your paid balance, on an OpenAI- and Anthrop…",
+  "value": "1M free tokens for new accounts, used before your paid balance, on an OpenAI- and Anthropic-compatible router on the Gonka network",
   "url": "https://gonkarouter.io/pricing",
   "claim_deadline": null,
   "validity": null,
@@ -1563,7 +1563,7 @@
     "value": "1M free tokens for new accounts, used before your paid balance, on an OpenAI- and Anthropic-compatible router on the Gonka network; no credit card required",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -1572,7 +1572,7 @@
   "title": "Isaacus API — $100 Free Credits for New Users",
   "provider": "Isaacus",
   "description": "$100 in free API credits for new users after adding a payment method, redeemable within two months",
-  "value": "$100 in free API credits for new users after adding a payment method, redeemable within t…",
+  "value": "$100 in free API credits for new users after adding a payment method, redeemable within two months",
   "url": "https://isaacus.com/pricing",
   "claim_deadline": null,
   "validity": null,
@@ -1612,7 +1612,7 @@
     "value": "$100 in free API credits for new users after adding a payment method, redeemable within two months",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -1661,7 +1661,7 @@
     "value": "Free Flint 40B model access in the OpenCode app (free input, output and cached reads; limited time); collected data may be used to improve the model and is retained for 30 days",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -1710,7 +1710,7 @@
     "value": "Free Iceman stealth model access in the OpenCode app (free input, output and cached reads; limited time); collected data is retained and used to improve the model",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -1759,7 +1759,7 @@
     "value": "Free Jev 1.13 model access in the OpenCode app (free input and output; limited time; model ID jev-1.13-free instead of paid jev-1.13)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -1808,7 +1808,7 @@
     "value": "Free NVIDIA Nemotron 3.5 Lightning model access in the OpenCode app (free input, output and cached reads; limited time; NVIDIA free endpoint, trial use only, do not submit personal or confidential data; use is logged)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -1857,7 +1857,7 @@
     "value": "Free NVIDIA Nemotron 3.5 Super VL model access in the OpenCode app (free input, output and cached reads; limited time; NVIDIA free endpoint, trial use only, do not submit personal or confidential data; use is logged)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -1906,7 +1906,7 @@
     "value": "Free Inkling 2 Small model access in the OpenCode app (free input, output and cached reads; limited time; not available in the EU, Iceland, Liechtenstein, Norway, Cuba, Iran, North Korea, Russia, Ukraine or Venezuela);…",
     "verified_at": "2026-11-20",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -1955,7 +1955,7 @@
     "value": "Free NVIDIA Nemotron 3 Ultra model access in the OpenCode app (free input, output and cached reads; limited time; NVIDIA free endpoint, trial use only, do not submit personal or confidential data; use is logged)",
     "verified_at": "2026-11-17",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -2004,7 +2004,7 @@
     "value": "1,000 free API credits on signup (≈US$10.40; 1 credit = ₹1 ≈ US$0.0104), Free plan with 11 free-tier models (6 LLMs, 1 STT, 2 TTS, 2 embedding) at 60 requests per minute",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -2053,7 +2053,7 @@
     "value": "Free Tencent Hy4 flash in the OpenCode app (1M context, multimodal; free input, output and cached reads; near-unlimited usage for about 2 weeks)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -2102,7 +2102,7 @@
     "value": "$10 in free credits on signup, plus 20 concurrent calls included free on every account",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -2111,7 +2111,7 @@
   "title": "Future AGI Startup Program — $6,000 Platform Credits",
   "provider": "Future AGI",
   "description": "$6,000 in platform credits for one year plus 6 months of Pro Plan access, for startups with under $10M raised, under 5 years old, building with LLMs or AI agents and with a live product or working prototype",
-  "value": "$6,000 in platform credits for one year plus 6 months of Pro Plan access, for startups wi…",
+  "value": "$6,000 in platform credits for one year plus 6 months of Pro Plan access, for startups with under $10M raised, under 5 years old, building with LLMs or AI agents and with a live product or working pr…",
   "url": "https://futureagi.com/startups/",
   "claim_deadline": null,
   "validity": null,
@@ -2151,7 +2151,7 @@
     "value": "$6,000 in platform credits for one year plus 6 months of Pro Plan access, for startups with under $10M raised, under 5 years old, building with LLMs or AI agents and with a live product or working prototype",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -2160,7 +2160,7 @@
   "title": "MARA Inference — $5 Free Credit",
   "provider": "MARA",
   "description": "$5 in free API credits at signup on the MARA Inference Free plan, with access to production models. Initial credits expire in 30 days. No credit card required to start.",
-  "value": "$5 in free API credits at signup on the MARA Inference Free plan, with access to producti…",
+  "value": "$5 in free API credits at signup on the MARA Inference Free plan, with access to production models. Initial credits expire in 30 days. No credit card required to start.",
   "url": "https://cloud.mara.com/plans",
   "claim_deadline": null,
   "validity": null,
@@ -2200,7 +2200,7 @@
     "value": "$5 in free API credits at signup on the MARA Inference Free plan, with access to production models. Initial credits expire in 30 days. No credit card required to start.",
     "verified_at": "2026-11-16",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -2249,7 +2249,7 @@
     "value": "$5 in free credits for new users after verifying a card through Stripe (no charge), usable across one API for open-source image, video, speech, transcription, music and embedding models",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -2298,7 +2298,7 @@
     "value": "$2 in free Model API credits for all users, claimed as a voucher in the Models Console (official estimate: ~4.3M input + 1.07M output tokens in a typical agent workflow)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -2347,7 +2347,7 @@
     "value": "$10 free credit for new users upon signup, no credit card required; valid for all models (image, video, text, etc.)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -2396,7 +2396,7 @@
     "value": "K-EXAONE 2.5 (750B) API currently free of charge on the EXAONE API Platform; API key required; non-commercial use only per platform terms; daily call limits apply (higher if you consent to usage records for training)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -2405,7 +2405,7 @@
   "title": "Nemotron 3.5 Embed 8B + 1B Free (OpenRouter)",
   "provider": "OpenRouter",
   "description": "Free nvidia/nemotron-3.5-embed-8b:free and nvidia/nemotron-3.5-embed-1b:free multimodal embedding endpoints at $0 (32,768-token context)",
-  "value": "Free nvidia/nemotron-3.5-embed-8b:free and nvidia/nemotron-3.5-embed-1b:free multimodal e…",
+  "value": "Free nvidia/nemotron-3.5-embed-8b:free and nvidia/nemotron-3.5-embed-1b:free multimodal embedding endpoints at $0",
   "url": "https://openrouter.ai/api/v1/models/nvidia/nemotron-3.5-embed-8b:free/endpoints",
   "claim_deadline": null,
   "validity": null,
@@ -2445,7 +2445,7 @@
     "value": "Free nvidia/nemotron-3.5-embed-8b:free and nvidia/nemotron-3.5-embed-1b:free multimodal embedding endpoints at $0 (32,768-token context)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -2494,7 +2494,7 @@
     "value": "Free LongCat 2.5 model access on OpenCode (free input, output and cached reads; limited time; 100 requests per day; hosted in China, prompts not used for training or retained)",
     "verified_at": "2026-11-20",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -2503,7 +2503,7 @@
   "title": "Devin SWE-2 Flash — Free Through Nov 30",
   "provider": "Cognition (Devin)",
   "description": "Free use of the SWE-2 Flash coding model in Devin Desktop and CLI through November 30, 2026 (usage limits and eligible plans not stated)",
-  "value": "Free use of the SWE-2 Flash coding model in Devin Desktop and CLI through November 30, 20…",
+  "value": "Free use of the SWE-2 Flash coding model in Devin Desktop and CLI through November 30, 2026",
   "url": "https://cognition.com/blog/swe-2-flash",
   "claim_deadline": "2026-11-30",
   "validity": null,
@@ -2543,7 +2543,7 @@
     "value": "Free use of the SWE-2 Flash coding model in Devin Desktop and CLI through November 30, 2026 (usage limits and eligible plans not stated)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -2552,7 +2552,7 @@
   "title": "Vectoree — $5 Welcome Credit",
   "provider": "Vectoree",
   "description": "$5 welcome credit after CLI login and linking a project, usable on the OpenAI-compatible model gateway (one key for xAI, OpenAI, Google, Anthropic and DeepSeek models) and Tool Hub; sign-up is free with no monthly fee, then pay-as-you-go wallet top-ups",
-  "value": "$5 welcome credit after CLI login and linking a project, usable on the OpenAI-compatible…",
+  "value": "$5 welcome credit after CLI login and linking a project, usable on the OpenAI-compatible model gateway",
   "url": "https://vectoree.ai",
   "claim_deadline": null,
   "validity": null,
@@ -2592,7 +2592,7 @@
     "value": "$5 welcome credit after CLI login and linking a project, usable on the OpenAI-compatible model gateway (one key for xAI, OpenAI, Google, Anthropic and DeepSeek models) and Tool Hub; sign-up is free with no monthly fee,…",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -2641,7 +2641,7 @@
     "value": "$100 in free API credits on signup, no credit card required",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -2690,7 +2690,7 @@
     "value": "First 100 million tokens free via the sign-up grant; free tokens expire after 7 consecutive days without a request",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -2739,7 +2739,7 @@
     "value": "$10/month (Google AI Pro), $40/month (Google AI Ultra 5x) or $100/month (Google AI Ultra 20x) in GenAI and Google Cloud developer credits; requires a paid Google AI Pro/Ultra subscription; each month's credits expire on…",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -2748,7 +2748,7 @@
   "title": "Morph Startup Credits — Up to $1,000 in API Credits",
   "provider": "Morph",
   "description": "Up to $1,000 in Morph API credits for accelerator members and early-stage startups, plus priority technical support and a direct Slack channel",
-  "value": "Up to $1,000 in Morph API credits for accelerator members and early-stage startups, plus…",
+  "value": "Up to $1,000 in Morph API credits for accelerator members and early-stage startups, plus priority technical support and a direct Slack channel",
   "url": "https://www.morphllm.com/startups",
   "claim_deadline": null,
   "validity": null,
@@ -2788,7 +2788,7 @@
     "value": "Up to $1,000 in Morph API credits for accelerator members and early-stage startups, plus priority technical support and a direct Slack channel",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -2797,7 +2797,7 @@
   "title": "Regolo.ai Free Trial — 1M Tokens/Day for 30 Days",
   "provider": "Regolo.ai",
   "description": "30-day free trial with full access to all Core Models, 1M tokens per day, no credit card required (stricter rate limits, fair usage throttling)",
-  "value": "30-day free trial with full access to all Core Models, 1M tokens per day, no credit card…",
+  "value": "30-day free trial with full access to all Core Models, 1M tokens per day, no credit card required",
   "url": "https://regolo.ai/pricing/",
   "claim_deadline": null,
   "validity": null,
@@ -2837,7 +2837,7 @@
     "value": "30-day free trial with full access to all Core Models, 1M tokens per day, no credit card required (stricter rate limits, fair usage throttling)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -2886,7 +2886,7 @@
     "value": "¥0 per 1M input, cached-input and output tokens on U2-Decision for a limited time",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -2935,7 +2935,7 @@
     "value": "$5 signup credit for new accounts (unused signup credit expires 14 days after signup); unconfirmed: the official page no longer mentions it (rechecked 2026-11-13)",
     "verified_at": "2026-11-12",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -2984,7 +2984,7 @@
     "value": "$5 credit to try Managed Agents (Public Preview), available to new DigitalOcean customers only",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -3033,7 +3033,7 @@
     "value": "Monthly free tier of at least 1M tokens of any catalog model (cheaper models yield more), granted again on the 1st of each month; rate-limited, no credit card",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -3082,7 +3082,7 @@
     "value": "USD 200 credit for 30 days, usable on any IBM Cloud product (not third-party offerings); first-time Pay-as-you-go accounts only, upgrade to Pay-as-you-go required",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -3131,7 +3131,7 @@
     "value": "1 million free credits (1 credit = 1 LLM token) to test the sovereign AI Services API for one month; credit card required",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -3180,7 +3180,7 @@
     "value": "Free Token Plan (¥0/month) during the public beta for SenseNova 6.8 Flash and SenseNova U1.6 Lite, up to 20 API keys; no quota published",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -3229,7 +3229,7 @@
     "value": "Free Experience plan (体验版): 5M session-model tokens per month, up to 50 seats, Codebase index of 5,000 files and 500MB knowledge space; limited trial of basic agent capabilities (Q&A, coding, MCP, Rules, Skills)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -3278,7 +3278,7 @@
     "value": "Raon-1 mini preview (30B-A4B) API free for a limited time at launch; per-user token and request limits may apply; future pricing to be announced",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -3327,7 +3327,7 @@
     "value": "US$200 free credit for your first Public Cloud project, usable on AI Endpoints; voucher valid one month after activation, one per person; valid payment method required",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -3376,7 +3376,7 @@
     "value": "500K free tokens for new accounts (limited-time offer) on built-in DeepSeek, MiniMax, and Hunyuan models via an OpenAI-compatible gateway; no payment method required; quota shared across all projects in the account",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -3385,7 +3385,7 @@
   "title": "Xiaomi MiMo TTS — Limited-Time Free API",
   "provider": "Xiaomi",
   "description": "MiMo TTS series API free for a limited time: mimo-v2.5-tts, mimo-v2.5-tts-voiceclone and mimo-v2.5-tts-voicedesign (no end date announced)",
-  "value": "MiMo TTS series API free for a limited time: mimo-v2.5-tts, mimo-v2.5-tts-voiceclone and…",
+  "value": "MiMo TTS series API free for a limited time: mimo-v2.5-tts, mimo-v2.5-tts-voiceclone and mimo-v2.5-tts-voicedesign",
   "url": "https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go",
   "claim_deadline": null,
   "validity": null,
@@ -3425,7 +3425,7 @@
     "value": "MiMo TTS series API free for a limited time: mimo-v2.5-tts, mimo-v2.5-tts-voiceclone and mimo-v2.5-tts-voicedesign (no end date announced)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -3474,7 +3474,7 @@
     "value": "1 billion free tokens for the first 10,000 early adopters of the Bivia decision-model API; no subscription required",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -3523,7 +3523,7 @@
     "value": "0.5 million neural text-to-speech characters free per month on the Azure Speech Free (F0) tier; publishing rights for F0 audio unclear (Microsoft Q&A ties output-use rights to the paid tier)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -3572,7 +3572,7 @@
     "value": "Free characters every month — 4M each on Standard and WaveNet voices, 1M each on Neural2, Studio, Chirp 3 HD and Polyglot voices; billing must be enabled; publishing rights for the audio not stated",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -3621,7 +3621,7 @@
     "value": "Free recursive/flint-v1.0:free inference at $0 prompt and completion (262K context; 40B-total / 2.5B-active MoE for coding agents)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -3630,7 +3630,7 @@
   "title": "Qiniu Cloud Conatus Free — 100M Tokens per Day",
   "provider": "Qiniu Cloud",
   "description": "100M free tokens per day on the qiniu/conatus-free model for logged-in, real-name-verified users (1B per day after a single credited top-up over ¥100); quota resets daily at 00:00 and unused quota does not carry over",
-  "value": "100M free tokens per day on the qiniu/conatus-free model for logged-in, real-name-verifie…",
+  "value": "100M free tokens per day on the qiniu/conatus-free model for logged-in, real-name-verified users",
   "url": "https://www.qiniu.com/ai/free-models/conatus-2026",
   "claim_deadline": "2026-12-31",
   "validity": null,
@@ -3670,7 +3670,7 @@
     "value": "100M free tokens per day on the qiniu/conatus-free model for logged-in, real-name-verified users (1B per day after a single credited top-up over ¥100); quota resets daily at 00:00 and unused quota does not carry over",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -3679,7 +3679,7 @@
   "title": "SCNet MaaS New-User Pack — 10M GLM-5.3-Flash Tokens",
   "provider": "SCNet",
   "description": "10,000,000 free GLM-5.3-Flash tokens for accounts newly registered on SCNet during the campaign; one claim per account; tokens valid 30 days after credit; limited supply, first come first served; model may be swapped based on supply; usage after the gift is deducted from cash balance",
-  "value": "10,000,000 free GLM-5.3-Flash tokens for accounts newly registered on SCNet during the ca…",
+  "value": "10,000,000 free GLM-5.3-Flash tokens for accounts newly registered on SCNet during the campaign",
   "url": "https://www.scnet.cn/home/subject/maas/index.html",
   "claim_deadline": "2026-12-31",
   "validity": null,
@@ -3719,7 +3719,7 @@
     "value": "10,000,000 free GLM-5.3-Flash tokens for accounts newly registered on SCNet during the campaign; one claim per account; tokens valid 30 days after credit; limited supply, first come first served; model may be swapped ba…",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -3768,7 +3768,7 @@
     "value": "$100 in Anyscale Credits to get started on a free Anyscale account (CPU/GPU compute on the Anyscale platform)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -3817,7 +3817,7 @@
     "value": "Free :free models at $0.00, capped at 200 requests per day (resets 00:00 UTC); for development, testing, and experimentation",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -3826,7 +3826,7 @@
   "title": "cto.new Free Plan — Free Frontier AI Models",
   "provider": "cto.new",
   "description": "Free forever plan: frontier AI models free, unlimited AI businesses and agent chats, free API and MCP integrations; website and app builder; no credit card or API keys required",
-  "value": "Free forever plan: frontier AI models free, unlimited AI businesses and agent chats, free…",
+  "value": "Free forever plan: frontier AI models free, unlimited AI businesses and agent chats, free API and MCP integrations",
   "url": "https://cto.new/pricing",
   "claim_deadline": null,
   "validity": null,
@@ -3866,7 +3866,7 @@
     "value": "Free forever plan: frontier AI models free, unlimited AI businesses and agent chats, free API and MCP integrations; website and app builder; no credit card or API keys required",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -3915,7 +3915,7 @@
     "value": "Junie Lite: a free AI model in the Junie coding agent on every JetBrains account (no card needed)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -3964,7 +3964,7 @@
     "value": "Free $0 endpoints on select models, e.g. Gemma 4 31B IT (Google Cloud endpoint, $0 input/output, 262K context) and Gemma 4 26B A4B IT",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4013,7 +4013,7 @@
     "value": "Free heygen/heygen-voice-1-turbo:free text-to-speech at $0 via OpenRouter (10 default voices)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4022,7 +4022,7 @@
   "title": "Nebius for Startups (NVIDIA Inception) — $5,000 Introductory Credits",
   "provider": "Nebius",
   "description": "$5,000 in introductory credits plus up to $150,000 in compute savings for NVIDIA Inception members accepted to Nebius for Startups (currently limited to AI-native startups with $5M+ raised; applications are waitlisted, acceptance not guaranteed)",
-  "value": "$5,000 in introductory credits plus up to $150,000 in compute savings for NVIDIA Inceptio…",
+  "value": "$5,000 in introductory credits plus up to $150,000 in compute savings for NVIDIA Inception members accepted to Nebius for Startups",
   "url": "https://nebius.com/nebius-nvidia-inception-credit-offering",
   "claim_deadline": null,
   "validity": null,
@@ -4062,7 +4062,7 @@
     "value": "$5,000 in introductory credits plus up to $150,000 in compute savings for NVIDIA Inception members accepted to Nebius for Startups (currently limited to AI-native startups with $5M+ raised; applications are waitlisted,…",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4071,7 +4071,7 @@
   "title": "OpenAI API Credits for ChatGPT Pro and Business — Up to $500/Month",
   "provider": "OpenAI",
   "description": "Up to $500 per month in free OpenAI API credits for eligible ChatGPT Pro and Business subscribers; activate from ChatGPT or the API Platform by linking an API organization you own",
-  "value": "Up to $500 per month in free OpenAI API credits for eligible ChatGPT Pro and Business sub…",
+  "value": "Up to $500 per month in free OpenAI API credits for eligible ChatGPT Pro and Business subscribers",
   "url": "https://developers.openai.com/api/docs/changelog",
   "claim_deadline": null,
   "validity": null,
@@ -4111,7 +4111,7 @@
     "value": "Up to $500 per month in free OpenAI API credits for eligible ChatGPT Pro and Business subscribers; activate from ChatGPT or the API Platform by linking an API organization you own",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4160,7 +4160,7 @@
     "value": "100 Credits per day during the free 14-day Pro trial (eligible new users) or on a paid individual plan; each claim valid 30 days",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4169,7 +4169,7 @@
   "title": "OSS Scanner — Free AI Vulnerability Scanning for Open Source",
   "provider": "Anthropic",
   "description": "Free periodic security scans of your open-source repo by Anthropic's strongest models, with emailed reports, reproducers and proposed patches; core maintainers of established, security-critical projects only; enrollment via GitHub PR, approved case-by-case",
-  "value": "Free periodic security scans of your open-source repo by Anthropic's strongest models, wi…",
+  "value": "Free periodic security scans of your open-source repo by Anthropic's strongest models, with emailed reports, reproducers and proposed patches",
   "url": "https://www.anthropic.com/research/launching-opt-in-vuln-finding-service-for-open-source",
   "claim_deadline": null,
   "validity": null,
@@ -4209,7 +4209,7 @@
     "value": "Free periodic security scans of your open-source repo by Anthropic's strongest models, with emailed reports, reproducers and proposed patches; core maintainers of established, security-critical projects only; enrollment…",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4258,7 +4258,7 @@
     "value": "North Mini Code (30B total / 3B active agentic coding MoE, Apache 2.0) free on Cohere API trial and production keys until rate limits are reached (20 req/min trial, 500 req/min production; trial keys capped at 1,000 API…",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4307,7 +4307,7 @@
     "value": "Free Reflection AI Beam 1.0 on AI Gateway (reflection/beam-free, 1M context) for a limited launch period",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4356,7 +4356,7 @@
     "value": "Free MiniMax M3.1 Flash in the Cline IDE extension and CLI, up to a limited free quota",
     "verified_at": "2026-11-29",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4405,7 +4405,7 @@
     "value": "agnes-2.5-flash and agnes-3.0-flash text models currently free ($0/M cached input, input and output tokens; list $0.05/M input, $0.15/M output) via OpenAI-compatible API; promotional, end date subject to Agnes AI platfo…",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4454,7 +4454,7 @@
     "value": "Free nvidia/nemotron-3.5-super-vl:free at $0 input/output (1M context, 120B-A12B multimodal MoE); rate-limited trial/internal evaluation only, not production",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4503,7 +4503,7 @@
     "value": "Free DeepSeek V4.1 Flash (1017 update) in the OpenCode app (free input, output and cached reads; limited time)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4552,7 +4552,7 @@
     "value": "6 months free on Google Antigravity's highest usage tier with Gemini 4 Argon (up to 10,000 selected scientists; application-based)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4601,7 +4601,7 @@
     "value": "Free Beam (formerly Cat Jam) model access in the OpenCode app (free input, output and cached reads; limited time)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4650,7 +4650,7 @@
     "value": "$5 in free credits every month on the Search plan ($5 per 1,000 requests) and the Answers plan; credits applied automatically; card required for identity verification but not charged; storing results requires explicit p…",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4699,7 +4699,7 @@
     "value": "$1 in Dolphin API credit with coupon code API01 (redeem at app.dphn.ai after connecting and verifying a wallet and authorizing with Telegram)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4708,7 +4708,7 @@
   "title": "MindsHub Free Tier — MindsHub Air and Jev Models",
   "provider": "MindsHub",
   "description": "MindsHub Air free for research, analysis and other non-coding work, plus Jev free for classification, routing and scoring through the Decisions API, within daily usage limits under the fair-use policy; no time limit or credit card required",
-  "value": "MindsHub Air free for research, analysis and other non-coding work, plus Jev free for cla…",
+  "value": "MindsHub Air free for research, analysis and other non-coding work, plus Jev free for classification, routing and scoring through the Decisions API, within daily usage limits under the fair-use policy",
   "url": "https://mindshub.ai/pricing",
   "claim_deadline": null,
   "validity": null,
@@ -4748,7 +4748,7 @@
     "value": "MindsHub Air free for research, analysis and other non-coding work, plus Jev free for classification, routing and scoring through the Decisions API, within daily usage limits under the fair-use policy; no time limit or…",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4797,7 +4797,7 @@
     "value": "Free Big Pickle stealth model access in the OpenCode app (free input, output and cached reads; limited time); collected data may be used to improve the model",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4846,7 +4846,7 @@
     "value": "Apodex 1.1 Mini free input + output tokens as a launch promotion (35B MoE, 256K context, function calling)",
     "verified_at": "2026-11-19",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4895,7 +4895,7 @@
     "value": "Up to $15 in free Liner API credits for new developer accounts; no purchase necessary, card required",
     "verified_at": "2026-11-13",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4904,7 +4904,7 @@
   "title": "Y-API Daily Shared Free API Key — $20/Day Pool",
   "provider": "Y-API",
   "description": "One shared OpenAI-compatible API key per day backed by a $20 credit pool, refilled at 00:05 UTC; first-come first-served until the pool drains; previous day's key expires at rotation. All catalog models supported (currently 48+); unavailable to users in mainland China. Own accounts also get $1 starter credit.",
-  "value": "One shared OpenAI-compatible API key per day backed by a $20 credit pool, refilled at 00:…",
+  "value": "One shared OpenAI-compatible API key per day backed by a $20 credit pool, refilled at 00:05 UTC",
   "url": "https://y-api.bestvirtualgoods.com/daily-key",
   "claim_deadline": null,
   "validity": null,
@@ -4944,7 +4944,7 @@
     "value": "One shared OpenAI-compatible API key per day backed by a $20 credit pool, refilled at 00:05 UTC; first-come first-served until the pool drains; previous day's key expires at rotation. All catalog models supported (curre…",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -4993,7 +4993,7 @@
     "value": "1,000,000 free Tokens per developer for AI Studio LLM API services; token consumption varies by model",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -5042,7 +5042,7 @@
     "value": "$100/month (Max) or $200/month (Ultra) in Claude API credits; Team $20 per Standard seat and $100 per Premium seat, pooled and capped at $500/month",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -5051,7 +5051,7 @@
   "title": "Codiv OpenJev — 100M Free Input Tokens",
   "provider": "Codiv.ai",
   "description": "100M System One input tokens per account, plus 10M text-generation tokens, during the free public experiment; no credit card required",
-  "value": "100M System One input tokens per account, plus 10M text-generation tokens, during the fre…",
+  "value": "100M System One input tokens per account, plus 10M text-generation tokens, during the free public experiment",
   "url": "https://codiv.ai",
   "claim_deadline": null,
   "validity": null,
@@ -5091,7 +5091,7 @@
     "value": "100M System One input tokens per account, plus 10M text-generation tokens, during the free public experiment; no credit card required",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -5100,7 +5100,7 @@
   "title": "Databricks Startup Program — Up to $200K Credits",
   "provider": "Databricks",
   "description": "Up to $200,000 in combined Databricks and Neon credits for qualifying early-stage venture-backed startups, especially those with institutional pre-seed through Series A funding; application and approval required",
-  "value": "Up to $200,000 in combined Databricks and Neon credits for qualifying early-stage venture…",
+  "value": "Up to $200,000 in combined Databricks and Neon credits for qualifying early-stage venture-backed startups, especially those with institutional pre-seed through Series A funding",
   "url": "https://www.databricks.com/product/startups",
   "claim_deadline": null,
   "validity": null,
@@ -5140,7 +5140,7 @@
     "value": "Up to $200,000 in combined Databricks and Neon credits for qualifying early-stage venture-backed startups, especially those with institutional pre-seed through Series A funding; application and approval required",
     "verified_at": "2026-11-30",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -5149,7 +5149,7 @@
   "title": "GitHub Copilot Pro — Free for Teachers and OSS Maintainers",
   "provider": "GitHub",
   "description": "Free Copilot Pro for verified GitHub Education teachers and eligible maintainers of popular open-source repositories; 1,500 GitHub AI Credits/month (1,000 base + 500 variable flex, $15 at the official $0.01/credit rate); eligibility reevaluated monthly",
-  "value": "Free Copilot Pro for verified GitHub Education teachers and eligible maintainers of popul…",
+  "value": "Free Copilot Pro for verified GitHub Education teachers and eligible maintainers of popular open-source repositories",
   "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-teachers-and-os-maintainers",
   "claim_deadline": null,
   "validity": null,
@@ -5189,7 +5189,7 @@
     "value": "Free Copilot Pro for verified GitHub Education teachers and eligible maintainers of popular open-source repositories; 1,500 GitHub AI Credits/month (1,000 base + 500 variable flex, $15 at the official $0.01/credit rate)…",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -5238,7 +5238,7 @@
     "value": "$50 in free work credits on Mio's $0 Free plan; no credit card required; choose a monthly budget after trying Mio",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -5287,7 +5287,7 @@
     "value": "1,000 free credits/month (2,000 with a company email); work email needs no card, personal email must add a card (not charged) after month one; one balance for Search, Contents and DeepResearch; credits reset monthly, no…",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -5336,7 +5336,7 @@
     "value": "Up to $100 in one-time free starter credits for a new Viktor workspace; actual amount depends on signup path; some accounts confirm a card with a $1 check first; free credits never expire; choose a paid plan when credit…",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -5385,7 +5385,7 @@
     "value": "$10 in free credits automatically on Upstage Console signup to test Upstage APIs; use supported models such as Solar Pro 4 (Solar Pro 2 service ends 2026-10-30 KST, not grant expiry); credit-validity duration not publis…",
     "verified_at": "2026-11-13",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -5434,7 +5434,7 @@
     "value": "Up to $100,000 in Datadog platform credits for up to 12 months; Series A or earlier, new customers, official partner referral required; not LLM API credits",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -5483,7 +5483,7 @@
     "value": "Up to 15 hrs/day of DeepSeek or 10 hrs/day of DeepSeek Fast from 30 hours refilled daily (free, ad-supported; full-access estimates, account allowances vary)",
     "verified_at": "2026-11-30",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -5532,7 +5532,7 @@
     "value": "$10,000 GitHub Enterprise Cloud platform credits for up to 12 months; approved startup partner + outside funding required, Series B or earlier; covers eligible Enterprise/Copilot/Actions/security usage",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -5541,7 +5541,7 @@
   "title": "Notion for Startups — Up to 6 Months Business + AI",
   "provider": "Notion",
   "description": "1–6 months free Notion Business including monthly AI credits: 6 months eligible partner startups, 3 months eligible non-partner startups, 1 month SMBs/teams under 10; $12K is advertised nominal value, not credits",
-  "value": "1–6 months free Notion Business including monthly AI credits: 6 months eligible partner s…",
+  "value": "1–6 months free Notion Business including monthly AI credits: 6 months eligible partner startups, 3 months eligible non-partner startups, 1 month SMBs/teams under 10",
   "url": "https://www.notion.com/help/notion-for-startups",
   "claim_deadline": null,
   "validity": null,
@@ -5581,7 +5581,7 @@
     "value": "1–6 months free Notion Business including monthly AI credits: 6 months eligible partner startups, 3 months eligible non-partner startups, 1 month SMBs/teams under 10; $12K is advertised nominal value, not credits",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -5630,7 +5630,7 @@
     "value": "$50,000 in PostHog credits for 12 months from application; startups under 2 years old and under $5M raised; AI tools excluded since September 14, 2026 (AI observability/context warehouse remain eligible)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -5639,7 +5639,7 @@
   "title": "Sentry for Startups — Up to $5K Credits",
   "provider": "Sentry",
   "description": "Up to $5,000 in Sentry observability/debugging credits expiring after 12 months + priority support; founded within 2 years, under $5M VC raised, new to paying for Sentry",
-  "value": "Up to $5,000 in Sentry observability/debugging credits expiring after 12 months + priorit…",
+  "value": "Up to $5,000 in Sentry observability/debugging credits expiring after 12 months + priority support",
   "url": "https://sentry.io/for/startups/apply/",
   "claim_deadline": null,
   "validity": null,
@@ -5679,7 +5679,7 @@
     "value": "Up to $5,000 in Sentry observability/debugging credits expiring after 12 months + priority support; founded within 2 years, under $5M VC raised, new to paying for Sentry",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -5688,7 +5688,7 @@
   "title": "Vercel for Startups — Up to $30K Platform Credits",
   "provider": "Vercel",
   "description": "Up to $30,000 partner-dependent Flexible Commitment for up to 1 year with Enterprise-tier access; AI Gateway limited to 50% of total allocation and monthly credit amount; overages billed",
-  "value": "Up to $30,000 partner-dependent Flexible Commitment for up to 1 year with Enterprise-tier…",
+  "value": "Up to $30,000 partner-dependent Flexible Commitment for up to 1 year with Enterprise-tier access",
   "url": "https://vercel.com/startups/credits",
   "claim_deadline": null,
   "validity": null,
@@ -5728,7 +5728,7 @@
     "value": "Up to $30,000 partner-dependent Flexible Commitment for up to 1 year with Enterprise-tier access; AI Gateway limited to 50% of total allocation and monthly credit amount; overages billed",
     "verified_at": "2026-11-30",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -5737,7 +5737,7 @@
   "title": "Aerolink $5 Testing Credit",
   "provider": "Aerolink",
   "description": "$5 one-time testing credit for eligible new accounts, valid 30 days after verification and abuse checks",
-  "value": "$5 one-time testing credit for eligible new accounts, valid 30 days after verification an…",
+  "value": "$5 one-time testing credit for eligible new accounts, valid 30 days after verification and abuse checks",
   "url": "https://aerolink.lat/pricing",
   "claim_deadline": null,
   "validity": null,
@@ -5777,7 +5777,7 @@
     "value": "$5 one-time testing credit for eligible new accounts, valid 30 days after verification and abuse checks",
     "verified_at": "2026-11-30",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -5826,7 +5826,7 @@
     "value": "Unconfirmed: terms still advertise a one-time 200K-credit signup bonus (basic models, 10 RPM), but current docs say there is no free tier or free credits; confirm eligibility before relying on a grant",
     "verified_at": "2026-11-30",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -5835,7 +5835,7 @@
   "title": "IBM watsonx.ai Free Tier",
   "provider": "IBM",
   "description": "Up to 300,000 foundation-model tokens/month + 20 CUH/month machine-learning tools + 100 text-extraction docs/month",
-  "value": "Up to 300,000 foundation-model tokens/month + 20 CUH/month machine-learning tools + 100 t…",
+  "value": "Up to 300,000 foundation-model tokens/month + 20 CUH/month machine-learning tools + 100 text-extraction docs/month",
   "url": "https://www.ibm.com/products/watsonx-ai/pricing",
   "claim_deadline": null,
   "validity": null,
@@ -5875,7 +5875,7 @@
     "value": "Up to 300,000 foundation-model tokens/month + 20 CUH/month machine-learning tools + 100 text-extraction docs/month",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -5924,7 +5924,7 @@
     "value": "100 free credits/month (reset on the 1st at 00:00 UTC), 3D generation; outputs under CC BY 4.0",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -5973,7 +5973,7 @@
     "value": "$100 in free STT signup credits valid 12 months (55+ languages, no card required), 2 concurrent real-time sessions; separately, first 1M TTS characters free",
     "verified_at": "2026-11-30",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -6022,7 +6022,7 @@
     "value": "300 free API credits (~$3 at 100 credits/$1) previously advertised; current official pricing no longer mentions free credits and describes prepaid API usage, so confirm any grant in your API wallet",
     "verified_at": "2026-11-03",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -6071,7 +6071,7 @@
     "value": "100K anyTokens/day on free models via OpenAI-compatible gateway (resets daily, no rollover)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -6120,7 +6120,7 @@
     "value": "Free OpenAI-compatible API — 6 listed free models (roster rotates), 10 RPM + 60 weighted units/day shared (20 RPM + 120/day with credit), subject to a site-wide 20 RPM cap; no credit card",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -6169,7 +6169,7 @@
     "value": "25 free NVIDIA NIM calls on signup (no card); $0 in/out on 10+ NIM open models within daily caps — Free card and FAQ say 25 calls/day free after the trial, 50 chat/day after a one-time $5 activation (Activation card sti…",
     "verified_at": "2026-11-30",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -6218,7 +6218,7 @@
     "value": "Free respan/span-01-lite:free behavior-scoring endpoint at $0 via OpenRouter Decisions API (rate-limited)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -6267,7 +6267,7 @@
     "value": "12M characters/month free for 3 months (~240+ hours of audio/month) + premium support and raised concurrency",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -6316,7 +6316,7 @@
     "value": "500K tokens/month free + 500K welcome bonus; OpenAI-compatible API gateway for Chinese LLMs (DeepSeek, Qwen, GLM, Kimi)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -6365,7 +6365,7 @@
     "value": "Free Standard Tier + Pro Support (any cloud/region, RBAC, backups, import, Prometheus metrics, dedicated Slack) + usage credits and discounts",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -6414,7 +6414,7 @@
     "value": "$300 in credits over 21 days on Standard plan features; one trial per organization",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -6463,7 +6463,7 @@
     "value": "60 days free unlimited tokens (up to 50M tokens/day) on 100+ OSS models; active teams can later apply for up to €2,000 voucher (≤12 months)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -6472,7 +6472,7 @@
   "title": "Runway Builders Program",
   "provider": "Runway",
   "description": "Up to 500k free API credits + Tier 5 rate limits + Runway Characters API access + private Slack/training/support",
-  "value": "Up to 500k free API credits + Tier 5 rate limits + Runway Characters API access + private…",
+  "value": "Up to 500k free API credits + Tier 5 rate limits + Runway Characters API access + private Slack/training/support",
   "url": "https://runway.com/product/builders",
   "claim_deadline": null,
   "validity": null,
@@ -6512,7 +6512,7 @@
     "value": "Up to 500k free API credits + Tier 5 rate limits + Runway Characters API access + private Slack/training/support",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -6521,7 +6521,7 @@
   "title": "Scaleway Business €100 Free Credit",
   "provider": "Scaleway",
   "description": "€100 ex-VAT free credit voucher for new Business accounts, valid 30 days after activation for Scaleway services; valid payment method required and no previous invoice (even €0)",
-  "value": "€100 ex-VAT free credit voucher for new Business accounts, valid 30 days after activation…",
+  "value": "€100 ex-VAT free credit voucher for new Business accounts, valid 30 days after activation for Scaleway services",
   "url": "https://www.scaleway.com/en/signup-trial/",
   "claim_deadline": null,
   "validity": null,
@@ -6561,7 +6561,7 @@
     "value": "€100 ex-VAT free credit voucher for new Business accounts, valid 30 days after activation for Scaleway services; valid payment method required and no previous invoice (even €0)",
     "verified_at": "2026-11-23",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -6610,7 +6610,7 @@
     "value": "Free Gemini 3.8 Flash model access (1M context), rate limited",
     "verified_at": "2026-11-29",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -6659,7 +6659,7 @@
     "value": "Free On-Demand plan with up to 70 min TTS (or 400 min STT) included",
     "verified_at": "2026-11-30",
     "status": "verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -6708,7 +6708,7 @@
     "value": "1 month free trial — 10M credits (30 hours speech-to-text or 2M TTS chars)",
     "verified_at": "2026-11-30",
     "status": "verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -6757,7 +6757,7 @@
     "value": "Free openrouter/free auto-router to $0 models ($0 prompt/completion)",
     "verified_at": "2026-11-30",
     "status": "verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -6806,7 +6806,7 @@
     "value": "15,000,000 tokens for self-hosted-model tools/API (~1yr Pro allowance) + Pro API tier (100K req/mo); tokens never expire",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -6855,7 +6855,7 @@
     "value": "$6,000 in Hakim credits (~6 months Business at $999/mo) + early unreleased TTS/STT/voice-clone model access + weekly eng office hours + Slack",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -6904,7 +6904,7 @@
     "value": "$1,500 free TTS/voice API credits for 3 months (one-time; overage $0.03/1K characters)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -6953,7 +6953,7 @@
     "value": "Free plan: 500 NST/month (~40 min voice or ~1K texts), 1 service, 2 API keys",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -7002,7 +7002,7 @@
     "value": "Free MiMo V2.6 Flash model access in the OpenCode app (free input, output and cached reads; limited time)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -7051,7 +7051,7 @@
     "value": "Up to $20,000 in Anyscale usage credits (stackable with AWS/GCP/Azure etc. cloud credits) + dedicated field-engineer support",
     "verified_at": "2026-11-18",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -7100,7 +7100,7 @@
     "value": "12 months of Startup Tier — 1.25M credits/month plus up to 5 concurrent requests including Pro Voice Cloning (Google for Startups Cloud Program Scale Tier only)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -7149,7 +7149,7 @@
     "value": "Up to $100K Kong Konnect Plus credits (12 months; typically $25K–$100K) plus 50% off list for 2 years after; spend across AI Gateway, API Gateway, Mesh, Event Gateway",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -7158,7 +7158,7 @@
   "title": "LlamaParse Startup Offer",
   "provider": "LlamaIndex",
   "description": "$2,000 free platform credits for 1 year plus engineering Slack, bulk discounts, and early access (first-time customers, $250k–<$50M raised)",
-  "value": "$2,000 free platform credits for 1 year plus engineering Slack, bulk discounts, and early…",
+  "value": "$2,000 free platform credits for 1 year plus engineering Slack, bulk discounts, and early access",
   "url": "https://www.llamaindex.ai/startups",
   "claim_deadline": null,
   "validity": null,
@@ -7198,7 +7198,7 @@
     "value": "$2,000 free platform credits for 1 year plus engineering Slack, bulk discounts, and early access (first-time customers, $250k–<$50M raised)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -7247,7 +7247,7 @@
     "value": "$5,000 TTS API credits over the first year plus priority support and early feature access (YC W24+ only)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -7296,7 +7296,7 @@
     "value": "8M tokens/day for the first 5 days (GLM-5.4 3M + GLM-5.3-Flash 5M) via the Start Plan claimed after signing in to ZCode; then expires — not an ongoing free tier",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -7345,7 +7345,7 @@
     "value": "Free s2.1-pro-free TTS model at $0 under fair-use limits, also free on OpenRouter — same quality and 83-language coverage as S2.1 Pro; personal, non-commercial use only (commercial use needs a paid Fish plan); no TTFA/D…",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -7394,7 +7394,7 @@
     "value": "Free nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free endpoint at $0 (256K context, omni multimodal input, text output)",
     "verified_at": "2026-11-30",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -7443,7 +7443,7 @@
     "value": "$5K–$100K in non-cash PyAI product credits over a 12-month term (Starter $5K / Launch $20K / Growth $50K / Scale $100K) plus 1k–20k managed phone minutes",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -7492,7 +7492,7 @@
     "value": "Up to $30,000 in credits ($500–$30K by use case) for detection, Intelligence, watermarking and Identity APIs; credits expire ≤12 months from grant approval; account converts to Flex after 12 months unless a paid plan is…",
     "verified_at": "2026-11-30",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -7541,7 +7541,7 @@
     "value": "6–12 months of API credits matched to scale (amount unpublished) for STT, TTS, voice agents, and LLM APIs",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -7550,7 +7550,7 @@
   "title": "Z.ai Startups Program",
   "provider": "Z AI (Zhipu AI)",
   "description": "Free API credits up to 1B tokens plus GLM volume pricing, priority support, and early access",
-  "value": "Free API credits up to 1B tokens plus GLM volume pricing, priority support, and early acc…",
+  "value": "Free API credits up to 1B tokens plus GLM volume pricing, priority support, and early access",
   "url": "https://startup.z.ai/",
   "claim_deadline": null,
   "validity": null,
@@ -7590,7 +7590,7 @@
     "value": "Free API credits up to 1B tokens plus GLM volume pricing, priority support, and early access",
     "verified_at": "2026-11-29",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -7599,7 +7599,7 @@
   "title": "Cerebras YC Startup Deal",
   "provider": "Cerebras",
   "description": "Up to $22.5K nominal value: three months of Tier 1 Cerebras Cloud model subscriptions for active YC companies (any batch), redeemable once; priority support and co-marketing",
-  "value": "Up to $22.5K nominal value: three months of Tier 1 Cerebras Cloud model subscriptions for…",
+  "value": "Up to $22.5K nominal value: three months of Tier 1 Cerebras Cloud model subscriptions for active YC companies",
   "url": "https://www.cerebras.ai/yc-startup-deal",
   "claim_deadline": null,
   "validity": null,
@@ -7639,7 +7639,7 @@
     "value": "Up to $22.5K nominal value: three months of Tier 1 Cerebras Cloud model subscriptions for active YC companies (any batch), redeemable once; priority support and co-marketing",
     "verified_at": "2026-11-20",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -7688,7 +7688,7 @@
     "value": "12 months of recurring free credits; exact credit amount unpublished",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -7697,7 +7697,7 @@
   "title": "Cartesia Startups Grant",
   "provider": "Cartesia",
   "description": "96M shared Sonic/Ink credits/year plus $299/month in Managed Agents credits for 12 months on Scale; model credits roll over up to 2× the monthly allowance",
-  "value": "96M shared Sonic/Ink credits/year plus $299/month in Managed Agents credits for 12 months…",
+  "value": "96M shared Sonic/Ink credits/year plus $299/month in Managed Agents credits for 12 months on Scale",
   "url": "https://www.cartesia.ai/startups",
   "claim_deadline": null,
   "validity": null,
@@ -7737,7 +7737,7 @@
     "value": "96M shared Sonic/Ink credits/year plus $299/month in Managed Agents credits for 12 months on Scale; model credits roll over up to 2× the monthly allowance",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -7786,7 +7786,7 @@
     "value": "54M credits worth over $2,000 through 6 months of the M plan",
     "verified_at": "2026-11-30",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -7835,7 +7835,7 @@
     "value": "Free google/gemma-4-26b-a4b-it:free inference at $0 input and output (262K context)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -7884,7 +7884,7 @@
     "value": "Free google/gemma-4-31b-it:free inference at $0 input and output (262K context)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -7933,7 +7933,7 @@
     "value": "$10,000 in Voice Agent Platform credits for up to 6 months",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -7942,7 +7942,7 @@
   "title": "Telnyx Startups Program",
   "provider": "Telnyx",
   "description": "Up to $20,000 in credits for 6 months for Voice AI, STT/TTS, Telnyx-hosted open-source LLM inference, embeddings and cloud storage (not general call control, non-AI services or external proprietary LLMs); 3 months engineering support; standard pricing after exhaustion",
-  "value": "Up to $20,000 in credits for 6 months for Voice AI, STT/TTS, Telnyx-hosted open-source LL…",
+  "value": "Up to $20,000 in credits for 6 months for Voice AI, STT/TTS, Telnyx-hosted open-source LLM inference, embeddings and cloud storage",
   "url": "https://telnyx.com/startups-program",
   "claim_deadline": null,
   "validity": null,
@@ -7982,7 +7982,7 @@
     "value": "Up to $20,000 in credits for 6 months for Voice AI, STT/TTS, Telnyx-hosted open-source LLM inference, embeddings and cloud storage (not general call control, non-AI services or external proprietary LLMs); 3 months engin…",
     "verified_at": "2026-11-30",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -8031,7 +8031,7 @@
     "value": "Free Trinity API credits allocated at review based on project scope and capacity; requested ranges from under 50M to over 1B tokens are not guaranteed awards; awarded credits expire 90 days from allocation",
     "verified_at": "2026-09-30",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -8080,7 +8080,7 @@
     "value": "$1 free credit for eligible signups (once per person for eligible Google, GitHub or Microsoft signups; no card required)",
     "verified_at": "2026-11-30",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -8089,7 +8089,7 @@
   "title": "BytePlus AI Startups Accelerator",
   "provider": "BytePlus",
   "description": "Up to $100,000 in cloud coupons + $6.5K voice AI credits + 10B+ LLM tokens + $137K+ cloud subsidies + workshops",
-  "value": "Up to $100,000 in cloud coupons + $6.5K voice AI credits + 10B+ LLM tokens + $137K+ cloud…",
+  "value": "Up to $100,000 in cloud coupons + $6.5K voice AI credits + 10B+ LLM tokens + $137K+ cloud subsidies + workshops",
   "url": "https://www.byteplus.com/en/contact-us/vstart",
   "claim_deadline": null,
   "validity": null,
@@ -8129,7 +8129,7 @@
     "value": "Up to $100,000 in cloud coupons + $6.5K voice AI credits + 10B+ LLM tokens + $137K+ cloud subsidies + workshops",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -8178,7 +8178,7 @@
     "value": "Up to $350K in credits for 1 year (tiers $10K / $100K / $350K by stage; Workers AI not covered by credits for incoming startups or after Dec 1)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -8227,7 +8227,7 @@
     "value": "Approximately 50 billion free inference tokens at DeepSeek V4 Flash prices; credits expire one year after approval",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -8276,7 +8276,7 @@
     "value": "Up to 12 months free platform access, capped at 33M characters (~680h Agents usage; $5,500+ advertised value)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -8325,7 +8325,7 @@
     "value": "€50 one-time free credits valid for one year on Self-serve (~312h Solaria-3 async, ~185h Solaria-1 async, or ~73h real-time); prepaid wallet afterwards; model training enabled by default with free opt-out",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -8374,7 +8374,7 @@
     "value": "Up to $23K in credits — 12 months Cloud Scale ($6K) + $10K Cloud credits + $7K inference partner credits",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -8423,7 +8423,7 @@
     "value": "$5 one-time credits (3 stores, 100 queries/min, 6,000 uploads/min; no card required)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -8472,7 +8472,7 @@
     "value": "Up to $10,000 in usage credits — up to $1K upfront, then 1:1 / 2:1 spend match (up to $5K Model APIs + $5K Agent Sandbox, 1 year)",
     "verified_at": "2026-11-30",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -8521,7 +8521,7 @@
     "value": "Free nvidia/nemotron-3.5-lightning:free endpoint at $0 (1M context, 30B-A3B MoE); trial/internal evaluation only, not production",
     "verified_at": "2026-11-30",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -8570,7 +8570,7 @@
     "value": "Free nvidia/nemotron-3-ultra-550b-a55b:free endpoint at $0 (1M context, 550B-A55B hybrid MoE); trial/internal evaluation only, not production",
     "verified_at": "2026-11-30",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -8619,7 +8619,7 @@
     "value": "Up to $1,000 in free, non-expiring Runware credits (Starter tier, no deposit; awarded in $100 steps by application score) for bootstrapped/pre-seed companies with a working product; larger Growth/Scale bonuses ($10K/$30…",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -8668,7 +8668,7 @@
     "value": "$1 in free credits at signup, no minimum commitment",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -8717,7 +8717,7 @@
     "value": "Up to $50,000 in usage credits (batch/real-time STT, TTS, on-prem) + engineering support",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -8766,7 +8766,7 @@
     "value": "1,000 API credits/month + 10K one-time Logo Link requests (2 concurrent core API requests and 10 requests/minute for new Free organizations; older organizations keep legacy per-minute limits; custom overrides may differ)",
     "verified_at": "2026-11-30",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -8815,7 +8815,7 @@
     "value": "$1 bonus credit per $1 of paid Flux TTS usage, up to $500 per eligible project; bonus stays in that project; other promotions require written stacking permission except the standard $200 signup credit (which does not ea…",
     "verified_at": "2026-11-30",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -8824,7 +8824,7 @@
   "title": "Deepgram for Startups",
   "provider": "Deepgram",
   "description": "Direct applicants start at $1,000 in free Startup Program credits, with opportunities for tiers up to $100,000; each grant valid 12 months (STT, TTS, Voice Agent)",
-  "value": "Direct applicants start at $1,000 in free Startup Program credits, with opportunities for…",
+  "value": "Direct applicants start at $1,000 in free Startup Program credits, with opportunities for tiers up to $100,000",
   "url": "https://deepgram.com/startup-program",
   "claim_deadline": null,
   "validity": null,
@@ -8864,7 +8864,7 @@
     "value": "Direct applicants start at $1,000 in free Startup Program credits, with opportunities for tiers up to $100,000; each grant valid 12 months (STT, TTS, Voice Agent)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -8913,7 +8913,7 @@
     "value": "$0.25 weekly credits (refills Sun 21:00 UTC) + 10 Neutrinos/day for :free models (up to 200/day via ads)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -8962,7 +8962,7 @@
     "value": "RMB 15 API voucher for new users registering with a mainland China mobile number; valid 3 months from issuance",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -9011,7 +9011,7 @@
     "value": "6 months of free Claude Ultra, formerly Max 20x (~$1,200 base subscription value at $200/mo list); capped at 10,000 approved recipients; acceptance permits public identification by name, GitHub username and OSS projects…",
     "verified_at": "2026-11-30",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -9060,7 +9060,7 @@
     "value": "Apply for six months of ChatGPT Pro with Codex; optional Codex Security and API credits via the Codex Open Source Fund; OpenAI determines awarded benefits for eligible OSS maintainers",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -9109,7 +9109,7 @@
     "value": "Free OpenAI-compatible inference while in experimental status (Qwen3.6-35B-A3B-FP8, Qwen3.8-27B); 4M input / 100k output tokens per 60s, 10 req/60s",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -9158,7 +9158,7 @@
     "value": "10M free tokens with every new API key; Reader page lists 500 RPM Reader and 100 RPM / 100K TPM embeddings/rerank, but current official OpenAPI lists 500 RPM / 1M TPM embeddings/rerank; published limit conflict unresolv…",
     "verified_at": "2026-11-30",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -9207,7 +9207,7 @@
     "value": "Automatic $15 free credit on pay-as-you-go signup (credit card required per site FAQ); separate card-free $0 Free plan for pretrained models, 2 parallel requests, no production, one Free plan per application/website and…",
     "verified_at": "2026-11-29",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -9256,7 +9256,7 @@
     "value": "Activate Founders (self-funded): start with $1,000, up to $5,000; Activate Portfolio (pre-Series B): up to $200,000; usable across AWS incl. Amazon Bedrock; extra AI-startup credits invite-only",
     "verified_at": "2026-11-30",
     "status": "verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -9305,7 +9305,7 @@
     "value": "New applications paused until an updated program launches in early 2027 (existing members unaffected); approved startups receive 12 months of DigitalOcean credits (amount varies by partner award level); select startups…",
     "verified_at": "2026-11-30",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -9354,7 +9354,7 @@
     "value": "Up to 1 year of Kiro Pro+ credits (Starter ≤2 users / Growth ≤10 / Scale ≤30); credits expire 1 year after issuance; AWS Activate credit holders not eligible",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -9363,7 +9363,7 @@
   "title": "Microsoft for Startups — Up to $150K / $200K Azure",
   "provider": "Microsoft",
   "description": "Up to $150,000 in Azure startup credits progressively unlocked with verified progress/adoption/usage; eligible Investor Network-backed startups may unlock up to $200,000; approval and conditions apply",
-  "value": "Up to $150,000 in Azure startup credits progressively unlocked with verified progress/ado…",
+  "value": "Up to $150,000 in Azure startup credits progressively unlocked with verified progress/adoption/usage",
   "url": "https://learn.microsoft.com/en-us/startups/benefits",
   "claim_deadline": null,
   "validity": null,
@@ -9403,7 +9403,7 @@
     "value": "Up to $150,000 in Azure startup credits progressively unlocked with verified progress/adoption/usage; eligible Investor Network-backed startups may unlock up to $200,000; approval and conditions apply",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -9452,7 +9452,7 @@
     "value": "One-time free GPU/platform credits valid for 1 year (\"thousands\" per program page, not itemized) + technical and GTM support",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -9501,7 +9501,7 @@
     "value": "Free OpenAI API credits + rate-limit upgrades + solutions-engineer support (dollar amount not published; requires referral code from an eligible VC partner)",
     "verified_at": "2026-11-30",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -9550,7 +9550,7 @@
     "value": "Start tier: €10,000 free cloud credits over 12 months + 6h engineer time; Scale tier: up to €100,000 + up to 20h engineer time",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -9599,7 +9599,7 @@
     "value": "1,000,000 free tokens per eligible language model, now incl. Hy4 flash; valid 1 year from claim per the docs (the TokenHub promo page says 90 days) — one claim per model per root account; USD 10 balance frozen per claim…",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -9648,7 +9648,7 @@
     "value": "Build credits for inference, fine-tuning and on-demand GPUs (amount unpublished; credits expire 1 year after grant) + higher rate-limit options",
     "verified_at": "2026-11-07",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -9697,7 +9697,7 @@
     "value": "$5,000 in Sonar API credits + 3 or 6 months of Enterprise Pro for up to 50 seats (official sources conflict; confirm before applying)",
     "verified_at": "2026-09-27",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -9746,7 +9746,7 @@
     "value": "30,000 tokens/day on signup (6,000 anonymous); OpenAI-compatible API to 400+ tools; no credit card",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -9795,7 +9795,7 @@
     "value": "Up to $1,000 in Liner Search/Search Agent API credits; no equity",
     "verified_at": "2026-11-30",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -9804,7 +9804,7 @@
   "title": "NVIDIA Inception Startup Program",
   "provider": "NVIDIA",
   "description": "Free program with cloud credits from NVIDIA and partners, free technical training, SDKs and model libraries, preferred hardware pricing, and investor exposure via Capital Connect; amounts at NVIDIA discretion, rolling applications with no fees or deadlines",
-  "value": "Free program with cloud credits from NVIDIA and partners, free technical training, SDKs a…",
+  "value": "Free program with cloud credits from NVIDIA and partners, free technical training, SDKs and model libraries, preferred hardware pricing, and investor exposure via Capital Connect",
   "url": "https://www.nvidia.com/en-us/startups/",
   "claim_deadline": null,
   "validity": null,
@@ -9844,7 +9844,7 @@
     "value": "Free program with cloud credits from NVIDIA and partners, free technical training, SDKs and model libraries, preferred hardware pricing, and investor exposure via Capital Connect; amounts at NVIDIA discretion, rolling a…",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -9893,7 +9893,7 @@
     "value": "Rotating $0 models for established accounts (an established GitHub account or a paid purchase); currently no voucher drops, with deposit-match campaigns shown separately",
     "verified_at": "2026-11-30",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -9942,7 +9942,7 @@
     "value": "Free Nemotron/Laguna/Gemma/Leanstral models; 200 req/day + 20 RPM for new orgs (1,000/day + 60 RPM if paying); no credit card",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -9991,7 +9991,7 @@
     "value": "$1,000 in AI credits across 600+ models + 6 months with no gateway fee (then 5% on model cost, including own keys); VC/accelerator-backed (YC, 20VC, Tapestry, TinyVC, or comparable)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -10040,7 +10040,7 @@
     "value": "Conflicting official terms: Help Center offers up to $20,000 API credits for 6 months; current application offers up to $50,000 Claude.ai extra-usage credits, including Claude Science; confirm applicable award",
     "verified_at": "2026-11-30",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -10049,7 +10049,7 @@
   "title": "Azure Free Account",
   "provider": "Microsoft Azure",
   "description": "$200 credit for 30 days plus always-free and 12-month free-service amounts for new customers",
-  "value": "$200 credit for 30 days plus always-free and 12-month free-service amounts for new custom…",
+  "value": "$200 credit for 30 days plus always-free and 12-month free-service amounts for new customers",
   "url": "https://azure.microsoft.com/en-us/free/",
   "claim_deadline": null,
   "validity": null,
@@ -10089,7 +10089,7 @@
     "value": "$200 credit for 30 days plus always-free and 12-month free-service amounts for new customers",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -10138,7 +10138,7 @@
     "value": "10,000 initial seats; Standard $0/mo and Premium $15/mo (5x usage) for 12 months, subject to activity; claimable monthly API credits $20/Standard or $100/Premium qualifying seat, pooled up to $500 on an active eligible…",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -10187,7 +10187,7 @@
     "value": "$0.1 USD free credit in Wallet after register/login",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -10236,7 +10236,7 @@
     "value": "Up to $5,000 Lambda Cloud GPU (on-demand Instance) credits; research-and-mentorship framing on the grant hub",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -10285,7 +10285,7 @@
     "value": "Up to $5,000 promotional inference credits (most expire 6 months after issuance) plus 0% processing fees for 12 months if approved; amount/duration at OpenRouter discretion",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -10334,7 +10334,7 @@
     "value": "$1,000 free credits across Pods, Serverless, Clusters, and Storage (Growth tier is $25K bonus only with a $50K commit — not free)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -10343,7 +10343,7 @@
   "title": "Alibaba Cloud Model Studio — Free Quota for New Users",
   "provider": "Alibaba Cloud",
   "description": "~1,000,000 free tokens per eligible model, valid 90 days from activation, model release, or model-request approval (whichever is later); real-time inference only, Singapore region/International scope",
-  "value": "~1,000,000 free tokens per eligible model, valid 90 days from activation, model release,…",
+  "value": "~1,000,000 free tokens per eligible model, valid 90 days from activation, model release, or model-request approval",
   "url": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/new-free-quota",
   "claim_deadline": null,
   "validity": null,
@@ -10383,7 +10383,7 @@
     "value": "~1,000,000 free tokens per eligible model, valid 90 days from activation, model release, or model-request approval (whichever is later); real-time inference only, Singapore region/International scope",
     "verified_at": "2026-11-30",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -10432,7 +10432,7 @@
     "value": "Free-token package per eligible model (e.g. 500,000 tokens/model; actual amount shown on the Model Activation page); requires BytePlus account + enterprise info submission",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -10441,7 +10441,7 @@
   "title": "Nebius AI Builder Program — $25 Token Factory + $25 Tavily Credits",
   "provider": "Nebius",
   "description": "$25 Nebius Token Factory + $25 Tavily promo credits after registration and email verification (expire 90 days after issuance); marketing cites $400+ total in partner credits/discounts",
-  "value": "$25 Nebius Token Factory + $25 Tavily promo credits after registration and email verifica…",
+  "value": "$25 Nebius Token Factory + $25 Tavily promo credits after registration and email verification",
   "url": "https://nebius.com/builders-terms-and-conditions",
   "claim_deadline": null,
   "validity": null,
@@ -10481,7 +10481,7 @@
     "value": "$25 Nebius Token Factory + $25 Tavily promo credits after registration and email verification (expire 90 days after issuance); marketing cites $400+ total in partner credits/discounts",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -10530,7 +10530,7 @@
     "value": "6 complimentary hours of H200 inference (launch promo; OpenAI-compatible endpoints, curated models, templates) — unconfirmed, the official inference page no longer mentions it (rechecked 2026-11-15)",
     "verified_at": "2026-11-30",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -10579,7 +10579,7 @@
     "value": "25 free API credits for new accounts created via Google social login (1 credit = $0.01 thereafter)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -10628,7 +10628,7 @@
     "value": "Free Studio plan with a daily-refilling organization-shared usage quota; no payment details required for Free; current numeric quota needs confirmation (official pricing shows 100-page reference volume, while docs conta…",
     "verified_at": "2026-11-30",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -10677,7 +10677,7 @@
     "value": "First 200M tokens free per account on eligible embedding/rerank models; specialized-model allowances vary (current table: 50M for finance-2/law-2); multimodal 200M text tokens + 150B pixels; Batch API excluded; no free…",
     "verified_at": "2026-11-30",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -10726,7 +10726,7 @@
     "value": "$5/month in free AI Gateway credits for a free-tier subset of models (lower per-model rate limits); starts with first request; buying credits ends the monthly free credit",
     "verified_at": "2026-11-27",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -10775,7 +10775,7 @@
     "value": "$100 one-time usage credits on the Hobby plan ($0 plan fee)",
     "verified_at": "2026-11-30",
     "status": "unverified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -10784,7 +10784,7 @@
   "title": "Exa Free Tier — $10/Month + $10 Onboarding Bonus",
   "provider": "Exa",
   "description": "User's first team receives $10 immediately in the signup month, resetting to $10 each calendar month without rollover, plus a one-time non-expiring $10 bonus after dashboard onboarding",
-  "value": "User's first team receives $10 immediately in the signup month, resetting to $10 each cal…",
+  "value": "User's first team receives $10 immediately in the signup month, resetting to $10 each calendar month without rollover, plus a one-time non-expiring $10 bonus after dashboard onboarding",
   "url": "https://exa.ai/docs/admin/billing",
   "claim_deadline": null,
   "validity": null,
@@ -10824,7 +10824,7 @@
     "value": "User's first team receives $10 immediately in the signup month, resetting to $10 each calendar month without rollover, plus a one-time non-expiring $10 bonus after dashboard onboarding",
     "verified_at": "2026-11-30",
     "status": "unverified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -10873,7 +10873,7 @@
     "value": "$1,000 initial fal credits; $2,500 total at $1,000/month fal spend and $5,000 total at $2,500/month fal spend, with tier increases on request (Europe/Asia teams with traction or VC backing; one application per company e…",
     "verified_at": "2026-11-30",
     "status": "unverified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -10922,7 +10922,7 @@
     "value": "1,000 free credits every month (about 1,000 pages or 500 searches)",
     "verified_at": "2026-11-30",
     "status": "unverified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -10971,7 +10971,7 @@
     "value": "1,000 free API credits every month",
     "verified_at": "2026-11-30",
     "status": "unverified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -11020,7 +11020,7 @@
     "value": "$100 in AMD Developer Cloud credits (expire 30 days after activation)",
     "verified_at": "2026-11-29",
     "status": "unverified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -11069,7 +11069,7 @@
     "value": "Up to $25,000 for Dedicated Deployments or Training plus up to $2,500 for Model APIs; awarded credits expire six months from grant",
     "verified_at": "2026-11-26",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -11078,7 +11078,7 @@
   "title": "CodeRabbit OSS — Free AI Code Reviews",
   "provider": "CodeRabbit",
   "description": "Free Team features for public repositories: AI reviews, slop detection, triage, Change Stack, and Security; no card or application; rate limits apply",
-  "value": "Free Team features for public repositories: AI reviews, slop detection, triage, Change St…",
+  "value": "Free Team features for public repositories: AI reviews, slop detection, triage, Change Stack, and Security",
   "url": "https://www.coderabbit.ai/oss",
   "claim_deadline": null,
   "validity": null,
@@ -11118,7 +11118,7 @@
     "value": "Free Team features for public repositories: AI reviews, slop detection, triage, Change Stack, and Security; no card or application; rate limits apply",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -11167,7 +11167,7 @@
     "value": "$200 in free compute at signup; free credits cannot be used for GPU sandboxes",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -11216,7 +11216,7 @@
     "value": "$10K upon acceptance; landing page advertises up to $100K, while pricing and linked 2025 terms state up to $50K aggregate; additional credits discretionary and applicable cap unresolved",
     "verified_at": "2026-11-30",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -11265,7 +11265,7 @@
     "value": "$10 credit for new accounts, valid 7 days on platform APIs/SDK/playground (no card to start)",
     "verified_at": "2026-11-30",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -11274,7 +11274,7 @@
   "title": "Claude Startups",
   "provider": "Anthropic",
   "description": "Existing-member Startup Stack partner discounts and credits worth up to $45,000, subject to partner terms; current cohort full and no new applications accepted",
-  "value": "Existing-member Startup Stack partner discounts and credits worth up to $45,000, subject…",
+  "value": "Existing-member Startup Stack partner discounts and credits worth up to $45,000, subject to partner terms",
   "url": "https://claude.com/programs/startups",
   "claim_deadline": null,
   "validity": null,
@@ -11314,7 +11314,7 @@
     "value": "Existing-member Startup Stack partner discounts and credits worth up to $45,000, subject to partner terms; current cohort full and no new applications accepted",
     "verified_at": "2026-11-30",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -11323,7 +11323,7 @@
   "title": "Google Cloud AI Startup Program — up to $350K",
   "provider": "Google Cloud",
   "description": "Up to $350K Google Cloud credits over 2 years for eligible VC-funded AI startups using or planning to use Gemini as a foundation of their primary product/solution; selection-based Pre-Seed/Seed/Series A rules; distinct from the $300 free trial",
-  "value": "Up to $350K Google Cloud credits over 2 years for eligible VC-funded AI startups using or…",
+  "value": "Up to $350K Google Cloud credits over 2 years for eligible VC-funded AI startups using or planning to use Gemini as a foundation of their primary product/solution",
   "url": "https://cloud.google.com/startup/ai",
   "claim_deadline": null,
   "validity": null,
@@ -11363,7 +11363,7 @@
     "value": "Up to $350K Google Cloud credits over 2 years for eligible VC-funded AI startups using or planning to use Gemini as a foundation of their primary product/solution; selection-based Pre-Seed/Seed/Series A rules; distinct…",
     "verified_at": "2026-11-30",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -11412,7 +11412,7 @@
     "value": "$100 promotional credits for eligible Agent Sandbox usage (CPU/RAM/storage) after account setup survey; 20 GB ephemeral + 60 GB persistent storage free-tier quotas also apply",
     "verified_at": "2026-11-27",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -11461,7 +11461,7 @@
     "value": "First 1,000,000 tokens free + 60 minutes audio transcription; pay from token 1,000,001 (card + KYC needed for full rate limits)",
     "verified_at": "2026-11-20",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -11510,7 +11510,7 @@
     "value": "$50 free credits for Pre-recorded STT, Real-time STT, Speech Understanding (LLM Gateway excluded); credits do not expire",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -11559,7 +11559,7 @@
     "value": "$100 free API credits on approval (GLM-5, GLM-4.7, etc.; OpenAI-compatible); add $5 to verify company after approval",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -11608,7 +11608,7 @@
     "value": "Up to $15K / $30K / $50K free platform credits by funding tier (selection-based; not a general signup grant)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -11657,7 +11657,7 @@
     "value": "small amount of free credits to test the API (exact amount not published)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -11706,7 +11706,7 @@
     "value": "Starting credits for new workspaces (amount not published)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -11755,7 +11755,7 @@
     "value": "Free plan ($0) with weekly slow credits for eligible accounts; amount may vary",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -11804,7 +11804,7 @@
     "value": "$30/month in compute credits",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -11853,7 +11853,7 @@
     "value": "limited free runs of featured models (image, video, upscaling) — no credit purchase needed until the free limit is hit",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -11902,7 +11902,7 @@
     "value": "free tier, rate-limited (20 RPM / 20 RPD / 200,000 tokens per day per model), applied when no payment method is linked — plans page now prompts adding payment + buying credits",
     "verified_at": "2026-11-30",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -11951,7 +11951,7 @@
     "value": "50 credits/day on the free plan; v6-mini and standard features; no commercial rights, monthly song downloads, add-on credits or stem separation",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -12000,7 +12000,7 @@
     "value": "$1 in free credits; unconfirmed: the official page no longer mentions it (rechecked 2026-11-10)",
     "verified_at": "2026-11-07",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -12049,7 +12049,7 @@
     "value": "$1 credit for 30 days (bank card required to onboard); unconfirmed: the official page no longer mentions it (rechecked 2026-11-10)",
     "verified_at": "2026-09-30",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -12098,7 +12098,7 @@
     "value": "100 million API tokens (one-time credit, no payment details required)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -12147,7 +12147,7 @@
     "value": "15 public model APIs, all labelled FREE: Clef, d3, d3-flash, OmniVoice (non-commercial only) and MinerU2.5-Pro OCR, plus MiMo/DeepSeek/GLM/Qwen/Gemma/MiniCPM models; beta, per-account daily allowances apply",
     "verified_at": "2026-11-29",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -12156,7 +12156,7 @@
   "title": "fal — MiniMax H3 Max Free Generations (T2V + I2V)",
   "provider": "fal",
   "description": "MiniMax H3 Max browser sandbox: free text-to-video or image-to-video runs while an offer is active (allowance and refill time shown in the generator; depends on the active offer and your eligibility), 768p clips with audio; API calls are pay-per-use",
-  "value": "MiniMax H3 Max browser sandbox: free text-to-video or image-to-video runs while an offer…",
+  "value": "MiniMax H3 Max browser sandbox: free text-to-video or image-to-video runs while an offer is active",
   "url": "https://fal.ai/minimax-h3-max",
   "claim_deadline": null,
   "validity": null,
@@ -12196,7 +12196,7 @@
     "value": "MiniMax H3 Max browser sandbox: free text-to-video or image-to-video runs while an offer is active (allowance and refill time shown in the generator; depends on the active offer and your eligibility), 768p clips with au…",
     "verified_at": "2026-11-30",
     "status": "verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -12245,7 +12245,7 @@
     "value": "$0 hosted trial for prototyping with NVIDIA NIM, rate-limited",
     "verified_at": "2026-11-29",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -12294,7 +12294,7 @@
     "value": "Free tier with gpt-oss-120b and Qwen 3.8 27B, rate-limited, no credit card",
     "verified_at": "2026-11-28",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -12343,7 +12343,7 @@
     "value": "$10 in free LLM credits every month (Pro plan); unconfirmed: the official page no longer mentions it (rechecked 2026-11-10)",
     "verified_at": "2026-11-04",
     "status": "verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -12392,7 +12392,7 @@
     "value": "$15K in Devin credits on approval + up to $50K in matching grants ($65K total)",
     "verified_at": "2026-11-30",
     "status": "verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -12441,7 +12441,7 @@
     "value": "Free input/output tokens on supported Gemini API models (quotas vary); 18+ and supported regions only. Unpaid content generally used for improvement, with EEA/Swiss/UK data-use exceptions; Paid Services required for cli…",
     "verified_at": "2026-11-30",
     "status": "verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -12490,7 +12490,7 @@
     "value": "Free :free models without an API key, limited to 200 requests/hour per IP",
     "verified_at": "2026-11-30",
     "status": "unverified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -12539,7 +12539,7 @@
     "value": "Selected API models are free, incl. Hunyuan-MT-7B and PaddleOCR-VL-1.5 (chat input/output), BGE embedding/reranker models, Kolors (image), and XingChen/SenseVoiceSmall (speech)",
     "verified_at": "2026-11-30",
     "status": "unverified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -12588,7 +12588,7 @@
     "value": "Free input, cached input, and output for GLM-4.7-Flash, GLM-4.5-Flash, and GLM-4.6V-Flash",
     "verified_at": "2026-11-30",
     "status": "unverified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -12597,7 +12597,7 @@
   "title": "LLM7.io Free API Tier",
   "provider": "LLM7.io",
   "description": "Free dashboard token for turbo text models with 60 requests/minute, 250 requests/hour, and 100,000 tokens/day",
-  "value": "Free dashboard token for turbo text models with 60 requests/minute, 250 requests/hour, an…",
+  "value": "Free dashboard token for turbo text models with 60 requests/minute, 250 requests/hour, and 100,000 tokens/day",
   "url": "https://docs.llm7.io/limits",
   "claim_deadline": null,
   "validity": null,
@@ -12637,7 +12637,7 @@
     "value": "Free dashboard token for turbo text models with 60 requests/minute, 250 requests/hour, and 100,000 tokens/day",
     "verified_at": "2026-11-19",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -12686,7 +12686,7 @@
     "value": "Limited free Codex access on the ChatGPT Free plan, incl. GPT-6 Luna in the desktop app (subject to rollout; no credit card)",
     "verified_at": "2026-11-30",
     "status": "verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -12735,7 +12735,7 @@
     "value": "Legacy accounts (created before July 15, 2025): 5M chars/month Standard + 1M chars/month Neural voices for first 12 months. New AWS Free Tier accounts get $100 initially + up to $100 earned through eligible activities;…",
     "verified_at": "2026-11-30",
     "status": "unverified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -12784,7 +12784,7 @@
     "value": "Free image generation with a Microsoft account - 15 fast creations/day plus standard speed",
     "verified_at": "2026-11-30",
     "status": "unverified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -12793,7 +12793,7 @@
   "title": "Cartesia Free Plan",
   "provider": "Cartesia",
   "description": "20K credits/month for text-to-speech and speech-to-text on the $0 plan, plus $1/month prepaid Managed Agents usage; commercial-use license starts on Pro",
-  "value": "20K credits/month for text-to-speech and speech-to-text on the $0 plan, plus $1/month pre…",
+  "value": "20K credits/month for text-to-speech and speech-to-text on the $0 plan, plus $1/month prepaid Managed Agents usage",
   "url": "https://cartesia.ai/pricing",
   "claim_deadline": null,
   "validity": null,
@@ -12833,7 +12833,7 @@
     "value": "20K credits/month for text-to-speech and speech-to-text on the $0 plan, plus $1/month prepaid Managed Agents usage; commercial-use license starts on Pro",
     "verified_at": "2026-11-30",
     "status": "unverified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -12882,7 +12882,7 @@
     "value": "$5 free credits after adding a verified payment method; expire in 30 days; no permanent free tier; API inactive until payment method added (no charge until purchase)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -12931,7 +12931,7 @@
     "value": "10,000 Neurons per day at no charge (resets daily at 00:00 UTC); some frontier models require Workers Paid or prepaid AI Gateway credits",
     "verified_at": "2026-11-30",
     "status": "unverified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -12980,7 +12980,7 @@
     "value": "Free evaluation/trial keys for testing only — 1,000 API calls/month; Chat 20 RPM; no production or commercial use",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -13029,7 +13029,7 @@
     "value": "Free plan ($0/month) — limited Agent and Chat requests; shared AI usage allowance refreshes weekly",
     "verified_at": "2026-11-30",
     "status": "verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -13078,7 +13078,7 @@
     "value": "$200 signup credit (no card, no expiration)",
     "verified_at": "2026-11-30",
     "status": "under-review/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -13127,7 +13127,7 @@
     "value": "Free :free model variants — 50 requests/day at 20 req/min (1,000/day after approximately $9 in purchased credits all-time, per the current threshold qualification)",
     "verified_at": "2026-11-30",
     "status": "verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -13176,7 +13176,7 @@
     "value": "Free GLM-5.3 Flash (Ox Alpha) model access, rate limited",
     "verified_at": "2026-11-29",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -13225,7 +13225,7 @@
     "value": "Trial credits for new users on signup, topped up with daily login bonus credits; Free outputs are noncommercial and watermarked",
     "verified_at": "2026-11-28",
     "status": "unverified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -13274,7 +13274,7 @@
     "value": "Light coding-agent quota + unlimited Tab completions ($0 plan)",
     "verified_at": "2026-11-30",
     "status": "verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -13323,7 +13323,7 @@
     "value": "10,000 shared credits/month (~10 minutes of TTS); no rollover; free-plan content is noncommercial with attribution",
     "verified_at": "2026-11-30",
     "status": "verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -13372,7 +13372,7 @@
     "value": "Free image generation in the AI Studio web app (rate-limited; not available via API free tier)",
     "verified_at": "2026-11-30",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -13421,7 +13421,7 @@
     "value": "$300 in credits (90 days from signup)",
     "verified_at": "2026-11-30",
     "status": "verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -13470,7 +13470,7 @@
     "value": "One-time welcome credit package (expires 3 days after grant) + limited free generation (watermarked)",
     "verified_at": "2026-11-30",
     "status": "unverified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -13519,7 +13519,7 @@
     "value": "Free plan $0 — 0 monthly credits (credit packs only); all models, 2 parallel video + 2 image/audio generations, no watermark",
     "verified_at": "2026-11-30",
     "status": "to-be-verified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -13568,7 +13568,7 @@
     "value": "125 one-time credits for AI video and image generation",
     "verified_at": "2026-11-30",
     "status": "unverified/social_proof",
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -13592,7 +13592,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -13619,7 +13619,7 @@
     "value": "Buy one CUStats app, get an App Store code for the other",
     "verified_at": "2026-11-27",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -13643,7 +13643,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -13670,7 +13670,7 @@
     "value": "60% off Lifetime and All Access",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -13694,7 +13694,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -13720,7 +13720,7 @@
     "value": "50% off every plan (first month, or first year on yearly)",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -13744,7 +13744,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -13770,7 +13770,7 @@
     "value": "40% off the first year (yearly) or 30% off the first month (monthly)",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -13794,7 +13794,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -13820,7 +13820,7 @@
     "value": "A year of Unlimited for US$29.99",
     "verified_at": "2026-11-30",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -13844,7 +13844,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -13870,7 +13870,7 @@
     "value": "50% off your first 3 months on any plan",
     "verified_at": "2026-11-30",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -13894,7 +13894,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -13920,7 +13920,7 @@
     "value": "40% off your first year of Professional",
     "verified_at": "2026-11-27",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -13944,7 +13944,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -13970,7 +13970,7 @@
     "value": "40% off the first month on monthly plans; 30% off yearly plans and credit packs",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -13994,7 +13994,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -14020,7 +14020,7 @@
     "value": "40% off a full year",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -14044,7 +14044,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -14070,7 +14070,7 @@
     "value": "Up to 50% off annual plans",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -14094,7 +14094,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -14121,7 +14121,7 @@
     "value": "70% off your first year",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -14145,7 +14145,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -14171,7 +14171,7 @@
     "value": "Up to 75% off",
     "verified_at": "2026-11-30",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -14195,7 +14195,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -14221,7 +14221,7 @@
     "value": "Annual plans from $168/year, plus 15% off credit packs",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -14245,7 +14245,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -14271,7 +14271,7 @@
     "value": "30% off any plan for 12 months",
     "verified_at": "2026-11-30",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -14295,7 +14295,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -14323,7 +14323,7 @@
     "value": "30% off the first month of any monthly plan (Stripe only)",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -14347,7 +14347,7 @@
   "signup": null,
   "tags": [
    "ai-subscription",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -14373,7 +14373,7 @@
     "value": "10% off Pro ($100 tier), 20% off Max ($200+ tiers), first billing period",
     "verified_at": "2026-11-27",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -14397,7 +14397,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -14423,7 +14423,7 @@
     "value": "30% off new monthly and annual subscriptions",
     "verified_at": "2026-11-30",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -14447,7 +14447,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "cyber_monday"
+   "cyber-monday"
   ],
   "score": null,
   "prize_usd": null,
@@ -14473,7 +14473,7 @@
     "value": "Up to 50% off annual plans for your first year",
     "verified_at": "2026-11-30",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -14497,7 +14497,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -14524,7 +14524,7 @@
     "value": "25% off all yearly plans, 20% off all monthly plans",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -14548,7 +14548,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -14575,7 +14575,7 @@
     "value": "40% off Pro and Business for 12 months",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -14599,7 +14599,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -14625,7 +14625,7 @@
     "value": "Up to 80% off the Personal plan",
     "verified_at": "2026-11-30",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -14649,7 +14649,7 @@
   "signup": null,
   "tags": [
    "coding-agent",
-   "cyber_monday"
+   "cyber-monday"
   ],
   "score": null,
   "prize_usd": null,
@@ -14675,7 +14675,7 @@
     "value": "Half price on a new Pro or Max subscription, with twice the work minutes",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -14699,7 +14699,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -14725,7 +14725,7 @@
     "value": "50% off your first payment",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -14749,7 +14749,7 @@
   "signup": null,
   "tags": [
    "ai-subscription",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -14776,7 +14776,7 @@
     "value": "About 30% off Pro Lifetime",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -14800,7 +14800,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -14828,7 +14828,7 @@
     "value": "40% off Creator+ and Team+ yearly, 16.7% off monthly",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -14852,7 +14852,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -14879,7 +14879,7 @@
     "value": "Up to 67% off regular prices on selected models",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -14903,7 +14903,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -14930,7 +14930,7 @@
     "value": "30% off your first year on any yearly plan",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -14954,7 +14954,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -14980,7 +14980,7 @@
     "value": "35% off, paid once",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -15004,7 +15004,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -15030,7 +15030,7 @@
     "value": "20% off your first year",
     "verified_at": "2026-11-30",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -15054,7 +15054,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -15080,7 +15080,7 @@
     "value": "62% off a 20,000-credit pack",
     "verified_at": "2026-11-27",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -15104,7 +15104,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -15131,7 +15131,7 @@
     "value": "20% off any plan for 12 months",
     "verified_at": "2026-11-27",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -15155,7 +15155,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -15181,7 +15181,7 @@
     "value": "50% off Skillry Pro (first month or year)",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -15205,7 +15205,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -15232,7 +15232,7 @@
     "value": "Save €40 on a SoundID VoiceAI perpetual license",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -15256,7 +15256,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -15282,7 +15282,7 @@
     "value": "55% off your first month (monthly plans)",
     "verified_at": "2026-11-30",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -15306,7 +15306,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -15333,7 +15333,7 @@
     "value": "30% off your first month, or your whole first year on an annual plan",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -15357,7 +15357,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -15383,7 +15383,7 @@
     "value": "40% off Unlimited",
     "verified_at": "2026-11-30",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -15407,7 +15407,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -15433,7 +15433,7 @@
     "value": "40% off annual plans",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -15457,7 +15457,7 @@
   "signup": null,
   "tags": [
    "ai-subscription",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -15484,7 +15484,7 @@
     "value": "60% off the Premium lifetime license",
     "verified_at": "2026-11-27",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -15508,7 +15508,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -15536,7 +15536,7 @@
     "value": "$15 instead of $39",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -15560,7 +15560,7 @@
   "signup": null,
   "tags": [
    "ai-subscription",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -15586,7 +15586,7 @@
     "value": "Save 25% (1 Mac) to 45% (3 Macs) on a lifetime licence",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -15610,7 +15610,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -15637,7 +15637,7 @@
     "value": "Up to 50% off every plan; lifetime half price (first 100 buyers)",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -15661,7 +15661,7 @@
   "signup": null,
   "tags": [
    "ai-subscription",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -15685,7 +15685,7 @@
     "value": "Max plan 50% off",
     "verified_at": "2026-11-27",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -15709,7 +15709,7 @@
   "signup": null,
   "tags": [
    "ai-subscription",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -15736,7 +15736,7 @@
     "value": "Extra 10% off every lifetime plan",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -15760,7 +15760,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -15787,7 +15787,7 @@
     "value": "40% off Pro annual (first year) and credit packs",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -15811,7 +15811,7 @@
   "signup": null,
   "tags": [
    "coding-agent",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -15838,7 +15838,7 @@
     "value": "30% off the first year of a yearly Builder, Pro or Elite plan",
     "verified_at": "2026-11-27",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -15862,7 +15862,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -15888,7 +15888,7 @@
     "value": "First year of Starter, Growth or Agency at a lower price",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -15912,7 +15912,7 @@
   "signup": null,
   "tags": [
    "coding-agent",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -15938,7 +15938,7 @@
     "value": "60% off",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -15962,7 +15962,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -15989,7 +15989,7 @@
     "value": "Save $20 on a lifetime license",
     "verified_at": "2026-11-30",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -16013,7 +16013,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -16039,7 +16039,7 @@
     "value": "50% off your first month, 30% off your first year",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -16063,7 +16063,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -16089,7 +16089,7 @@
     "value": "First year of Pro annual for $20 instead of $28",
     "verified_at": "2026-11-27",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -16113,7 +16113,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -16140,7 +16140,7 @@
     "value": "30% off the first year of every annual plan",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -16164,7 +16164,7 @@
   "signup": null,
   "tags": [
    "coding-agent",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -16192,7 +16192,7 @@
     "value": "40% off your first invoice on any paid plan",
     "verified_at": "2026-11-27",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -16216,7 +16216,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "cyber_monday"
+   "cyber-monday"
   ],
   "score": null,
   "prize_usd": null,
@@ -16242,7 +16242,7 @@
     "value": "30% off all plans",
     "verified_at": "2026-11-30",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -16266,7 +16266,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -16293,7 +16293,7 @@
     "value": "Up to 55% off the first year of Creator or Pro annual",
     "verified_at": "2026-11-27",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -16342,7 +16342,7 @@
     "value": "First month of Starter for $1",
     "verified_at": "2026-11-27",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -16366,7 +16366,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -16392,7 +16392,7 @@
     "value": "30% off every plan and credit pack",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -16416,7 +16416,7 @@
   "signup": null,
   "tags": [
    "coding-agent",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -16443,7 +16443,7 @@
     "value": "Half off the first year of a yearly Starter or Pro plan",
     "verified_at": "2026-11-27",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -16467,7 +16467,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -16493,7 +16493,7 @@
     "value": "70% off your first month on monthly paid plans",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -16517,7 +16517,7 @@
   "signup": null,
   "tags": [
    "ai-subscription",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -16544,7 +16544,7 @@
     "value": "25% off",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -16568,7 +16568,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -16594,7 +16594,7 @@
     "value": "Licence $99 once instead of $249",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -16618,7 +16618,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -16645,7 +16645,7 @@
     "value": "Lifetime Pro for $149 instead of $199; Lifetime Basic $59 instead of $79",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -16669,7 +16669,7 @@
   "signup": null,
   "tags": [
    "coding-agent",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -16695,7 +16695,7 @@
     "value": "Pro for $4.99 (1 Mac) or $7.50 (3 Macs), one-time",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -16719,7 +16719,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -16745,7 +16745,7 @@
     "value": "10-computer pack at $3.20 first month or $16.80 first year",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -16769,7 +16769,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -16795,7 +16795,7 @@
     "value": "Up to 62% off and gift credits on annual plans",
     "verified_at": "2026-11-27",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -16819,7 +16819,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -16846,7 +16846,7 @@
     "value": "30% off credit packs; extra 40% off Pro and Studio yearly (first year)",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -16870,7 +16870,7 @@
   "signup": null,
   "tags": [
    "ai-subscription",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -16898,7 +16898,7 @@
     "value": "40% off your first payment on Pro or Max",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -16922,7 +16922,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -16948,7 +16948,7 @@
     "value": "50% off your first month of Pro or Max",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -16972,7 +16972,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "cyber_monday"
+   "cyber-monday"
   ],
   "score": null,
   "prize_usd": null,
@@ -16999,7 +16999,7 @@
     "value": "60% off your first payment on any plan",
     "verified_at": "2026-11-30",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -17023,7 +17023,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -17050,7 +17050,7 @@
     "value": "Lifetime for $59 instead of $80; monthly 50% off for 3 months",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -17074,7 +17074,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -17101,7 +17101,7 @@
     "value": "20% off Basic and Plus; Lifetime for $149 instead of $249",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -17125,7 +17125,7 @@
   "signup": null,
   "tags": [
    "coding-agent",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -17153,7 +17153,7 @@
     "value": "40% off the licence for the first 500 orders",
     "verified_at": "2026-11-27",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -17177,7 +17177,7 @@
   "signup": null,
   "tags": [
    "ai-subscription",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -17203,7 +17203,7 @@
     "value": "30% off paid plans, recurring",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -17227,7 +17227,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -17253,7 +17253,7 @@
     "value": "40% off all paid plans, recurring",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -17277,7 +17277,7 @@
   "signup": null,
   "tags": [
    "ai-subscription",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -17304,7 +17304,7 @@
     "value": "30% off annual Individual Pro and Teams Pro plans (new subscribers)",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -17328,7 +17328,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -17354,7 +17354,7 @@
     "value": "50% off any annual plan, kept at every renewal",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -17378,7 +17378,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -17404,7 +17404,7 @@
     "value": "Extra 30% off the first year of annual plans",
     "verified_at": "2026-11-30",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -17428,7 +17428,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -17454,7 +17454,7 @@
     "value": "Pro yearly was $360, now $189",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -17478,7 +17478,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -17505,7 +17505,7 @@
     "value": "30% off the first year or first month; 20% off top-up packs",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -17529,7 +17529,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -17557,7 +17557,7 @@
     "value": "35% off the first year of Spiik Pro yearly",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -17581,7 +17581,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -17608,7 +17608,7 @@
     "value": "40% off your first 3 months",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -17632,7 +17632,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -17656,7 +17656,7 @@
     "value": "Extra 30% off annual plans",
     "verified_at": "2026-11-30",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -17680,7 +17680,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -17707,7 +17707,7 @@
     "value": "30% off every app",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -17731,7 +17731,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -17758,7 +17758,7 @@
     "value": "$20 off a year of Personal Premium or a 100-hour time card",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -17782,7 +17782,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -17808,7 +17808,7 @@
     "value": "Pro for a year for €149",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -17832,7 +17832,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -17858,7 +17858,7 @@
     "value": "Plus $63 for the first year, then $90 a year",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -17882,7 +17882,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -17909,7 +17909,7 @@
     "value": "10% off for as long as you keep your plan",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -17933,7 +17933,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -17959,7 +17959,7 @@
     "value": "Up to 65% off yearly plans",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -17983,7 +17983,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -18011,7 +18011,7 @@
     "value": "50% off all plans, on every bill while subscribed",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -18035,7 +18035,7 @@
   "signup": null,
   "tags": [
    "ai-subscription",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -18062,7 +18062,7 @@
     "value": "25% off Personal and Professional, monthly or yearly",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -18086,7 +18086,7 @@
   "signup": null,
   "tags": [
    "coding-agent",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -18113,7 +18113,7 @@
     "value": "40% off a new annual individual IDE subscription or All Products Pack upgrade",
     "verified_at": "2026-11-27",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -18137,7 +18137,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -18163,7 +18163,7 @@
     "value": "15–35% off eligible charges on four selected models",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -18187,7 +18187,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -18213,7 +18213,7 @@
     "value": "55% off Meetily Pro, billed annually",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -18237,7 +18237,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -18264,7 +18264,7 @@
     "value": "Up to 50% off Pro and Premium yearly plans",
     "verified_at": "2026-11-27",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -18288,7 +18288,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -18314,7 +18314,7 @@
     "value": "Up to 53% off annual membership; 10% off monthly",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -18338,7 +18338,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -18364,7 +18364,7 @@
     "value": "30% off the 1-Month and 1-Year plans",
     "verified_at": "2026-11-30",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -18388,7 +18388,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -18414,7 +18414,7 @@
     "value": "Pro for $16.99 once instead of $39",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -18438,7 +18438,7 @@
   "signup": null,
   "tags": [
    "coding-agent",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -18465,7 +18465,7 @@
     "value": "30% off for as long as you stay subscribed",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -18489,7 +18489,7 @@
   "signup": null,
   "tags": [
    "coding-agent",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -18515,7 +18515,7 @@
     "value": "50% off for 12 months",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -18539,7 +18539,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -18566,7 +18566,7 @@
     "value": "30% off the first year of an annual plan or your first month on monthly",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -18590,7 +18590,7 @@
   "signup": null,
   "tags": [
    "coding-agent",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -18616,7 +18616,7 @@
     "value": "50% off all plans for 1 year",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -18640,7 +18640,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -18666,7 +18666,7 @@
     "value": "50% off your first month, or your first year and every annual renewal",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -18690,7 +18690,7 @@
   "signup": null,
   "tags": [
    "ai-subscription",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -18717,7 +18717,7 @@
     "value": "Up to $160 off list price",
     "verified_at": "2026-11-27",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -18741,7 +18741,7 @@
   "signup": null,
   "tags": [
    "coding-agent",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -18767,7 +18767,7 @@
     "value": "Pro Annual for $49 instead of $72 (first year)",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -18791,7 +18791,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -18817,7 +18817,7 @@
     "value": "Extra 5–10% off regular CometAPI prices on 14 selected models",
     "verified_at": "2026-11-27",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -18841,7 +18841,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -18868,7 +18868,7 @@
     "value": "40% off new one-time licenses",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -18892,7 +18892,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -18918,7 +18918,7 @@
     "value": "50% off annual Standard and Premium plans",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -18942,7 +18942,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -18969,7 +18969,7 @@
     "value": "30% off the first year of the annual plan",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -18993,7 +18993,7 @@
   "signup": null,
   "tags": [
    "coding-agent",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -19019,7 +19019,7 @@
     "value": "35% off every HackUtilities license",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -19043,7 +19043,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -19067,7 +19067,7 @@
     "value": "Up to 60% off",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -19091,7 +19091,7 @@
   "signup": null,
   "tags": [
    "ai-subscription",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -19117,7 +19117,7 @@
     "value": "50% off Basic and Pro licenses",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -19141,7 +19141,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -19167,7 +19167,7 @@
     "value": "55% off annual plans",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -19191,7 +19191,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "cyber_monday"
+   "cyber-monday"
   ],
   "score": null,
   "prize_usd": null,
@@ -19217,7 +19217,7 @@
     "value": "Up to 60% off for life (yearly), 30% off for life (monthly)",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -19241,7 +19241,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -19267,7 +19267,7 @@
     "value": "35% off, on any number of devices",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -19291,7 +19291,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -19317,7 +19317,7 @@
     "value": "50% off yearly plans",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -19341,7 +19341,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -19367,7 +19367,7 @@
     "value": "50% off Pro annual or Business annual",
     "verified_at": "2026-11-30",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -19391,7 +19391,7 @@
   "signup": null,
   "tags": [
    "coding-agent",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -19417,7 +19417,7 @@
     "value": "37% off",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -19441,7 +19441,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -19465,7 +19465,7 @@
     "value": "60% off",
     "verified_at": "2026-11-27",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -19489,7 +19489,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -19513,7 +19513,7 @@
     "value": "Up to 70% off yearly plans",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -19537,7 +19537,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -19561,7 +19561,7 @@
     "value": "Up to 60% off yearly plans",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -19585,7 +19585,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -19611,7 +19611,7 @@
     "value": "30% off Growth or Scale for your first year",
     "verified_at": "2026-11-30",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -19635,7 +19635,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -19661,7 +19661,7 @@
     "value": "50% off",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -19685,7 +19685,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -19712,7 +19712,7 @@
     "value": "50% off Wordfully Pro",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -19761,7 +19761,7 @@
     "value": "$15 a month for the first 2 months",
     "verified_at": "2026-11-30",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -19785,7 +19785,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -19811,7 +19811,7 @@
     "value": "20% off your first month on any plan",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -19835,7 +19835,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -19862,7 +19862,7 @@
     "value": "Up to 70% off annual plans",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -19886,7 +19886,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -19912,7 +19912,7 @@
     "value": "50% off Pro",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -19936,7 +19936,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -19962,7 +19962,7 @@
     "value": "40% off VoiceInk",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -19986,7 +19986,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -20012,7 +20012,7 @@
     "value": "Up to 60% off select plans for 6 months; Firefly Pro is 50% off",
     "verified_at": "2026-11-27",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -20036,7 +20036,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -20063,7 +20063,7 @@
     "value": "50% off your first 2 months on any plan",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -20087,7 +20087,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -20113,7 +20113,7 @@
     "value": "Premium and Pro half price for your first month or year",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -20137,7 +20137,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -20164,7 +20164,7 @@
     "value": "40% off, renewals included",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -20188,7 +20188,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -20215,7 +20215,7 @@
     "value": "Up to 70% off, locked in while you stay subscribed",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -20239,7 +20239,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -20266,7 +20266,7 @@
     "value": "30% off Pro",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -20290,7 +20290,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -20316,7 +20316,7 @@
     "value": "Pro for $49.99 a year instead of $69.99, kept while subscribed",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -20340,7 +20340,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -20366,7 +20366,7 @@
     "value": "50% off your first year on every yearly plan",
     "verified_at": "2026-11-30",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -20390,7 +20390,7 @@
   "signup": null,
   "tags": [
    "ai-subscription",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -20414,7 +20414,7 @@
     "value": "30% off Lifetime and the first month or year of Cloud",
     "verified_at": "2026-11-27",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -20438,7 +20438,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -20465,7 +20465,7 @@
     "value": "35% off one-time licenses",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -20489,7 +20489,7 @@
   "signup": null,
   "tags": [
    "coding-agent",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -20516,7 +20516,7 @@
     "value": "50% off",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -20540,7 +20540,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -20566,7 +20566,7 @@
     "value": "Save up to 50% on yearly plans",
     "verified_at": "2026-11-27",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -20590,7 +20590,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -20616,7 +20616,7 @@
     "value": "Half price, $59 a year locked in at renewal",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -20640,7 +20640,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -20666,7 +20666,7 @@
     "value": "At least 50% off the first billing term",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -20690,7 +20690,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -20716,7 +20716,7 @@
     "value": "66% off annual plans",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -20740,7 +20740,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -20767,7 +20767,7 @@
     "value": "60% off your first year on annual plans",
     "verified_at": "2026-11-27",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -20791,7 +20791,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -20818,7 +20818,7 @@
     "value": "50% off your first Pro payment",
     "verified_at": "2026-11-30",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -20842,7 +20842,7 @@
   "signup": null,
   "tags": [
    "agent-compute",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -20869,7 +20869,7 @@
     "value": "Up to 70% off VPS plans on a 24-month term",
     "verified_at": "2026-11-27",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -20893,7 +20893,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -20919,7 +20919,7 @@
     "value": "$39 first year (yearly) or $89 lifetime",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -20943,7 +20943,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -20969,7 +20969,7 @@
     "value": "35% off your first payment on any plan",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -20993,7 +20993,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -21019,7 +21019,7 @@
     "value": "50% off",
     "verified_at": "2026-11-28",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -21043,7 +21043,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -21069,7 +21069,7 @@
     "value": "50% off Pro, kept for as long as you stay subscribed",
     "verified_at": "2026-11-27",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -21116,7 +21116,7 @@
     "value": "30% off model costs when using Copilot Fusion on paid Copilot plans",
     "verified_at": "2026-11-27",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -21140,7 +21140,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -21166,7 +21166,7 @@
     "value": "30% off your first 3 months on any plan",
     "verified_at": "2026-11-30",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
@@ -21190,7 +21190,7 @@
   "signup": null,
   "tags": [
    "ai-tool-api",
-   "black_friday"
+   "black-friday"
   ],
   "score": null,
   "prize_usd": null,
@@ -21216,7 +21216,7 @@
     "value": "30% off the lifetime plan, or 30% off 4 months of the subscription",
     "verified_at": "2026-11-29",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  }

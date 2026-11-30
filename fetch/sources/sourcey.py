@@ -64,8 +64,11 @@ def fetch(fetched_at):
                     description="\n".join([o.get("summary") or ""] + ["• " + b["description"] for b in benefits if b.get("description")]),
                     eligibility="；".join(elig[:6]) or None,
                     tags=[ent.get("category") or ""] + sorted(k for k in kinds if k and k != "other"),
-                    verified_at=str((o.get("lifecycle") or {}).get("effective_from") or "")[:10] or None,
-                    extra={"access": (o.get("access") or {}).get("method")},
+                    # effective_from 是方案生效日，不是人工核對日，不能當 verified_at
+                    extra={k: v for k, v in {
+                        "access": (o.get("access") or {}).get("method"),
+                        "effective_from": str((o.get("lifecycle") or {}).get("effective_from") or "")[:10] or None,
+                    }.items() if v},
                     fetched_at=fetched_at,
                 ))
     return out

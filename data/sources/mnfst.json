@@ -1,7 +1,7 @@
 [
  {
   "category": "credit",
-  "title": "Aion Labs 永久免費 API",
+  "title": "Aion Labs：aion-labs/aion-2.0、aion-labs/aion-rp-llama-3.1-8b、aion-labs/aion-3.0",
   "provider": "Aion Labs",
   "description": "Permanent free tier. API access requires verifying a payment card, which is never charged. 15 RPM, 20K tokens/day. Specialized for roleplay and storytelling. 模型：aion-labs/aion-2.0, aion-labs/aion-rp-llama-3.1-8b, aion-labs/aion-3.0, aion-labs/aion-3.0-mini",
   "value": "API access requires verifying a payment card, which is never charged",
@@ -46,13 +46,13 @@
     "value": "API access requires verifying a payment card, which is never charged",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Cohere 永久免費 API",
+  "title": "Cohere：command-a-plus-05-2026、command-a-03-2025、command-r-plus-08-2024",
   "provider": "Cohere",
   "description": "Free \"Trial\" API key, no credit card. 1,000 API calls/month. Non-commercial use only. 模型：command-a-plus-05-2026, command-a-03-2025, command-r-plus-08-2024, command-r-08-2024, command-r7b-12-2024, command-a-reasoning-08-2025, command-a-translate-08-2025, command-a-vision-07-2025, command-r7b-arabic-02-2025, c4ai-aya-expanse-32b, c4ai-aya-vision-32b",
   "value": "Free \"Trial\" API key, no credit card. 1,000 API calls/month. Non-commercial use only.",
@@ -97,13 +97,13 @@
     "value": "Free \"Trial\" API key, no credit card. 1,000 API calls/month. Non-commercial use only.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Google Gemini 永久免費 API",
+  "title": "Google Gemini：gemini-3.8-flash、gemini-3.6-flash、gemini-3.5-flash-lite",
   "provider": "Google Gemini",
   "description": "Free tier, no credit card. Free-tier prompts may be used by Google to improve products. 模型：gemini-3.8-flash, gemini-3.6-flash, gemini-3.5-flash-lite, gemini-3.1-flash-lite, gemini-2.5-flash, gemini-2.5-flash-lite, gemma-4-31b-it, gemma-4-26b-a4b-it",
   "value": "Free-tier prompts may be used by Google to improve products.",
@@ -148,13 +148,13 @@
     "value": "Free-tier prompts may be used by Google to improve products.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Z AI (Zhipu AI) 永久免費 API",
+  "title": "Z AI (Zhipu AI)：glm-4.7-flash、glm-4.5-flash、glm-4.6v-flash",
   "provider": "Z AI (Zhipu AI)",
   "description": "Permanent free models, no credit card required. 模型：glm-4.7-flash, glm-4.5-flash, glm-4.6v-flash",
   "value": "Permanent free models, no credit card required.",
@@ -199,16 +199,16 @@
     "value": "Permanent free models, no credit card required.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "AxForge 永久免費 API",
+  "title": "AxForge：qwen3.8-27b、qwen3.8-flash-next、glm-5.3-flash",
   "provider": "AxForge",
   "description": "Permanent free tier, no credit card required: 3M tokens every 30 days, shared across models. Open models hosted in the EU (Stockholm, Sweden). OpenAI SDK-compatible. 模型：qwen3.8-27b, qwen3.8-flash-next, glm-5.3-flash, mimo-v2.6-flash",
-  "value": "Permanent free tier, no credit card required: 3M tokens every 30 days, shared across mode…",
+  "value": "Permanent free tier, no credit card required: 3M tokens every 30 days, shared across models. Open models hosted in the EU",
   "url": "https://console.axforge.ai/",
   "claim_deadline": null,
   "validity": null,
@@ -250,13 +250,13 @@
     "value": "Permanent free tier, no credit card required: 3M tokens every 30 days, shared across models. Open models hosted in the EU (Stockholm, Sweden). OpenAI SDK-compatible.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Cloudflare Workers AI 永久免費 API",
+  "title": "Cloudflare Workers AI：@cf/meta/llama-3.3-70b-instruct-fp8-fast、@cf/meta/llama-4-scout-17b-16e-instruct、@cf/openai/gpt-oss-120b",
   "provider": "Cloudflare Workers AI",
   "description": "10,000 Neurons/day free, no credit card required. 60+ models available on the free tier. 模型：@cf/meta/llama-3.3-70b-instruct-fp8-fast, @cf/meta/llama-4-scout-17b-16e-instruct, @cf/openai/gpt-oss-120b, @cf/google/gemma-4-26b-a4b-it, @cf/zai-org/glm-4.7-flash, @cf/mistralai/mistral-small-3.1-24b-instruct, + 55 more models",
   "value": "10,000 Neurons/day free, no credit card required. 60+ models available on the free tier.",
@@ -301,13 +301,13 @@
     "value": "10,000 Neurons/day free, no credit card required. 60+ models available on the free tier.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Gonka Broker 永久免費 API",
+  "title": "Gonka Broker：MiniMaxAI/MiniMax-M2.7、deepseek-ai/DeepSeek-V4-Flash-0731、zai-org/GLM-5.3-Flash",
   "provider": "Gonka Broker",
   "description": "Permanent free tier, no credit card required; phone verification required. ~1M tokens/month (shared, varies by model), resets monthly. Model lineup rotates with network governance — live list at /v1/models. 模型：MiniMaxAI/MiniMax-M2.7, deepseek-ai/DeepSeek-V4-Flash-0731, zai-org/GLM-5.3-Flash, BAAI/bge-m3",
   "value": "Permanent free tier, no credit card required",
@@ -352,13 +352,13 @@
     "value": "Permanent free tier, no credit card required; phone verification required. ~1M tokens/month (shared, varies by model), resets monthly. Model lineup rotates with network governance — live list at /v1/models.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Groq 永久免費 API",
+  "title": "Groq：openai/gpt-oss-120b、openai/gpt-oss-20b、qwen/qwen3.8-27b",
   "provider": "Groq",
   "description": "Free tier, no credit card. Ultra-fast LPU inference. 模型：openai/gpt-oss-120b, openai/gpt-oss-20b, qwen/qwen3.8-27b",
   "value": "Ultra-fast LPU inference.",
@@ -403,16 +403,16 @@
     "value": "Ultra-fast LPU inference.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Kilo Code 永久免費 API",
+  "title": "Kilo Code：nvidia/nemotron-3-ultra-550b-a55b:free、nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free、openrouter/free",
   "provider": "Kilo Code",
   "description": "Free models with no credit card and no API key required. `kilo-auto/free` auto-router dynamically routes to models in the free pool. 模型：nvidia/nemotron-3-ultra-550b-a55b:free, nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free, openrouter/free, nvidia/nemotron-3.5-lightning:free, kilo-auto/free, nvidia/nemotron-3.5-super-vl:free, stealth/glyph-cluster",
-  "value": "Free models with no credit card and no API key required. `kilo-auto/free` auto-router dyn…",
+  "value": "Free models with no credit card and no API key required. `kilo-auto/free` auto-router dynamically routes to models in the free pool.",
   "url": "https://app.kilo.ai/profile",
   "claim_deadline": null,
   "validity": null,
@@ -454,16 +454,16 @@
     "value": "Free models with no credit card and no API key required. `kilo-auto/free` auto-router dynamically routes to models in the free pool.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "LLM7.io 永久免費 API",
+  "title": "LLM7.io：gpt-oss:20b、codestral-latest",
   "provider": "LLM7.io",
   "description": "API gateway whose `turbo` models answer with no key and no account. LLM7 no longer documents this free access or its limits, so it can end without notice. 模型：gpt-oss:20b, codestral-latest",
-  "value": "API gateway whose `turbo` models answer with no key and no account. LLM7 no longer docume…",
+  "value": "API gateway whose `turbo` models answer with no key and no account. LLM7 no longer documents this free access or its limits, so it can end without notice.",
   "url": "https://token.llm7.io",
   "claim_deadline": null,
   "validity": null,
@@ -505,16 +505,16 @@
     "value": "API gateway whose `turbo` models answer with no key and no account. LLM7 no longer documents this free access or its limits, so it can end without notice.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "ModelScope 永久免費 API",
+  "title": "ModelScope：Qwen/Qwen3.5-35B-A3B、Qwen/Qwen3.5-27B、+ API-Inference-enabled models",
   "provider": "ModelScope",
   "description": "Free API-Inference for registered users. Requires Alibaba Cloud account binding + real-name verification. 模型：Qwen/Qwen3.5-35B-A3B, Qwen/Qwen3.5-27B, + API-Inference-enabled models",
-  "value": "Free API-Inference for registered users. Requires Alibaba Cloud account binding + real-na…",
+  "value": "Free API-Inference for registered users. Requires Alibaba Cloud account binding + real-name verification.",
   "url": "https://modelscope.cn/my/myaccesstoken",
   "claim_deadline": null,
   "validity": null,
@@ -556,13 +556,13 @@
     "value": "Free API-Inference for registered users. Requires Alibaba Cloud account binding + real-name verification.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "NVIDIA NIM 永久免費 API",
+  "title": "NVIDIA NIM：nvidia/nemotron-3-ultra-550b-a55b、+ 92 more models",
   "provider": "NVIDIA NIM",
   "description": "Free with NVIDIA Developer Program membership. 100+ models. Rate-limited per model. 模型：nvidia/nemotron-3-ultra-550b-a55b, + 92 more models",
   "value": "Free with NVIDIA Developer Program membership. 100+ models. Rate-limited per model.",
@@ -607,13 +607,13 @@
     "value": "Free with NVIDIA Developer Program membership. 100+ models. Rate-limited per model.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "OpenRouter 永久免費 API",
+  "title": "OpenRouter：google/gemma-4-26b-a4b-it:free、google/gemma-4-31b-it:free、nvidia/nemotron-3.5-lightning:free",
   "provider": "OpenRouter",
   "description": "17 free models (marked with `:free` suffix). OpenAI SDK-compatible. 模型：google/gemma-4-26b-a4b-it:free, google/gemma-4-31b-it:free, nvidia/nemotron-3.5-lightning:free, nvidia/nemotron-3-ultra-550b-a55b:free, recursive/flint-v1.0:free, nvidia/nemotron-3.5-super-vl:free, nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
   "value": "17 free models",
@@ -658,13 +658,13 @@
     "value": "17 free models (marked with `:free` suffix). OpenAI SDK-compatible.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "OVHcloud AI Endpoints 永久免費 API",
+  "title": "OVHcloud AI Endpoints：Qwen3.5-397B-A17B、gpt-oss-120b、gpt-oss-20b",
   "provider": "OVHcloud AI Endpoints",
   "description": "Free anonymous tier (no API key, no signup): 2 RPM per IP per model. 20+ open-weight models hosted in EU. OpenAI SDK-compatible. 模型：Qwen3.5-397B-A17B, gpt-oss-120b, gpt-oss-20b, Meta-Llama-3_3-70B-Instruct, Qwen3.8-27B, Qwen3.6-27B, Qwen3.5-9B, Qwen2.5-VL-72B-Instruct, Mistral-Small-3.2-24B-Instruct-2506",
   "value": "Free anonymous tier",
@@ -709,13 +709,13 @@
     "value": "Free anonymous tier (no API key, no signup): 2 RPM per IP per model. 20+ open-weight models hosted in EU. OpenAI SDK-compatible.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "Runcrate 永久免費 API",
+  "title": "Runcrate：deepseek-ai/DeepSeek-V4.1-Flash、zai-org/GLM-5.3-Flash、zai-org/GLM-5.3",
   "provider": "Runcrate",
   "description": "Free usage on five open models with a GitHub sign-in, no credit card required (the no-card free usage applies to GitHub sign-ins only; a Google sign-up needs a card on file). One allowance per GitHub account at least 30 days old, limited per week (resets every Monday). 模型：deepseek-ai/DeepSeek-V4.1-Flash, zai-org/GLM-5.3-Flash, zai-org/GLM-5.3, Qwen/Qwen3.8-Flash, openai/gpt-oss-120b",
   "value": "Free usage on five open models with a GitHub sign-in, no credit card required",
@@ -760,16 +760,16 @@
     "value": "Free usage on five open models with a GitHub sign-in, no credit card required (the no-card free usage applies to GitHub sign-ins only; a Google sign-up needs a card on file). One allowance per GitHub account at least 30…",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  },
  {
   "category": "credit",
-  "title": "SiliconFlow 永久免費 API",
+  "title": "SiliconFlow：tencent/Hunyuan-MT-7B、XingChenAGI/Xing4.0-29B",
   "provider": "SiliconFlow",
   "description": "Permanently free models, no credit card required. Identity verification required. 100+ models in the catalog, most of them paid. 模型：tencent/Hunyuan-MT-7B, XingChenAGI/Xing4.0-29B",
-  "value": "Permanently free models, no credit card required. Identity verification required. 100+ mo…",
+  "value": "Permanently free models, no credit card required. Identity verification required. 100+ models in the catalog, most of them paid.",
   "url": "https://cloud.siliconflow.cn/account/ak",
   "claim_deadline": null,
   "validity": null,
@@ -811,7 +811,7 @@
     "value": "Permanently free models, no credit card required. Identity verification required. 100+ models in the catalog, most of them paid.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-11-30T08:42:18Z"
+    "fetched_at": "2026-11-30T08:55:40Z"
    }
   ]
  }

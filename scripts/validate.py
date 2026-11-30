@@ -11,7 +11,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from fetch.common import is_student_only, is_student_eligibility  # noqa: E402
+from fetch.common import (is_student_only, is_student_eligibility, is_domain_provider, has_tracking,  # noqa: E402
+                          registrable_domain, TITLE_BLACKLIST)
+
 TYPES = {
     "object": dict, "array": list, "string": str, "integer": int,
     "number": (int, float), "boolean": bool, "null": type(None),
@@ -94,6 +96,91 @@ def hard_assertions(items):
     return errs
 
 
+# ---- 品質警告（不讓流程失敗；超過門檻就寫進 meta.warnings / run.json，前端顯示成黃條）----
+DUP_PAIR_LIMIT = 5          # 同主網域＋標題相似的重複對數
+DOMAIN_PROVIDER_LIMIT = 10  # 網域寫法的 provider 筆數
+SOURCE_DROP = 0.30          # 來源筆數比上次少這個比例就警告
+COVERAGE_DROP = 10          # 覆蓋率掉超過這個百分點就警告
+CAT_NAME = {"credit": "額度", "hackathon": "比賽", "startup": "新創雲端", "deal": "折扣", "checkin": "中國平台積分"}
+# 這些網域是聚合平台，同網域不代表同一件事（每個黑客松各有自己的頁面）
+HOST_PLATFORMS = ("unstop.com", "devpost.com", "devfolio.co", "github.com", "mlh.io", "kaggle.com", "lu.ma", "hackerearth.com")
+
+
+def _tokens(title, provider):
+    import merge        # 延後匯入：merge 依賴 yaml，validate 單獨跑時才需要
+    return merge._tokens(title, provider)
+
+
+def duplicate_pairs(items):
+    """同分類、同主網域、標題 token Jaccard ≥ 0.5、而且來源沒有交集的項目對（只看有效項目）。
+    也就是「去重本來該併卻沒併」的疑似重複。聚合平台上的頁面（unstop、devpost…）不算。"""
+    by_dom = {}
+    for i in items:
+        if i.get("status") == "gone" or not i.get("url"):
+            continue
+        dom = registrable_domain(i["url"])
+        if not dom or dom.endswith(HOST_PLATFORMS):
+            continue
+        by_dom.setdefault((i["category"], dom), []).append(i)
+    pairs = []
+    for grp in by_dom.values():
+        toks = [(_tokens(i["title"], i["provider"]), i) for i in grp]
+        for a in range(len(toks)):
+            for b in range(a + 1, len(toks)):
+                (ta, ia), (tb, ib) = toks[a], toks[b]
+                if not (ta and tb and len(ta & tb) / len(ta | tb) >= 0.5):
+                    continue
+                if {x["name"] for x in ia["sources"]} & {x["name"] for x in ib["sources"]}:
+                    continue          # 同一來源的相鄰方案（Tier 2 / Tier 3）是刻意不併的，不算重複
+                pairs.append((ia["id"], ib["id"]))
+    return pairs
+
+
+def coverage(items):
+    """各分類 value、claim_deadline 的覆蓋率（% ，只算有效項目）。寫進 run.json 當下次比較的基準。"""
+    out = {}
+    for cat in sorted({i["category"] for i in items}):
+        act = [i for i in items if i["category"] == cat and i.get("status") == "active"]
+        if act:
+            out[cat] = {f: round(100 * sum(1 for i in act if i.get(f)) / len(act)) for f in ("value", "claim_deadline")}
+    return out
+
+
+def quality_warnings(items, prev_meta=None, cur_sources=None):
+    """回傳給人看的警告字串清單；正常資料下應該是空的。
+    prev_meta = 上一次的 run.json（含 sources 各來源筆數、coverage）；cur_sources = 這次各來源狀態（fetch.py 的 status）。
+    沒有就略過比較類檢查。"""
+    prev_meta = prev_meta or {}
+    w = []
+    pairs = duplicate_pairs(items)
+    if len(pairs) > DUP_PAIR_LIMIT:
+        w.append(f"重複疑似 {len(pairs)} 組（同主網域、標題相似），超過門檻 {DUP_PAIR_LIMIT}")
+    n = sum(1 for i in items if i.get("status") != "gone" and is_domain_provider(i.get("provider")))
+    if n > DOMAIN_PROVIDER_LIMIT:
+        w.append(f"供應商名稱還是網域寫法的有 {n} 筆，超過門檻 {DOMAIN_PROVIDER_LIMIT}")
+    n = sum(1 for i in items if has_tracking(i.get("url")) or any(has_tracking(s.get("url")) for s in i.get("sources", [])))
+    if n:
+        w.append(f"有 {n} 筆網址帶追蹤或邀請參數（utm、ref 等）")
+    bad = [i for i in items if i["category"] == "hackathon" and TITLE_BLACKLIST.search(i.get("title") or "")]
+    if bad:
+        w.append(f"有 {len(bad)} 筆比賽標題疑似測試或內部活動：{'、'.join(i['title'] for i in bad[:3])}")
+    prev_src = {s["name"]: s for s in prev_meta.get("sources", [])}
+    cur_src = {s["name"]: s for s in cur_sources or []}
+    for name, cur in cur_src.items():
+        old = prev_src.get(name)
+        if not old or old.get("status") != "ok" or cur.get("status") != "ok" or not old.get("count"):
+            continue          # 失敗的來源前端已另外顯示；沒有基準就不比
+        if cur["count"] < old["count"] * (1 - SOURCE_DROP):
+            w.append(f"來源 {name} 筆數從 {old['count']} 掉到 {cur['count']}，少了 {round(100 * (1 - cur['count'] / old['count']))}%")
+    old_cov, cov = prev_meta.get("coverage") or {}, coverage(items)
+    for cat, fields in cov.items():
+        for f, pct in fields.items():
+            before = (old_cov.get(cat) or {}).get(f)
+            if before is not None and before - pct > COVERAGE_DROP:
+                w.append(f"{CAT_NAME.get(cat, cat)}的{'價值' if f == 'value' else '截止日'}覆蓋率從 {before}% 掉到 {pct}%")
+    return w
+
+
 def main():
     p = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "data" / "data.json"
     data = json.loads(p.read_text())
@@ -104,6 +191,11 @@ def main():
             print("  -", e)
         sys.exit(1)
     print(f"✓ {p}：{len(data['items'])} 筆通過 schema 驗證")
+    shown = data.get("meta", {}).get("warnings") or []
+    fresh = quality_warnings(data["items"])
+    for x in shown + [f for f in fresh if f not in shown]:
+        print("  ⚠", x)
+    print(f"  meta.warnings：{len(shown)} 則；重新計算（不含與上次比較）：{len(fresh)} 則")
 
 
 if __name__ == "__main__":

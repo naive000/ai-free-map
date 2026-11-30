@@ -1,11 +1,9 @@
 """黑客松：SEPURI-SAI-KRISHNA/Hackathon-Radar（Devpost/Devfolio/Unstop/MLH 彙整）；失敗時改抓 Devpost 官方 JSON。"""
 import re
 
-from ..common import get_json, raw_gh, make_item, to_date, clean, is_student_only
+from ..common import get_json, raw_gh, make_item, to_date, clean, is_student_only, TITLE_BLACKLIST
 
 NAME = "hackathons"
-# 測試／內部活動不收
-TITLE_BLACKLIST = re.compile(r"\btest\b|debugging|internal hackathon", re.I)
 _LOC_REGION = [
     ("india", re.compile(r"\bindia\b|\b(mumbai|delhi|bengaluru|bangalore|chennai|hyderabad|pune|kolkata)\b", re.I)),
     ("us", re.compile(r"\busa\b|\bunited states\b|\bu\.s\.a?\b", re.I)),
@@ -71,7 +69,8 @@ def _from_radar(fetched_at):
             src_status=h.get("status"),
             extra={k: v for k, v in {"participants": h.get("participants"), "platforms": platforms,
                                       "duration_days": h.get("durationDays"), "image": h.get("imageUrl"),
-                                      "hackathon_status": h.get("status")}.items() if v},
+                                      "hackathon_status": h.get("status"),
+                                      "organizer": clean(h.get("organizer"), 120)}.items() if v},
             fetched_at=fetched_at,
         ))
     return out

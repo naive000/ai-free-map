@@ -1,7 +1,8 @@
 # 供應商別名表：左邊是正規化後的 key，右邊是要併成同一家的其他寫法（同樣先正規化再比對）
-# 正規化規則：小寫、去標點、去掉尾綴 ai / api / inc / labs / cloud / studio 等
+# 正規化規則：小寫、去標點、去掉尾綴 ai / api / inc / labs / cloud / studio 等（剝完不到 3 個字就不剝，避免 b、y、lm 撞名）
+# 網域寫法（docs.cloud.google.com、console.groq.com）：拆掉子網域、去 TLD、取主名，再查這張表
 google: [google gemini, gemini, google ai studio, google gemini api, google cloud vertex, vertex]
-openai: [openai platform]
+openai: [openai platform, chatgpt]
 anthropic: [claude, anthropic claude]
 mistral: [mistral la plateforme, la plateforme]
 zhipu: [z, zai, z ai, zhipu ai, bigmodel, zcode, autoclaw z zhipu, glm]
@@ -19,11 +20,29 @@ deepseek: [deepseek platform]
 moonshot: [kimi, moonshot kimi]
 xai: [x ai, grok]
 amazon: [aws, amazon bedrock, aws activate, amazon web services]
-microsoft: [azure, microsoft for startups, microsoft azure]
+microsoft: [azure, microsoft for startups, microsoft azure, bing]
 opencode: [opencode zen, opencode go]
 siliconflow: [硅基流动, silicon flow]
 volcengine: [火山引擎, 火山方舟, volcano engine, doubao]
-tencent: [腾讯云, 腾讯混元, hunyuan, tencent cloud]
+tencent: [腾讯云, 腾讯混元, hunyuan, tencent cloud, tencentcloud]
 baidu: [百度智能云, 千帆, qianfan, ernie]
 cognition: [devin, cognition devin, windsurf]
 qoder: [qoder 阿里]
+
+# 網域 → 可讀的公司名（含子網域，最長者優先）。名稱本身再去算 provider_key，所以 Grafana Labs 會歸到 grafana。
+_domains:
+  cloud.google.com: Google Cloud
+  huggingface.co: Hugging Face
+  chatgpt.com: ChatGPT
+  grafana-labs.typeform.com: Grafana Labs
+  portal.startups.microsoft.com: Microsoft for Startups
+  servicedesk.cncf.io: CNCF
+  platform.experientiallabs.ai: Experiential Labs
+  tokenharbor.ai: Token Harbor
+  signup.oraclecloud.com: Oracle Cloud
+  activity.huaweicloud.com: Huawei Cloud
+  alibabacloud.com: Alibaba Cloud
+  tencentcloud.com: Tencent Cloud
+
+# 品牌本名就是網域寫法：保留原樣，也不計入「網域寫法的供應商」警告
+_brand_domains: [B.ai, You.com, Free.ai, Build.io, Inference.net, Customer.io, Incident.io, cto.new, exe.dev]

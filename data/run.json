@@ -1,61 +1,84 @@
 {
- "generated_at": "2026-11-30T08:42:18Z",
+ "generated_at": "2026-11-30T08:55:40Z",
  "sources": [
   {
    "name": "freetokens",
    "status": "ok",
    "count": 429,
-   "ms": 40,
-   "at": "2026-11-30T08:42:18Z"
+   "ms": 52,
+   "at": "2026-11-30T08:55:40Z"
   },
   {
    "name": "aifree",
    "status": "ok",
    "count": 346,
-   "ms": 45,
-   "at": "2026-11-30T08:42:18Z"
+   "ms": 50,
+   "at": "2026-11-30T08:55:40Z"
   },
   {
    "name": "sourcey",
    "status": "ok",
    "count": 683,
-   "ms": 3430,
-   "at": "2026-11-30T08:42:18Z"
+   "ms": 3781,
+   "at": "2026-11-30T08:55:40Z"
   },
   {
    "name": "free_llm",
    "status": "ok",
    "count": 84,
-   "ms": 8,
-   "at": "2026-11-30T08:42:18Z"
+   "ms": 10,
+   "at": "2026-11-30T08:55:40Z"
   },
   {
    "name": "mnfst",
    "status": "ok",
    "count": 16,
    "ms": 2,
-   "at": "2026-11-30T08:42:18Z"
+   "at": "2026-11-30T08:55:40Z"
   },
   {
    "name": "tokenation",
    "status": "ok",
    "count": 12,
    "ms": 3,
-   "at": "2026-11-30T08:42:18Z"
+   "at": "2026-11-30T08:55:40Z"
   },
   {
    "name": "hackathons",
    "status": "ok",
    "count": 274,
-   "ms": 28,
-   "at": "2026-11-30T08:42:18Z"
+   "ms": 32,
+   "at": "2026-11-30T08:55:40Z"
   },
   {
    "name": "freebie_radar",
    "status": "ok",
    "count": 75,
-   "ms": 6,
-   "at": "2026-11-30T08:42:18Z"
+   "ms": 8,
+   "at": "2026-11-30T08:55:40Z"
   }
- ]
+ ],
+ "warnings": [],
+ "coverage": {
+  "checkin": {
+   "value": 100,
+   "claim_deadline": 20
+  },
+  "credit": {
+   "value": 100,
+   "claim_deadline": 3
+  },
+  "deal": {
+   "value": 100,
+   "claim_deadline": 100
+  },
+  "hackathon": {
+   "value": 48,
+   "claim_deadline": 52
+  },
+  "startup": {
+   "value": 100,
+   "claim_deadline": 0
+  }
+ }
 }
