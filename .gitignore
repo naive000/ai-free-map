@@ -31,12 +31,15 @@ __pycache__/
 *.tmp
 docs/screenshots/*.png
 !docs/screenshots/.keep
-/.claude/*
-!/.claude/skills/
-/.claude/skills/*
-!/.claude/skills/verify/
+/.claude/
 
 # 個人分流決定（不公開）
 /triage.json
 /triage.json.tmp
 design/shots*/
+
+# 本機專用文件（GitHub 只放對外產品）
+/AGENTS.md
+/CLAUDE.md
+/docs/RUNBOOK.md
+/docs/STAGE2-PLAN.md

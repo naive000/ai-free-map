@@ -45,7 +45,7 @@ fetch.py                                     server.py :7808
 | `nsf` | NSF 計畫公告 RSS | grant | 關鍵字過濾；截止日多半抽不到 |
 | ~~`kaggle`~~ | kaggle.com 內部 `ListCompetitions` | hackathon | **暫停**：非瀏覽器請求回 reCAPTCHA，轉接器保留未排程 |
 
-另有獨立的 **AI 動態** 管線 `signals.py` → `data/signals.json`（OpenRouter 模型 diff、Anthropic／OpenAI／Olshansk 官方公告、HF trending、HN、大廠新創方案頁監控），見 `docs/STAGE2-PLAN.md` Phase D。
+另有獨立的 **AI 動態** 管線 `signals.py` → `data/signals.json`（OpenRouter 模型 diff、Anthropic／OpenAI／Olshansk 官方公告、HF trending、HN、大廠新創方案頁監控）。
 
 單一來源失敗不影響其他來源；失敗的來源沿用上一次的資料並在 `run.json` 標 `failed`。
 
@@ -71,7 +71,7 @@ fetch.py                                     server.py :7808
 
 ## 6. UI（大眾版）
 
-> 第二階段規劃見 `docs/STAGE2-PLAN.md`。Phase A（2026-11-30）起每天預設開「今天」首頁。
+> 2026-11-30 起每天預設開「今天」首頁。
 
 - **今天（預設）**：自上次造訪以來的新出現（依分類）、從來源消失、即將截止（只算額度／新創／黑客松，7 天內）、我收下且快到期；首次建立日顯示說明而不列新增
   - 「上次造訪」= localStorage 記的上次資料日期；同一天重開沿用前一次基準；最多回看 7 天；首次建立日（history 的 bootstrap）不算新增
