@@ -48,6 +48,18 @@ def history_meta(days=14):
     return out
 
 
+def build_data():
+    """data.json 套上最新 review.json 與每日差異摘要（/api/data 與 scripts/build_site.py 共用）。"""
+    data = json.loads(DATA.read_text())
+    reviews = load_reviews()
+    for it in data["items"]:
+        r = reviews.get(it["id"])
+        if r:
+            it["review"] = r
+    data["meta"]["history"] = history_meta()
+    return data
+
+
 def git(*args, timeout=60):
     try:
         r = subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True, timeout=timeout)
@@ -139,15 +151,9 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, {"ok": True, "git": STATE["git_msg"], "pull": STATE["pull"]})
         if path == "/api/data":
             try:
-                data = json.loads(DATA.read_text())
+                data = build_data()
             except FileNotFoundError:
                 return self._send(404, {"error": "data/data.json 不存在，先跑 python3 fetch.py"})
-            reviews = load_reviews()
-            for it in data["items"]:
-                r = reviews.get(it["id"])
-                if r:
-                    it["review"] = r
-            data["meta"]["history"] = history_meta()
             data["meta"]["pull"] = STATE["pull"]
             return self._send(200, data)
         if path == "/api/triage":

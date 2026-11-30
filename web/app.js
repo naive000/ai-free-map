@@ -17,6 +17,9 @@ const SORTS = {
 };
 const PAGE = 60;
 const $ = (id) => document.getElementById(id);
+/* 唯讀版（GitHub Pages，scripts/build_site.py 產生）：讀靜態 JSON、不能覆核、分流存 localStorage */
+const STATIC = document.documentElement.dataset.static === "1";
+const API = STATIC ? { data: "data/data.json", signals: "data/signals.json" } : { data: "/api/data", signals: "/api/signals" };
 const store = {
   get(k, d) { try { const v = localStorage.getItem("aiintel:" + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem("aiintel:" + k, JSON.stringify(v)); } catch { /* 無痕模式等 */ } },
@@ -59,8 +62,9 @@ function syncURL() {
 }
 
 /* 雜訊過濾偏好（只存本機瀏覽器）：套用到今天、卡片、收件匣、名錄 */
-const PREF = Object.assign({ hideCats: [], hideCard: false, hideRegions: [] }, store.get("prefs", {}));
+const PREF = Object.assign({ hideCats: [], hideCard: false, hideRegions: [], showStudent: false }, store.get("prefs", {}));
 function prefOK(it) {
+  if (it.student_only && !PREF.showStudent) return false;   // 只限學生的方案預設隱藏
   if (PREF.hideCats.includes(it.category)) return false;
   if (PREF.hideCard && it.requires_card === true) return false;
   const rg = it.region || [];
@@ -83,7 +87,7 @@ function relTime(iso) {
 }
 
 async function load() {
-  const r = await fetch("/api/data", { cache: "no-store" });
+  const r = await fetch(API.data, { cache: "no-store" });
   if (!r.ok) throw new Error((await r.json()).error || r.statusText);
   DATA = await r.json();
   ITEMS = DATA.items;
@@ -169,6 +173,7 @@ function card(it) {
   if (it.score != null) meta.push(`<span class="pill score">AA ${Math.round(it.score)}</span>`);
   if (it.mode) meta.push(`<span class="pill">${it.mode === "online" ? "線上" : it.mode === "offline" ? "線下" : "混合"}</span>`);
   if (it.requires_card === false) meta.push(`<span class="pill">免信用卡</span>`);
+  if (it.student_only) meta.push(`<span class="pill">限學生</span>`);
   if (it.sources.length > 1) meta.push(`<span class="pill">${it.sources.length} 個來源</span>`);
   const d = decided(it);
   const badge = (it.status === "gone" ? `<span class="badge gone">已消失</span>` : isNew(it) ? `<span class="badge new">NEW</span>` : "")
@@ -251,10 +256,11 @@ function renderPrefs() {
   const box = (group, v, label, on) => `<label class="pf"><input type="checkbox" data-pg="${group}" value="${esc(v)}" ${on ? "checked" : ""}> ${esc(label)}</label>`;
   $("prefBody").innerHTML = `<h3>隱藏整個分類</h3><div class="pf-row">${CATS.map((c) => box("cat", c.key, c.label, PREF.hideCats.includes(c.key))).join("")}</div>
     <h3>隱藏需要信用卡的</h3><div class="pf-row">${box("card", "1", "需要綁信用卡的額度／方案", PREF.hideCard)}</div>
+    <h3>學生方案</h3><div class="pf-row">${box("student", "1", "顯示只限學生的額度、黑客松（預設隱藏）", PREF.showStudent)}</div>
     <h3>隱藏「只限這些地區」的</h3><div class="pf-row">${regions.map((r) => box("region", r, REGION_LABEL[r] || r, PREF.hideRegions.includes(r))).join("")}</div>
-    <p class="sm">只存在這台電腦的瀏覽器；不影響資料本身。全球／未標示地區的項目不會被地區偏好隱藏。</p>`;
+    <p class="sm">${STATIC ? "偏好與分流決定都只存在這個瀏覽器，換裝置不會同步" : "只存在這台電腦的瀏覽器"}；不影響資料本身。全球／未標示地區的項目不會被地區偏好隱藏。</p>`;
 }
-function prefCount() { return PREF.hideCats.length + (PREF.hideCard ? 1 : 0) + PREF.hideRegions.length; }
+function prefCount() { return PREF.hideCats.length + (PREF.hideCard ? 1 : 0) + PREF.hideRegions.length + (PREF.showStudent ? 1 : 0); }
 function savePrefs() {
   store.set("prefs", PREF);
   $("prefN").textContent = prefCount() ? ` ${prefCount()}` : "";
@@ -268,7 +274,7 @@ function renderFoot() {
     ? `<span class="ok">● ${esc(s.name)} ${s.count}</span>`
     : `<span class="bad" title="${esc(s.error || "")}">● ${esc(s.name)} 失敗${s.last_ok ? "（沿用 " + esc(s.last_ok.slice(0, 10)) + "）" : ""}</span>`).join("");
   const attr = (m.attribution || []).map((a) => `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.name)}</a>${a.license ? `（${esc(a.license)}）` : ""}`).join("、");
-  $("foot").innerHTML = `<div>來源狀態</div><div class="srcrow">${rows}</div><div>資料來自 ${attr}。本頁只彙整與連結，條件以官方頁面為準。</div>`;
+  $("foot").innerHTML = `<div>來源狀態</div><div class="srcrow">${rows}</div><div>資料來自 ${attr}。本頁只彙整與連結，條件以官方頁面為準${STATIC ? "；這是每日自動更新的唯讀版，每筆的「最後確認」日期見詳情" : ""}。</div>`;
 }
 
 function render() {
@@ -311,11 +317,14 @@ function openDetail(id) {
   if (it.extra?.promo_code) add("優惠碼", it.extra.promo_code);
   add("標籤", (it.tags || []).join("、"));
   add("首次出現", it.first_seen_at + (it.gone_at ? `；${it.gone_at} 從來源消失` : ""));
+  add("最後確認", lastChecked(it));
+  if (STATIC) add("覆核狀態", REVIEW_LABEL[it.review?.status || "pending"] + (it.review?.note ? `（${it.review.note}）` : ""));
   $("dFacts").innerHTML = f.join("");
   $("dDesc").textContent = it.description || "（來源沒有提供描述）";
   $("dDesc").hidden = !it.description;
   $("dSrcs").innerHTML = it.sources.map((s) => `<li><b>${esc(s.name)}</b>${s.status ? ` <span class="sm">· ${esc(s.status)}</span>` : ""}${s.verified_at ? ` <span class="sm">· 驗證 ${esc(s.verified_at)}</span>` : ""}
     ${s.value ? `<span class="sv">${esc(s.value)}</span>` : ""}${s.url ? `<a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.url.replace(/^https?:\/\//, "").slice(0, 70))}</a>` : ""}</li>`).join("");
+  $("dReviewH").hidden = $("dReview").hidden = STATIC;   // 唯讀版不能覆核，狀態改列在上面的欄位
   const rs = it.review?.status || "pending";
   document.querySelectorAll('input[name="rs"]').forEach((r) => { r.checked = r.value === rs; });
   $("dNote").value = it.review?.note || "";
@@ -323,6 +332,12 @@ function openDetail(id) {
   $("dSaved").className = "saved";
   $("dGo").href = safeUrl(it.url);
   $("detail").showModal();
+}
+
+/* 最後確認：來源標的驗證日、人工覆核日取較新的；都沒有就用最後一次在來源看到的日期 */
+function lastChecked(it) {
+  const v = [...it.sources.map((s) => s.verified_at || ""), (it.review?.reviewed_at || "").slice(0, 10)].filter(Boolean).sort().pop();
+  return v ? `${v.slice(0, 10)}（來源驗證或人工覆核）` : `${it.last_seen_at}（最後一次在來源看到；條件以官方頁面為準）`;
 }
 
 async function saveReview() {
@@ -428,17 +443,18 @@ function bind() {
     const c = e.target.closest("[data-pg]"); if (!c) return;
     const list = { cat: PREF.hideCats, region: PREF.hideRegions }[c.dataset.pg];
     if (c.dataset.pg === "card") PREF.hideCard = c.checked;
+    else if (c.dataset.pg === "student") PREF.showStudent = c.checked;
     else if (c.checked) list.push(c.value);
     else list.splice(list.indexOf(c.value), 1);
     savePrefs();
   });
   $("prefReset").addEventListener("click", () => {
-    PREF.hideCats = []; PREF.hideCard = false; PREF.hideRegions = [];
+    PREF.hideCats = []; PREF.hideCard = false; PREF.hideRegions = []; PREF.showStudent = false;
     renderPrefs(); savePrefs();
   });
   $("dSave").addEventListener("click", saveReview);
   $("detail").addEventListener("click", (e) => { if (e.target === $("detail")) $("detail").close(); });
-  setInterval(() => fetch("/api/ping").catch(() => {}), 60000);   // 頁面開著就維持 server 存活
+  if (!STATIC) setInterval(() => fetch("/api/ping").catch(() => {}), 60000);   // 頁面開著就維持 server 存活
 }
 
 (async function init() {

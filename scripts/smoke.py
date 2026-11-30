@@ -28,6 +28,60 @@ def wait_up(url, sec=15):
     raise SystemExit("server 沒起來")
 
 
+def static_checks(b, port, ok):
+    """GitHub Pages 唯讀版：build_site 輸出 → 靜態 http.server → 不打 /api、不能覆核、分流存 localStorage。"""
+    import tempfile
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import build_site
+    with tempfile.TemporaryDirectory() as tmp:
+        out, _ = build_site.build(Path(tmp) / "site")
+        st = subprocess.Popen([sys.executable, "-m", "http.server", str(port), "--bind", "127.0.0.1", "-d", str(out)],
+                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        try:
+            surl = f"http://127.0.0.1:{port}/"
+            for _ in range(100):
+                try:
+                    urllib.request.urlopen(surl, timeout=1)
+                    break
+                except Exception:  # noqa: BLE001
+                    time.sleep(0.1)
+            pg = b.new_page(viewport={"width": 1366, "height": 900})
+            errors, api = [], []
+            pg.on("pageerror", lambda e: errors.append(str(e)))
+            pg.on("request", lambda r: "/api/" in r.url and api.append(r.url))
+            pg.goto(surl)
+            pg.wait_for_selector(".td-hero", timeout=10000)
+            pg.screenshot(path=str(SHOTS / "static-today.png"), full_page=True)
+            pg.click('[data-view="cards"]')
+            pg.wait_for_selector(".card")
+            pg.locator(".card").first.click()
+            pg.wait_for_selector("dialog[open]")
+            facts = pg.locator("#dFacts").inner_text()
+            ok("唯讀版：詳情不能覆核、改列覆核狀態與最後確認",
+               not pg.locator("#dSave").is_visible() and "覆核狀態" in facts and "最後確認" in facts)
+            pg.screenshot(path=str(SHOTS / "static-detail.png"))
+            pg.keyboard.press("Escape")
+            pg.click('[data-view="inbox"]')
+            pg.wait_for_selector(".ib .rw")
+            first = pg.locator(".rw.on").get_attribute("data-id")
+            pg.locator("body").click(position={"x": 5, "y": 5})
+            pg.keyboard.press("y")
+            pg.wait_for_timeout(500)
+            tri = pg.evaluate("JSON.parse(localStorage.getItem('aiintel:triage') || '{}')")
+            ok("唯讀版：收件匣按 y → 存進 localStorage", tri.get(first, {}).get("decision") == "take", first)
+            pg.reload()
+            pg.wait_for_selector(".ib .rw")
+            pg.click('[data-view="today"]')
+            pg.wait_for_selector(".td-hero")
+            ok("唯讀版：重新整理後分流還在", "1我收下" in pg.locator(".td-pills").inner_text().replace("\n", "").replace(" ", ""))
+            ok("唯讀版：沒有呼叫 /api", not api, "; ".join(api[:3]))
+            ok("唯讀版：沒有 JS 錯誤", not errors, "; ".join(errors[:2]))
+            pg.close()
+        finally:
+            st.terminate()
+            st.wait(timeout=5)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=7899)
@@ -127,6 +181,8 @@ def main():
                     card.click()
                     pg.wait_for_selector("dialog[open]")
                     pg.screenshot(path=str(SHOTS / "detail.png"))
+                    facts = pg.locator("#dFacts").inner_text()
+                    ok("詳情列出「最後確認」", "最後確認" in facts)
                     pg.locator('.seg label:has(input[value="verified"])').click()
                     pg.fill("#dNote", "smoke 測試")
                     pg.click("#dSave")
@@ -276,6 +332,24 @@ def main():
                     pg.click("#prefReset")
                     pg.keyboard.press("Escape")
                     ok("偏好「全部顯示」恢復", pg.locator('[data-tab="deal"]').count() == 1)
+                    # ===== 學生方案：收錄但預設隱藏 =====
+                    n_stu = pg.evaluate("""() => {   // 舊資料還沒有學生方案時，臨時標一筆來測
+                        if (!ITEMS.some((it) => it.student_only)) ITEMS.find((it) => it.status === 'active' && it.category === 'hackathon').student_only = true;
+                        render(); return ITEMS.filter((it) => it.student_only).length; }""")
+                    shown_stu = pg.evaluate("ITEMS.filter((it) => it.student_only && baseFilter(it)).length")
+                    ok("學生方案有收錄但預設隱藏", n_stu > 0 and shown_stu == 0, f"收錄 {n_stu}、顯示 {shown_stu}")
+                    pg.click("#prefBtn")
+                    pg.check('#prefBody [data-pg="student"]')
+                    pg.keyboard.press("Escape")
+                    pg.click('[data-tab="hackathon"]')
+                    pg.wait_for_timeout(300)
+                    shown_stu = pg.evaluate("ITEMS.filter((it) => it.student_only && baseFilter(it)).length")
+                    pill = pg.evaluate("card(ITEMS.find((it) => it.student_only)).includes('限學生')")
+                    ok("偏好打開學生方案 → 出現並標「限學生」", shown_stu > 0 and pill, f"顯示 {shown_stu}")
+                    pg.click("#prefBtn")
+                    pg.click("#prefReset")
+                    pg.keyboard.press("Escape")
+                    ok("「全部顯示」後學生方案回到預設隱藏", pg.evaluate("ITEMS.filter((it) => it.student_only && baseFilter(it)).length") == 0)
                     pg.locator('[data-tab="credit"]').focus()
                     pg.keyboard.press("ArrowRight")
                     pg.wait_for_timeout(200)
@@ -349,6 +423,7 @@ def main():
             sw = m.evaluate("document.documentElement.scrollWidth")
             ok("手機名錄點供應商 → 顯示優惠且不橫向捲動", m.locator(".pp .off").first.is_visible() and sw <= 375, f"scrollWidth={sw}")
             m.screenshot(path=str(SHOTS / "mobile-dir.png"))
+            static_checks(b, a.port + 1, ok)
             b.close()
     finally:
         srv.terminate()

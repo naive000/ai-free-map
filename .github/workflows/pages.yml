@@ -1,0 +1,40 @@
+name: pages
+# GitHub Pages 唯讀版：每日抓完資料後、或 main 有新的程式／覆核時部署
+on:
+  workflow_run:
+    workflows: [daily-fetch]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ["web/**", "review.json", "scripts/build_site.py", "server.py", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main          # workflow_run 要拿到 daily-fetch 剛 commit 的資料
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: build
+        run: python3 scripts/build_site.py _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

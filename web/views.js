@@ -10,6 +10,7 @@ const TD = { open: {} };
 const DR = { prov: null, cat: "all", q: "", reading: false };
 
 async function loadTriage() {
+  if (STATIC) { TR.dec = store.get("triage", {}); return; }   // 唯讀版：分流只存在這個瀏覽器
   try { TR.dec = await (await fetch("/api/triage", { cache: "no-store" })).json(); } catch { TR.dec = {}; }
 }
 
@@ -68,7 +69,7 @@ function renderView(view) {
 let SIG = { items: [], sources: [] };
 const NW = { kind: "all", shown: 60 };
 async function loadSignals() {
-  try { const r = await fetch("/api/signals", { cache: "no-store" }); if (r.ok) SIG = await r.json(); } catch { /* 沒有動態也能用 */ }
+  try { const r = await fetch(API.signals, { cache: "no-store" }); if (r.ok) SIG = await r.json(); } catch { /* 沒有動態也能用 */ }
   SIG.items = SIG.items || []; SIG.sources = SIG.sources || [];
 }
 const KIND = {
@@ -292,7 +293,7 @@ const FOLDERS = [
   ["due", "今天截止", (it) => isLive(it) && !decOf(it) && dLeft(it) === 0],
   ["week", "7 天內截止", (it) => isLive(it) && !decOf(it) && dLeft(it) !== null && dLeft(it) >= 0 && dLeft(it) <= 7],
   ["new", "新出現", (it) => isLive(it) && !decOf(it) && isNew(it)],
-  ["gone", "消失", (it) => isGoneToday(it)],
+  ["gone", "消失", (it) => isGoneToday(it) && prefOK(it)],
   ["inbox", "全部待決定", (it) => isLive(it) && !decOf(it)],
   ["take", "我的待辦", (it) => decOf(it) === "take"],
   ["done", "已領取／報名", (it) => decOf(it) === "done"],
@@ -404,6 +405,7 @@ async function triageDecide(decision) {
 }
 
 async function postTriage(id, rec) {
+  if (STATIC) { store.set("triage", TR.dec); return; }   // TR.dec 已先更新
   const r = await fetch("/api/triage", {
     method: "POST", headers: { "Content-Type": "application/json", "X-AIIntel": "1" },
     body: JSON.stringify({ id, decision: rec?.decision || null, until: rec?.until || null }),
