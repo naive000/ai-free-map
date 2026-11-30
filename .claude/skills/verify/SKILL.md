@@ -10,7 +10,7 @@ description: 實際啟動並操作 AI 情報儀表板驗收（抓資料→schema
 2. schema：`python3 scripts/validate.py` 必須 ✓。
 3. 穩定性：同一份快取連跑兩次 `AIINTEL_OFFLINE=1 python3 fetch.py`，第二次「本次新增 0、本次消失 0」。
 4. 韌性：`AIINTEL_FAIL=aifree,sourcey AIINTEL_OFFLINE=1 python3 fetch.py` → 兩者標失敗但「改用上一份」，新增／消失仍為 0。
-5. 端到端：`python3 scripts/smoke.py` → 全部通過（目前 36 項，含今天首頁、分流收件匣、供應商名錄、新鮮度黃條、略過隱藏）；截圖在 `docs/screenshots/`（自己打開看 today*.png、tab-*.png、detail.png、inbox.png、dir*.png、mobile*.png、dark*.png）。
+5. 端到端：`python3 scripts/smoke.py` → 全部通過（目前 48 項，含今天首頁、分流收件匣（含 d 已領取、u 復原、j 局部更新）、供應商名錄、新鮮度黃條、略過隱藏、偏好、網址狀態、分頁方向鍵、手機首屏）；截圖在 `docs/screenshots/`（自己打開看 today*.png、tab-*.png、detail.png、inbox.png、dir*.png、mobile*.png、dark*.png）。
    今天首頁的「新出現」在首次建立日不會有資料，smoke 用 page.evaluate 模擬隔天差異來測。
    smoke 也會清空再還原 `triage.json`（分流決定，只留本機）。
    smoke 會起 server（port 7899，不 pull/不 push），測完自動還原 review.json 並撤掉測試 commit。

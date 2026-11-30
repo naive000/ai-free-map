@@ -3,7 +3,8 @@
    isNew、isGoneToday、openDetail、render、CATS。 */
 
 const CAT_LABEL = Object.fromEntries(CATS.map((c) => [c.key, c.label]));
-const DEC_LABEL = { take: "收下", skip: "略過", later: "明天再看" };
+const DEC_LABEL = { take: "收下", skip: "略過", later: "明天再看", done: "已領取／報名" };
+let UNDO = null;   // 最近一次分流決定，可按 u 或 toast 的「復原」撤回
 const TR = { dec: {}, folder: null, cat: "all", q: "", sel: null, reading: false, shown: 150 };
 const TD = { open: {} };
 const DR = { prov: null, cat: "all", q: "", reading: false };
@@ -13,7 +14,7 @@ async function loadTriage() {
 }
 
 /* ---------- 共用 ---------- */
-const isLive = (it) => it.status === "active" && it.review?.status !== "broken";
+const isLive = (it) => it.status === "active" && it.review?.status !== "broken" && prefOK(it);
 const dLeft = (it) => (it.claim_deadline ? daysBetween(TODAY, it.claim_deadline) : null);
 function decOf(it) {
   const d = TR.dec[it.id];
@@ -48,10 +49,11 @@ function catChips(cur, act) {
   return `<div class="chips">${["all", ...CATS.map((c) => c.key)].map((c) =>
     `<button type="button" class="chip ${cur === c ? "on" : ""}" data-act="${act}" data-v="${c}">${c === "all" ? "全部" : CAT_LABEL[c]}</button>`).join("")}</div>`;
 }
-function toast(msg) {
+function toast(msg, undoable = false) {
   const t = $("toast");
-  t.textContent = msg; t.hidden = false;
-  clearTimeout(toast._t); toast._t = setTimeout(() => { t.hidden = true; }, 1800);
+  t.innerHTML = esc(msg) + (undoable ? ` <button type="button" class="undo" data-undo>復原 <kbd>u</kbd></button>` : "");
+  t.hidden = false;
+  clearTimeout(toast._t); toast._t = setTimeout(() => { t.hidden = true; }, undoable ? 5000 : 1800);
 }
 const narrow = () => window.matchMedia("(max-width: 760px)").matches;
 
@@ -89,7 +91,7 @@ function tdSection(key, title, hint, list, folder, limit = 8) {
 function todayHTML() {
   const live = (it) => isLive(it) && decOf(it) !== "skip";
   const added = ITEMS.filter((it) => live(it) && isNew(it)).sort(byUrgency);
-  const gone = ITEMS.filter(isGoneToday);
+  const gone = ITEMS.filter((it) => isGoneToday(it) && prefOK(it));
   const soon = ITEMS.filter((it) => live(it) && soonKey(it) && decOf(it) !== "take").sort(byUrgency);
   const mine = ITEMS.filter((it) => decOf(it) === "take").sort(byUrgency);
   const mineSoon = mine.filter((it) => it.status !== "active" || (dLeft(it) !== null && dLeft(it) <= 7));
@@ -128,7 +130,8 @@ const FOLDERS = [
   ["new", "新出現", (it) => isLive(it) && !decOf(it) && isNew(it)],
   ["gone", "消失", (it) => isGoneToday(it)],
   ["inbox", "全部待決定", (it) => isLive(it) && !decOf(it)],
-  ["take", "已收下", (it) => decOf(it) === "take"],
+  ["take", "我的待辦", (it) => decOf(it) === "take"],
+  ["done", "已領取／報名", (it) => decOf(it) === "done"],
   ["later", "明天再看", (it) => decOf(it) === "later"],
   ["skip", "已略過", (it) => decOf(it) === "skip"],
 ];
@@ -155,7 +158,7 @@ function inboxHTML() {
   return `<div class="ib-bar">
       <div class="ib-prog"><span>7 天內截止 <b>${pool.length}</b> 筆・已決定 <b>${done}</b>・收下 <b>${nTake}</b></span>
         <span class="track" aria-hidden="true"><i style="width:${pct}%"></i></span></div>
-      <span class="keys">鍵盤 <kbd>j</kbd><kbd>k</kbd> 上下 · <kbd>y</kbd> 收下 · <kbd>n</kbd> 略過 · <kbd>l</kbd> 明天 · <kbd>o</kbd> 開官網 · <kbd>Enter</kbd> 詳情</span>
+      <span class="keys">鍵盤 <kbd>j</kbd><kbd>k</kbd> 上下 · <kbd>y</kbd> 收下 · <kbd>n</kbd> 略過 · <kbd>l</kbd> 明天 · <kbd>d</kbd> 已領取 · <kbd>u</kbd> 復原 · <kbd>o</kbd> 開官網 · <kbd>Enter</kbd> 詳情</span>
     </div>
     ${catChips(TR.cat, "tr-cat")}
     <div class="ib ${TR.reading ? "reading" : ""}">
@@ -198,6 +201,7 @@ function readPane(it) {
       <button type="button" class="take ${d === "take" ? "on" : ""}" data-act="tr-dec" data-v="take">收下<kbd>y</kbd></button>
       <button type="button" class="${d === "later" ? "on" : ""}" data-act="tr-dec" data-v="later">明天再看<kbd>l</kbd></button>
       <button type="button" class="${d === "skip" ? "on" : ""}" data-act="tr-dec" data-v="skip">略過<kbd>n</kbd></button>
+      <button type="button" class="done ${d === "done" ? "on" : ""}" data-act="tr-dec" data-v="done">已領取／報名<kbd>d</kbd></button>
     </div>
     ${d ? `<button type="button" class="linkbtn" data-act="tr-dec" data-v="">撤銷決定（${DEC_LABEL[d]}）</button>` : ""}
     <p class="rp-prov">${esc(it.provider)} · ${CAT_LABEL[it.category]}</p>
@@ -221,21 +225,60 @@ async function triageDecide(decision) {
   const i = before.indexOf(it.id);
   const next = before.slice(i + 1).find((id) => !decOf(ITEMS.find((x) => x.id === id))) ||
                before.find((id) => id !== it.id && !decOf(ITEMS.find((x) => x.id === id)));
-  if (decision && !["take", "later", "skip"].includes(TR.folder)) TR.sel = next || null;
+  if (decision && !["take", "later", "skip", "done"].includes(TR.folder)) TR.sel = next || null;
   if (narrow() && decision) TR.reading = !!TR.sel;
   render();
-  toast(decision ? `${DEC_LABEL[decision]}：${it.title.slice(0, 28)}` : "已撤銷");
+  UNDO = { id: it.id, prev: prev || null };
+  toast(decision ? `${DEC_LABEL[decision]}：${it.title.slice(0, 28)}` : "已撤銷", true);
   try {
-    const r = await fetch("/api/triage", {
-      method: "POST", headers: { "Content-Type": "application/json", "X-AIIntel": "1" },
-      body: JSON.stringify({ id: it.id, decision: decision || null, until }),
-    });
-    if (!r.ok) throw new Error((await r.json()).error || r.statusText);
+    await postTriage(it.id, decision ? TR.dec[it.id] : null);
   } catch (e) {
     if (prev) TR.dec[it.id] = prev; else delete TR.dec[it.id];
     render();
     toast("儲存失敗：" + e.message);
   }
+}
+
+async function postTriage(id, rec) {
+  const r = await fetch("/api/triage", {
+    method: "POST", headers: { "Content-Type": "application/json", "X-AIIntel": "1" },
+    body: JSON.stringify({ id, decision: rec?.decision || null, until: rec?.until || null }),
+  });
+  if (!r.ok) throw new Error((await r.json()).error || r.statusText);
+}
+
+async function triageUndo() {
+  if (!UNDO) return;
+  const { id, prev } = UNDO;
+  UNDO = null;
+  const cur = TR.dec[id];
+  if (prev) TR.dec[id] = prev; else delete TR.dec[id];
+  if (S.view === "inbox") TR.sel = id;
+  render();
+  toast("已復原");
+  try { await postTriage(id, prev); } catch (e) {
+    if (cur) TR.dec[id] = cur; else delete TR.dec[id];
+    render(); toast("復原失敗：" + e.message);
+  }
+}
+$("toast").addEventListener("click", (e) => { if (e.target.closest("[data-undo]")) triageUndo(); });
+
+/* 只更新選取狀態與閱讀窗格，保留清單捲動位置與焦點 */
+function inboxSelect(id) {
+  const root = $("viewRoot");
+  const it = ITEMS.find((x) => x.id === id);
+  if (!it) return;
+  TR.sel = id;
+  let row = null;
+  root.querySelectorAll(".rw").forEach((r) => {
+    const on = r.dataset.id === id;
+    r.classList.toggle("on", on); r.setAttribute("aria-selected", String(on));
+    if (on) row = r;
+  });
+  const rp = root.querySelector(".ib-read");
+  if (rp) rp.innerHTML = readPane(it);
+  row?.scrollIntoView({ block: "nearest" });
+  row?.focus({ preventScroll: true });
 }
 
 /* ---------- 供應商名錄 ---------- */
@@ -337,7 +380,9 @@ document.addEventListener("click", (e) => {
   switch (b.dataset.act) {
     case "tr-folder": TR.folder = v; TR.sel = null; TR.shown = 150; TR.reading = false; break;
     case "tr-cat": TR.cat = v; TR.sel = null; TR.shown = 150; break;
-    case "tr-sel": TR.sel = id; TR.reading = narrow(); break;
+    case "tr-sel":
+      if (!narrow()) { inboxSelect(id); return; }   // 桌面：只換選取與右側，不整塊重繪（焦點不會掉）
+      TR.sel = id; TR.reading = true; break;
     case "tr-back": TR.reading = false; break;
     case "tr-more": TR.shown += 150; break;
     case "tr-dec": triageDecide(v || null); return;
@@ -377,13 +422,14 @@ document.addEventListener("keydown", (e) => {
   if (S.view !== "inbox" || e.metaKey || e.ctrlKey || e.altKey) return;
   if ($("detail").open || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || "")) return;
   const k = e.key.toLowerCase();
-  if (k === "y" || k === "n" || k === "l") { e.preventDefault(); triageDecide({ y: "take", n: "skip", l: "later" }[k]); }
+  if (k === "y" || k === "n" || k === "l" || k === "d") { e.preventDefault(); triageDecide({ y: "take", n: "skip", l: "later", d: "done" }[k]); }
+  else if (k === "u") { e.preventDefault(); triageUndo(); }
   else if (k === "j" || k === "k") {
     e.preventDefault();
     const ids = inboxRows().slice(0, TR.shown).map((r) => r.id);
     const i = ids.indexOf(TR.sel);
     const n = ids[Math.max(0, Math.min(ids.length - 1, i + (k === "j" ? 1 : -1)))];
-    if (n) { TR.sel = n; render(); }
+    if (n) inboxSelect(n);
   } else if (k === "o") {
     const it = ITEMS.find((x) => x.id === TR.sel);
     if (it?.url) window.open(it.url, "_blank", "noopener");

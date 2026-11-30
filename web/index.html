@@ -24,13 +24,14 @@
       <button class="view" data-view="inbox" role="tab">分流收件匣</button>
       <button class="view" data-view="dir" role="tab">供應商名錄</button>
     </div>
+    <button type="button" class="btn prefbtn" id="prefBtn" title="隱藏不想看的分類、地區、需信用卡項目">⚙ 偏好<span id="prefN"></span></button>
   </div>
   <nav class="wrap tabs" id="tabs" role="tablist"></nav>
 </header>
 
 <main class="wrap">
-  <section id="viewRoot" hidden></section>
-  <div id="cardsView">
+  <section id="viewRoot" role="tabpanel" hidden></section>
+  <div id="cardsView" role="tabpanel">
   <section class="toolbar" aria-label="篩選">
     <input id="q" type="search" placeholder="搜尋標題、供應商、標籤…" autocomplete="off">
     <select id="region" aria-label="地區"></select>
@@ -41,9 +42,11 @@
     <label class="chk"><input type="checkbox" id="showBroken"> 顯示失效</label>
     <label class="chk"><input type="checkbox" id="showSkip"> 顯示已略過</label>
   </section>
+  <button type="button" class="btn morefilters" id="moreFilters" aria-expanded="false">更多篩選與標籤 ▾</button>
   <div class="tags" id="tagbar"></div>
   <div class="active-filter" id="activeFilter" hidden></div>
   <p class="resultline" id="resultline"></p>
+  <p class="legend">覆核：<span class="dot verified"></span>有效 <span class="dot pending"></span>待確認 <span class="dot stale"></span>過時 <span class="dot broken"></span>失效 · <b>AA</b> = Artificial Analysis 模型評分 · <b>NEW</b> = 自上次造訪後新出現</p>
   <section class="grid" id="grid" aria-live="polite"></section>
   <div class="more"><button id="more" class="btn" hidden>載入更多</button></div>
   </div>
@@ -85,6 +88,14 @@
     <footer class="dlg-foot">
       <a class="btn primary" id="dGo" target="_blank" rel="noopener">前往官方頁面 ↗</a>
     </footer>
+  </form>
+</dialog>
+<dialog id="prefs" aria-labelledby="pfTitle">
+  <form method="dialog" class="dlg">
+    <header class="dlg-head"><div><p class="dlg-prov">套用到今天、卡片、收件匣、名錄</p><h2 id="pfTitle">偏好：隱藏不想看的</h2></div>
+      <button class="x" value="close" aria-label="關閉">×</button></header>
+    <div class="dlg-body" id="prefBody"></div>
+    <footer class="dlg-foot"><button type="button" class="btn" id="prefReset">全部顯示</button><button class="btn primary" value="close">完成</button></footer>
   </form>
 </dialog>
 <script src="app.js"></script>

@@ -25,13 +25,48 @@ let DATA = null, ITEMS = [], TODAY = "";
 let BASE = "", BOOT = new Set(), DIFF_READY = false;   // 「自上次造訪以來」的基準日；首次建立日（不算新增）
 const VIEWS = ["today", "cards", "inbox", "dir"];
 const KEY_CATS = new Set(["credit", "startup", "hackathon"]);   // 「即將截止」只看這三類，折扣多為限時促銷
-const H0 = location.hash.slice(1);
+/* 網址：#today、#inbox、#dir，或卡片檢視 #credit?q=…&region=…&sort=…&tags=a,b&nocard=1（可加書籤） */
+function parseHash() {
+  const [key, qs] = location.hash.slice(1).split("?");
+  return { key: decodeURIComponent(key || ""), p: new URLSearchParams(qs || "") };
+}
+const H0 = parseHash().key;
 const S = {
   view: VIEWS.includes(H0) ? H0 : CATS.some((c) => c.key === H0) ? "cards" : "today",   // 每天打開預設「今天」
   tab: (CATS.some((c) => c.key === H0) ? H0 : store.get("tab", "credit")),
   q: "", region: "", mode: "", sort: "deadline", nocard: false,
   showOld: false, showBroken: false, showSkip: false, tags: new Set(), quick: "", shown: PAGE,
 };
+function applyParams(p) {
+  S.q = p.get("q") || ""; S.region = p.get("region") || ""; S.mode = p.get("mode") || "";
+  if (SORTS[p.get("sort")]) S.sort = p.get("sort");
+  S.nocard = p.get("nocard") === "1";
+  S.tags = new Set((p.get("tags") || "").split(",").filter(Boolean));
+  $("q").value = S.q; $("nocard").checked = S.nocard;
+}
+function syncURL() {
+  if (S.view !== "cards") return;
+  const p = new URLSearchParams();
+  if (S.q.trim()) p.set("q", S.q.trim());
+  if (S.region) p.set("region", S.region);
+  if (S.mode) p.set("mode", S.mode);
+  if (S.sort !== "deadline") p.set("sort", S.sort);
+  if (S.nocard) p.set("nocard", "1");
+  if (S.tags.size) p.set("tags", [...S.tags].join(","));
+  const qs = p.toString().replace(/%2C/g, ",");
+  history.replaceState(null, "", "#" + S.tab + (qs ? "?" + qs : ""));
+}
+
+/* 雜訊過濾偏好（只存本機瀏覽器）：套用到今天、卡片、收件匣、名錄 */
+const PREF = Object.assign({ hideCats: [], hideCard: false, hideRegions: [] }, store.get("prefs", {}));
+function prefOK(it) {
+  if (PREF.hideCats.includes(it.category)) return false;
+  if (PREF.hideCard && it.requires_card === true) return false;
+  const rg = it.region || [];
+  if (PREF.hideRegions.length && rg.length && rg.every((r) => PREF.hideRegions.includes(r))) return false;
+  return true;
+}
+const visibleCats = () => CATS.filter((c) => !PREF.hideCats.includes(c.key));
 let current = null;
 
 function esc(s) { return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
@@ -80,6 +115,7 @@ function isGoneToday(it) { return it.status === "gone" && !!it.gone_at && it.gon
 const decided = (it) => (typeof decOf === "function" ? decOf(it) : null);
 
 function baseFilter(it) {
+  if (!prefOK(it)) return false;
   if (!S.showBroken && it.review?.status === "broken") return false;
   if (!S.showSkip && decided(it) === "skip") return false;   // 分流略過的，卡片檢視也不再出現
   if (S.quick === "gone") return isGoneToday(it);
@@ -148,9 +184,9 @@ function card(it) {
 function renderHeader() {
   const m = DATA.meta;
   $("updated").textContent = `資料更新於 ${relTime(m.generated_at)}（${new Date(m.generated_at).toLocaleString("zh-TW", { hour12: false })}）· 共 ${m.total} 筆`;
-  const soon = ITEMS.filter((it) => isSoon(it) && KEY_CATS.has(it.category) && decided(it) !== "skip").length;
-  const added = ITEMS.filter((it) => isNew(it) && it.status === "active" && decided(it) !== "skip").length;
-  const gone = ITEMS.filter(isGoneToday).length;
+  const soon = ITEMS.filter((it) => isSoon(it) && KEY_CATS.has(it.category) && decided(it) !== "skip" && prefOK(it)).length;
+  const added = ITEMS.filter((it) => isNew(it) && it.status === "active" && decided(it) !== "skip" && prefOK(it)).length;
+  const gone = ITEMS.filter((it) => isGoneToday(it) && prefOK(it)).length;
   const stat = (k, n, label) => `<button class="stat ${k} ${S.quick === k ? "on" : ""}" data-quick="${k}" aria-pressed="${S.quick === k}"><b>${n}</b><span>${label}</span></button>`;
   $("stats").innerHTML = stat("new", DIFF_READY ? added : "—", DIFF_READY ? `${sinceLabel()}新增` : "新增（首次建立）")
     + stat("gone", gone, `${sinceLabel()}消失`) + stat("soon", soon, "7 天內截止");
@@ -168,9 +204,10 @@ function renderBanner() {
   for (const w of m.warnings || []) msgs.push(typeof w === "string" ? w : w.msg || JSON.stringify(w));
   $("banner").hidden = !msgs.length;
   $("banner").innerHTML = msgs.map((x) => `<div>⚠ ${esc(x)}</div>`).join("");
-  $("tabs").innerHTML = CATS.map((c) => {
+  if (!visibleCats().some((c) => c.key === S.tab)) S.tab = (visibleCats()[0] || CATS[0]).key;
+  $("tabs").innerHTML = visibleCats().map((c) => {
     const n = ITEMS.filter((it) => it.category === c.key && baseFilter(it)).length;
-    return `<button class="tab" role="tab" aria-selected="${S.tab === c.key}" data-tab="${c.key}">${c.label}<span class="n">${n}</span></button>`;
+    return `<button class="tab" role="tab" aria-selected="${S.tab === c.key}" tabindex="${S.tab === c.key ? 0 : -1}" aria-controls="grid" data-tab="${c.key}">${c.label}<span class="n">${n}</span></button>`;
   }).join("");
 }
 
@@ -201,6 +238,24 @@ function renderGrid() {
   $("grid").innerHTML = slice.length ? slice.map(card).join("") : `<div class="empty">沒有符合條件的項目，試試清除搜尋或篩選。</div>`;
   $("resultline").textContent = `顯示 ${slice.length} / ${list.length} 筆`;
   $("more").hidden = list.length <= S.shown;
+  syncURL();
+}
+
+/* ---------- 偏好對話框 ---------- */
+function renderPrefs() {
+  const regions = [...new Set(ITEMS.flatMap((it) => it.region || []))].filter((r) => r !== "global" && r !== "unknown").sort();
+  const box = (group, v, label, on) => `<label class="pf"><input type="checkbox" data-pg="${group}" value="${esc(v)}" ${on ? "checked" : ""}> ${esc(label)}</label>`;
+  $("prefBody").innerHTML = `<h3>隱藏整個分類</h3><div class="pf-row">${CATS.map((c) => box("cat", c.key, c.label, PREF.hideCats.includes(c.key))).join("")}</div>
+    <h3>隱藏需要信用卡的</h3><div class="pf-row">${box("card", "1", "需要綁信用卡的額度／方案", PREF.hideCard)}</div>
+    <h3>隱藏「只限這些地區」的</h3><div class="pf-row">${regions.map((r) => box("region", r, REGION_LABEL[r] || r, PREF.hideRegions.includes(r))).join("")}</div>
+    <p class="sm">只存在這台電腦的瀏覽器；不影響資料本身。全球／未標示地區的項目不會被地區偏好隱藏。</p>`;
+}
+function prefCount() { return PREF.hideCats.length + (PREF.hideCard ? 1 : 0) + PREF.hideRegions.length; }
+function savePrefs() {
+  store.set("prefs", PREF);
+  $("prefN").textContent = prefCount() ? ` ${prefCount()}` : "";
+  S.shown = PAGE;
+  render();
 }
 
 function renderFoot() {
@@ -214,7 +269,11 @@ function renderFoot() {
 
 function render() {
   store.set("tab", S.tab);
-  document.querySelectorAll("#views .view").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === S.view)));
+  document.querySelectorAll("#views .view").forEach((b) => {
+    const on = b.dataset.view === S.view;
+    b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1;
+    b.setAttribute("aria-controls", b.dataset.view === "cards" ? "cardsView" : "viewRoot");
+  });
   const cards = S.view === "cards";
   $("cardsView").hidden = !cards;
   $("viewRoot").hidden = cards;
@@ -288,6 +347,20 @@ async function saveReview() {
   }
 }
 
+/* 分頁列：左右方向鍵／Home／End 切換（WAI-ARIA tabs 的 roving tabindex） */
+function rovingKeys(container, sel) {
+  container.addEventListener("keydown", (e) => {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+    const btns = [...container.querySelectorAll(sel)];
+    const i = btns.indexOf(document.activeElement);
+    if (i < 0) return;
+    e.preventDefault();
+    const j = e.key === "Home" ? 0 : e.key === "End" ? btns.length - 1 : (i + (e.key === "ArrowRight" ? 1 : -1) + btns.length) % btns.length;
+    btns[j].click();
+    [...container.querySelectorAll(sel)][j]?.focus();   // 重繪後節點會換掉，重新找
+  });
+}
+
 function bind() {
   let qt;
   $("q").addEventListener("input", (e) => { clearTimeout(qt); qt = setTimeout(() => { S.q = e.target.value; S.shown = PAGE; renderGrid(); }, 120); });
@@ -332,11 +405,31 @@ function bind() {
     if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("card")) { e.preventDefault(); openDetail(e.target.dataset.id); }
   });
   window.addEventListener("hashchange", () => {   // 書籤／連結切換檢視或分頁
-    const h = location.hash.slice(1);
-    if (VIEWS.includes(h)) S.view = h;
-    else if (CATS.some((c) => c.key === h)) { S.view = "cards"; S.tab = h; }
+    const { key, p } = parseHash();
+    if (VIEWS.includes(key)) S.view = key;
+    else if (CATS.some((c) => c.key === key)) { S.view = "cards"; S.tab = key; applyParams(p); }
     else return;
     if (DATA) render();
+  });
+  rovingKeys($("views"), ".view");
+  rovingKeys($("tabs"), ".tab");
+  $("moreFilters").addEventListener("click", () => {
+    const open = $("cardsView").classList.toggle("more-open");
+    $("moreFilters").setAttribute("aria-expanded", String(open));
+  });
+  $("prefBtn").addEventListener("click", () => { renderPrefs(); $("prefs").showModal(); });
+  $("prefs").addEventListener("click", (e) => { if (e.target === $("prefs")) $("prefs").close(); });
+  $("prefBody").addEventListener("change", (e) => {
+    const c = e.target.closest("[data-pg]"); if (!c) return;
+    const list = { cat: PREF.hideCats, region: PREF.hideRegions }[c.dataset.pg];
+    if (c.dataset.pg === "card") PREF.hideCard = c.checked;
+    else if (c.checked) list.push(c.value);
+    else list.splice(list.indexOf(c.value), 1);
+    savePrefs();
+  });
+  $("prefReset").addEventListener("click", () => {
+    PREF.hideCats = []; PREF.hideCard = false; PREF.hideRegions = [];
+    renderPrefs(); savePrefs();
   });
   $("dSave").addEventListener("click", saveReview);
   $("detail").addEventListener("click", (e) => { if (e.target === $("detail")) $("detail").close(); });
@@ -346,6 +439,8 @@ function bind() {
 (async function init() {
   S.sort = store.get("sort", "deadline");
   if (!CATS.some((c) => c.key === S.tab)) S.tab = "credit";
+  if (S.view === "cards") applyParams(parseHash().p);
+  $("prefN").textContent = prefCount() ? ` ${prefCount()}` : "";
   bind();
   try {
     await load();

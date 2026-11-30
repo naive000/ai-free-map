@@ -288,3 +288,38 @@ kbd { font: 11px var(--mono); border: 1px solid var(--line); border-bottom-width
 .td-foot { color: var(--muted); font-size: 13px; }
 .td-foot .linkbtn { margin: 0 4px; vertical-align: baseline; }
 @media (max-width: 640px) { .v-today { margin-top: 10px; } .td-hero h2 { font-size: 19px; } }
+
+/* ===== Phase E：偏好、圖例、復原、已領取 ===== */
+.viewbar { align-items: center; gap: 8px; }
+.prefbtn { margin-left: auto; font-size: 13px; padding: 5px 10px; }
+.prefbtn span { color: var(--accent-text); font-weight: 700; }
+#prefs h3 { font-size: 14px; margin: 14px 0 6px; }
+#prefs h3:first-child { margin-top: 0; }
+.pf-row { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.pf { font-size: 14px; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+#prefs .sm { color: var(--muted); font-size: 12px; margin-top: 14px; }
+#prefs .dlg-foot { display: flex; justify-content: space-between; gap: 8px; }
+.legend { color: var(--muted); font-size: 12px; margin: -6px 0 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
+.legend .dot { margin-left: 4px; }
+.toast .undo { margin-left: 10px; border: 1px solid currentColor; background: none; color: inherit; font: inherit; font-size: 13px; border-radius: 6px; padding: 1px 8px; cursor: pointer; }
+.toast .undo kbd { font-size: 11px; opacity: .8; }
+.acts .done.on { background: var(--green-soft); color: var(--green); border-color: var(--green); }
+.acts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 760px) { .acts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ===== Phase F：手機首屏、更多篩選、焦點 ===== */
+.morefilters { display: none; font-size: 13px; padding: 5px 10px; margin: 0 0 8px; }
+.view:focus-visible, .tab:focus-visible, .rw:focus-visible, .tl:focus-visible, .card:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+@media (max-width: 640px) {
+  .top-row { padding-top: 10px; padding-bottom: 6px; gap: 8px; }
+  .brand h1 { font-size: 18px; }
+  .stats { gap: 6px; }
+  .stat { padding: 4px 8px; display: flex; align-items: baseline; gap: 6px; }
+  .stat b { font-size: 16px; display: inline; }
+  .stat span { font-size: 11px; line-height: 1.2; }
+  .morefilters { display: inline-flex; }
+  #cardsView:not(.more-open) .toolbar .chk:not(#cardWrap),
+  #cardsView:not(.more-open) .tags,
+  #cardsView:not(.more-open) .legend { display: none; }
+  .prefbtn { padding: 5px 8px; }
+}

@@ -5,7 +5,7 @@
 - GET  /                 web/index.html
 - GET  /api/data         data/data.json，並即時套上 review.json
 - POST /api/review       {"id","status","note"} → 寫 review.json → 背景 commit + push
-- GET/POST /api/triage   分流決定 {"id","decision":take|skip|later|null,"until"} → triage.json（只留本機）
+- GET/POST /api/triage   分流決定 {"id","decision":take|skip|later|done|null,"until"} → triage.json（只留本機）
 - GET  /api/ping         頁面開著時每分鐘打一次，維持存活
 - 閒置 IDLE_MIN 分鐘沒有任何請求就自動結束
 
@@ -26,7 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 WEB, DATA, REVIEW = ROOT / "web", ROOT / "data" / "data.json", ROOT / "review.json"
 TRIAGE = ROOT / "triage.json"          # 分流決定：只留本機（.gitignore），不推到公開 repo
-DECISIONS = {"take", "skip", "later"}
+DECISIONS = {"take", "skip", "later", "done"}
 STATUSES = {"pending", "verified", "stale", "broken"}
 LOCK = threading.Lock()
 STATE = {"last": time.time(), "push": True, "git_msg": None, "pull": None}
