@@ -342,3 +342,27 @@ kbd { font: 11px var(--mono); border: 1px solid var(--line); border-bottom-width
 .srcrow { display: flex; flex-wrap: wrap; gap: 4px 12px; }
 .srcrow .ok { color: var(--green); } .srcrow .bad { color: var(--red); }
 .srcrow .stale { color: var(--amber); }
+
+/* ---------- 問一句 ---------- */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.v-ask { max-width: 860px; margin: 18px auto 40px; }
+.aq { display: flex; flex-direction: column; gap: 12px; }
+.aq h2 { margin: 0; font-size: 24px; letter-spacing: -.01em; }
+.ask-box { display: flex; gap: 8px; align-items: center; background: var(--surface); border: 2px solid var(--line); border-radius: 14px; padding: 6px 6px 6px 14px; }
+.ask-box:focus-within { border-color: var(--accent); }
+.ask-box input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 17px; padding: 8px 0; }
+.ask-box input:focus { outline: none; }
+.ask-sug { display: flex; gap: 6px; flex-wrap: wrap; }
+.ask-sug button { font: inherit; font-size: 13px; color: var(--muted); background: var(--surface); border: 1px dashed var(--line); border-radius: 999px; padding: 4px 11px; cursor: pointer; }
+.ask-sug button:hover, .ask-sug button:focus-visible { color: var(--text); border-color: var(--accent); }
+.ask-parse { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
+.ask-parse .sm { color: var(--faint); }
+.tok { display: inline-flex; align-items: center; gap: 2px; background: var(--amber-soft); color: var(--amber); border-radius: 6px; padding: 2px 2px 2px 8px; font-weight: 600; }
+.tok button { font: inherit; border: 0; background: none; color: inherit; opacity: .75; cursor: pointer; padding: 0 6px; }
+.tok button:hover { opacity: 1; }
+.ask-ans { margin: 0; font-size: 16px; line-height: 1.6; border-left: 3px solid var(--accent); padding-left: 12px; }
+.ask-ans b { color: var(--accent-text); }
+.v-ask .chips { margin: 0; }
+.ask-rs { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 12px; }
+.ask-rs:empty { display: none; }
+@media (max-width: 640px) { .v-ask { margin-top: 10px; } .aq h2 { font-size: 20px; } .ask-box input { font-size: 16px; } }

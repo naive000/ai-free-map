@@ -60,7 +60,7 @@ const narrow = () => window.matchMedia("(max-width: 760px)").matches;
 function renderView(view) {
   const root = $("viewRoot");
   root.className = "view-root v-" + view;
-  root.innerHTML = view === "today" ? todayHTML() : view === "news" ? newsHTML() : view === "inbox" ? inboxHTML() : view === "dir" ? dirHTML() : "";
+  root.innerHTML = view === "today" ? todayHTML() : view === "ask" ? askHTML() : view === "news" ? newsHTML() : view === "inbox" ? inboxHTML() : view === "dir" ? dirHTML() : "";
   if (view === "inbox") root.querySelector(".rw.on")?.scrollIntoView({ block: "nearest" });
 }
 
@@ -103,6 +103,119 @@ function newsHTML() {
     ${list.length > shown.length ? `<button type="button" class="btn" data-act="nw-more">再顯示 60 則（共 ${list.length}）</button>` : ""}
     <p class="td-foot srcrow">${st}</p>`;
 }
+
+/* ---------- 問一句（把一句話拆成篩選條件，答案先講結論） ---------- */
+const AK = { text: null, off: {}, cat: "all", shown: 30 };
+const AK_SUG = ["7 天內截止 免綁卡 的免費額度", "獎金超過 10k 的線上黑客松", "AA 分數最高的", "中國平台 簽到", "新創 獎金最大",
+  "新出現的", "已驗證 的 API 額度", "本週 折扣", "補助"];
+const fmtUsd = (v) => "$" + (v >= 1e6 ? +(v / 1e6).toFixed(1) + "M" : v >= 1e3 ? +(v / 1e3).toFixed(1) + "K" : v);
+
+function parseAsk(s) {
+  const toks = [];
+  let rest = " " + s + " ";
+  const take = (re, tok) => {
+    const m = rest.match(re);
+    if (!m) return false;
+    rest = rest.replace(re, " ");
+    toks.push(typeof tok === "function" ? tok(m) : tok);
+    return true;
+  };
+  const dueOK = /截止|到期|deadline/i.test(s) || !/新的|新出現|新出现|新增/.test(s);   // 「今天新增的」是問新出現，不是問截止
+  dueOK && (take(/今天|今日|今晚/, { k: "due", v: 0, l: "今天截止" }) || take(/明天/, { k: "due", v: 1, l: "明天前截止" })
+    || take(/本週|這週|这周|一週|一周|7\s*天|七天/, { k: "due", v: 7, l: "7 天內截止" })
+    || take(/本月|這個月|30\s*天|一個月/, { k: "due", v: 30, l: "30 天內截止" }));
+  if (!dueOK) rest = rest.replace(/今天|今日|本週|這週/g, " ");
+  take(/中國平台|簽到|签到|積分|积分/, { k: "cat", v: "checkin", l: "分類＝中國平台積分" })
+    || take(/黑客松|hackathon|比賽|比赛|賞金|bounty/i, { k: "cat", v: "hackathon", l: "分類＝黑客松" })
+    || take(/新創|新创|startup|雲端方案/i, { k: "cat", v: "startup", l: "分類＝新創雲端" })
+    || take(/補助|补助|grant|資助|經費/i, { k: "cat", v: "grant", l: "分類＝補助" })
+    || take(/折扣|優惠|优惠|deal|黑五/i, { k: "cat", v: "deal", l: "分類＝折扣" })
+    || take(/免費額度|額度|额度|credit|\bapi\b/i, { k: "cat", v: "credit", l: "分類＝免費額度" });
+  take(/免綁卡|免信用卡|不綁卡|不用卡|免卡|no\s*card/i, { k: "nocard", l: "標明免信用卡" });
+  take(/線上|线上|online|遠端/i, { k: "mode", v: "online", l: "線上" }) || take(/線下|线下|實體|offline/i, { k: "mode", v: "offline", l: "線下" });
+  take(/印度|india/i, { k: "region", v: "india", l: "地區＝印度（含全球）" }) || take(/美國|美国/, { k: "region", v: "us", l: "地區＝美國（含全球）" })
+    || take(/台灣|臺灣|台湾/, { k: "region", v: "taiwan", l: "地區＝台灣（含全球）" }) || take(/中國|中国/, { k: "region", v: "china", l: "地區＝中國（含全球）" });
+  // 金額：要有「獎金／超過／$／k／萬／美元／以上」其中一個，避免把 GPT-5 的 5 當成金額
+  const mm = rest.match(/(獎金|奖金|價值)?\s*(超過|大於|至少|>=?|≥)?\s*(\$)?\s*(\d+(?:\.\d+)?)\s*(k|K|萬|万|千|m|M)?\s*(美元|美金|USD|usd)?\s*(以上)?/);
+  if (mm && (mm[1] || mm[2] || mm[3] || mm[5] || mm[6] || mm[7])) {
+    const v = +mm[4] * ({ k: 1e3, K: 1e3, 千: 1e3, 萬: 1e4, 万: 1e4, m: 1e6, M: 1e6 }[mm[5]] || 1);
+    rest = rest.replace(mm[0], " ");
+    toks.push({ k: "min", v, l: `獎金／額度 ≥ ${fmtUsd(v)}` });
+  }
+  take(/AA|分數|分数|評分|模型最強/i, { k: "sort", v: "score", l: "依 AA 分數排序" })
+    || take(/最大|最高|最多|最值錢/, { k: "sort", v: "worth", l: "依獎金／評分排序" });
+  take(/新的|新出現|新出现|新增/, { k: "new", l: `${sinceLabel()}新出現` });
+  take(/已驗證|已验证|可信|驗證過/, { k: "ver", l: "只看覆核有效" });
+  const STOP = /截止|到期|免費|免费|項目|东西|東西|資源|看看|全部|所有|獎金|奖金/g;
+  const words = rest.replace(STOP, " ").replace(/[的有哪些什麼什么嗎吗呢？?，,。給我找列出可以要和跟與还還]/g, " ")
+    .trim().split(/\s+/).filter((w) => w.length > 1);
+  if (words.length) toks.push({ k: "q", v: words.join(" "), l: `關鍵字「${words.join(" ")}」` });
+  return toks;
+}
+
+function askResults() {
+  const toks = parseAsk(AK.text || "").filter((t) => !AK.off[t.l]);
+  let xs = ITEMS.filter((it) => isLive(it) && decOf(it) !== "skip");
+  let sortHow = "urgency";
+  for (const t of toks) {
+    if (t.k === "due") xs = xs.filter((it) => { const n = dLeft(it); return n !== null && n >= 0 && n <= t.v; });
+    else if (t.k === "cat") xs = xs.filter((it) => it.category === t.v);
+    else if (t.k === "nocard") xs = xs.filter((it) => it.requires_card === false);
+    else if (t.k === "mode") xs = xs.filter((it) => it.mode === t.v);
+    else if (t.k === "region") xs = xs.filter((it) => (it.region || []).some((r) => r === t.v || r === "global"));
+    else if (t.k === "min") xs = xs.filter((it) => (it.prize_usd || 0) >= t.v);
+    else if (t.k === "new") xs = xs.filter(isNew);
+    else if (t.k === "ver") xs = xs.filter((it) => it.review?.status === "verified");
+    else if (t.k === "q") xs = xs.filter((it) => matchQ(it, t.v));
+    else if (t.k === "sort") sortHow = t.v;
+  }
+  const cats = new Set(xs.map((it) => it.category));
+  if (AK.cat !== "all") xs = xs.filter((it) => it.category === AK.cat);
+  xs.sort(sortHow === "score" ? (a, b) => (b.score ?? -1) - (a.score ?? -1) || byUrgency(a, b)
+    : sortHow === "worth" ? (a, b) => worth(b) - worth(a) || byUrgency(a, b) : byUrgency);
+  return { toks, xs, cats };
+}
+
+function askHTML() {
+  if (AK.text === null) AK.text = parseHash().key === "ask" ? parseHash().p.get("q") || "" : "";
+  const { toks, xs, cats } = askResults();
+  const top = xs[0];
+  const ds = xs.map(dLeft).filter((n) => n !== null && n >= 0);
+  const soon = ds.length ? Math.min(...ds) : null;
+  const newTok = toks.some((t) => t.k === "new") && !DIFF_READY;
+  const ans = !xs.length
+    ? `沒有符合的項目。${newTok ? "今天是首次建立日，還沒有「新出現」可以比較。" : "試著按 × 拿掉一個條件，或換個說法。"}`
+    : `${toks.length ? "" : "還沒有條件，先列出全部有效項目。"}找到 <b>${xs.length}</b> 筆。最值得先看的是「${esc(top.title)}」${top.value ? `（${esc(top.value.length > 40 ? top.value.slice(0, 40) + "…" : top.value)}）` : ""}。`
+      + (soon !== null ? `最快的${soon === 0 ? "今天" : ` ${soon} 天後`}截止。` : "這些都沒有截止日。");
+  const shown = xs.slice(0, AK.shown);
+  return `<div class="aq">
+    <h2>想領什麼？</h2>
+    <form class="ask-box" id="akForm" role="search"><label class="vh" for="akIn">用一句話描述想找的資源</label>
+      <input id="akIn" type="text" value="${esc(AK.text)}" placeholder="例如：獎金超過 10k 的線上黑客松" autocomplete="off" enterkeyhint="search">
+      <button type="submit" class="btn primary">問</button></form>
+    <div class="ask-sug" aria-label="範例問句">${AK_SUG.map((s) => `<button type="button" data-act="ak-sug" data-v="${esc(s)}">${esc(s)}</button>`).join("")}</div>
+    <div class="ask-parse">解讀為：${toks.length ? toks.map((t) => `<span class="tok">${esc(t.l)}<button type="button" data-act="ak-drop" data-v="${esc(t.l)}" aria-label="移除條件：${esc(t.l)}">×</button></span>`).join("")
+      : "<span class=\"sm\">（沒有條件）</span>"}${Object.keys(AK.off).length ? `<button type="button" class="linkbtn" data-act="ak-restore">還原拿掉的條件</button>` : ""}</div>
+    <p class="ask-ans" aria-live="polite">${ans}</p>
+    ${cats.size > 1 || AK.cat !== "all" ? `<div class="chips">${["all", ...CATS.map((c) => c.key).filter((c) => cats.has(c) || c === AK.cat)].map((c) =>
+      `<button type="button" class="chip ${AK.cat === c ? "on" : ""}" data-act="ak-cat" data-v="${c}">${c === "all" ? "不限分類" : CAT_LABEL[c]}</button>`).join("")}</div>` : ""}
+    <div class="tl-list ask-rs">${shown.map(tdRow).join("")}</div>
+    ${xs.length > shown.length ? `<button type="button" class="btn" data-act="ak-more">再顯示 30 筆（共 ${xs.length}）</button>` : ""}
+  </div>`;
+}
+
+function askSet(text) {
+  AK.text = text; AK.off = {}; AK.cat = "all"; AK.shown = 30;
+  history.replaceState(null, "", "#ask" + (text.trim() ? "?q=" + encodeURIComponent(text.trim()) : ""));
+}
+function askFromHash(p) { AK.text = p.get("q") || ""; AK.off = {}; AK.cat = "all"; AK.shown = 30; }
+document.addEventListener("submit", (e) => {
+  if (e.target.id !== "akForm") return;
+  e.preventDefault();
+  askSet($("akIn").value);
+  render();
+  $("akIn")?.focus();
+});
 
 /* ---------- 今天（每日首頁） ---------- */
 const soonKey = (it) => KEY_CATS.has(it.category) && dLeft(it) !== null && dLeft(it) >= 0 && dLeft(it) <= 7;
@@ -439,6 +552,11 @@ document.addEventListener("click", (e) => {
     case "tr-dec": triageDecide(v || null); return;
     case "td-more": TD.open[v] = !TD.open[v]; break;
     case "td-news": S.view = "news"; history.replaceState(null, "", "#news"); break;
+    case "ak-sug": askSet(v); break;
+    case "ak-drop": AK.off[v] = 1; AK.shown = 30; break;
+    case "ak-restore": AK.off = {}; break;
+    case "ak-cat": AK.cat = v; AK.shown = 30; break;
+    case "ak-more": AK.shown += 30; break;
     case "nw-kind": NW.kind = v; NW.shown = 60; break;
     case "nw-more": NW.shown += 60; break;
     case "td-inbox": S.view = "inbox"; TR.folder = v; TR.cat = "all"; TR.sel = null; TR.shown = 150; history.replaceState(null, "", "#inbox"); break;

@@ -24,9 +24,9 @@ const store = {
 
 let DATA = null, ITEMS = [], TODAY = "";
 let BASE = "", BOOT = new Set(), DIFF_READY = false;   // 「自上次造訪以來」的基準日；首次建立日（不算新增）
-const VIEWS = ["today", "news", "cards", "inbox", "dir"];
+const VIEWS = ["today", "ask", "news", "cards", "inbox", "dir"];
 const KEY_CATS = new Set(["credit", "startup", "hackathon", "grant"]);   // 「即將截止」只看這三類，折扣多為限時促銷
-/* 網址：#today、#inbox、#dir，或卡片檢視 #credit?q=…&region=…&sort=…&tags=a,b&nocard=1（可加書籤） */
+/* 網址：#today、#ask?q=…、#inbox、#dir，或卡片檢視 #credit?q=…&region=…&sort=…&tags=a,b&nocard=1（可加書籤） */
 function parseHash() {
   const [key, qs] = location.hash.slice(1).split("?");
   return { key: decodeURIComponent(key || ""), p: new URLSearchParams(qs || "") };
@@ -379,7 +379,8 @@ function bind() {
   $("views").addEventListener("click", (e) => {
     const b = e.target.closest("[data-view]"); if (!b) return;
     S.view = b.dataset.view;
-    history.replaceState(null, "", "#" + (S.view === "cards" ? S.tab : S.view)); render();
+    const q = S.view === "ask" && typeof AK === "object" && AK.text?.trim() ? "?q=" + encodeURIComponent(AK.text.trim()) : "";
+    history.replaceState(null, "", "#" + (S.view === "cards" ? S.tab : S.view) + q); render();
   });
   $("tabs").addEventListener("click", (e) => {
     const b = e.target.closest("[data-tab]"); if (!b) return;
@@ -410,7 +411,7 @@ function bind() {
   });
   window.addEventListener("hashchange", () => {   // 書籤／連結切換檢視或分頁
     const { key, p } = parseHash();
-    if (VIEWS.includes(key)) S.view = key;
+    if (VIEWS.includes(key)) { S.view = key; if (key === "ask" && typeof askFromHash === "function") askFromHash(p); }
     else if (CATS.some((c) => c.key === key)) { S.view = "cards"; S.tab = key; applyParams(p); }
     else return;
     if (DATA) render();
