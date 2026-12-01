@@ -1,41 +1,41 @@
 {
- "generated_at": "2026-11-30T09:06:06Z",
- "today": "2026-11-30",
+ "generated_at": "2026-12-01T12:00:38Z",
+ "today": "2026-12-01",
  "sources": [
   {
    "name": "openrouter",
    "status": "ok",
-   "count": 4,
+   "count": 13,
    "error": null,
-   "last_item_at": "2026-11-26"
+   "last_item_at": "2026-12-01"
   },
   {
    "name": "anthropic",
    "status": "ok",
-   "count": 1,
+   "count": 2,
    "error": null,
-   "last_item_at": "2026-11-23"
+   "last_item_at": "2026-11-30"
   },
   {
    "name": "openai",
    "status": "ok",
    "count": 2,
    "error": null,
-   "last_item_at": "2026-11-24"
+   "last_item_at": "2026-11-30"
   },
   {
    "name": "olshansk:google_ai",
    "status": "ok",
    "count": 1,
    "error": null,
-   "last_item_at": "2026-11-24"
+   "last_item_at": "2026-11-30"
   },
   {
    "name": "olshansk:mistral",
    "status": "ok",
-   "count": 0,
+   "count": 1,
    "error": null,
-   "last_item_at": "2026-11-05"
+   "last_item_at": "2026-11-30"
   },
   {
    "name": "olshansk:xainews",
@@ -56,7 +56,7 @@
    "status": "ok",
    "count": 0,
    "error": null,
-   "last_item_at": "2026-11-23"
+   "last_item_at": "2026-11-30"
   },
   {
    "name": "olshansk:ollama",
@@ -75,26 +75,298 @@
   {
    "name": "hf",
    "status": "ok",
-   "count": 4,
+   "count": 5,
    "error": null,
-   "last_item_at": "2026-11-24"
+   "last_item_at": "2026-11-25"
   },
   {
    "name": "hn",
    "status": "ok",
-   "count": 3,
+   "count": 8,
    "error": null,
-   "last_item_at": "2026-11-30"
+   "last_item_at": "2026-12-01"
   },
   {
    "name": "pages",
    "status": "ok",
-   "count": 0,
+   "count": 1,
    "error": null,
-   "last_item_at": null
+   "last_item_at": "2026-12-01"
   }
  ],
  "items": [
+  {
+   "id": "anthropic:official:2026-11-30",
+   "date": "2026-12-01",
+   "published_at": "2026-11-30",
+   "kind": "official",
+   "source": "anthropic",
+   "title": "Anthropic 平台更新（2026-11-30）：We’ve retired the Claude Sonnet 4.5 model (claude-sonnet-4-5-20250929… 等 6 項",
+   "summary": "The Claude Enterprise Analytics API now reports daily usage of the new projects experienc… We’ve retired the Claude Sonnet 4.5 model (claude-sonnet-4-5-20250929 and claude-sonnet-4… The Compliance AP…",
+   "url": "https://platform.claude.com/docs/en/release-notes/overview#november-30-2026",
+   "score": 85,
+   "tags": [
+    "official",
+    "anthropic",
+    "release-notes"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:~deepseek/deepseek-flash-latest:prompt=0.00000002,completion=0.0000002",
+   "date": "2026-12-01",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "DeepSeek: DeepSeek Flash Latest 輸入價 $0.04 → $0.02（-44%）、輸出價 $0.50 → $0.20（-60%） /M tokens",
+   "summary": "~deepseek/deepseek-flash-latest 降價：輸入價 $0.04 → $0.02（-44%）；輸出價 $0.50 → $0.20（-60%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/~deepseek/deepseek-flash-latest",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:deepseek/deepseek-v4.1-flash-1017:prompt=0.00000002,completion=0.0000002",
+   "date": "2026-12-01",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "DeepSeek: DeepSeek V4.1 Flash 1017 輸入價 $0.30 → $0.02（-93%）、輸出價 $1.20 → $0.20（-83%） /M tokens",
+   "summary": "deepseek/deepseek-v4.1-flash-1017 降價：輸入價 $0.30 → $0.02（-93%）；輸出價 $1.20 → $0.20（-83%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:expiring:upstage/solar-mini4:2026-12-03",
+   "date": "2026-12-01",
+   "published_at": null,
+   "kind": "expiring",
+   "source": "openrouter",
+   "title": "OpenRouter 模型 Upstage: Solar Mini 4 將於 2026-12-03 下架（剩 2 天）",
+   "summary": "upstage/solar-mini4 的 expiration_date 為 2026-12-03，請改用替代模型。",
+   "url": "https://openrouter.ai/upstage/solar-mini4",
+   "score": 75,
+   "tags": [
+    "model",
+    "expiring"
+   ]
+  },
+  {
+   "id": "openrouter:expiring:sao10k/l3.1-euryale-70b:2026-12-01",
+   "date": "2026-12-01",
+   "published_at": null,
+   "kind": "expiring",
+   "source": "openrouter",
+   "title": "OpenRouter 模型 Sao10K: Llama 3.1 Euryale 70B v2.2 將於 2026-12-01 下架（剩 0 天）",
+   "summary": "sao10k/l3.1-euryale-70b 的 expiration_date 為 2026-12-01，請改用替代模型。",
+   "url": "https://openrouter.ai/sao10k/l3.1-euryale-70b",
+   "score": 75,
+   "tags": [
+    "model",
+    "expiring"
+   ]
+  },
+  {
+   "id": "openrouter:expiring:sao10k/l3-lunaris-8b:2026-12-01",
+   "date": "2026-12-01",
+   "published_at": null,
+   "kind": "expiring",
+   "source": "openrouter",
+   "title": "OpenRouter 模型 Sao10K: Llama 3 8B Lunaris 將於 2026-12-01 下架（剩 0 天）",
+   "summary": "sao10k/l3-lunaris-8b 的 expiration_date 為 2026-12-01，請改用替代模型。",
+   "url": "https://openrouter.ai/sao10k/l3-lunaris-8b",
+   "score": 75,
+   "tags": [
+    "model",
+    "expiring"
+   ]
+  },
+  {
+   "id": "hn:community:50707834",
+   "date": "2026-12-01",
+   "published_at": "2026-12-01",
+   "kind": "community",
+   "source": "hn",
+   "title": "HN 熱議：Initial Assessment of Anthropic's Findings on Lattice Cryptography（691 分，345 則留言）",
+   "summary": "Hacker News 691 分、345 則留言；討論串 https://news.ycombinator.com/item?id=50707834",
+   "url": "https://cirg.org/statements/1/",
+   "score": 75,
+   "tags": [
+    "hn",
+    "community"
+   ]
+  },
+  {
+   "id": "hn:community:50705136",
+   "date": "2026-12-01",
+   "published_at": "2026-12-01",
+   "kind": "community",
+   "source": "hn",
+   "title": "HN 熱議：CrowdGPT – A Collaboratively Trained AI（490 分，193 則留言）",
+   "summary": "Hacker News 490 分、193 則留言；討論串 https://news.ycombinator.com/item?id=50705136",
+   "url": "https://www.crowdgpt.net/",
+   "score": 75,
+   "tags": [
+    "hn",
+    "community"
+   ]
+  },
+  {
+   "id": "hn:community:50701252",
+   "date": "2026-12-01",
+   "published_at": "2026-11-30",
+   "kind": "community",
+   "source": "hn",
+   "title": "HN 熱議：Cryptanalytic result from Anthropic: paper title leaked（550 分，757 則留言）",
+   "summary": "Hacker News 550 分、757 則留言；討論串 https://news.ycombinator.com/item?id=50701252",
+   "url": "https://twitter.com/justalexoki/status/2127397764250456277",
+   "score": 75,
+   "tags": [
+    "hn",
+    "community"
+   ]
+  },
+  {
+   "id": "hn:community:50699217",
+   "date": "2026-12-01",
+   "published_at": "2026-11-30",
+   "kind": "community",
+   "source": "hn",
+   "title": "HN 熱議：I built an LLM where Gemini 4 wrote the initial weights as code（514 分，174 則留言）",
+   "summary": "Hacker News 514 分、174 則留言；討論串 https://news.ycombinator.com/item?id=50699217",
+   "url": "https://weights-as-code.pages.dev/",
+   "score": 75,
+   "tags": [
+    "hn",
+    "community"
+   ]
+  },
+  {
+   "id": "hn:community:50698797",
+   "date": "2026-12-01",
+   "published_at": "2026-11-30",
+   "kind": "community",
+   "source": "hn",
+   "title": "HN 熱議：People report Claude sabotages any ML-related projects/tasks（1072 分，362 則留言）",
+   "summary": "Hacker News 1072 分、362 則留言；討論串 https://news.ycombinator.com/item?id=50698797",
+   "url": "https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/",
+   "score": 75,
+   "tags": [
+    "hn",
+    "community"
+   ]
+  },
+  {
+   "id": "olshansk:mistral:https://mistral.ai/news/mistral-multimodal-embed",
+   "date": "2026-12-01",
+   "published_at": "2026-11-30",
+   "kind": "official",
+   "source": "olshansk:mistral",
+   "title": "Mistral 公告：Introducing Mistral Multimodal Embed",
+   "summary": "Clipstral is Mistral's 1.2B open-weight multimodal embedding model unifying images, videos and multilingual text, with fast, flexible deployment.",
+   "url": "https://mistral.ai/news/mistral-multimodal-embed",
+   "score": 72,
+   "tags": [
+    "official",
+    "mistral"
+   ]
+  },
+  {
+   "id": "hf:trending:baidu/Unlimited-SVG",
+   "date": "2026-12-01",
+   "published_at": "2026-11-25",
+   "kind": "trending",
+   "source": "hf",
+   "title": "Hugging Face 熱門模型 baidu/Unlimited-SVG（趨勢第 4，412 讚）",
+   "summary": "近 14 天新模型；image-text-to-text、transformers；下載 206，趨勢分 392。",
+   "url": "https://huggingface.co/baidu/Unlimited-SVG",
+   "score": 71,
+   "tags": [
+    "hf",
+    "model",
+    "trending"
+   ]
+  },
+  {
+   "id": "openrouter:model_new:~google/gemini-neon-latest",
+   "date": "2026-12-01",
+   "published_at": "2026-12-01",
+   "kind": "model_new",
+   "source": "openrouter",
+   "title": "OpenRouter 新模型 Google: Gemini Neon Latest",
+   "summary": "~google/gemini-neon-latest 於 2026-12-01 上架。 輸入 $3.00／輸出 $15.00 每百萬 tokens。",
+   "url": "https://openrouter.ai/~google/gemini-neon-latest",
+   "score": 70,
+   "tags": [
+    "model",
+    "new"
+   ]
+  },
+  {
+   "id": "openrouter:model_new:~google/gemini-hydrogen-latest",
+   "date": "2026-12-01",
+   "published_at": "2026-12-01",
+   "kind": "model_new",
+   "source": "openrouter",
+   "title": "OpenRouter 新模型 Google: Gemini Hydrogen Latest",
+   "summary": "~google/gemini-hydrogen-latest 於 2026-12-01 上架。 輸入 $1.50／輸出 $7.50 每百萬 tokens。",
+   "url": "https://openrouter.ai/~google/gemini-hydrogen-latest",
+   "score": 70,
+   "tags": [
+    "model",
+    "new"
+   ]
+  },
+  {
+   "id": "openrouter:model_new:~google/gemini-carbon-latest",
+   "date": "2026-12-01",
+   "published_at": "2026-12-01",
+   "kind": "model_new",
+   "source": "openrouter",
+   "title": "OpenRouter 新模型 Google: Gemini Carbon Latest",
+   "summary": "~google/gemini-carbon-latest 於 2026-12-01 上架。 輸入 $2.00／輸出 $10.00 每百萬 tokens。",
+   "url": "https://openrouter.ai/~google/gemini-carbon-latest",
+   "score": 70,
+   "tags": [
+    "model",
+    "new"
+   ]
+  },
+  {
+   "id": "openrouter:model_new:stepfun/step-5",
+   "date": "2026-12-01",
+   "published_at": "2026-11-30",
+   "kind": "model_new",
+   "source": "openrouter",
+   "title": "OpenRouter 新模型 StepFun: Step 5",
+   "summary": "stepfun/step-5 於 2026-11-30 上架。 輸入 $1.00／輸出 $2.70 每百萬 tokens。",
+   "url": "https://openrouter.ai/stepfun/step-5",
+   "score": 70,
+   "tags": [
+    "model",
+    "new"
+   ]
+  },
+  {
+   "id": "pages:openai_startups:faa2ae29",
+   "date": "2026-12-01",
+   "published_at": null,
+   "kind": "page_change",
+   "source": "pages",
+   "title": "OpenAI 新創方案 方案頁內容更新",
+   "summary": "StartupNov 30, 2026",
+   "url": "https://openai.com/startups/",
+   "score": 50,
+   "tags": [
+    "page",
+    "startup"
+   ]
+  },
   {
    "id": "openai:official:https://openai.com/index/introducing-shirudo",
    "date": "2026-11-30",

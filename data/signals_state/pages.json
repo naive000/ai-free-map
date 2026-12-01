@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-11-30T09:06:06Z",
+ "fetched_at": "2026-12-01T12:00:38Z",
  "pages": {
   "aws_activate": {
    "amounts": [
@@ -49,7 +49,7 @@
     "Whether you're building an AI-native product with Amazon Bedrock or using Kiro to accelerate development, promotional credits help you get from idea to launch."
    ],
    "url": "https://aws.amazon.com/startups/credits",
-   "checked_at": "2026-11-30T09:06:06Z"
+   "checked_at": "2026-12-01T12:00:38Z"
   },
   "ms_founders": {
    "amounts": [
@@ -157,7 +157,7 @@
     "“By leveraging Azure … and the expert technical guidance from Microsoft for Startups, we accelerated the development of our product platform.”"
    ],
    "url": "https://www.microsoft.com/en-us/startups",
-   "checked_at": "2026-11-30T09:06:06Z"
+   "checked_at": "2026-12-01T12:00:38Z"
   },
   "cloudflare_startups": {
    "amounts": [
@@ -238,7 +238,7 @@
     "Your startup has a public social media presence"
    ],
    "url": "https://www.cloudflare.com/forstartups/",
-   "checked_at": "2026-11-30T09:06:06Z"
+   "checked_at": "2026-12-01T12:00:38Z"
   },
   "nvidia_inception": {
    "amounts": [],
@@ -289,11 +289,11 @@
     "Your company needs to be incorporated, and you'll need to provide the incorporation date when you apply."
    ],
    "url": "https://www.nvidia.com/en-us/startups/",
-   "checked_at": "2026-11-30T09:06:06Z"
+   "checked_at": "2026-12-01T12:00:38Z"
   },
   "openai_startups": {
    "amounts": [],
-   "text_hash": "cacb4a4725176969a80ed18ef0678ed222ed16e3",
+   "text_hash": "faa2ae29dac93dc424492a659698573af09a20ba",
    "sentences": [
     "Do you offer API credits?",
     "Does OpenAI offer Zero Data Retention (ZDR) for startups?",
@@ -313,7 +313,7 @@
     "StartupNov 10, 2026",
     "StartupNov 12, 2026",
     "StartupNov 23, 2026",
-    "StartupNov 9, 2026",
+    "StartupNov 30, 2026",
     "Startups backed by a VC partner receive dedicated technical and GTM support.",
     "Subscribe to the Startup Drop",
     "Track your credit usage here⁠(opens in a new window).",
@@ -325,7 +325,7 @@
     "You’ll also be invited to exclusive events and get a direct line to the Startup team."
    ],
    "url": "https://openai.com/startups/",
-   "checked_at": "2026-11-30T09:06:06Z"
+   "checked_at": "2026-12-01T12:00:38Z"
   },
   "anthropic_startups": {
    "amounts": [
@@ -363,7 +363,7 @@
     "Your membership includes offers on AI-native tools through the Claude Startup Stack, access to group sessions with Anthropic’s Applied AI team every other week, and invites to Claude Startup events, hackathons, and community meetups."
    ],
    "url": "https://claude.com/programs/startups",
-   "checked_at": "2026-11-30T09:06:06Z"
+   "checked_at": "2026-12-01T12:00:38Z"
   },
   "google_startups": {
    "amounts": [
@@ -455,7 +455,7 @@
     "Your GCP Account and Billing ID must also be owned and Administrated by a user with a @coolstartup.com domain, to ensure the account receiving credits is the same as the company applying."
    ],
    "url": "https://cloud.google.com/startup",
-   "checked_at": "2026-11-30T09:06:06Z"
+   "checked_at": "2026-12-01T12:00:38Z"
   },
   "hf_zerogpu": {
    "amounts": [],
@@ -471,7 +471,7 @@
     "You can add credits from your billing settings."
    ],
    "url": "https://huggingface.co/docs/hub/spaces-zerogpu",
-   "checked_at": "2026-11-30T09:06:06Z"
+   "checked_at": "2026-12-01T12:00:38Z"
   }
  }
 }

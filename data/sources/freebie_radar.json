@@ -43,9 +43,10 @@
     "value": "100积分/天",
     "verified_at": "2026-11-16",
     "status": "WorkBuddy客户端 · Buddy加油站",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -91,9 +92,10 @@
     "value": "500积分/月",
     "verified_at": "2026-11-16",
     "status": "官方积分说明",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -139,9 +141,10 @@
     "value": "累计1000+积分",
     "verified_at": "2026-11-16",
     "status": "WorkBuddy客户端 · 成长计划",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -187,9 +190,10 @@
     "value": "100积分/天",
     "verified_at": "2026-11-16",
     "status": "Trae客户端签到入口",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -235,9 +239,59 @@
     "value": "4000积分",
     "verified_at": "2026-11-16",
     "status": "Trae官方下载页",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
+ },
+ {
+  "category": "checkin",
+  "title": "学生认证额外积分",
+  "provider": "Trae",
+  "description": "完成学生认证的Trae用户可额外获得2000积分。 規則：需完成学生身份认证；认证通过后一次性发放；其余规则同普通积分（31天有效）。",
+  "value": "2000积分",
+  "url": "https://www.trae.cn/",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "china"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "对话积分",
+   "ai编程客户端"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {},
+  "refs": [
+   "freebie_radar:8"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "freebie_radar",
+  "sources": [
+   {
+    "name": "freebie_radar",
+    "url": "https://github.com/haiying-ai/ai-freebie-radar",
+    "ref": "8",
+    "value": "2000积分",
+    "verified_at": "2026-11-16",
+    "status": "Trae官方活动",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
  },
  {
   "category": "checkin",
@@ -283,18 +337,19 @@
     "value": "400~1000积分/天",
     "verified_at": "2026-11-16",
     "status": "MiniMax Code客户端",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
   "title": "每日积分自动发放",
   "provider": "千问办公 QwenWork",
-  "description": "免费版每日0点自动发放100积分，无需手动签到，注册另送2000积分。 規則：免费版每日0点自动发放100积分；每日积分当日清零、不累积；新用户注册送2000积分，新用户积分90天有效。",
-  "value": "100积分/天",
+  "description": "免费版每日自动发放100积分；12-01 官方活动口径另列新用户限时300积分（3个月有效）、每月1日100积分、邀请好友最高2000积分，活动至12-31。旧版注册送2000积分口径以产品内显示为准。 規則：免费版每日0点自动发放100积分，当日清零不累积；据运营派 12-01 整理的官方活动口径：新用户限时赠送300积分、有效期3个月，每月1日赠100积分，每邀请一位符合条件好友得200积分、上限10人合计2000积分，活动截止 2026-12-31；原有「注册送2000积分」口径与新口径不一致，以客户端/官网当期展示为准，勿叠加计算。",
+  "value": "100积分/天 + 新用户限时300积分 + 邀请最高2000积分",
   "url": "https://qwenwork.cn/",
-  "claim_deadline": null,
+  "claim_deadline": "2026-12-31",
   "validity": null,
   "starts_at": null,
   "ends_at": null,
@@ -328,12 +383,13 @@
     "name": "freebie_radar",
     "url": "https://github.com/haiying-ai/ai-freebie-radar",
     "ref": "10",
-    "value": "100积分/天",
-    "verified_at": "2026-11-16",
-    "status": "千问办公官网",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "value": "100积分/天 + 新用户限时300积分 + 邀请最高2000积分",
+    "verified_at": "2026-12-01",
+    "status": "千问办公官网 + 运营派（网易）12-01 官方活动整理",
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -379,9 +435,10 @@
     "value": "200点/天",
     "verified_at": "2026-11-16",
     "status": "豆包工作官网",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -427,9 +484,10 @@
     "value": "1000积分/天",
     "verified_at": "2026-11-16",
     "status": "华为云官方帮助中心（Skill 创新大赛规则页）+ 华为云码道计费说明",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -475,9 +533,10 @@
     "value": "新户1000积分（3个月）+ 每日100积分",
     "verified_at": "2026-11-16",
     "status": "讯飞开放平台",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -523,9 +582,10 @@
     "value": "7天Lite权益",
     "verified_at": "2026-11-16",
     "status": "GitCode官方",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -571,57 +631,10 @@
     "value": "7000万~1亿Tokens（每模型约100万）",
     "verified_at": "2026-11-23",
     "status": "阿里云帮助中心（免费额度与用完即停规则）+ 2026 双11 官方活动解读",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
- },
- {
-  "category": "checkin",
-  "title": "豆包大模型 · 每日免费Token申领",
-  "provider": "火山方舟",
-  "description": "Doubao-Seed-2.1-pro 等模型每日可免费领取最高500万Tokens，所有注册用户均可申领，长期常态化开放。 規則：火山引擎 11.11 AI智选活动：新用户注册每模型送50万Tokens（一次性）；个人实名后 Kimi-K3.1-Pro、DeepSeek-V4.1、GLM-5.3、Doubao-Seed-2.1 每模型每日200万自动刷新，合计2000万+/天，协作奖励每日最高另赠500万；需在方舟控制台活动中心/协作奖励计划手动领取；每日额度当日有效、次日刷新、不累积；建议开安心体验模式或设用量上限，超额转后付费扣费；双11 AI智选入口整体至2026-11-30，以官方页面为准 【2026-11-24 更新】据 11-22 全网免费权益清单（引火山方舟官方产品页免费额度表）：实名开发者另有图像生成免费额度，Seedream 4.5 / 4.0 各 200 张、5.0-lite 50 张，按模型分开发放、主子账号共用；须在方舟控制台「开通管理」逐个开通并勾选「安心体验模式」（事后无法补勾），开通后只扣免费额度、用完自动暂停；档期随 11.11 AI 智选至 11-30 23:59，以官方页面为准。 【2026-11-27 复核】450张生图额度改由 id90 单列跟踪；方舟控制台「安心体验模式」需在首次开通时勾选，事后无法补勾；开通条件与新账号范围以控制台实时显示为准。",
-  "value": "实名后主推模型每日合计2000万+ Tokens",
-  "url": "https://www.volcengine.com/product/ark",
-  "claim_deadline": "2026-11-30",
-  "validity": null,
-  "starts_at": null,
-  "ends_at": null,
-  "region": [
-   "china"
   ],
-  "mode": null,
-  "location": null,
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "模型api额度",
-   "云厂商"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {},
-  "refs": [
-   "freebie_radar:20"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "freebie_radar",
-  "sources": [
-   {
-    "name": "freebie_radar",
-    "url": "https://github.com/haiying-ai/ai-freebie-radar",
-    "ref": "20",
-    "value": "实名后主推模型每日合计2000万+ Tokens（协作奖励最高另500万/日）",
-    "verified_at": "2026-11-27",
-    "status": "火山引擎官方 + 火山方舟官方产品页免费额度表（11-22 核对）",
-    "fetched_at": "2026-11-30T09:06:01Z"
-   }
-  ]
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -667,9 +680,10 @@
     "value": "500万Tokens",
     "verified_at": "2026-11-16",
     "status": "火山引擎官方",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -715,9 +729,10 @@
     "value": "各100万Tokens（1年有效）+ 视频/3D生成积分包",
     "verified_at": "2026-11-29",
     "status": "腾讯云官方文档（2026-11-18 复核）+ 腾讯云开发者社区 + 腾讯云 11-20 计费公告（smzdm 11-22 清单转引） + 腾讯混元官方公众号 11-27 发布稿",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -763,9 +778,10 @@
     "value": "GPU 36小时/月 + 2000次API/天",
     "verified_at": "2026-11-16",
     "status": "魔搭官方",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -811,9 +827,10 @@
     "value": "100~1000+小时GPU",
     "verified_at": "2026-11-16",
     "status": "魔搭官方活动",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -859,9 +876,10 @@
     "value": "1500积分/天",
     "verified_at": "2026-11-16",
     "status": "扣子官方",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -907,9 +925,10 @@
     "value": "免费试用包/月（数额不固定）",
     "verified_at": "2026-11-16",
     "status": "可灵官方",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -955,9 +974,10 @@
     "value": "60~100积分/天 + 新人300",
     "verified_at": "2026-11-16",
     "status": "即梦官方",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -1003,9 +1023,10 @@
     "value": "新人1000 + 100积分/天",
     "verified_at": "2026-11-16",
     "status": "海螺AI官方",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -1051,9 +1072,10 @@
     "value": "16元代金券 + 零价格模型",
     "verified_at": "2026-11-29",
     "status": "硅基流动官方 + CNESA 11-21 周报 + 11-23 官网核对版 + 硅基流动 11-28 官方公告（AI早报 11-28 转引）",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -1099,9 +1121,10 @@
     "value": "2000万Tokens",
     "verified_at": "2026-11-16",
     "status": "智谱官方",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -1147,9 +1170,10 @@
     "value": "永久免费 + 100万/模型",
     "verified_at": "2026-11-16",
     "status": "百度智能云官方",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -1195,9 +1219,10 @@
     "value": "15元代金券",
     "verified_at": "2026-11-16",
     "status": "Kimi开放平台",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -1243,9 +1268,10 @@
     "value": "70~210元算力金",
     "verified_at": "2026-11-16",
     "status": "趋动云官方",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -1291,9 +1317,10 @@
     "value": "10元体验金",
     "verified_at": "2026-11-16",
     "status": "AutoDL官方",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -1339,9 +1366,10 @@
     "value": "2核ARM/12GB 永久免费",
     "verified_at": "2026-11-16",
     "status": "Oracle官方",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -1387,9 +1415,10 @@
     "value": "双方各5000积分",
     "verified_at": "2026-11-16",
     "status": "熙娱传媒官方",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -1435,57 +1464,10 @@
     "value": "8款模型Token Plan公测免费 + U1.5/U1.6 Lite生图公测免费（每5小时1500次）",
     "verified_at": "2026-11-26",
     "status": "商汤官方 Token Plan + 平台服务公告（2026-10-27）",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
- },
- {
-  "category": "checkin",
-  "title": "Conatus Free · 每日 1 亿 Token 限免",
-  "provider": "七牛云",
-  "description": "1024 程序员节限免活动，实名用户每天免费 1 亿 Tokens，融合模型统一 ID 调用，额度用完直接拒绝不扣费。 規則：活动期 2026-10-24 00:00 至 2026-11-30 23:59；需完成个人实名认证，未实名额度为 0；模型 ID 为 qiniu/conatus-free，OpenAI 兼容 Base URL https://api.qnaigc.com/v1，Claude 协议走 /v1/messages；每日 0 点重置，当日未用完不结转；单笔或历史充值满 100 元可升档至每日 10 亿；仅消耗活动免费额度，超额直接返回 429，不扣余额、不自动转付费；另新用户注册送 300 万 Tokens，完成任务最高 2000 万。",
-  "value": "每日1亿Tokens",
-  "url": "https://www.qiniu.com/ai/model/qiniu/conatus-free",
-  "claim_deadline": "2026-11-30",
-  "validity": null,
-  "starts_at": null,
-  "ends_at": null,
-  "region": [
-   "china"
   ],
-  "mode": null,
-  "location": null,
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "模型api额度",
-   "云厂商"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {},
-  "refs": [
-   "freebie_radar:38"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "freebie_radar",
-  "sources": [
-   {
-    "name": "freebie_radar",
-    "url": "https://github.com/haiying-ai/ai-freebie-radar",
-    "ref": "38",
-    "value": "每日1亿Tokens（充值满100元升10亿）",
-    "verified_at": "2026-11-16",
-    "status": "七牛云官方模型页",
-    "fetched_at": "2026-11-30T09:06:01Z"
-   }
-  ]
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -1531,9 +1513,10 @@
     "value": "10亿Tokens（31天有效）",
     "verified_at": "2026-11-27",
     "status": "讯飞星辰 MaaS 官方",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -1579,9 +1562,10 @@
     "value": "500万Tokens（每模型50万）",
     "verified_at": "2026-11-16",
     "status": "京东云官方活动页",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -1627,9 +1611,10 @@
     "value": "500万Tokens（30天有效）",
     "verified_at": "2026-11-29",
     "status": "DeepSeek 开放平台 + 21世纪经济报道/央广网 2026-11-16~17 + DeepSeek API 官方文档 2026-11-18 + AI模型优惠速报 11-29 档",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -1675,9 +1660,10 @@
     "value": "5000万Tokens",
     "verified_at": "2026-11-16",
     "status": "腾讯云 ADP 官方 + 腾讯元器停服公告（迁移指引）",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -1723,9 +1709,10 @@
     "value": "每日3亿（工作日）/5亿（周末）Tokens + Start Plan 新客每天800万（5天）",
     "verified_at": "2026-11-30",
     "status": "智谱 ZCode 官方",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -1771,9 +1758,10 @@
     "value": "每日100 Credits + 模型免费 + 新人300 Credits",
     "verified_at": "2026-11-16",
     "status": "Qoder 官方文档 + 阿里云开发者社区（2026-11-02）",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -1819,9 +1807,10 @@
     "value": "每日50灵感值（约200张图）",
     "verified_at": "2026-11-16",
     "status": "阿里通义万相官方",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -1867,9 +1856,10 @@
     "value": "10亿Tokens + 10万张生图（申请后6个月有效）",
     "verified_at": "2026-11-30",
     "status": "微信开放社区官方公告 + 腾讯云开发 CloudBase 官方文档（11-24/11-29 复核） + 微信官方 11-25 阶段进展 + 多家媒体实领细则",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -1915,57 +1905,10 @@
     "value": "800灵点/月",
     "verified_at": "2026-11-16",
     "status": "WPS 官方",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
- },
- {
-  "category": "checkin",
-  "title": "2026双11 · 免费试用资源包（160+云产品）",
-  "provider": "阿里云",
-  "description": "阿里云双11活动（2026年10月下旬至11月30日），新账号可零成本领取覆盖160余款云产品的免费试用资源。 規則：活动期至 2026-11-30；新账号可领取覆盖160余款云产品的免费试用资源，含轻量应用服务器、ECS、GPU 云服务器试用实例及大模型服务平台百炼免费 Token 额度；GPU 云服务器包月5折起；38元轻量秒杀款每日10:00/15:00两场限量；新人满减券（满20减10/满99减15/满199减35）仅限未下过单的新用户；秒杀底价款不可叠加优惠券；具体规格与库存以活动页为准；2026-11 返场页口径已扩至 176 款产品免费试用（含 ECS 经济型 e 实例 2439 小时、轻量 3 个月、百炼新客超 1 亿 Tokens、学生另领 300 元券），各口径 140/160/176 款并存，具体可领数量以活动页实时显示为准（阿里云开发者社区 2026-11 文章）。",
-  "value": "免费试用资源包 + GPU包月5折起",
-  "url": "https://www.aliyun.com",
-  "claim_deadline": "2026-11-30",
-  "validity": null,
-  "starts_at": null,
-  "ends_at": null,
-  "region": [
-   "china"
   ],
-  "mode": null,
-  "location": null,
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "云服务器·算力",
-   "云厂商"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {},
-  "refs": [
-   "freebie_radar:51"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "freebie_radar",
-  "sources": [
-   {
-    "name": "freebie_radar",
-    "url": "https://github.com/haiying-ai/ai-freebie-radar",
-    "ref": "51",
-    "value": "免费试用资源包 + GPU包月5折起",
-    "verified_at": "2026-11-19",
-    "status": "阿里云开发者社区官方文章（developer.aliyun.com，2026-11-01）",
-    "fetched_at": "2026-11-30T09:06:01Z"
-   }
-  ]
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -2011,9 +1954,10 @@
     "value": "8点/天 + 新手100点",
     "verified_at": "2026-11-16",
     "status": "AI Studio 官方竞赛页与官网规则",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -2059,9 +2003,10 @@
     "value": "每日最高500万Tokens/模型",
     "verified_at": "2026-11-16",
     "status": "llmtr.com 官方文档 + awesome-free-ai-coding（2026-11-01 实测验证）",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -2107,9 +2052,10 @@
     "value": "5000次/月 + 托管100次/天",
     "verified_at": "2026-11-16",
     "status": "inferbase.ai/pricing 官方页 + awesome-free-ai-coding（2026-11-01 实测验证）",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -2155,9 +2101,10 @@
     "value": "2500万Tokens（30天有效）",
     "verified_at": "2026-11-16",
     "status": "移动云帮助中心官方文档 article/102036",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -2203,9 +2150,10 @@
     "value": "云知声1亿Token+UCloud50元算力金等多平台额度",
     "verified_at": "2026-11-16",
     "status": "支付宝AI付官网活动页（aipay.alipay.com/community/events/payathon-2026）",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -2251,57 +2199,10 @@
     "value": "1000万Tokens（新用户实名）",
     "verified_at": "2026-11-16",
     "status": "longcat.chat官方平台横幅 + 南方日报/腾讯云开发者社区多源佐证（2026-11-05）",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
- },
- {
-  "category": "checkin",
-  "title": "双11年终钜惠 · 客户端旗舰模型词元不限量+新用户1亿词元",
-  "provider": "国家超算互联网 SCNet",
-  "description": "MaaS特惠专场，新注册用户0元领1000万GLM-5.3-Flash Tokens，11月10日截止 規則：① 官网 scnet.cn 或应用商店下载最新客户端，手机号/微信登录即用，客户端内旗舰模型词元不限量、AI 调用不受限延续至 2026-11-30；② 11-09 起新用户官网注册可再领 1 亿 GLM-5.3-Flash 词元，约 2026-12-10 到期，同时赠 BW-1 算力各 50 卡时×2（约 12-06 到期，以站内显示为准）；③ 文档智能解析专区、AIGC 短视频四选一（Seedance 2.5 等任选一款）限免至 11-30；④ MaaS 特惠专场新客尝鲜 1000 万词元包已延期至 2026-12-31 注册领取，到账 30 天有效；⑤ 每日 10 点有 0.1 元秒杀 5000 万词元包（付费项，少量场次，到账 30 天有效）；⑥ 赠送词元用完后若账户有现金余额会自动扣费，不想付费的别充钱；⑦ 双11 年终钜惠整体至 11-30，以官方页面为准（2026-11-14 复核）。",
-  "value": "旗舰模型词元不限量",
-  "url": "https://www.scnet.cn",
-  "claim_deadline": "2026-11-30",
-  "validity": null,
-  "starts_at": null,
-  "ends_at": null,
-  "region": [
-   "china"
   ],
-  "mode": null,
-  "location": null,
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "模型api额度",
-   "算力平台"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {},
-  "refs": [
-   "freebie_radar:62"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "freebie_radar",
-  "sources": [
-   {
-    "name": "freebie_radar",
-    "url": "https://github.com/haiying-ai/ai-freebie-radar",
-    "ref": "62",
-    "value": "旗舰模型词元不限量（客户端内）+ 新客1亿词元",
-    "verified_at": "2026-11-16",
-    "status": "SCNet官方活动页（官方页+多篇实测文交叉核实，2026-11-06确认活动延至11-10）",
-    "fetched_at": "2026-11-30T09:06:01Z"
-   }
-  ]
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -2347,57 +2248,10 @@
     "value": "每月10000分钟GPU（T4 16G）+ 1万分钟开发时长",
     "verified_at": "2026-11-16",
     "status": "aitujian.cn / tools321 免费额度汇总（2026-11核对，腾讯云官网产品页长期权益）",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
- },
- {
-  "category": "checkin",
-  "title": "记者节 AI 办公福利 · 认证记者领 1000 积分",
-  "provider": "WorkBuddy",
-  "description": "中国记协“记者之家”大学堂联合腾讯 WorkBuddy 发放记者节福利：认证新闻工作者在线核验记者证后领 1000 积分，累计超 2 亿积分；内容创作者另有体验积分与创作征集奖励。 規則：活动期 2026-11-08 至 2026-11-30；对象为已在“记者之家”大学堂完成机构认证的新闻工作者，从 WorkBuddy 小程序或“记者之家”大学堂小程序首页记者节 Banner 进入，授权微信手机号完成记者证在线核验即可领 1000 积分（无需上传证件），积分发放到当前登录账号；拟发超 20 万份、累计超 2 亿积分，先到先得；创作者侧：全平台社媒账号粉丝合计满 1000，在 WorkBuddy 官方公众号回复“记者节领积分报名”拿报名链接申请体验积分；另 11-08 至 11-30 带话题在视频号/小红书/微信贴图号发布使用经验，公众号回复“记者节活动投稿”投稿，审核通过最高 1 万积分并有机会得腾讯视频 SVIP 年卡；以官方页面为准。",
-  "value": "1000积分",
-  "url": "https://workbuddy.cn",
-  "claim_deadline": "2026-11-30",
-  "validity": null,
-  "starts_at": null,
-  "ends_at": null,
-  "region": [
-   "china"
   ],
-  "mode": null,
-  "location": null,
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "对话积分",
-   "ai助手·办公"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {},
-  "refs": [
-   "freebie_radar:65"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "freebie_radar",
-  "sources": [
-   {
-    "name": "freebie_radar",
-    "url": "https://github.com/haiying-ai/ai-freebie-radar",
-    "ref": "65",
-    "value": "1000积分（限20万份）+ 创作者最高1万积分",
-    "verified_at": "2026-11-16",
-    "status": "新华网/中国记协发布（2026-11-07），澎湃、网易、今日头条转载口径一致",
-    "fetched_at": "2026-11-30T09:06:01Z"
-   }
-  ]
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -2443,9 +2297,10 @@
     "value": "每月50万Tokens（免绑卡）",
     "verified_at": "2026-11-16",
     "status": "腾讯云官方文档 + EdgeOne Makers 商业化公告（2026-11）",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -2491,9 +2346,10 @@
     "value": "40个免费端点，不限Token（多数模型40次/分钟，名单动态调整）",
     "verified_at": "2026-11-17",
     "status": "新浪科技 2026-11-07 + build.nvidia.com 官方 FAQ 与模型页（Free Endpoint 标签实抓）",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -2539,9 +2395,59 @@
     "value": "每周2500积分（约2.6亿U2-Flash Token/月）+5个语音OCR资源包+U2-Flash新用户1亿",
     "verified_at": "2026-11-20",
     "status": "云知声官方公众号 2026-11-01 发布 + MaaS 平台 U Plan 订阅概要页/升级公告",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
+ },
+ {
+  "category": "checkin",
+  "title": "学生认证 · 300 元代金券（可抵 Qoder CN 专业版 1 个月）",
+  "provider": "阿里云 云工开物",
+  "description": "阿里云面向国内高校在校生的云工开物计划：学生认证后每年可领一张 300 元无门槛代金券，能直接抵扣 Qoder CN 个人专业版 1 个月、秒悟 Meoo 5 万积分资源包、百炼 50 元 AI 入门节省计划等。 規則：需先完成阿里云学生认证（专科、本科、硕士、博士、在职研究生等在校学籍，用支付宝验证），通过后在云工开物学生权益页领取 300 元券；每人每 12 个月限领一张，同人账号视为同一用户，不可重复领取；券有效期 1 年，自领取之日起算，到期未用额度作废；可用于阿里云部分公共云产品，单笔订单仅可抵扣一次、不与其他优惠叠加，具体抵扣金额以下单页展示为准；每日发放数量有限、先到先得；兑换 Qoder CN 必须在阿里云 Qoder 下单页用券抵扣，直接在 Qoder 官网用支付宝下单不能免费兑换；禁止买卖或出借优惠券与学生认证账号。",
+  "value": "300 元/年抵扣金",
+  "url": "https://university.aliyun.com/",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "china"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "云服务器·算力",
+   "云厂商"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {},
+  "refs": [
+   "freebie_radar:70"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "freebie_radar",
+  "sources": [
+   {
+    "name": "freebie_radar",
+    "url": "https://github.com/haiying-ai/ai-freebie-radar",
+    "ref": "70",
+    "value": "300 元/年抵扣金（可换 Qoder CN 专业版 1 个月 / Meoo 5 万积分 / 百炼 50 元节省计划）",
+    "verified_at": "2026-11-16",
+    "status": "阿里云大学云工开物官方页（university.aliyun.com/action/qoder，2026-11-12 核实）",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
  },
  {
   "category": "checkin",
@@ -2587,9 +2493,10 @@
     "value": "每周 30 小时 GPU（T4×2，按资源浮动）",
     "verified_at": "2026-11-16",
     "status": "Kaggle 官方文档（efficient-gpu-usage，2026-11-12 核实）+ 社区实测",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -2635,9 +2542,10 @@
     "value": "1亿Token（新用户）",
     "verified_at": "2026-11-16",
     "status": "360官方发布会（人民网2026-07-29报道）+ AI模型优惠速报2026-11-11 + 攻壳智能体工具页，多源一致",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -2683,9 +2591,10 @@
     "value": "个人 200 万 Tokens / 企业 500 万 Tokens（1 年有效）",
     "verified_at": "2026-11-16",
     "status": "讯飞开放平台 Spark-Audio-1.0 服务页价目区 + IT之家/DoNews 2026-11-12 报道",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -2731,9 +2640,10 @@
     "value": "注册 5000 永久积分 + 每日 5000（刷新不累积）+ 新手任务 1 万",
     "verified_at": "2026-11-16",
     "status": "讯飞官方公告 + 公开报道（2026-11-16）",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -2779,18 +2689,19 @@
     "value": "8个限免位（0元/百万tokens，含3个OCR、1个重排、1个嵌入等专用能力）",
     "verified_at": "2026-11-17",
     "status": "AI免费模型日报11-16（据官方MaaS页面核对）",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
-  "title": "混元 Hy4 flash 客户端限免 · 每日免费额度",
+  "title": "Hy4 flash 限免每日额度",
   "provider": "WorkBuddy",
-  "description": "混元 Hy4 flash（224B/激活12B、多模态、1M上下文）11-16上线，WorkBuddy 国内版与国际版同步首发接入，11月16日至30日23:59客户端内限时免费。 規則：更新客户端后在模型选择器选 Hy4 flash，卡片显示「限时免费」+0.00x倍率即生效；每日额度用完可继续使用、超出部分按积分扣；限免仅限客户端内调用（无对外API）；同列表的 Hy4 正式版已恢复按积分计费，勿选错；API 侧走腾讯云 TokenHub 限时五折（至11-30 12:00，目录价输入0.5/输出2/缓存0.02元每百万）；限免结束后是否保留免费额度以官方提示为准。",
+  "description": "混元 Hy4 flash（224B/激活12B、多模态、1M上下文）在 WorkBuddy 客户端内限免，原定 11-30 结束，腾讯 11-30 宣布延期至 2026-12-31；每日有免费额度，生成图片/视频等任务仍可能消耗积分。 規則：更新客户端后在模型选择器选 Hy4 flash，卡片显示「限时免费」+0.00x 倍率即生效；每日额度用完可继续使用、超出部分按积分扣；限免仅限客户端内调用（无对外 API）；已确认延期至 2026-12-31 23:59（腾讯 11-30 公告，运营派 12-01 转述），到期后是否保留免费额度以客户端提示为准。",
   "value": "每日免费额度",
   "url": "https://www.workbuddy.cn/",
-  "claim_deadline": "2026-11-30",
+  "claim_deadline": "2026-12-31",
   "validity": null,
   "starts_at": null,
   "ends_at": null,
@@ -2825,11 +2736,12 @@
     "url": "https://github.com/haiying-ai/ai-freebie-radar",
     "ref": "77",
     "value": "每日免费额度（数值未公布，倍率0.00x，用完后按积分计）",
-    "verified_at": "2026-11-17",
-    "status": "腾讯混元官方公众号11-16 + AI免费模型日报11-17实测（hy4flash-free 0.00x）",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "verified_at": "2026-12-01",
+    "status": "腾讯混元官方公众号11-16 + AI免费模型日报11-17实测 + 腾讯WorkBuddy 11-30延期公告（运营派12-01转述）",
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -2875,9 +2787,10 @@
     "value": "12款零价格模型（11-27 官方名单，动态增减）",
     "verified_at": "2026-11-29",
     "status": "OpenCode 官方 Console 文档 11-27 名单（saibodan  deals/opencode-zen 11-29 核验转引） + AI模型优惠速报 11-23/11-29 档 + 11-23 官网核对版",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -2923,9 +2836,10 @@
     "value": "基础会员 ¥0 永久免费（基础模型）+ 每日签到 100 积分 + 邀请 1 人 5000 积分",
     "verified_at": "2026-11-18",
     "status": "MonkeyCode 官网定价页（2026-11-18 核实）+ GitHub chaitin/MonkeyCode",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -2971,9 +2885,10 @@
     "value": "个人用户免费、不限使用次数（限速防滥用）",
     "verified_at": "2026-11-18",
     "status": "CodeGeeX 官网 + 2026-11 免费编程工具横评（多源一致）",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -3019,9 +2934,10 @@
     "value": "兑换码领4500万Token限期包（12-09清零）+ 注册后每日约3500万Token日额度",
     "verified_at": "2026-11-20",
     "status": "无问芯穹官方兑换页 wwlib.cn + 什么值得买全网AI免费权益清单(11-17/18/19) + 信息安全知识库 secv.cc 11-17",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -3067,9 +2983,10 @@
     "value": "cogview-3-flash 生图 + cogvideox-flash 生视频（0元长期不限量）",
     "verified_at": "2026-11-21",
     "status": "AI模型优惠速报 11-20/11-21 档（新增 0 元免费视觉位）+ 智谱 BigModel 开放平台官方定价页",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -3115,9 +3032,10 @@
     "value": "Lite 免费30天（每日1000名）/ Pro体验版 免费7天（每日10:00放100名）",
     "verified_at": "2026-11-22",
     "status": "AtomCode 官方登录文档 atomcode.atomgit.com/docs/zh/login.html + AI模型优惠速报11-22档 + huohuahub 11-22 + CSDN 实测教程，多源一致",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -3163,9 +3081,10 @@
     "value": "体验版 ¥0（基础500积分/月）+ 限免期补全不限次、自动任务99个",
     "verified_at": "2026-11-22",
     "status": "腾讯云官方开发者社区 cloud.tencent.com/developer/article/2789598（2026-11）+ coderlog 核官方定价页 + caimpare/aiagentswatch 定价佐证，多源一致",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -3211,57 +3130,10 @@
     "value": "每日10000 Neurons 算力点（按日刷新）",
     "verified_at": "2026-11-30",
     "status": "Cloudflare 官方定价文档 developers.cloudflare.com（2026-11-24 核实）+ AI羊毛站 11-24 条目",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
- },
- {
-  "category": "checkin",
-  "title": "匿名模型 HungerG 限时不扣Credits",
-  "provider": "Qoder（阿里）",
-  "description": "Qoder 国际版与 Qoder CN 面向新老个人用户开放匿名编程模型 HungerG 限时体验，活动期内调用不扣 Credits、不设每日次数上限，账号余额为 0 也可使用。 規則：2026年11月23日24:00至11月30日24:00（UTC+8，即北京时间11-24 00:00至12-01 00:00）；Qoder国际版和Qoder CN新老个人用户均可参加，含免费版、Pro试用期及0 Credits账号，团队版/企业版不适用；仅支持 Qoder、Qoder IDE 及对应 CN 客户端（需更新到最新版），JetBrains插件、CLI、QoderWake、Cloud Agents、移动端和网页版不在范围；模型选择器选 HungerG 自动生效、无需领取；思考强度低/中/高/最大均不扣 Credits；仅覆盖实际由 HungerG 完成的调用，部分功能改调其他模型按各自规则计费；高峰时段付费订阅用户排队优先；官方称模型身份暂不公布，规则可能随资源调整，以官方活动页为准。 【2026-11-30 复核】HungerG 免费窗口今晚 24:00 结束；仅 Qoder/Qoder IDE 客户端内由 HungerG 完成的调用不扣 Credits，企业版不在范围。",
-  "value": "调用不扣 Credits，无每日次数上限",
-  "url": "https://docs.qoder.cn/events/hungerg-free",
-  "claim_deadline": "2026-11-30",
-  "validity": null,
-  "starts_at": null,
-  "ends_at": null,
-  "region": [
-   "china"
   ],
-  "mode": null,
-  "location": null,
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "模型api额度",
-   "ai编程客户端"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {},
-  "refs": [
-   "freebie_radar:87"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "freebie_radar",
-  "sources": [
-   {
-    "name": "freebie_radar",
-    "url": "https://github.com/haiying-ai/ai-freebie-radar",
-    "ref": "87",
-    "value": "调用不扣 Credits，无每日次数上限（Max 思考档同样不扣）",
-    "verified_at": "2026-11-30",
-    "status": "Qoder 官方活动页 docs.qoder.cn/events/hungerg-free 与 docs.qoder.com/zh/events/hungerg-free（11-24/11-25 多源核实）",
-    "fetched_at": "2026-11-30T09:06:01Z"
-   }
-  ]
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -3307,9 +3179,10 @@
     "value": "内置 GLM-5.3/GLM-5.1，单账号默认每分钟50次请求",
     "verified_at": "2026-11-25",
     "status": "华为开发者联盟官方博客《DevEco Code 上手：免费 GLM + 三种模式》（11月）+ 百度百科鸿蒙PC词条 + 两篇公众号11-24/11-25实测，多源一致",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -3355,57 +3228,10 @@
     "value": "1000创作积分（邮箱注册；GitHub注册2000）",
     "verified_at": "2026-11-26",
     "status": "腾讯 Miora 官方 miora.design + 百度百科词条 + 攻壳智能体目录 + CSDN 实测(163162426) + 华军软件园，多源核实",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
- },
- {
-  "category": "checkin",
-  "title": "Seedream 生图额度 · 三模型合计450张",
-  "provider": "火山方舟",
-  "description": "火山方舟 11.11 AI智选档期为符合条件的账号提供 Seedream 系列免费生图额度，三个模型分开发放、各自独立，11月30日23:59收口。 規則：在火山引擎控制台方舟「开通管理」逐个开通 Seedream 4.5（200张）、4.0（200张）、5.0-lite（50张），合计450张；三模型额度不互通、主子账号共用。开通时须勾选「安心体验模式」：勾选后只扣免费额度、用完自动暂停，事后不能补勾；未勾选则额度用完后转按量计费。入口与开通条件以控制台实时显示为准，部分已开通过模型服务的账号可能无入口。活动至2026-11-30 23:59。【与 id20 的每日Token额度同属 11.11 AI智选档期，此处单列图片额度便于跟踪】 【2026-11-30 复核】450 张生图今晚 23:59 收口；仍需在控制台逐模型开通并首次勾选「安心体验模式」，开通条件以控制台实时显示为准。",
-  "value": "合计450张",
-  "url": "https://console.volcengine.com/ark/region:ark+cn-beijing/openManagement",
-  "claim_deadline": "2026-11-30",
-  "validity": null,
-  "starts_at": null,
-  "ends_at": null,
-  "region": [
-   "china"
   ],
-  "mode": null,
-  "location": null,
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "图片生成",
-   "云厂商"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {},
-  "refs": [
-   "freebie_radar:90"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "freebie_radar",
-  "sources": [
-   {
-    "name": "freebie_radar",
-    "url": "https://github.com/haiying-ai/ai-freebie-radar",
-    "ref": "90",
-    "value": "合计450张（Seedream 4.5版200张 + 4.0版200张 + 5.0-lite 50张）",
-    "verified_at": "2026-11-30",
-    "status": "AI模型优惠速报 11-24/11-26/11-27 连续三期 + 火山方舟控制台开通管理页「安心体验模式」官方规则 + 多公众号实测，多源一致",
-    "fetched_at": "2026-11-30T09:06:01Z"
-   }
-  ]
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -3451,9 +3277,10 @@
     "value": "每天5次免费生成3D模型（Hy3D 3.6）",
     "verified_at": "2026-11-28",
     "status": "腾讯混元官方公众号 11-27《久等了！腾讯混元Hy3D 3.6来了》+ 腾讯新闻 11-27 + 中华网科技/动点科技/同花顺 11-27 多源一致",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -3499,57 +3326,10 @@
     "value": "1个月Ultra订阅 + 20000 Credits",
     "verified_at": "2026-11-28",
     "status": "Qoder 官方活动页 qoder.com/zh/open-source-activity 与 docs.qoder.com/zh/events/opensource + AI早报 11-28 + whichaicoder/tahoo 11-27 多源核实",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
- },
- {
-  "category": "checkin",
-  "title": "新用户实名认证 · 20元无门槛调用券",
-  "provider": "百度千帆",
-  "description": "百度智能云千帆平台新用户注册并完成实名认证后发放 20 元无门槛代金券，可用于平台模型调用抵扣；活动随百度智能云 11.11 年终活动至 2026-11-30，官方控制台入口可直接查看。 規則：新用户注册百度千帆并完成实名认证后发放 20 元无门槛券，全平台模型调用可用；券自领取起约 1 个月有效（以控制台显示为准）。该券与千帆新人每模型 100 万 Token 免费额度互相独立，活动入口在千帆控制台概览页；同一实名主体/手机号不可重复领取，活动截至 2026-11-30 23:59，具体规则以官方页面为准。",
-  "value": "20元无门槛调用券",
-  "url": "https://console.bce.baidu.com/qianfan/overview",
-  "claim_deadline": "2026-11-30",
-  "validity": null,
-  "starts_at": null,
-  "ends_at": null,
-  "region": [
-   "china"
   ],
-  "mode": null,
-  "location": null,
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "模型api额度",
-   "云厂商"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {},
-  "refs": [
-   "freebie_radar:93"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "freebie_radar",
-  "sources": [
-   {
-    "name": "freebie_radar",
-    "url": "https://github.com/haiying-ai/ai-freebie-radar",
-    "ref": "93",
-    "value": "20元无门槛调用券（券有效期约1个月）",
-    "verified_at": "2026-11-29",
-    "status": "saibodan  deals/qianfan-voucher 11-28 核验（含官方入口） + AI模型优惠速报 11-29 档补录 + 两篇公众号 11-23/11-28 官网核对版 + 云天明 11-29 清单多源一致",
-    "fetched_at": "2026-11-30T09:06:01Z"
-   }
-  ]
+  "student_only": false
  },
  {
   "category": "checkin",
@@ -3595,8 +3375,107 @@
     "value": "3000 积分（视频/图片生成）",
     "verified_at": "2026-11-30",
     "status": "海螺AI官网首页横幅（hailuoai.video，2026-11-30 WebFetch 核实）+ AI模型优惠速报 11-30 + TaskPanel 11-29 核验",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
+ },
+ {
+  "category": "checkin",
+  "title": "电商认证 · 1个月标准版会员（含2000积分）",
+  "provider": "千问办公 QwenWork",
+  "description": "面向千问办公个人版（国内）电商从业者，完成电商身份认证后赠送1个月个人标准版会员，含2000通用积分；活动至12月31日。 規則：登录账号后切换至「电商经营模式」，在「品牌知识库」提交店铺后台截图完成身份认证，审核通过自动发放到认证账号；新用户或免费老用户得1个月个人标准版会员含2000通用积分（积分到账起1个月有效），已订阅标准版顺延1个月并加2000积分，基础版/高级版用户额外得2000积分；同一手机号仅可领1次，需店主/客服/美工/运营等认证资格；与桌面端首次激活、邀请奖励可并行，建议先做电商认证再激活桌面端（顺序不同会员档位不同）；截止2026-12-31，以官方规则页为准。",
+  "value": "1个月个人标准版会员 + 2000通用积分",
+  "url": "https://qwenwork.cn/",
+  "claim_deadline": "2026-12-31",
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "china"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "对话积分",
+   "ai助手·办公"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {},
+  "refs": [
+   "freebie_radar:95"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "freebie_radar",
+  "sources": [
+   {
+    "name": "freebie_radar",
+    "url": "https://github.com/haiying-ai/ai-freebie-radar",
+    "ref": "95",
+    "value": "1个月个人标准版会员 + 2000通用积分（积分1个月有效）",
+    "verified_at": "2026-12-01",
+    "status": "千问办公官方规则页 docs.qwenwork.cn《限时：绑定电商店铺领取98元会员权益》（华军软件园12-01全文转述）+ 运营派（网易）12-01",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "checkin",
+  "title": "首次激活桌面端 · 30天基础版会员（500积分）",
+  "provider": "千问办公 QwenWork",
+  "description": "首次在千问办公桌面端完成指定任务，非付费会员可得30天个人基础版会员含500积分；已付费会员额外得500积分，有效期30天。 規則：下载并首次激活千问办公桌面端，完成指定任务后发放；非付费会员得30天个人基础版会员（含500积分），已是付费会员则额外赠500积分、有效期30天；此前下载过客户端但未在客户端发起过任务的用户也可能参与；与电商认证权益可并行，若同时符合建议先做电商认证再激活桌面端；官方未公布单独截止日，以产品内活动页显示为准。",
+  "value": "30天个人基础版会员",
+  "url": "https://qwenwork.cn/",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "china"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "对话积分",
+   "ai助手·办公"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {},
+  "refs": [
+   "freebie_radar:96"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "freebie_radar",
+  "sources": [
+   {
+    "name": "freebie_radar",
+    "url": "https://github.com/haiying-ai/ai-freebie-radar",
+    "ref": "96",
+    "value": "30天个人基础版会员（含500积分）",
+    "verified_at": "2026-12-01",
+    "status": "运营派（网易）12-01 千问办公福利整理（引官方活动规则）",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": false
  }
 ]

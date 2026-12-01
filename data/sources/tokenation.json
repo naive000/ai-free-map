@@ -48,9 +48,10 @@
     "value": "Gemini 4 Hydrogen and 3.8 Flash…",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -107,9 +108,10 @@
     "value": "15 hosted models; daily point cap…",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -159,9 +161,10 @@
     "value": "Ternary Bonsai 27B free in/out",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -215,9 +218,10 @@
     "value": "Several Flash models free in/out; rate …",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -281,9 +285,10 @@
     "value": "77 models at $0; 100 req/day, 1M tokens…",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -338,9 +343,10 @@
     "value": ":free models $0, 20 RPM, 50 RPD",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -390,9 +396,10 @@
     "value": "30 RPM, 1,000 RPD, 200K TPD",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -447,16 +454,17 @@
     "value": "12 limited-time free models; OpenCode…",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
   "title": "OpenCode Go 限時免費",
   "provider": "OpenCode Go",
-  "description": "最高分模型 beam-free：Beam open-weight model, 501B total 可用模型：beam-free, hungerg-free, hy4-flash-free, iceman-contributor-free",
-  "value": "4 limited-time free models",
+  "description": "最高分模型 beam-free：Beam open-weight model, 501B total 可用模型：beam-free, iceman-contributor-free",
+  "value": "2 limited-time free models",
   "url": "https://opencode.ai/docs/go/",
   "claim_deadline": null,
   "validity": null,
@@ -479,8 +487,6 @@
   "extra": {
    "models": [
     "beam-free",
-    "hungerg-free",
-    "hy4-flash-free",
     "iceman-contributor-free"
    ]
   },
@@ -499,12 +505,13 @@
     "name": "tokenation",
     "url": "https://github.com/precis1onz/tokenation/blob/main/LIMIT-TIME.md",
     "ref": "limited-time:OpenCode Go",
-    "value": "4 limited-time free models; outside the…",
+    "value": "2 limited-time free models; outside the…",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -552,21 +559,22 @@
     "name": "tokenation",
     "url": "https://github.com/precis1onz/tokenation/blob/main/LIMIT-TIME.md",
     "ref": "limited-time:Vercel AI Gateway",
-    "value": "4 free models rendered (23 promo slots …",
+    "value": "4 free models rendered (22 promo slots …",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
   "title": "Qoder 限時免費",
   "provider": "Qoder",
-  "description": "最高分模型 hungerg：Qoder stealth model, identity undisclosed; free until Nov 30 可用模型：hungerg, efficient",
+  "description": "最高分模型 efficient：Efficient standard-reasoning tier, not a model 可用模型：efficient",
   "value": "Efficient tier free of Credits",
   "url": "https://docs.qoder.com/events/efficientunlimited.md",
-  "claim_deadline": "2026-11-30",
+  "claim_deadline": null,
   "validity": null,
   "starts_at": null,
   "ends_at": null,
@@ -586,7 +594,6 @@
   "eligibility": null,
   "extra": {
    "models": [
-    "hungerg",
     "efficient"
    ]
   },
@@ -605,65 +612,12 @@
     "name": "tokenation",
     "url": "https://github.com/precis1onz/tokenation/blob/main/LIMIT-TIME.md",
     "ref": "limited-time:Qoder",
-    "value": "Efficient tier free of Credits; HungerG…",
+    "value": "Efficient tier free of Credits",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
- },
- {
-  "category": "credit",
-  "title": "AutoClaw (Z.ai / Zhipu) 限時免費",
-  "provider": "AutoClaw (Z.ai / Zhipu)",
-  "description": "最高分模型 glm-5.3：Z.ai reasoning model for software engineering and long-horizon agent tasks. 可用模型：glm-5.3, glm-5.3-flash, glm-5-turbo",
-  "value": "50M intl / 100M CN tokens",
-  "url": "https://autoclaw.z.ai/",
-  "claim_deadline": "2026-11-29",
-  "validity": null,
-  "starts_at": null,
-  "ends_at": null,
-  "region": [
-   "unknown"
   ],
-  "mode": null,
-  "location": null,
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "limited-time",
-   "llm"
-  ],
-  "score": 57.12,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {
-   "models": [
-    "glm-5.3",
-    "glm-5.3-flash",
-    "glm-5-turbo"
-   ]
-  },
-  "refs": [
-   "tokenation:limited-time:AutoClaw (Z.ai / Zhipu)"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": true,
-  "_source": "tokenation",
-  "sources": [
-   {
-    "name": "tokenation",
-    "url": "https://github.com/precis1onz/tokenation/blob/main/LIMIT-TIME.md",
-    "ref": "limited-time:AutoClaw (Z.ai / Zhipu)",
-    "value": "50M intl / 100M CN tokens; Nov 29",
-    "verified_at": null,
-    "status": null,
-    "fetched_at": "2026-11-30T09:06:01Z"
-   }
-  ]
+  "student_only": false
  }
 ]

@@ -48,9 +48,10 @@
     "value": "Free plan with unlimited daily free credits — no card required",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -98,9 +99,10 @@
     "value": "ACE-Step 1.5: MIT-licensed AI music model you run on your own GPU",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -147,9 +149,62 @@
     "value": "1,000 credits/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
+ },
+ {
+  "category": "credit",
+  "title": "Adobe Express for K-12 Education",
+  "provider": "Adobe",
+  "description": "Qualified K-12 educators and their students get Adobe Express for K-12 Education free, with Adobe Express Premium features, student-safe Adobe Stock and 250 Firefly generative credits a month for images, text effects and templates. 注意：K-12 only; individual U.S. teachers need a Google Workspace for Education account to self-sign up, otherwise the district IT admin deploys it. Generative AI is on by default; district admins can turn it off in the Admin Console; AI Assistant (Beta) and Generate Presentations are not in the K-12 plan; Videos up to 2 hours long, 4K export; Students join with a class code from their teacher, or through district-deployed accounts; K-12 only; higher education has a separate paid plan through Adobe sales",
+  "value": "250 credits/月",
+  "url": "https://www.adobe.com/education/express/",
+  "claim_deadline": null,
+  "validity": "每月重置",
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "unknown"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": false,
+  "signup": true,
+  "tags": [
+   "image",
+   "video",
+   "nonprofit-program"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "限學生；Qualified K-12 educators and their students; U.S. teachers with Google Workspace for Education can self-sign up, otherwise district IT admins deploy it.",
+  "extra": {
+   "catch": "K-12 only; individual U.S. teachers need a Google Workspace for Education account to self-sign up, otherwise the district IT admin deploys it."
+  },
+  "refs": [
+   "aifree:adobe-express-k12-education"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aifree",
+  "sources": [
+   {
+    "name": "aifree",
+    "url": "https://aifree.dev/offer/adobe-express-k12-education",
+    "ref": "adobe-express-k12-education",
+    "value": "250 credits/月",
+    "verified_at": null,
+    "status": "listed",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
  },
  {
   "category": "credit",
@@ -199,9 +254,10 @@
     "value": "Free daily Adobe Firefly generations for images, video and audio",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -253,9 +309,10 @@
     "value": "Free OpenAI-compatible API for Agnes text, image, and video Flash models",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -304,9 +361,10 @@
     "value": "$10",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -354,9 +412,10 @@
     "value": "Free open-source AI engineering course with 542 lessons, MIT-licensed",
     "verified_at": "2026-11-06",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -405,9 +464,10 @@
     "value": "100 requests/天",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -455,9 +515,10 @@
     "value": "50 credits",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -505,9 +566,10 @@
     "value": "Free AI art from text, images or sketches",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -555,9 +617,10 @@
     "value": "Compose AI music in 250+ styles with 3 free MP3 and MIDI downloads a month",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -604,9 +667,10 @@
     "value": "$100",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -653,9 +717,10 @@
     "value": "$1,000,000",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -704,9 +769,10 @@
     "value": "Free AkashML playground credit for selected open models, no card",
     "verified_at": "2026-11-27",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -755,9 +821,10 @@
     "value": "$10,000",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -805,9 +872,10 @@
     "value": "$90",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -855,9 +923,10 @@
     "value": "1,000,000 tokens",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -906,9 +975,10 @@
     "value": "50 credits/月",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -957,9 +1027,10 @@
     "value": "$200",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -1008,9 +1079,60 @@
     "value": "2 million free Amazon Translate characters a month for 12 months",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
+ },
+ {
+  "category": "credit",
+  "title": "AMD AI Developer Program",
+  "provider": "developer.amd.com",
+  "description": "Free AMD developer program membership including $100 in AMD Developer Cloud credits and 1 month of complimentary DeepLearning.AI membership. 注意：The page publishes no credit-expiry date or formal eligibility criteria; sweepstakes entries and perks are governed by AMD's program terms. 1 month complimentary DeepLearning.AI membership; Monthly sweepstakes entry for an AMD Radeon GPU or Ryzen AI PC; Private Discord channel with AMD engineers; Points system (e.g. 100 points for profile, 500 for ROCm Certification)",
+  "value": "$100",
+  "url": "https://developer.amd.com/ai-developer-program/",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "unknown"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": false,
+  "signup": true,
+  "tags": [
+   "student-program"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "限學生",
+  "extra": {
+   "catch": "The page publishes no credit-expiry date or formal eligibility criteria; sweepstakes entries and perks are governed by AMD's program terms."
+  },
+  "refs": [
+   "aifree:amd-ai-developer-program"
+  ],
+  "review": {
+   "status": "verified",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aifree",
+  "sources": [
+   {
+    "name": "aifree",
+    "url": "https://aifree.dev/offer/amd-ai-developer-program",
+    "ref": "amd-ai-developer-program",
+    "value": "$100",
+    "verified_at": "2026-11-15",
+    "status": "verified",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
  },
  {
   "category": "credit",
@@ -1059,9 +1181,10 @@
     "value": "Free OpenAI-compatible endpoints for DeepSeek, Qwen, and MiniCPM models",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -1108,9 +1231,62 @@
     "value": "Free AI courses from Anthropic",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
+ },
+ {
+  "category": "credit",
+  "title": "Anthropic AI for Science Program",
+  "provider": "support.claude.com",
+  "description": "Anthropic awards selected researchers up to $20,000 in Claude API credits applied to their account for a 6-month period, to support high-impact scientific projects. 注意：Credits apply only to API use (not the Claude web app), exclude non-standard/experimental models and fine-tuning, and go to a single organization ID for a 6-month period. Up to $20,000 in API credits for a 6-month period; API usage only; no Claude web app or Pro subscription; No non-standard, non-public, or experimental models; no fine-tuning access; Applications evaluated on the first Monday of each month; Credits go to a single organization ID, distributed among researchers by the team",
+  "value": "$20,000",
+  "url": "https://support.claude.com/en/articles/11199177-anthropic-s-ai-for-science-program",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": false,
+  "signup": true,
+  "tags": [
+   "api-credits",
+   "student-program"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "限學生；Researchers at academic or nonprofit institutions applying generative AI to scientific research; fields include life sciences, chemistry, medicine, environment, physics, CS, earth sciences.",
+  "extra": {
+   "catch": "Credits apply only to API use (not the Claude web app), exclude non-standard/experimental models and fine-tuning, and go to a single organization ID for a 6-month period.",
+   "api_base": "https://api.anthropic.com/v1"
+  },
+  "refs": [
+   "aifree:anthropic-ai-for-science-program"
+  ],
+  "review": {
+   "status": "verified",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aifree",
+  "sources": [
+   {
+    "name": "aifree",
+    "url": "https://aifree.dev/offer/anthropic-ai-for-science-program",
+    "ref": "anthropic-ai-for-science-program",
+    "value": "$20,000",
+    "verified_at": "2026-11-29",
+    "status": "verified",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
  },
  {
   "category": "startup",
@@ -1157,9 +1333,10 @@
     "value": "$650,000",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -1208,9 +1385,10 @@
     "value": "100,000 tokens/天",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -1257,9 +1435,10 @@
     "value": "$100",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -1308,9 +1487,10 @@
     "value": "30 requests/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -1359,9 +1539,10 @@
     "value": "$5",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -1411,9 +1592,61 @@
     "value": "25,000,000 tokens/天",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
+ },
+ {
+  "category": "credit",
+  "title": "Appwrite Education plan",
+  "provider": "Appwrite",
+  "description": "Students verified through the GitHub Student Developer Pack get 6 months of Appwrite Cloud with Pro resources free - auth, databases, functions, storage, and realtime for their projects. 注意：Covers 6 months, applied once after GitHub verification - it does not renew until graduation (some directories still list the old 'until graduation' terms). 6 months of Pro-resources access, one-time per account; Education plan applied only after GitHub verification; 2 projects with Pro plan usage limits (no email support); No add-ons included; Organization is disabled at term end until you choose a plan",
+  "value": "6 months",
+  "url": "https://appwrite.io/education",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": false,
+  "signup": true,
+  "tags": [
+   "coding",
+   "student-program"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "限學生；Students verified through the GitHub Student Developer Pack",
+  "extra": {
+   "catch": "Covers 6 months, applied once after GitHub verification - it does not renew until graduation (some directories still list the old 'until graduation' terms)."
+  },
+  "refs": [
+   "aifree:appwrite-students"
+  ],
+  "review": {
+   "status": "verified",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aifree",
+  "sources": [
+   {
+    "name": "aifree",
+    "url": "https://aifree.dev/offer/appwrite-students",
+    "ref": "appwrite-students",
+    "value": "6 months",
+    "verified_at": "2026-11-15",
+    "status": "verified",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
  },
  {
   "category": "credit",
@@ -1462,9 +1695,60 @@
     "value": "1,000,000,000 tokens",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
+ },
+ {
+  "category": "credit",
+  "title": "Asana student plan",
+  "provider": "Asana",
+  "description": "Students 18+ at eligible institutions get Asana Starter free for 12 months via a 100% discount code - up to 50 seats, for student teams and campus organizations. 注意：Goodstack verifies enrollment; after 12 months the workspace converts to then-current paid pricing unless downgraded. 12-month discount, once; Up to 50 seats; Charges apply automatically at expiry unless the plan is changed",
+  "value": "12 months",
+  "url": "https://asana.com/industry/students",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": true,
+  "signup": true,
+  "tags": [
+   "student-program"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "限學生；Students 18+ enrolled at eligible academic institutions worldwide",
+  "extra": {
+   "catch": "Goodstack verifies enrollment; after 12 months the workspace converts to then-current paid pricing unless downgraded."
+  },
+  "refs": [
+   "aifree:asana-students"
+  ],
+  "review": {
+   "status": "verified",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aifree",
+  "sources": [
+   {
+    "name": "aifree",
+    "url": "https://aifree.dev/offer/asana-students",
+    "ref": "asana-students",
+    "value": "12 months",
+    "verified_at": "2026-11-15",
+    "status": "verified",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
  },
  {
   "category": "credit",
@@ -1513,9 +1797,10 @@
     "value": "$50",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -1563,9 +1848,10 @@
     "value": "Premium Atlassian cloud products free for 12 months for eligible startups",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -1612,9 +1898,10 @@
     "value": "One year of Auth0 B2B Professional free for eligible venture-backed startups",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -1662,9 +1949,10 @@
     "value": "$200,000",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -1713,9 +2001,10 @@
     "value": "1,000 requests/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -1764,9 +2053,62 @@
     "value": "500 requests/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
+ },
+ {
+  "category": "credit",
+  "title": "Azure for Students",
+  "provider": "azure.microsoft.com",
+  "description": "Full-time university students get $100 in Azure credits usable within 12 months, free monthly amounts on popular services for 12 months, and 65+ always-free services - no credit card required. 注意：Requires full-time student status verified with a school email; the subscription converts to pay-as-you-go or is disabled once the credit is used. 12 months of free monthly amounts on popular services; 65+ always-free services; Annual renewal available while student status is maintained; Credit cannot be applied to Azure Marketplace offers; One account per person",
+  "value": "$100",
+  "url": "https://azure.microsoft.com/en-us/free/students",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "multi"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": false,
+  "signup": true,
+  "tags": [
+   "coding",
+   "api-credits",
+   "student-program"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "限學生；Full-time university students, verified with an accredited institutional/school email; one account per person.",
+  "extra": {
+   "catch": "Requires full-time student status verified with a school email; the subscription converts to pay-as-you-go or is disabled once the credit is used."
+  },
+  "refs": [
+   "aifree:azure-for-students"
+  ],
+  "review": {
+   "status": "verified",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aifree",
+  "sources": [
+   {
+    "name": "aifree",
+    "url": "https://aifree.dev/offer/azure-for-students",
+    "ref": "azure-for-students",
+    "value": "$100",
+    "verified_at": "2026-11-15",
+    "status": "verified",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
  },
  {
   "category": "credit",
@@ -1815,9 +2157,10 @@
     "value": "2 million free Azure Translator characters a month, no expiry",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -1867,9 +2210,60 @@
     "value": "Free access to Hy3, Mimo2.5, GLM 5.3 Flash, and Qwen3.8 Flash on BAI",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
+ },
+ {
+  "category": "credit",
+  "title": "Basecamp free for students",
+  "provider": "Basecamp",
+  "description": "Students (K-12 or university) and teachers get Basecamp's paid product free while enrolled - unlimited projects, message boards, to-dos, docs, schedules, and campfires. 注意：Manual review: sign up first, then email from your school address with your school name, field of study, and expected graduation date. Manual email-based approval; Free account lasts while you're enrolled; Classroom work only; One discounted account per person or group",
+  "value": "Basecamp free while you're enrolled",
+  "url": "https://basecamp.com/discounts",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": false,
+  "signup": true,
+  "tags": [
+   "student-program"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "限學生；K-12 and university students and teachers",
+  "extra": {
+   "catch": "Manual review: sign up first, then email from your school address with your school name, field of study, and expected graduation date."
+  },
+  "refs": [
+   "aifree:basecamp-students"
+  ],
+  "review": {
+   "status": "verified",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aifree",
+  "sources": [
+   {
+    "name": "aifree",
+    "url": "https://aifree.dev/offer/basecamp-students",
+    "ref": "basecamp-students",
+    "value": "Basecamp free while you're enrolled",
+    "verified_at": "2026-10-13",
+    "status": "verified",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
  },
  {
   "category": "startup",
@@ -1917,9 +2311,10 @@
     "value": "$25,000",
     "verified_at": "2026-11-06",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -1969,9 +2364,10 @@
     "value": "Free GLM Flash text, vision, image and video models on Zhipu's BigModel API",
     "verified_at": "2026-11-06",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -2019,9 +2415,10 @@
     "value": "15 requests/天",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -2069,9 +2466,10 @@
     "value": "1,000,000 tokens/月",
     "verified_at": "2026-11-26",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -2119,9 +2517,10 @@
     "value": "Boomy Free: create and edit AI songs, save up to 25 in your library",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -2169,9 +2568,10 @@
     "value": "150 credits/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -2220,9 +2620,10 @@
     "value": "1,000 requests/月",
     "verified_at": "2026-11-06",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -2270,9 +2671,61 @@
     "value": "10 credits/天",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
+ },
+ {
+  "category": "credit",
+  "title": "BrowserStack student plan",
+  "provider": "BrowserStack",
+  "description": "GitHub Student Pack holders get a free 1-year BrowserStack license - manual Live testing on 3,000+ browsers and real devices plus Automate Mobile cloud testing, worth $2,388/year. 注意：Requires GitHub Student Developer Pack verification; the license covers one year. One-year license via the GitHub Student Pack",
+  "value": "12 months",
+  "url": "https://www.browserstack.com/github-students",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": false,
+  "signup": true,
+  "tags": [
+   "coding",
+   "student-program"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "限學生；Anyone with an active GitHub Student Developer Pack",
+  "extra": {
+   "catch": "Requires GitHub Student Developer Pack verification; the license covers one year."
+  },
+  "refs": [
+   "aifree:browserstack-github-students"
+  ],
+  "review": {
+   "status": "verified",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aifree",
+  "sources": [
+   {
+    "name": "aifree",
+    "url": "https://aifree.dev/offer/browserstack-github-students",
+    "ref": "browserstack-github-students",
+    "value": "12 months",
+    "verified_at": "2026-11-15",
+    "status": "verified",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
  },
  {
   "category": "credit",
@@ -2321,9 +2774,10 @@
     "value": "$1",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -2375,9 +2829,62 @@
     "value": "500,000 tokens",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
+ },
+ {
+  "category": "credit",
+  "title": "Canva Education",
+  "provider": "Canva",
+  "description": "Verified K-12 teachers, school librarians and their students get Canva Education free in any country: premium templates and content plus Canva's classroom-safe AI tools for lesson planning and student projects. 注意：K-12 only: university staff, tutors, unlicensed homeschoolers and teachers not currently teaching are not eligible; students join only by teacher invite. Re-verify credentials every 3 years; Higher education is not covered (Canva Campus is a separate product); Verification takes a few days",
+  "value": "Free premium Canva with classroom-safe AI for verified K-12 teachers",
+  "url": "https://www.canva.com/education/",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": false,
+  "signup": true,
+  "tags": [
+   "image",
+   "video",
+   "nonprofit-program"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "限學生；Certified K-12 teachers and school staff currently in post, and K-12 schools, in any country; not higher education, tutors or unlicensed homeschoolers.",
+  "extra": {
+   "catch": "K-12 only: university staff, tutors, unlicensed homeschoolers and teachers not currently teaching are not eligible; students join only by teacher invite."
+  },
+  "refs": [
+   "aifree:canva-education"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aifree",
+  "sources": [
+   {
+    "name": "aifree",
+    "url": "https://aifree.dev/offer/canva-education",
+    "ref": "canva-education",
+    "value": "Free premium Canva with classroom-safe AI for verified K-12 teachers",
+    "verified_at": null,
+    "status": "listed",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
  },
  {
   "category": "credit",
@@ -2427,9 +2934,10 @@
     "value": "Canva Free: design editor with a monthly AI allowance, no cost",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -2478,9 +2986,10 @@
     "value": "Free Canva Pro, AI tools included, for up to 50 people at registered nonprofits",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -2528,9 +3037,10 @@
     "value": "Free video editor with templates and basic editing tools",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -2579,9 +3089,10 @@
     "value": "20,000 credits/月",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -2630,9 +3141,10 @@
     "value": "10 credits/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -2680,9 +3192,10 @@
     "value": "$5",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -2730,9 +3243,10 @@
     "value": "50 credits",
     "verified_at": "2026-11-06",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -2781,9 +3295,10 @@
     "value": "Free web search, file and image analysis, image generation, and writing tools",
     "verified_at": "2026-10-31",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -2831,9 +3346,10 @@
     "value": "Free image prompts from ideas, no account needed",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -2880,9 +3396,61 @@
     "value": "$250",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
+ },
+ {
+  "category": "credit",
+  "title": "ClassGamify Free AI Activity Drafts",
+  "provider": "ClassGamify",
+  "description": "Create 10 AI activity drafts per month across classroom templates, with up to 3 open assignment links. Student attempts, results, CSV export and printing are unlimited. 注意：A teacher account is needed to save activities; the free workspace allows up to 15 unarchived activities and 3 open assignment links. 10 AI drafts per month; Up to 15 unarchived activities and 3 open assignment links; Student attempts, results, CSV export and printing are not limited",
+  "value": "10 requests/月",
+  "url": "https://classgamify.com/",
+  "claim_deadline": null,
+  "validity": "每月重置",
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "unknown"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": false,
+  "signup": true,
+  "tags": [
+   "assistant",
+   "free-tier"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "限學生",
+  "extra": {
+   "catch": "A teacher account is needed to save activities; the free workspace allows up to 15 unarchived activities and 3 open assignment links."
+  },
+  "refs": [
+   "aifree:classgamify-free-ai-activity-drafts"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aifree",
+  "sources": [
+   {
+    "name": "aifree",
+    "url": "https://aifree.dev/offer/classgamify-free-ai-activity-drafts",
+    "ref": "classgamify-free-ai-activity-drafts",
+    "value": "10 requests/月",
+    "verified_at": null,
+    "status": "listed",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
  },
  {
   "category": "credit",
@@ -2931,9 +3499,10 @@
     "value": "A small free Claude API credit for new Console accounts",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -2982,9 +3551,10 @@
     "value": "Claude startup program, cohort full; up to $100K API credits via partner VCs",
     "verified_at": "2026-10-12",
     "status": "changed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -3032,9 +3602,10 @@
     "value": "Claude Free: chat, web search, Artifacts, Docs and up to 5 projects at $0",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -3082,9 +3653,61 @@
     "value": "1 images/天",
     "verified_at": "2026-11-22",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
+ },
+ {
+  "category": "credit",
+  "title": "Clerk student plan",
+  "provider": "Clerk",
+  "description": "GitHub-verified students get Clerk's Pro plan free ($240/year value) during their GitHub student tenure - full auth features with Pro usage limits; SMS authentication excluded. 注意：Requires GitHub Student Developer Pack verification; SMS authentication is the only feature excluded from the free Student plan. Free while GitHub student status is active; SMS authentication not included; The claim applies to one workspace",
+  "value": "$240",
+  "url": "https://clerk.com/github-student-developer-pack",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": false,
+  "signup": true,
+  "tags": [
+   "coding",
+   "student-program"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "限學生；Students verified via the GitHub Student Developer Pack",
+  "extra": {
+   "catch": "Requires GitHub Student Developer Pack verification; SMS authentication is the only feature excluded from the free Student plan."
+  },
+  "refs": [
+   "aifree:clerk-student"
+  ],
+  "review": {
+   "status": "verified",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aifree",
+  "sources": [
+   {
+    "name": "aifree",
+    "url": "https://aifree.dev/offer/clerk-student",
+    "ref": "clerk-student",
+    "value": "$240",
+    "verified_at": "2026-11-29",
+    "status": "verified",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
  },
  {
   "category": "startup",
@@ -3132,9 +3755,10 @@
     "value": "$10,000",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -3184,9 +3808,10 @@
     "value": "Try select models free in Cline via rotating promotions with a usage quota",
     "verified_at": "2026-11-06",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -3234,9 +3859,10 @@
     "value": "20 requests/天",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -3285,9 +3911,10 @@
     "value": "$350,000",
     "verified_at": "2026-11-27",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -3335,9 +3962,10 @@
     "value": "Free vector database on Cloudflare Workers: 5M stored vector dimensions",
     "verified_at": "2026-10-31",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -3387,9 +4015,10 @@
     "value": "10,000 credits/天",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -3437,9 +4066,10 @@
     "value": "100,000 requests/天",
     "verified_at": "2026-10-31",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -3487,9 +4117,10 @@
     "value": "3 requests/天",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -3537,9 +4168,62 @@
     "value": "Free AI code reviews and PR triage for public open-source repos",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
+ },
+ {
+  "category": "credit",
+  "title": "Codex Credits for Students",
+  "provider": "OpenAI",
+  "description": "Verified university students in the U.S. and Canada get $100 (2,500 credits) in OpenAI Codex credits on their ChatGPT account, usable for 12 months to extend Codex beyond their plan's limits. A Free ChatGPT plan qualifies. 注意：Only for verified students living and studying in the U.S. or Canada; the credits work only in Codex (not the API) and expire 12 months after they are granted. Shown as 2,500 credits on the Codex usage page; Credits extend Codex usage beyond the limits of your ChatGPT plan; Codex cloud features need a ChatGPT sign-in; an API key alone is not eligible; One credit offer per student; Credits land in the personal workspace of the account used to claim; they cannot be shared, transferred or sold; SheerID verification cannot be reset or moved to another account",
+  "value": "$100",
+  "url": "https://chatgpt.com/codex/students/",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "canada",
+   "us"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": false,
+  "signup": true,
+  "tags": [
+   "coding",
+   "student-program"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "限學生；Current students at degree-granting universities in the U.S. or Canada who live there when claiming, verified through SheerID; one offer per student.",
+  "extra": {
+   "catch": "Only for verified students living and studying in the U.S. or Canada; the credits work only in Codex (not the API) and expire 12 months after they are granted."
+  },
+  "refs": [
+   "aifree:codex-credits-for-students"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aifree",
+  "sources": [
+   {
+    "name": "aifree",
+    "url": "https://aifree.dev/offer/codex-credits-for-students",
+    "ref": "codex-credits-for-students",
+    "value": "$100",
+    "verified_at": null,
+    "status": "listed",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
  },
  {
   "category": "credit",
@@ -3588,9 +4272,10 @@
     "value": "1,000 requests/月",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -3638,9 +4323,10 @@
     "value": "1,000 credits/月",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -3687,9 +4373,10 @@
     "value": "Up to 1 year of Convex Professional for startups, up to $30,000 saved",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -3737,9 +4424,10 @@
     "value": "10 credits/天",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -3787,9 +4475,10 @@
     "value": "Free forever plan with frontier AI models",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -3837,9 +4526,10 @@
     "value": "Cursor Agent with limited agent and chat requests, $0/month",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -3888,9 +4578,10 @@
     "value": "Up to 12 months of Customer.io free for startups under $10M raised",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -3938,9 +4629,10 @@
     "value": "100,000,000 tokens",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -3988,9 +4680,10 @@
     "value": "9 free TOEFL practice tests with AI feedback",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -4039,9 +4732,10 @@
     "value": "$200,000",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -4090,9 +4784,10 @@
     "value": "$100,000",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -4140,9 +4835,10 @@
     "value": "$200",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -4191,9 +4887,10 @@
     "value": "$10,000",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -4242,9 +4939,61 @@
     "value": "$10,000",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
+ },
+ {
+  "category": "credit",
+  "title": "DBeaver academic license",
+  "provider": "DBeaver",
+  "description": "Students and educators get a free academic license for DBeaver PRO (Enterprise) or CloudBeaver - the full database IDE for studying relational or NoSQL databases, worth $255/year. 注意：Annual license: request with your academic details, wait for manual validation, and re-apply each year. One-year license, renewable by re-applying; For learning and academic work",
+  "value": "12 months",
+  "url": "https://dbeaver.com/academic-license/",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": false,
+  "signup": true,
+  "tags": [
+   "coding",
+   "student-program"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "限學生；Students and educators studying or teaching databases",
+  "extra": {
+   "catch": "Annual license: request with your academic details, wait for manual validation, and re-apply each year."
+  },
+  "refs": [
+   "aifree:dbeaver-academic"
+  ],
+  "review": {
+   "status": "verified",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aifree",
+  "sources": [
+   {
+    "name": "aifree",
+    "url": "https://aifree.dev/offer/dbeaver-academic",
+    "ref": "dbeaver-academic",
+    "value": "12 months",
+    "verified_at": "2026-10-13",
+    "status": "verified",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
  },
  {
   "category": "credit",
@@ -4292,9 +5041,10 @@
     "value": "$5",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -4343,9 +5093,10 @@
     "value": "$200",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -4394,9 +5145,10 @@
     "value": "50,000,000,000 tokens",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -4445,9 +5197,10 @@
     "value": "1 million free DeepL API characters on the Developer plan",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -4495,9 +5248,10 @@
     "value": "1,000,000 requests/月",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -4546,9 +5300,10 @@
     "value": "60 分鐘/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -4596,9 +5351,10 @@
     "value": "$15,000",
     "verified_at": "2026-11-27",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -4646,23 +5402,24 @@
     "value": "Unlimited tab completions and inline edits plus a light agent quota",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
-  "title": "Devin SWE-2 Flash Free Through Nov 30",
-  "provider": "Devin",
-  "description": "Cognition's SWE-2 Flash coding model is free to use in Devin Desktop and CLI through November 30, 2026, at one-fifth the price and 3x the speed of SWE-2. 注意：Free only through November 30, 2026, and only in Devin Desktop and CLI. After that SWE-2 Flash is a paid model, priced at one-fifth of SWE-2. Free through November 30, 2026; Devin Desktop and CLI only",
-  "value": "SWE-2 Flash is free in Devin Desktop and CLI through 11/30",
-  "url": "https://cognition.com/blog/swe-2-flash",
-  "claim_deadline": "2026-11-30",
+  "title": "Dify for Education",
+  "provider": "Dify",
+  "description": "Students and educators who complete Dify's Education Verified get the Yearly Professional cloud plan at no cost - LLMOps workflows, RAG toolkits, and agent building on Dify Cloud. 注意：Built-in models get only 200 one-time credits (no monthly reset), then you add your own API key. The free year does not auto-renew; re-verify each year. Yearly Professional plan only (message credits and support not included); Requires Education Verified status; 200 one-time message credits for built-in models, no monthly reset; then use your own API key; Does not auto-renew; re-verify annually or the workspace returns to Sandbox",
+  "value": "12 months",
+  "url": "https://dify.ai/education",
+  "claim_deadline": null,
   "validity": null,
   "starts_at": null,
   "ends_at": null,
   "region": [
-   "unknown"
+   "global"
   ],
   "mode": null,
   "location": null,
@@ -4670,16 +5427,17 @@
   "signup": true,
   "tags": [
    "coding",
-   "free-tier"
+   "assistant",
+   "student-program"
   ],
   "score": null,
   "prize_usd": null,
-  "eligibility": null,
+  "eligibility": "限學生；Students and educators who pass Dify's Education Verified check",
   "extra": {
-   "catch": "Free only through November 30, 2026, and only in Devin Desktop and CLI. After that SWE-2 Flash is a paid model, priced at one-fifth of SWE-2."
+   "catch": "Built-in models get only 200 one-time credits (no monthly reset), then you add your own API key. The free year does not auto-renew; re-verify each year."
   },
   "refs": [
-   "aifree:devin-swe-2-flash-free"
+   "aifree:dify-education"
   ],
   "review": {
    "status": "verified",
@@ -4691,14 +5449,15 @@
   "sources": [
    {
     "name": "aifree",
-    "url": "https://aifree.dev/offer/devin-swe-2-flash-free",
-    "ref": "devin-swe-2-flash-free",
-    "value": "SWE-2 Flash is free in Devin Desktop and CLI through 11/30",
-    "verified_at": "2026-11-29",
+    "url": "https://aifree.dev/offer/dify-education",
+    "ref": "dify-education",
+    "value": "12 months",
+    "verified_at": "2026-10-13",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": true
  },
  {
   "category": "startup",
@@ -4746,9 +5505,10 @@
     "value": "DigitalOcean cloud credits for startups that raised $10M or less",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -4797,9 +5557,10 @@
     "value": "3 requests/月",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -4847,9 +5608,10 @@
     "value": "$250",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -4898,9 +5660,10 @@
     "value": "Free daily credits for AI images and videos on Dreamina",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -4948,9 +5711,10 @@
     "value": "Duck.ai: private AI chat with six free models and no account",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -4999,9 +5763,10 @@
     "value": "$100",
     "verified_at": "2026-11-27",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -5050,9 +5815,10 @@
     "value": "10,000 credits/月",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -5101,9 +5867,10 @@
     "value": "$5,500",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -5151,9 +5918,10 @@
     "value": "Elicit Basic: free search across 138 million papers and unlimited paper chat",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -5202,9 +5970,10 @@
     "value": "$100",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -5252,9 +6021,61 @@
     "value": "Free unlimited AI photo enhance and upscale in your browser, up to 16 MP",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
+ },
+ {
+  "category": "credit",
+  "title": "EssayAce Free Daily Essay Grade",
+  "provider": "college-essay-grader.com",
+  "description": "Paste a college application essay and get an AI score with five dimension scores, strongest and weakest sentences and the top 3 improvements. 1 free full grade every day, no signup, no card. 注意：One grade a day; more grades cost $9.99 for 10 or $29 for a season pass. Line-by-line feedback and the revision checklist are paid. 1 full essay grade per day; Up to 650 words per essay; Line-by-line feedback and revision checklist only in paid packs",
+  "value": "1 requests/天",
+  "url": "https://college-essay-grader.com/",
+  "claim_deadline": null,
+  "validity": "每日重置",
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "unknown"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": false,
+  "signup": false,
+  "tags": [
+   "assistant",
+   "free-tier"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "限學生",
+  "extra": {
+   "catch": "One grade a day; more grades cost $9.99 for 10 or $29 for a season pass. Line-by-line feedback and the revision checklist are paid."
+  },
+  "refs": [
+   "aifree:essayace-free-daily-essay-grade"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aifree",
+  "sources": [
+   {
+    "name": "aifree",
+    "url": "https://aifree.dev/offer/essayace-free-daily-essay-grade",
+    "ref": "essayace-free-daily-essay-grade",
+    "value": "1 requests/天",
+    "verified_at": null,
+    "status": "listed",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
  },
  {
   "category": "credit",
@@ -5303,9 +6124,10 @@
     "value": "Free models with unlimited tokens in the Evot terminal coding agent",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -5354,9 +6176,10 @@
     "value": "$20",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -5403,9 +6226,10 @@
     "value": "New Exoscale accounts get 20 EUR/CHF free credit with a saved card",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -5453,9 +6277,10 @@
     "value": "100 credits/月",
     "verified_at": "2026-10-31",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -5503,9 +6328,10 @@
     "value": "Unlimited free AI authenticity scans",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -5554,9 +6380,10 @@
     "value": "Free runs of 5-second AI videos with audio on fal",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -5604,9 +6431,10 @@
     "value": "$1,000",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -5654,9 +6482,61 @@
     "value": "Free Fathom plan: unlimited meeting recordings and instant AI summaries",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
+ },
+ {
+  "category": "credit",
+  "title": "Figma for Education",
+  "provider": "figma.com",
+  "description": "Free access to professional design, whiteboarding, and Dev Mode tools for verified students and educators. 注意：Requires verification as a student or educator and setting up an education team to unlock the professional tools. Student or educator verification required; Open to K-12 educators, higher-education faculty, and students; Education team must be created, upgraded, or joined to unlock professional paid tools; Classroom use subject to COPPA, FERPA, and GDPR compliance",
+  "value": "Free Figma design, whiteboarding, and Dev Mode for students and educators",
+  "url": "https://www.figma.com/education/",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "unknown"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": false,
+  "signup": true,
+  "tags": [
+   "coding",
+   "student-program"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "限學生；Verified students, K-12 educators, and higher-education faculty",
+  "extra": {
+   "catch": "Requires verification as a student or educator and setting up an education team to unlock the professional tools."
+  },
+  "refs": [
+   "aifree:figma-for-education"
+  ],
+  "review": {
+   "status": "verified",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aifree",
+  "sources": [
+   {
+    "name": "aifree",
+    "url": "https://aifree.dev/offer/figma-for-education",
+    "ref": "figma-for-education",
+    "value": "Free Figma design, whiteboarding, and Dev Mode for students and educators",
+    "verified_at": "2026-11-15",
+    "status": "verified",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
  },
  {
   "category": "credit",
@@ -5704,9 +6584,10 @@
     "value": "1,000 free text-to-speech characters daily",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -5755,9 +6636,10 @@
     "value": "1,000 credits/月",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -5805,9 +6687,10 @@
     "value": "Free Fireflies plan: unlimited transcription, limited AI summaries",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -5857,9 +6740,10 @@
     "value": "Fireworks AI Build Credits for VC-backed startups, valid one year",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -5907,9 +6791,10 @@
     "value": "8,000 credits/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -5957,9 +6842,10 @@
     "value": "FLUX.2 [klein] 4B: Apache-2.0 image model you run on your own GPU",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -6007,9 +6893,10 @@
     "value": "10 credits/天",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -6058,9 +6945,10 @@
     "value": "15,000,000 tokens",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -6109,9 +6997,10 @@
     "value": "30 hours/天",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -6159,9 +7048,10 @@
     "value": "$6,000",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -6208,9 +7098,10 @@
     "value": "400 credits",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -6258,9 +7149,10 @@
     "value": "Gemini Free: Deep Research, Canvas, Gemini Live and Notebook at $0",
     "verified_at": "2026-11-26",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -6308,9 +7200,61 @@
     "value": "2,000 requests/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
+ },
+ {
+  "category": "credit",
+  "title": "GitHub Copilot free for students",
+  "provider": "GitHub",
+  "description": "Verified students get the Copilot Student plan at no cost while enrolled - code completions, chat, and agent features, with an allowance of GitHub AI Credits and auto model selection. 注意：This is Copilot Student, not Pro: auto model selection only, no third-party agents, and a limited AI Credits allowance. Eligibility is re-checked monthly. Free while student status is active; GitHub reevaluates eligibility every month; Auto model selection only; no manual choice of premium models; Allowance of GitHub AI Credits; third-party agents excluded",
+  "value": "Copilot Student plan free while you're a student",
+  "url": "https://education.github.com/pack",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": false,
+  "signup": true,
+  "tags": [
+   "coding",
+   "student-program"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "限學生；Students verified via the GitHub Student Developer Pack",
+  "extra": {
+   "catch": "This is Copilot Student, not Pro: auto model selection only, no third-party agents, and a limited AI Credits allowance. Eligibility is re-checked monthly."
+  },
+  "refs": [
+   "aifree:github-copilot-student"
+  ],
+  "review": {
+   "status": "verified",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aifree",
+  "sources": [
+   {
+    "name": "aifree",
+    "url": "https://aifree.dev/offer/github-copilot-student",
+    "ref": "github-copilot-student",
+    "value": "Copilot Student plan free while you're a student",
+    "verified_at": "2026-11-15",
+    "status": "verified",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
  },
  {
   "category": "startup",
@@ -6359,9 +7303,61 @@
     "value": "$10,000",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
+ },
+ {
+  "category": "credit",
+  "title": "GitLab Ultimate free for education",
+  "provider": "GitLab",
+  "description": "Accredited not-for-profit schools get GitLab Ultimate free with unlimited seats for faculty, students, and researchers - CI/CD with 50,000 compute minutes a month, security scanning, and compliance, on SaaS or self-managed. 注意：Institution-only: full-time faculty or staff apply with the school email; GitLab does not license individual students. Teaching, learning and non-commercial research only. Application review required before approval; Academic use only; No licenses issued directly to individual students; 1-year license, renewed annually with employment re-verification; 50,000 compute minutes per month included",
+  "value": "50,000 分鐘/月",
+  "url": "https://about.gitlab.com/solutions/education/",
+  "claim_deadline": null,
+  "validity": "每月重置",
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": false,
+  "signup": true,
+  "tags": [
+   "coding",
+   "student-program"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "限學生；Accredited, not-for-profit, degree-granting educational institutions (applied for by full-time faculty or staff)",
+  "extra": {
+   "catch": "Institution-only: full-time faculty or staff apply with the school email; GitLab does not license individual students. Teaching, learning and non-commercial research only."
+  },
+  "refs": [
+   "aifree:gitlab-for-education"
+  ],
+  "review": {
+   "status": "verified",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aifree",
+  "sources": [
+   {
+    "name": "aifree",
+    "url": "https://aifree.dev/offer/gitlab-for-education",
+    "ref": "gitlab-for-education",
+    "value": "50,000 分鐘/月",
+    "verified_at": "2026-11-15",
+    "status": "verified",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
  },
  {
   "category": "credit",
@@ -6410,9 +7406,10 @@
     "value": "One-time €50 speech-to-text credit, valid one year, up to ~312 hours",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -6458,9 +7455,63 @@
     "value": "1,000,000 tokens/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
+ },
+ {
+  "category": "credit",
+  "title": "Google AI Plus Student Plan",
+  "provider": "gemini.google",
+  "description": "University students aged 18+ get one year of Google AI Plus at no cost: 2x higher Gemini usage limits, 400 GB of cloud storage, Gemini Omni video generation and unlimited uploads for Study Notebooks, Visuals and Live. 注意：Payment method required at sign-up; renews at the local price after the year (₹399 a month in India). Redeem by 31 December 2026; re-verified yearly. US students get AI Pro instead. 1 year at no cost, then the local Google AI Plus price; 400 GB of cloud storage; 2x higher usage limits; Payment method required at sign-up",
+  "value": "One year of Google AI Plus free for university students outside the US",
+  "url": "https://gemini.google/in/students/",
+  "claim_deadline": "2026-12-31",
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": true,
+  "signup": true,
+  "tags": [
+   "assistant",
+   "image",
+   "video",
+   "student-program"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "限學生；Eligible university students aged 18+ in the countries with a Google AI Plus student page; new users and students whose 2025 AI Pro trial expired qualify.",
+  "extra": {
+   "catch": "Payment method required at sign-up; renews at the local price after the year (₹399 a month in India). Redeem by 31 December 2026; re-verified yearly. US students get AI Pro instead."
+  },
+  "refs": [
+   "aifree:google-ai-plus-student-plan"
+  ],
+  "review": {
+   "status": "verified",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aifree",
+  "sources": [
+   {
+    "name": "aifree",
+    "url": "https://aifree.dev/offer/google-ai-plus-student-plan",
+    "ref": "google-ai-plus-student-plan",
+    "value": "One year of Google AI Plus free for university students outside the US",
+    "verified_at": "2026-11-30",
+    "status": "verified",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
  },
  {
   "category": "credit",
@@ -6508,9 +7559,10 @@
     "value": "6 months",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -6558,9 +7610,10 @@
     "value": "Google's Antigravity agent IDE at $0 with a weekly agent quota",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -6609,9 +7662,10 @@
     "value": "$350,000",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -6660,9 +7714,10 @@
     "value": "$300",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -6711,9 +7766,10 @@
     "value": "500,000 free Google Cloud Translation characters every month",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -6761,9 +7817,10 @@
     "value": "Free Jupyter notebooks with GPU and TPU runtimes, up to 12 hours a session",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -6812,9 +7869,10 @@
     "value": "1,000 requests/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -6863,9 +7921,10 @@
     "value": "50 credits/天",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -6916,9 +7975,114 @@
     "value": "Free Gemini API tier with rate-limited access to Flash models and Gemini 2.5 Pro",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
+ },
+ {
+  "category": "credit",
+  "title": "Google Gemini Free Student Plan",
+  "provider": "gemini.google",
+  "description": "Eligible students can get one year of free access to Google AI Pro with higher usage limits, 5 TB of cloud storage, and advanced Gemini models. 注意：A valid payment method is required at signup and Google AI Pro auto-charges $19.99/month after the 1-year trial; eligibility must be re-verified each year. Free models: Gemini Spark, Gemini Omni",
+  "value": "$239.88",
+  "url": "https://gemini.google/us/students/",
+  "claim_deadline": "2026-12-31",
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "us"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": true,
+  "signup": true,
+  "tags": [
+   "assistant",
+   "image",
+   "video",
+   "student-program"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "限學生；Eligible U.S. college students ages 18+; both new users and students whose 2025 AI Pro trial expired qualify.",
+  "extra": {
+   "catch": "A valid payment method is required at signup and Google AI Pro auto-charges $19.99/month after the 1-year trial; eligibility must be re-verified each year."
+  },
+  "refs": [
+   "aifree:google-gemini-free-student-plan"
+  ],
+  "review": {
+   "status": "verified",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aifree",
+  "sources": [
+   {
+    "name": "aifree",
+    "url": "https://aifree.dev/offer/google-gemini-free-student-plan",
+    "ref": "google-gemini-free-student-plan",
+    "value": "$239.88",
+    "verified_at": "2026-11-29",
+    "status": "verified",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
+ },
+ {
+  "category": "credit",
+  "title": "Google Workspace for Education Fundamentals",
+  "provider": "Google",
+  "description": "Accredited K-12 schools and degree-granting universities get Google Workspace for Education Fundamentals at no charge, including Gemini for Education, Gemini Notebook and Gemini in Classroom with enterprise-grade data protection for staff and students. 注意：Only the school or district can sign up, not an individual teacher; Gemini in Docs, Sheets, Slides and Gmail needs Education Plus or Google AI Pro for Education. Gemini for Education and Gemini Notebook have lower limits and fewer Notebook sources than the paid editions; 100 TB of cloud storage pooled across the institution; Meet calls up to 100 participants; One tenant per approved institution; no user should belong to several tenants; Institutions that also run non-school business need a separate domain for the school",
+  "value": "Free Workspace with Gemini for Education for accredited schools",
+  "url": "https://edu.google.com/workspace-for-education/editions/education-fundamentals/",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": false,
+  "signup": true,
+  "tags": [
+   "assistant",
+   "nonprofit-program"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "限學生；Accredited K-12 schools and degree-granting universities worldwide, applying as an institution; tutoring, language schools and for-profit education companies do not qualify.",
+  "extra": {
+   "catch": "Only the school or district can sign up, not an individual teacher; Gemini in Docs, Sheets, Slides and Gmail needs Education Plus or Google AI Pro for Education."
+  },
+  "refs": [
+   "aifree:google-workspace-for-education-fundamentals"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aifree",
+  "sources": [
+   {
+    "name": "aifree",
+    "url": "https://aifree.dev/offer/google-workspace-for-education-fundamentals",
+    "ref": "google-workspace-for-education-fundamentals",
+    "value": "Free Workspace with Gemini for Education for accredited schools",
+    "verified_at": null,
+    "status": "listed",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
  },
  {
   "category": "credit",
@@ -6966,9 +8130,10 @@
     "value": "Free Google Workspace with the Gemini app for verified nonprofits",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -7016,9 +8181,10 @@
     "value": "$100,000",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -7066,9 +8232,10 @@
     "value": "100 requests/月",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -7118,9 +8285,10 @@
     "value": "Grok Free: xAI's chat assistant, free to try on web and mobile",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -7169,9 +8337,10 @@
     "value": "Free rate-limited Groq API access to hosted open models, no card",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -7219,9 +8388,10 @@
     "value": "Free AI video generation with a welcome credit package on signup",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -7270,9 +8440,10 @@
     "value": "$10",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -7319,9 +8490,10 @@
     "value": "Up to EUR 50 in Hetzner Cloud credit per accepted community tutorial",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -7369,9 +8541,10 @@
     "value": "3 free HeyGen AI avatar videos a month, no credit card",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -7420,9 +8593,10 @@
     "value": "Free Higgsfield access to selected AI video and image models",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -7469,9 +8643,60 @@
     "value": "Time-limited free ECS, RDS, and storage packages for new Huawei Cloud users",
     "verified_at": "2026-10-31",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
+ },
+ {
+  "category": "credit",
+  "title": "Hugging Face Classrooms",
+  "provider": "huggingface.co",
+  "description": "Hugging Face Classrooms gives educators a free collaborative workspace on the Hub where students can upload, version and host datasets, models and ML demos at no cost, with no institutional verification or paid plan required. 注意：A Hub workspace, not compute. HF docs now say Gradio and Docker Spaces need a paid plan (Team or Enterprise for organizations); Static Spaces stay free. No classroom exception is listed. Free classroom organization on the Hub, created by an educator; Host datasets, models and Static Spaces at no cost; Gradio/Docker Spaces need a paid plan per HF docs; Git-based version control for all classroom content; Admin, read, and write access controls per student; Private or public visibility chosen by the instructor",
+  "value": "Free collaborative Hugging Face Hub workspace for educators and students",
+  "url": "https://huggingface.co/classrooms",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "unknown"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": false,
+  "signup": true,
+  "tags": [
+   "student-program"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "限學生",
+  "extra": {
+   "catch": "A Hub workspace, not compute. HF docs now say Gradio and Docker Spaces need a paid plan (Team or Enterprise for organizations); Static Spaces stay free. No classroom exception is listed."
+  },
+  "refs": [
+   "aifree:hugging-face-classrooms"
+  ],
+  "review": {
+   "status": "verified",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aifree",
+  "sources": [
+   {
+    "name": "aifree",
+    "url": "https://aifree.dev/offer/hugging-face-classrooms",
+    "ref": "hugging-face-classrooms",
+    "value": "Free collaborative Hugging Face Hub workspace for educators and students",
+    "verified_at": "2026-11-28",
+    "status": "verified",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
  },
  {
   "category": "startup",
@@ -7519,9 +8744,10 @@
     "value": "5 分鐘/天",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -7569,9 +8795,10 @@
     "value": "10 requests/天",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -7620,9 +8847,10 @@
     "value": "$20",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -7670,9 +8898,10 @@
     "value": "$200",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -7721,9 +8950,10 @@
     "value": "300,000 tokens/月",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -7771,9 +9001,10 @@
     "value": "30 credits/週",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -7821,9 +9052,10 @@
     "value": "1 images/天",
     "verified_at": "2026-11-22",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -7873,9 +9105,10 @@
     "value": "100,000,000 tokens",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -7923,9 +9156,10 @@
     "value": "$10,000",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -7971,9 +9205,10 @@
     "value": "1,000,000 credits",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -8022,9 +9257,10 @@
     "value": "1,000 requests/天",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -8071,9 +9307,10 @@
     "value": "IONOS Cloud offers new customers a free trial, starting with a test account",
     "verified_at": "2026-11-27",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -8121,9 +9358,61 @@
     "value": "3 credits/月",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
+ },
+ {
+  "category": "credit",
+  "title": "JetBrains Student Pack",
+  "provider": "jetbrains.com",
+  "description": "Free access to all JetBrains professional IDEs (All Products Pack, including IntelliJ IDEA Ultimate and PyCharm Professional), JetBrains Academy resources, and a limited trial of JetBrains AI tools built into the IDE, for as long as you remain a student. 注意：The free educational license is for non-commercial use only and must be renewed with re-verification of student status; AI tools are included only as a limited trial. Valid while you're a student; renewal/re-verification required; Non-commercial (educational) use only; AI tools included as a limited trial, not a permanent full license",
+  "value": "All JetBrains professional IDEs free for students",
+  "url": "https://www.jetbrains.com/academy/student-pack/",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": false,
+  "signup": true,
+  "tags": [
+   "coding",
+   "student-program"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "限學生；Students; verification required.",
+  "extra": {
+   "catch": "The free educational license is for non-commercial use only and must be renewed with re-verification of student status; AI tools are included only as a limited trial."
+  },
+  "refs": [
+   "aifree:jetbrains-student-pack"
+  ],
+  "review": {
+   "status": "verified",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aifree",
+  "sources": [
+   {
+    "name": "aifree",
+    "url": "https://aifree.dev/offer/jetbrains-student-pack",
+    "ref": "jetbrains-student-pack",
+    "value": "All JetBrains professional IDEs free for students",
+    "verified_at": "2026-10-12",
+    "status": "verified",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
  },
  {
   "category": "credit",
@@ -8172,9 +9461,10 @@
     "value": "10,000,000 tokens",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -8222,9 +9512,10 @@
     "value": "2,000 credits/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -8272,9 +9563,10 @@
     "value": "30 hours/週",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -8322,9 +9614,10 @@
     "value": "10 credits",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -8370,9 +9663,10 @@
     "value": "K-EXAONE 2.5 (750B) API currently free of charge",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -8419,9 +9713,10 @@
     "value": "Kickresume Free: 4 resume and 4 cover letter templates, unlimited downloads",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -8468,9 +9763,61 @@
     "value": "Kimi API: free file upload and text extraction for PDFs and Office files",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
+ },
+ {
+  "category": "credit",
+  "title": "Kiro for Students",
+  "provider": "kiro.dev",
+  "description": "Eligible university students get 1,000 free credits per month for one full year with no credit card required. 注意：Only at the universities Kiro lists (174 in 20 countries on 2026-11-27), 18+, SheerID check with your university email; credits do not roll over and no add-on credits on the student tier. 1,000 credits/month for 12 months; Credits do not roll over month to month; No add-on credits while on the student tier; Must be 18+; SheerID asks for a university email (.edu, .ca, etc.); Student status verified via SheerID; Auto-downgrades to the standard free tier after one year",
+  "value": "1,000 credits/月",
+  "url": "https://kiro.dev/students/",
+  "claim_deadline": null,
+  "validity": "每月重置",
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "multi"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": false,
+  "signup": true,
+  "tags": [
+   "coding",
+   "student-program"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "限學生；University students at the schools Kiro lists (174 on 2026-11-27, in 20 countries), aged 18 or over.",
+  "extra": {
+   "catch": "Only at the universities Kiro lists (174 in 20 countries on 2026-11-27), 18+, SheerID check with your university email; credits do not roll over and no add-on credits on the student tier."
+  },
+  "refs": [
+   "aifree:kiro-for-students"
+  ],
+  "review": {
+   "status": "verified",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aifree",
+  "sources": [
+   {
+    "name": "aifree",
+    "url": "https://aifree.dev/offer/kiro-for-students",
+    "ref": "kiro-for-students",
+    "value": "1,000 credits/月",
+    "verified_at": "2026-11-28",
+    "status": "verified",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
  },
  {
   "category": "credit",
@@ -8519,9 +9866,10 @@
     "value": "100 requests/天",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -8569,9 +9917,10 @@
     "value": "One permanently free Koyeb web service plus a small free Postgres database",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -8617,9 +9966,10 @@
     "value": "Raon-1 mini preview API free for a limited time",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -8668,9 +10018,111 @@
     "value": "100 credits/天",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
+ },
+ {
+  "category": "credit",
+  "title": "Lambda Research Grant (Up to $5,000)",
+  "provider": "lambda.ai",
+  "description": "Lambda awards up to $5,000 in cloud credits to qualifying academic AI researchers through a competitive application, usable on its on-demand GPU instances. 注意：Competitive application-based grant submitted via Typeform - not a self-serve free tier; awards can be below the $5,000 maximum and detailed eligibility criteria are not published. Application via Typeform required; Up to $5,000 in cloud credits (competitive); Awardees expected to build and showcase work on Lambda Instances; some projects featured by Lambda; No published deadline or detailed eligibility checklist",
+  "value": "$5,000",
+  "url": "https://lambda.ai/research",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": true,
+  "signup": true,
+  "tags": [
+   "student-program"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "限學生；Qualifying academic AI/ML researchers; the page does not publish detailed criteria.",
+  "extra": {
+   "catch": "Competitive application-based grant submitted via Typeform - not a self-serve free tier; awards can be below the $5,000 maximum and detailed eligibility criteria are not published."
+  },
+  "refs": [
+   "aifree:lambda-research-grant"
+  ],
+  "review": {
+   "status": "verified",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aifree",
+  "sources": [
+   {
+    "name": "aifree",
+    "url": "https://aifree.dev/offer/lambda-research-grant",
+    "ref": "lambda-research-grant",
+    "value": "$5,000",
+    "verified_at": "2026-10-12",
+    "status": "verified",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
+ },
+ {
+  "category": "credit",
+  "title": "TestMu AI (LambdaTest) student plan",
+  "provider": "LambdaTest",
+  "description": "GitHub Student Pack holders get a free 1-year TestMu AI (formerly LambdaTest) Live plan with 1 parallel session - unlimited manual real-time and screenshot testing on 3,000+ desktop and mobile browser environments. 注意：Requires GitHub Student Developer Pack verification; the product rebranded from LambdaTest to TestMu AI, so names may vary across pages. One-year license via the GitHub Student Pack; Live plan only, 1 parallel session (no automation)",
+  "value": "12 months",
+  "url": "https://www.testmuai.com/github-students/",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": false,
+  "signup": true,
+  "tags": [
+   "coding",
+   "student-program"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "限學生；Anyone with an active GitHub Student Developer Pack",
+  "extra": {
+   "catch": "Requires GitHub Student Developer Pack verification; the product rebranded from LambdaTest to TestMu AI, so names may vary across pages."
+  },
+  "refs": [
+   "aifree:lambdatest-github-students"
+  ],
+  "review": {
+   "status": "verified",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aifree",
+  "sources": [
+   {
+    "name": "aifree",
+    "url": "https://aifree.dev/offer/lambdatest-github-students",
+    "ref": "lambdatest-github-students",
+    "value": "12 months",
+    "verified_at": "2026-11-15",
+    "status": "verified",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
  },
  {
   "category": "credit",
@@ -8718,9 +10170,10 @@
     "value": "50k free Langfuse tracing units a month for LLM apps, no card",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -8767,9 +10220,10 @@
     "value": "$10,000",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -8818,9 +10272,10 @@
     "value": "150 tokens/天",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -8868,9 +10323,10 @@
     "value": "30 credits",
     "verified_at": "2026-11-06",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -8918,9 +10374,10 @@
     "value": "Free Linear Business plan for startups with an official Linear partner",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -8968,9 +10425,10 @@
     "value": "50 分鐘/週",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -9019,9 +10477,10 @@
     "value": "10,000 credits/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -9071,9 +10530,10 @@
     "value": "Free no-key calls to a few open models; LLM7 no longer publishes a free limit",
     "verified_at": "2026-11-22",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -9121,9 +10581,10 @@
     "value": "Loudly Free: AI music with 30-second previews and 1 MP3 download a day",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -9171,9 +10632,10 @@
     "value": "5 credits/天",
     "verified_at": "2026-11-26",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -9222,9 +10684,10 @@
     "value": "Free Magnific account: 10 stock downloads a day and limited AI tools",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -9272,9 +10735,10 @@
     "value": "2 credits/天",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -9322,9 +10786,10 @@
     "value": "5 credits/天",
     "verified_at": "2026-11-06",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -9373,9 +10838,10 @@
     "value": "300 credits/天",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -9423,9 +10889,10 @@
     "value": "100 credits/月",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -9473,9 +10940,60 @@
     "value": "Free Microsoft 365 Business Basic with Copilot Chat for nonprofits",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
+ },
+ {
+  "category": "credit",
+  "title": "Microsoft 365 Education A1 free",
+  "provider": "Microsoft",
+  "description": "Students and educators with an eligible school email get Office 365 A1 free - web versions of Word, Excel, PowerPoint, Outlook, OneNote, Teams, and OneDrive storage. 注意：A1 is browser-only (no desktop apps); desktop Office needs an institution-wide license, and self-signup depends on your school's Microsoft eligibility. A1 plan is web-based only - no desktop Office apps; Self-signup availability depends on the institution",
+  "value": "Office 365 A1 free for students and educators",
+  "url": "https://www.microsoft.com/en-us/education/products/office",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": false,
+  "signup": true,
+  "tags": [
+   "student-program"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "限學生；Students and educators with an eligible school email address",
+  "extra": {
+   "catch": "A1 is browser-only (no desktop apps); desktop Office needs an institution-wide license, and self-signup depends on your school's Microsoft eligibility."
+  },
+  "refs": [
+   "aifree:microsoft-365-education"
+  ],
+  "review": {
+   "status": "verified",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aifree",
+  "sources": [
+   {
+    "name": "aifree",
+    "url": "https://aifree.dev/offer/microsoft-365-education",
+    "ref": "microsoft-365-education",
+    "value": "Office 365 A1 free for students and educators",
+    "verified_at": "2026-11-15",
+    "status": "verified",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
  },
  {
   "category": "credit",
@@ -9523,9 +11041,10 @@
     "value": "$2,000",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -9573,9 +11092,10 @@
     "value": "Microsoft Copilot free with a Microsoft account: chat, drafts and images",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -9623,9 +11143,10 @@
     "value": "Free AI images, cards, collages and designs with a Microsoft account",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -9673,9 +11194,10 @@
     "value": "$150,000",
     "verified_at": "2026-11-06",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -9724,9 +11246,10 @@
     "value": "50% off Mintlify Pro for 12 months for early-stage startups",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -9774,9 +11297,10 @@
     "value": "$10",
     "verified_at": "2026-11-27",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -9827,9 +11351,63 @@
     "value": "Free Vibe agent and rate-limited Studio API access; no monthly API credits",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
+ },
+ {
+  "category": "credit",
+  "title": "Mistral Education Plan",
+  "provider": "Mistral AI",
+  "description": "Mistral Pro at a student price: $150 of Vibe Code usage and $15 of Studio API usage every month, one budget for any model incl. GLM 5.3, GLM 5.3 Flash and DeepSeek V4.1 Flash 1017, plus Vibe Work chat. 注意：Paid plan ($5.99/month plus tax, card at checkout), only for verified students who never used Vibe or Le Chat, for up to 12 months. Costs $5.99/month (Pro is normally $14.99); taxes may apply by country; $150/month Vibe Code usage: Vibe CLI, VS Code extension, Vibe web; $15/month Studio API usage via a console.mistral.ai API key; Neither allowance is on the pricing page any more; both show on the Subscription page after you subscribe; Valid for up to 12 months; Subject to fair usage limits and Mistral's Terms of Service; Vibe key works in OpenCode, but may be less token-efficient than Vibe CLI",
+  "value": "$165",
+  "url": "https://mistral.ai/pricing",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "unknown"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": true,
+  "signup": true,
+  "tags": [
+   "coding",
+   "api-credits",
+   "assistant",
+   "student-program"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "限學生；Verified students at accredited higher-education institutions who have never used Vibe or Le Chat; up to 12 months.",
+  "extra": {
+   "catch": "Paid plan ($5.99/month plus tax, card at checkout), only for verified students who never used Vibe or Le Chat, for up to 12 months."
+  },
+  "refs": [
+   "aifree:mistral-education-plan"
+  ],
+  "review": {
+   "status": "verified",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aifree",
+  "sources": [
+   {
+    "name": "aifree",
+    "url": "https://aifree.dev/offer/mistral-education-plan",
+    "ref": "mistral-education-plan",
+    "value": "$165",
+    "verified_at": "2026-11-28",
+    "status": "verified",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
  },
  {
   "category": "credit",
@@ -9877,9 +11455,10 @@
     "value": "$5",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -9927,9 +11506,10 @@
     "value": "3 requests/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -9977,9 +11557,10 @@
     "value": "Free GPU credits on Modal's serverless AI platform for VC-backed startups",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -10027,9 +11608,10 @@
     "value": "0.5 GB",
     "verified_at": "2026-11-06",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -10078,9 +11660,10 @@
     "value": "Tiered MongoDB Atlas credits and Voyage AI tokens for startups",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -10129,9 +11712,10 @@
     "value": "100 requests",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -10178,9 +11762,10 @@
     "value": "$1,000",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -10228,9 +11813,10 @@
     "value": "Mubert Ambassador: 25 AI music tracks and 5 MP3 downloads a month, free",
     "verified_at": "2026-11-30",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -10277,9 +11863,60 @@
     "value": "n8n Community Edition: self-host free with no execution cap",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
+ },
+ {
+  "category": "credit",
+  "title": "Namecheap student domain",
+  "provider": "Namecheap",
+  "description": "University students get a free .me domain for one year from Namecheap's nc.me program, plus a free Logo Maker and student business-card tools. 注意：Only the first year is free; the bundle auto-renews at $15/year for the GitHub Pages bundle unless you opt out. First year free, then $15/year for the GitHub Pages bundle (auto-renews); One free .me domain and one SSL certificate per household/business",
+  "value": "12 months",
+  "url": "https://nc.me/",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": false,
+  "signup": true,
+  "tags": [
+   "student-program"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "限學生；Students at supported universities (select schools in the US, UK, Canada and Australia)",
+  "extra": {
+   "catch": "Only the first year is free; the bundle auto-renews at $15/year for the GitHub Pages bundle unless you opt out."
+  },
+  "refs": [
+   "aifree:namecheap-student-domain"
+  ],
+  "review": {
+   "status": "verified",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aifree",
+  "sources": [
+   {
+    "name": "aifree",
+    "url": "https://aifree.dev/offer/namecheap-student-domain",
+    "ref": "namecheap-student-domain",
+    "value": "12 months",
+    "verified_at": "2026-10-13",
+    "status": "verified",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
  },
  {
   "category": "credit",
@@ -10328,9 +11965,60 @@
     "value": "7,000,000 tokens/天",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
+ },
+ {
+  "category": "credit",
+  "title": "Nebius Research Grants Program",
+  "provider": "nebius.com",
+  "description": "Nebius awards free GPU cloud credits, Token Factory inference tokens and Tavily credits to academic researchers, with the exact allocation determined individually from each proposal. 注意：One application per person per project, awards are at Nebius' sole discretion, the offer cannot be combined with other promotions, and recipients must publicly acknowledge Nebius support. One application per person per project; Only one applicant per team for the same research; Cannot be combined with other promotions, discounts or special offers; Cloud credits provided at Nebius' sole discretion; Recipients must be open to publicly acknowledging Nebius support; Applications reviewed throughout summer 2026; notifications late Q3 to early Q4 2026",
+  "value": "Free Nebius GPU credits and inference tokens for academic researchers",
+  "url": "https://nebius.com/nebius-research-grants",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "unknown"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": false,
+  "signup": true,
+  "tags": [
+   "student-program"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "限學生",
+  "extra": {
+   "catch": "One application per person per project, awards are at Nebius' sole discretion, the offer cannot be combined with other promotions, and recipients must publicly acknowledge Nebius support."
+  },
+  "refs": [
+   "aifree:nebius-research-grants"
+  ],
+  "review": {
+   "status": "verified",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aifree",
+  "sources": [
+   {
+    "name": "aifree",
+    "url": "https://aifree.dev/offer/nebius-research-grants",
+    "ref": "nebius-research-grants",
+    "value": "Free Nebius GPU credits and inference tokens for academic researchers",
+    "verified_at": "2026-10-12",
+    "status": "verified",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
  },
  {
   "category": "startup",
@@ -10379,9 +12067,10 @@
     "value": "$16,000",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -10429,9 +12118,10 @@
     "value": "100 hours/月",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -10479,9 +12169,10 @@
     "value": "$200,000",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -10529,9 +12220,10 @@
     "value": "300 credits/月",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -10579,9 +12271,61 @@
     "value": "1 credits",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
+ },
+ {
+  "category": "credit",
+  "title": "New Relic student access",
+  "provider": "New Relic",
+  "description": "Verified students get the New Relic observability platform free - 500 GB of data per month and three full platform users for APM, logs, infrastructure monitoring, and dashboards on their projects. 注意：You must verify with GitHub Education first, then link it from the Help menu in your New Relic account; access lasts only while you are a student. 500 GB data ingest per month; 3 full platform users; Free while student status holds",
+  "value": "500 GB/月",
+  "url": "https://newrelic.com/students",
+  "claim_deadline": null,
+  "validity": "每月重置",
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": false,
+  "signup": true,
+  "tags": [
+   "coding",
+   "student-program"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "限學生；Accredited college, university, or technical school students (and select bootcamp students) verified via GitHub Education",
+  "extra": {
+   "catch": "You must verify with GitHub Education first, then link it from the Help menu in your New Relic account; access lasts only while you are a student."
+  },
+  "refs": [
+   "aifree:new-relic-students"
+  ],
+  "review": {
+   "status": "verified",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aifree",
+  "sources": [
+   {
+    "name": "aifree",
+    "url": "https://aifree.dev/offer/new-relic-students",
+    "ref": "new-relic-students",
+    "value": "500 GB/月",
+    "verified_at": "2026-10-13",
+    "status": "verified",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
  },
  {
   "category": "startup",
@@ -10629,9 +12373,10 @@
     "value": "Free Northflank sandbox: 2 services, 2 jobs, and 1 database addon",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -10679,9 +12424,10 @@
     "value": "Gemini Notebook (NotebookLM) free: 100 notebooks with 50 sources each",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -10729,9 +12475,60 @@
     "value": "Try Notion AI free on Notion's Free and Plus plans",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
+ },
+ {
+  "category": "credit",
+  "title": "Notion Education Plan",
+  "provider": "notion.com",
+  "description": "Access a free Notion workspace upgrade for students and educators with unlimited uploads, 30-day page history, and collaboration with up to 100 guests. 注意：Annual re-verification with a valid school email is required or the workspace reverts to the Free plan; the school email must be the account's primary email and K-12 users do not qualify. Annual re-verification with a valid school email required; Individual students/educators: single-member workspace, up to 100 guests; Student organizations: unlimited members, up to 100 guests, one application per organization, shared email domain; Not available to K-12 students or educators; Upgrade must be done from the desktop or web app on the Free Plan",
+  "value": "Free Notion workspace upgrade for students and educators",
+  "url": "https://www.notion.com/help/notion-for-education",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": false,
+  "signup": true,
+  "tags": [
+   "student-program"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "限學生；Students and educators at accredited colleges/universities listed in the World Higher Education Database (WHED), with a valid school email as the primary email on the Notion account.",
+  "extra": {
+   "catch": "Annual re-verification with a valid school email is required or the workspace reverts to the Free plan; the school email must be the account's primary email and K-12 users do not qualify."
+  },
+  "refs": [
+   "aifree:notion-education-plan"
+  ],
+  "review": {
+   "status": "verified",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aifree",
+  "sources": [
+   {
+    "name": "aifree",
+    "url": "https://aifree.dev/offer/notion-education-plan",
+    "ref": "notion-education-plan",
+    "value": "Free Notion workspace upgrade for students and educators",
+    "verified_at": "2026-11-15",
+    "status": "verified",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
  },
  {
   "category": "startup",
@@ -10779,9 +12576,10 @@
     "value": "$12,000",
     "verified_at": "2026-11-06",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -10830,9 +12628,10 @@
     "value": "Three hosted AI models currently marked free",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -10880,9 +12679,10 @@
     "value": "$100",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -10928,9 +12728,10 @@
     "value": "$5",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -10978,9 +12779,10 @@
     "value": "Free NVIDIA startup program with cloud credits and preferred GPU pricing",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -11029,9 +12831,10 @@
     "value": "Free NVIDIA NIM inference endpoints to test leading AI models",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -11080,9 +12883,10 @@
     "value": "25,000 requests/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -11131,9 +12935,10 @@
     "value": "3,000 requests/月",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -11182,9 +12987,10 @@
     "value": "Free OpenAI API credits and rate limit upgrades for VC-backed startups",
     "verified_at": "2026-11-06",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -11234,9 +13040,10 @@
     "value": "Free coding LLMs including Big Pickle, MiMo, DeepSeek, and Nemotron",
     "verified_at": "2026-11-27",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -11287,9 +13094,10 @@
     "value": "50 requests/天",
     "verified_at": "2026-11-27",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -11336,9 +13144,60 @@
     "value": "Open-source SEO suite with an MCP server for AI agents",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
+ },
+ {
+  "category": "credit",
+  "title": "Oracle Academy Cloud Program",
+  "provider": "academy.oracle.com",
+  "description": "Oracle Academy Institutional members and their students receive US$300 in Oracle Cloud credits valid for one year plus permanent Always Free resources; educators provision student accounts from the member site. 注意：Your institution must be an Oracle Academy Institutional member and educators provision student accounts from the member site; students cannot enrol individually and access is for academic use. Always Free resources with no expiration (2 AMD micro VMs; 2 OCPUs + 12 GB Ampere A1; 200 GB storage; 2 Autonomous AI Databases per Oracle's current Always Free docs); Requires Oracle Academy Institutional membership (free, applied for by faculty); Educators provision student accounts; students cannot self-enrol",
+  "value": "$300",
+  "url": "https://academy.oracle.com/en/solutions-cloud-program.html",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "unknown"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": false,
+  "signup": true,
+  "tags": [
+   "student-program"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "限學生",
+  "extra": {
+   "catch": "Your institution must be an Oracle Academy Institutional member and educators provision student accounts from the member site; students cannot enrol individually and access is for academic use."
+  },
+  "refs": [
+   "aifree:oracle-academy-cloud-program"
+  ],
+  "review": {
+   "status": "verified",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aifree",
+  "sources": [
+   {
+    "name": "aifree",
+    "url": "https://aifree.dev/offer/oracle-academy-cloud-program",
+    "ref": "oracle-academy-cloud-program",
+    "value": "$300",
+    "verified_at": "2026-11-28",
+    "status": "verified",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
  },
  {
   "category": "startup",
@@ -11385,9 +13244,10 @@
     "value": "$300",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -11436,9 +13296,10 @@
     "value": "50 requests/天",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -11486,9 +13347,10 @@
     "value": "300 分鐘/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -11537,9 +13399,10 @@
     "value": "$200",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -11586,9 +13449,10 @@
     "value": "EUR 10,000 to EUR 100,000 in OVHcloud vouchers for startups, 12 months",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -11636,9 +13500,10 @@
     "value": "Free basic GPU notebooks and 5 GB storage on Paperspace",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -11686,9 +13551,10 @@
     "value": "3 requests/天",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -11736,9 +13602,10 @@
     "value": "2 credits/天",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -11787,9 +13654,10 @@
     "value": "2 GB",
     "verified_at": "2026-11-06",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -11838,9 +13706,10 @@
     "value": "Free Pinecone Standard Tier and Pro Support for early-stage startups",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -11887,9 +13756,10 @@
     "value": "Pipedream Free: build and test Connect integrations for AI agents, no card",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -11936,9 +13806,10 @@
     "value": "500 credits",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -11986,9 +13857,10 @@
     "value": "5 requests/天",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -12036,9 +13908,10 @@
     "value": "60 credits/天",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -12086,9 +13959,10 @@
     "value": "100 requests/天",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -12136,9 +14010,10 @@
     "value": "5 free Playground v3 images every 3 hours plus 6 monthly credits",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -12187,9 +14062,10 @@
     "value": "Free text, image, audio, and video generation API, API key required",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -12238,9 +14114,10 @@
     "value": "$50,000",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -12288,9 +14165,10 @@
     "value": "Free-forever Qdrant vector database cluster, 1 GB RAM, no credit card",
     "verified_at": "2026-11-06",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -12339,9 +14217,10 @@
     "value": "100,000,000 tokens/天",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -12389,9 +14268,10 @@
     "value": "$5",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -12439,9 +14319,10 @@
     "value": "Free AI topic generator for impromptu speaking practice",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -12489,9 +14370,10 @@
     "value": "Free Recraft plan with limited credits that reset daily",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -12537,9 +14419,10 @@
     "value": "1 months",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -12587,9 +14470,10 @@
     "value": "Free forever AI background remover, runs on-device",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -12637,9 +14521,10 @@
     "value": "750 hours/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -12687,9 +14572,10 @@
     "value": "$100,000",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -12740,9 +14626,10 @@
     "value": "Free test runs of image, video, and audio models on Replicate",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -12791,9 +14678,10 @@
     "value": "200 requests/天",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -12840,9 +14728,10 @@
     "value": "Rezi Free: 1 AI resume, 1 AI interview and 3 PDF downloads, no payment",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -12891,9 +14780,10 @@
     "value": "200 requests/天",
     "verified_at": "2026-11-06",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -12941,9 +14831,10 @@
     "value": "Referrer and new user each get a random $5-$500 RunPod credit after $10 spend.",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -12990,9 +14881,10 @@
     "value": "$1,000",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -13042,9 +14934,10 @@
     "value": "$1,000",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -13093,9 +14986,10 @@
     "value": "125 credits",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -13145,9 +15039,10 @@
     "value": "$5 in monthly credits for open-model inference and cloud Linux VMs",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -13196,9 +15091,10 @@
     "value": "$9,000",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -13247,9 +15143,10 @@
     "value": "₹100 in free Sarvam AI credits across speech, translation, and LLM APIs",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -13298,9 +15195,10 @@
     "value": "6-12 months of free Sarvam AI API credits for selected startups",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -13348,9 +15246,10 @@
     "value": "10 requests/天",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -13400,9 +15299,10 @@
     "value": "1,000,000 tokens",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -13450,9 +15350,10 @@
     "value": "10,000,000 tokens",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -13500,9 +15401,10 @@
     "value": "$5 of free AI credit every week",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -13551,9 +15453,10 @@
     "value": "1,000 credits/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -13602,9 +15505,10 @@
     "value": "1,000 credits/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -13653,9 +15557,10 @@
     "value": "1,000 credits",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -13703,9 +15608,10 @@
     "value": "Unlimited free 5-second AI clips, no sign-up",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -13753,9 +15659,10 @@
     "value": "Free trial API key for AI Singapore's Southeast Asian SEA-LION models",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -13804,9 +15711,10 @@
     "value": "100 requests",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -13854,9 +15762,10 @@
     "value": "Semantic Scholar API: free scholarly data, keys start at 1 request a second",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -13902,9 +15811,10 @@
     "value": "Token Plan completely free during public beta",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -13952,9 +15862,10 @@
     "value": "$5,000",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -14003,9 +15914,10 @@
     "value": "2,500 requests",
     "verified_at": "2026-11-06",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -14052,9 +15964,10 @@
     "value": "3 GB",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -14102,9 +16015,10 @@
     "value": "12 months of Shortcut's Business Plan free for eligible startups",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -14153,9 +16067,10 @@
     "value": "$1",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -14202,9 +16117,10 @@
     "value": "200 credits/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -14254,9 +16170,10 @@
     "value": "$1",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -14304,9 +16221,10 @@
     "value": "Free Snowflake usage on your first contract for eligible startups",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -14354,9 +16272,10 @@
     "value": "Free AI text rewrites up to 500 characters",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -14404,9 +16323,10 @@
     "value": "2 requests/天",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -14455,9 +16375,10 @@
     "value": "$100",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -14507,9 +16428,10 @@
     "value": "25 credits",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -14557,9 +16479,10 @@
     "value": "Stable Audio Open: free open weights for 47-second stereo audio clips",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -14607,9 +16530,10 @@
     "value": "Venture-backed startups get Stripe fee credits plus a 0.4% Invoicing cap",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -14657,9 +16581,10 @@
     "value": "50 credits/天",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -14707,9 +16632,10 @@
     "value": "0.5 GB",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -14757,9 +16683,10 @@
     "value": "25 credits/天",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -14807,9 +16734,10 @@
     "value": "10 分鐘/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -14858,9 +16786,10 @@
     "value": "20,000 分鐘/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -14909,9 +16838,61 @@
     "value": "1,000 credits/月",
     "verified_at": "2026-11-06",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
+ },
+ {
+  "category": "credit",
+  "title": "Tavily Student Plan",
+  "provider": "help.tavily.com",
+  "description": "Students get 4 months of free Project Plan access with 4,000 API credits per month after verifying their student status. 注意：Requires student verification via an official student email or student ID, and the free Project Plan access ends after 4 months. 4 months of free Project Plan access; 4,000 API credits per month; Student verification required; Covers research, coursework and hackathons",
+  "value": "4,000 credits/月",
+  "url": "https://help.tavily.com/articles/6606514713-student-account",
+  "claim_deadline": null,
+  "validity": "每月重置",
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "unknown"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": false,
+  "signup": true,
+  "tags": [
+   "api-credits",
+   "student-program"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "限學生；Verified students get 4 months of free Project Plan access with 4,000 API credits per month; verification is handled by Tavily support.",
+  "extra": {
+   "catch": "Requires student verification via an official student email or student ID, and the free Project Plan access ends after 4 months."
+  },
+  "refs": [
+   "aifree:tavily-student-plan"
+  ],
+  "review": {
+   "status": "verified",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aifree",
+  "sources": [
+   {
+    "name": "aifree",
+    "url": "https://aifree.dev/offer/tavily-student-plan",
+    "ref": "tavily-student-plan",
+    "value": "4,000 credits/月",
+    "verified_at": "2026-10-12",
+    "status": "verified",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
  },
  {
   "category": "startup",
@@ -14958,9 +16939,10 @@
     "value": "€250 T Cloud Public cloud credit when you sign up, valid two months",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -15007,9 +16989,111 @@
     "value": "30+ free trials for new Tencent Cloud users, including CVM and storage",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
+ },
+ {
+  "category": "credit",
+  "title": "Termius free for students",
+  "provider": "Termius",
+  "description": "Verified students get all Termius Pro and Termius Team features free while they hold an active GitHub Student Developer Pack - SSH client with cross-device sync, sharing with classmates, SFTP, port forwarding, and snippet history. 注意：Requires an active GitHub Student Developer Pack; Pro features end when student status lapses. Free only while the GitHub Student Pack is active",
+  "value": "Termius Pro free via GitHub Student Pack",
+  "url": "https://termius.com/education",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": false,
+  "signup": true,
+  "tags": [
+   "coding",
+   "student-program"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "限學生；Anyone with an active GitHub Student Developer Pack",
+  "extra": {
+   "catch": "Requires an active GitHub Student Developer Pack; Pro features end when student status lapses."
+  },
+  "refs": [
+   "aifree:termius-student"
+  ],
+  "review": {
+   "status": "verified",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aifree",
+  "sources": [
+   {
+    "name": "aifree",
+    "url": "https://aifree.dev/offer/termius-student",
+    "ref": "termius-student",
+    "value": "Termius Pro free via GitHub Student Pack",
+    "verified_at": "2026-10-13",
+    "status": "verified",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
+ },
+ {
+  "category": "credit",
+  "title": "Thunder Compute Student Credit",
+  "provider": "console.thundercompute.com",
+  "description": "US university students get $20 of free GPU credit added automatically when signing up with a student email. 注意：Only students enrolled at a US university signing up with a university email qualify, and the credit works only on A6000 ($0.35/hr) and L40 ($0.79/hr) GPUs. US university students only, with a university email; Credit works only on A6000 and L40 GPUs; Added automatically at signup after domain verification; Abuse or fraud may result in credit removal or account suspension",
+  "value": "$20",
+  "url": "https://console.thundercompute.com",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "us"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": false,
+  "signup": true,
+  "tags": [
+   "student-program"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "限學生；Students enrolled at a US university who sign up with their university email qualify for an automatic $20 credit; no application or waiting period.",
+  "extra": {
+   "catch": "Only students enrolled at a US university signing up with a university email qualify, and the credit works only on A6000 ($0.35/hr) and L40 ($0.79/hr) GPUs."
+  },
+  "refs": [
+   "aifree:thundercompute-student-credit"
+  ],
+  "review": {
+   "status": "verified",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aifree",
+  "sources": [
+   {
+    "name": "aifree",
+    "url": "https://aifree.dev/offer/thundercompute-student-credit",
+    "ref": "thundercompute-student-credit",
+    "value": "$20",
+    "verified_at": "2026-11-28",
+    "status": "verified",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
  },
  {
   "category": "startup",
@@ -15058,9 +17142,10 @@
     "value": "$50,000",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -15110,9 +17195,10 @@
     "value": "Free weekly allowance of DeepSeek V4.1 Flash and MiMo V2.6 Flash",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -15160,9 +17246,10 @@
     "value": "Free transcription of public videos up to 3 minutes, no sign-up",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -15210,9 +17297,10 @@
     "value": "60 分鐘/月",
     "verified_at": "2026-11-06",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -15260,9 +17348,10 @@
     "value": "Free Spanish audio transcription under 30 minutes",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -15310,9 +17399,10 @@
     "value": "$20",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -15360,9 +17450,10 @@
     "value": "5 GB",
     "verified_at": "2026-11-06",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -15410,9 +17501,10 @@
     "value": "10 credits/天",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -15460,9 +17552,10 @@
     "value": "1 requests/天",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -15508,9 +17601,10 @@
     "value": "U2-Decision model API limited-time free (0 yuan)",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -15557,9 +17651,10 @@
     "value": "$10",
     "verified_at": "2026-11-27",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -15607,9 +17702,61 @@
     "value": "Free open-source AI image upscaler for Windows, macOS and Linux",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
+ },
+ {
+  "category": "credit",
+  "title": "Upstage AI Initiative Free Access",
+  "provider": "upstage.ai",
+  "description": "Universities, K-12 education, university hospitals, and nonprofits/NGOs get free access to Upstage Solar Pro 4 and Document Parse for up to one year, plus educational content and optional mentoring and workshops, via application. 注意：Access runs only through March 31, 2027; applications undergo internal review and approval is not guaranteed. Up to 1 year of free access; Program runs from approval until March 31, 2027, 11:00 PM KST; Models: Solar Pro 4 (LLM) and Document Parse; Rejected applicants still get free educational materials via the Upstage Education Full Package",
+  "value": "Free Solar Pro 4 and Document Parse access for education and nonprofits",
+  "url": "https://www.upstage.ai/events/ai-initiative-2026-en",
+  "claim_deadline": "2027-03-31",
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "unknown"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": false,
+  "signup": true,
+  "tags": [
+   "api-credits",
+   "student-program"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "限學生；K-12/university education, university hospitals, and nonprofits/NGOs; application with internal review required.",
+  "extra": {
+   "catch": "Access runs only through March 31, 2027; applications undergo internal review and approval is not guaranteed."
+  },
+  "refs": [
+   "aifree:upstage-ai-initiative-free-access"
+  ],
+  "review": {
+   "status": "verified",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aifree",
+  "sources": [
+   {
+    "name": "aifree",
+    "url": "https://aifree.dev/offer/upstage-ai-initiative-free-access",
+    "ref": "upstage-ai-initiative-free-access",
+    "value": "Free Solar Pro 4 and Document Parse access for education and nonprofits",
+    "verified_at": "2026-11-06",
+    "status": "verified",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
  },
  {
   "category": "credit",
@@ -15657,9 +17804,10 @@
     "value": "10,000 requests/天",
     "verified_at": "2026-11-06",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -15708,9 +17856,62 @@
     "value": "v0 Free: Vercel's AI app builder at $0, 7 messages per day",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
+ },
+ {
+  "category": "credit",
+  "title": "v0 Free for Students (1 Year)",
+  "provider": "v0.app",
+  "description": "Students currently enrolled at one of v0's active schools get $20 of v0 credits per month for 1 year by verifying their student status with a valid student email address. 注意：Only students at v0's listed active schools qualify, verified with a valid student email; detailed terms are not published on the page. $20 of credits per month for 1 year; Active schools include Stanford, Harvard, Princeton, UC Berkeley, MIT, Georgia Tech, Waterloo, NYU, Cornell, USC, and more (list says 'More coming soon')",
+  "value": "Students at active schools get $20/month of v0 credits for 1 year",
+  "url": "https://v0.app/students",
+  "claim_deadline": null,
+  "validity": "每月重置",
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "canada",
+   "us"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": false,
+  "signup": true,
+  "tags": [
+   "coding",
+   "student-program"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "限學生；Currently enrolled students at one of v0's active schools, verified via student email.",
+  "extra": {
+   "catch": "Only students at v0's listed active schools qualify, verified with a valid student email; detailed terms are not published on the page."
+  },
+  "refs": [
+   "aifree:v0-premium-for-students"
+  ],
+  "review": {
+   "status": "verified",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aifree",
+  "sources": [
+   {
+    "name": "aifree",
+    "url": "https://aifree.dev/offer/v0-premium-for-students",
+    "ref": "v0-premium-for-students",
+    "value": "Students at active schools get $20/month of v0 credits for 1 year",
+    "verified_at": "2026-11-15",
+    "status": "verified",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
  },
  {
   "category": "credit",
@@ -15759,9 +17960,10 @@
     "value": "$5",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -15810,9 +18012,10 @@
     "value": "15 images/天",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -15862,9 +18065,10 @@
     "value": "$5",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -15912,9 +18116,10 @@
     "value": "1,000,000 requests/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -15962,9 +18167,10 @@
     "value": "$30,000",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -16011,9 +18217,10 @@
     "value": "Verda grants free, non-expiring GPU credits for publishing Verda content",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -16062,9 +18269,10 @@
     "value": "3 requests/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -16112,9 +18320,10 @@
     "value": "30 free seconds of video cleanup each month",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -16163,9 +18372,10 @@
     "value": "Free AI video and image creation with signup and daily login credits",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -16213,9 +18423,10 @@
     "value": "$10",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -16263,9 +18474,10 @@
     "value": "2 requests/天",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -16313,9 +18525,10 @@
     "value": "120 分鐘/月",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -16364,9 +18577,10 @@
     "value": "200,000,000 tokens",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -16414,9 +18628,10 @@
     "value": "120 分鐘/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -16464,9 +18679,10 @@
     "value": "Free dev tools + Azure credits",
     "verified_at": "2026-10-13",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -16513,9 +18729,10 @@
     "value": "Vultr's Free Tier Program grants selected applicants a permanently free VM",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -16562,9 +18779,10 @@
     "value": "$300",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -16612,9 +18830,10 @@
     "value": "Free W&B experiment tracking and Weave LLM tracing for personal projects",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -16662,9 +18881,10 @@
     "value": "Always-free managed Weaviate cluster: 100K objects, embeddings included",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -16712,9 +18932,10 @@
     "value": "7 AI summary modes for any URL, no signup",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -16764,9 +18985,63 @@
     "value": "$5,000",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
+ },
+ {
+  "category": "credit",
+  "title": "Wiro for Students",
+  "provider": "Wiro",
+  "description": "A one-time $200 credit on your Wiro balance, usable on the full catalog of 1000+ image, video, audio, 3D and language models through one API key, Studio, workflows and agents. 注意：Your Wiro account must use a school-issued email and a human reviews each application; personal Gmail or Outlook addresses are not enough on their own. One-time grant, one per person; a second account does not get a second grant; 12-month validity counts from the day the credits land on your balance; Manual review, usually within two business days, then a single-use coupon code tied to your account; Not for client work, resale or running a business; TAs, researchers and bootcamp students are reviewed case by case; Some school mail domains are closed at sign-up; Wiro opens them on request",
+  "value": "$200",
+  "url": "https://wiro.ai/student",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": false,
+  "signup": true,
+  "tags": [
+   "api-credits",
+   "image",
+   "video",
+   "student-program"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "限學生；Students currently enrolled in higher education (undergraduate, master's or PhD) anywhere in the world; TAs, researchers and bootcamp students reviewed case by case.",
+  "extra": {
+   "catch": "Your Wiro account must use a school-issued email and a human reviews each application; personal Gmail or Outlook addresses are not enough on their own."
+  },
+  "refs": [
+   "aifree:wiro-student-credits"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aifree",
+  "sources": [
+   {
+    "name": "aifree",
+    "url": "https://aifree.dev/offer/wiro-student-credits",
+    "ref": "wiro-student-credits",
+    "value": "$200",
+    "verified_at": null,
+    "status": "listed",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
  },
  {
   "category": "credit",
@@ -16814,9 +19089,10 @@
     "value": "2 credits/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -16864,9 +19140,10 @@
     "value": "100 credits/月",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -16915,9 +19192,10 @@
     "value": "1,000 credits",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -16963,9 +19241,10 @@
     "value": "MiMo TTS models limited-time free on the MiMo API",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "startup",
@@ -17012,9 +19291,60 @@
     "value": "$20,000",
     "verified_at": "2026-11-28",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
+ },
+ {
+  "category": "credit",
+  "title": "YC AI Student Starter Pack",
+  "provider": "deals.ycombinator.com",
+  "description": "Students who attend a YC university event get free AI credits: $5,000 AWS cloud credits, $1,000 OpenAI API credits, $500 Anthropic API credits, plus offers from 17 YC companies (voice, browser automation, search and more). 注意：Only for students who attend a YC university event (Fall 2025 onward); access expires one year from the qualifying event. Must attend a YC university event (Fall 2025 onward); Access lasts one year from the qualifying event; Each deal must be redeemed individually via a Hacker News account",
+  "value": "$25,000",
+  "url": "https://deals.ycombinator.com/students",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": false,
+  "signup": true,
+  "tags": [
+   "student-program"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "限學生；Students who attend a YC university event starting Fall 2025; eligibility is auto-detected via the Hacker News account used to RSVP.",
+  "extra": {
+   "catch": "Only for students who attend a YC university event (Fall 2025 onward); access expires one year from the qualifying event."
+  },
+  "refs": [
+   "aifree:yc-ai-student-starter-pack"
+  ],
+  "review": {
+   "status": "verified",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aifree",
+  "sources": [
+   {
+    "name": "aifree",
+    "url": "https://aifree.dev/offer/yc-ai-student-starter-pack",
+    "ref": "yc-ai-student-starter-pack",
+    "value": "$25,000",
+    "verified_at": "2026-10-12",
+    "status": "verified",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
  },
  {
   "category": "credit",
@@ -17064,9 +19394,10 @@
     "value": "$5",
     "verified_at": "2026-11-22",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -17112,9 +19443,10 @@
     "value": "$100",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -17164,9 +19496,10 @@
     "value": "10 credits/天",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -17215,9 +19548,10 @@
     "value": "Free API inference on select GLM text and vision Flash models",
     "verified_at": "2026-11-29",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -17264,9 +19598,10 @@
     "value": "Zapier Free: 100 tasks a month, unlimited two-step Zaps, no card",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -17314,9 +19649,61 @@
     "value": "Free Zeabur plan with server monitoring and build CI, no credit card",
     "verified_at": "2026-10-12",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
+ },
+ {
+  "category": "credit",
+  "title": "Zed Pro for Students",
+  "provider": "zed.dev",
+  "description": "Verified university students get Zed's Student plan free for one year: hosted AI access (GPT Luna) with $10 per month in credits, plus unlimited edit predictions. 注意：Requires a GitHub account older than 30 days, a valid university email, and age 18+; the hosted AI credits work only with GPT Luna (other models need your own API keys). 12 months of the Student plan, then downgrade to Free; $10/month in hosted AI credits, for GPT Luna only; Unlimited edit predictions; GitHub account must be older than 30 days",
+  "value": "$120",
+  "url": "https://zed.dev/education",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": false,
+  "signup": true,
+  "tags": [
+   "coding",
+   "student-program"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "限學生；Students 18+ enrolled at an accredited university worldwide, verified via university email and a GitHub account older than 30 days.",
+  "extra": {
+   "catch": "Requires a GitHub account older than 30 days, a valid university email, and age 18+; the hosted AI credits work only with GPT Luna (other models need your own API keys)."
+  },
+  "refs": [
+   "aifree:zed-pro-for-students"
+  ],
+  "review": {
+   "status": "verified",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aifree",
+  "sources": [
+   {
+    "name": "aifree",
+    "url": "https://aifree.dev/offer/zed-pro-for-students",
+    "ref": "zed-pro-for-students",
+    "value": "$120",
+    "verified_at": "2026-11-27",
+    "status": "verified",
+    "fetched_at": "2026-12-01T12:00:18Z"
+   }
+  ],
+  "student_only": true
  },
  {
   "category": "credit",
@@ -17365,9 +19752,10 @@
     "value": "5,000 credits/月",
     "verified_at": null,
     "status": "listed",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "credit",
@@ -17415,8 +19803,9 @@
     "value": "5 GB",
     "verified_at": "2026-11-15",
     "status": "verified",
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  }
 ]

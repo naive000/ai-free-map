@@ -6,7 +6,7 @@
   "description": null,
   "value": "獎金 250 USDC",
   "url": "https://superteam.fun/earn/listing/create-an-engaging-x-thread-introducing-anna-ai-messenger-1",
-  "claim_deadline": "2026-12-01",
+  "claim_deadline": "2026-12-15",
   "validity": null,
   "starts_at": null,
   "ends_at": null,
@@ -29,7 +29,7 @@
    "sponsor": "Anna",
    "kind": "bounty",
    "token": "USDC",
-   "submissions": 790
+   "submissions": 830
   },
   "refs": [
    "superteam:b8818072-79a0-4dbf-9091-72d902907757"
@@ -49,9 +49,10 @@
     "value": "獎金 250 USDC",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "hackathon",
@@ -83,7 +84,7 @@
    "sponsor": "OOBE Protocol",
    "kind": "bounty",
    "token": "USDC",
-   "submissions": 30
+   "submissions": 31
   },
   "refs": [
    "superteam:591423c3-bb3e-4f91-8ff0-69f163038ede"
@@ -103,8 +104,9 @@
     "value": "獎金 500 USDC",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  }
 ]

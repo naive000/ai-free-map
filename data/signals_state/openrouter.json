@@ -1,11 +1,53 @@
 {
- "fetched_at": "2026-11-30T09:06:06Z",
+ "fetched_at": "2026-12-01T12:00:38Z",
  "models": {
+  "~google/gemini-hydrogen-latest": {
+   "name": "Google: Gemini Hydrogen Latest",
+   "prompt": "0.0000015",
+   "completion": "0.0000075",
+   "created": 1796076157,
+   "expiration_date": null
+  },
+  "~google/gemini-carbon-latest": {
+   "name": "Google: Gemini Carbon Latest",
+   "prompt": "0.000002",
+   "completion": "0.00001",
+   "created": 1796076156,
+   "expiration_date": null
+  },
+  "~google/gemini-neon-latest": {
+   "name": "Google: Gemini Neon Latest",
+   "prompt": "0.000003",
+   "completion": "0.000015",
+   "created": 1796075579,
+   "expiration_date": null
+  },
+  "~moonshotai/kimi-pro-latest": {
+   "name": "MoonshotAI: Kimi Pro Latest",
+   "prompt": "0.0000002403",
+   "completion": "0.0000081523",
+   "created": 1796047803,
+   "expiration_date": null
+  },
+  "stepfun/step-5": {
+   "name": "StepFun: Step 5",
+   "prompt": "0.000001",
+   "completion": "0.0000027",
+   "created": 1796019325,
+   "expiration_date": null
+  },
   "inclusionai/lingsante-3.1-air-vl": {
    "name": "inclusionAI: LingSante 3.1 Air VL",
    "prompt": "0.00000006",
    "completion": "0.00000018",
    "created": 1795705284,
+   "expiration_date": null
+  },
+  "inclusionai/ling-3.2-air": {
+   "name": "inclusionAI: Ling 3.2 Air",
+   "prompt": "0.0000005",
+   "completion": "0.000001",
+   "created": 1795589560,
    "expiration_date": null
   },
   "upstage/solar-mini-4-5": {
@@ -122,8 +164,8 @@
   },
   "tencent/hy4-flash": {
    "name": "Tencent: Hy4 flash",
-   "prompt": "0.000000035",
-   "completion": "0.0000001405",
+   "prompt": "0.00000007",
+   "completion": "0.000000281",
    "created": 1794838706,
    "expiration_date": null
   },
@@ -181,13 +223,6 @@
    "prompt": "0.000001",
    "completion": "0.000005",
    "created": 1794326871,
-   "expiration_date": null
-  },
-  "nex-agi/nex-n2.6": {
-   "name": "Nex AGI: Nex-N2.6",
-   "prompt": "0.00000012",
-   "completion": "0.0000004",
-   "created": 1794282379,
    "expiration_date": null
   },
   "thinkingmachines/inkling-2-small": {
@@ -353,8 +388,8 @@
   },
   "deepseek/deepseek-v4.1-flash-1017": {
    "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
-   "prompt": "0.0000003",
-   "completion": "0.0000012",
+   "prompt": "0.00000002",
+   "completion": "0.0000002",
    "created": 1792225624,
    "expiration_date": null
   },
@@ -374,7 +409,7 @@
   },
   "reflection/beam-1.0-501b-a23b": {
    "name": "Reflection: Beam 1.0 501B A23B",
-   "prompt": "0.0000003",
+   "prompt": "0.00000025",
    "completion": "0.000001",
    "created": 1792160499,
    "expiration_date": null
@@ -384,20 +419,6 @@
    "prompt": "0.00000008",
    "completion": "0.00000013",
    "created": 1792130995,
-   "expiration_date": null
-  },
-  "moondream/moondream3-preview": {
-   "name": "Moondream: Moondream 3 Preview",
-   "prompt": "0.0000003",
-   "completion": "0.0000025",
-   "created": 1792102385,
-   "expiration_date": null
-  },
-  "moondream/moondream3.1-9b-a2b": {
-   "name": "Moondream: Moondream 3.1",
-   "prompt": "0.0000003",
-   "completion": "0.0000025",
-   "created": 1792102373,
    "expiration_date": null
   },
   "meta/muse-spark-open": {
@@ -410,7 +431,7 @@
   "nvidia/nemotron-3.5-super-vl": {
    "name": "NVIDIA: Nemotron 3.5 Super VL",
    "prompt": "0.00000015",
-   "completion": "0.00000045",
+   "completion": "0.00000047",
    "created": 1792076662,
    "expiration_date": null
   },
@@ -601,7 +622,7 @@
    "prompt": "0.00000005",
    "completion": "0.0000002",
    "created": 1790160358,
-   "expiration_date": null
+   "expiration_date": "2026-12-03"
   },
   "cohere/command-a-plus": {
    "name": "Cohere: Command A+",
@@ -745,8 +766,8 @@
   },
   "~deepseek/deepseek-flash-latest": {
    "name": "DeepSeek: DeepSeek Flash Latest",
-   "prompt": "0.000000036",
-   "completion": "0.0000005",
+   "prompt": "0.00000002",
+   "completion": "0.0000002",
    "created": 1789399150,
    "expiration_date": null
   },
@@ -825,20 +846,6 @@
    "prompt": "0.00000005",
    "completion": "0.00000015",
    "created": 1789021285,
-   "expiration_date": null
-  },
-  "nex-agi/nex-n2.5-mini": {
-   "name": "Nex AGI: Nex-N2.5-Mini",
-   "prompt": "0.000000025",
-   "completion": "0.0000001",
-   "created": 1788890061,
-   "expiration_date": null
-  },
-  "nex-agi/nex-n2.5-pro": {
-   "name": "Nex AGI: Nex-N2.5-Pro",
-   "prompt": "0.000000075",
-   "completion": "0.00000025",
-   "created": 1788890050,
    "expiration_date": null
   },
   "openai/gpt-6-astra": {
@@ -1067,8 +1074,8 @@
   },
   "deepseek/deepseek-v4-pro-0813": {
    "name": "DeepSeek: DeepSeek V4 Pro 0813",
-   "prompt": "0.0000000999",
-   "completion": "0.000005",
+   "prompt": "0.000000111",
+   "completion": "0.0000043",
    "created": 1786549364,
    "expiration_date": null
   },
@@ -1418,14 +1425,14 @@
   "z-ai/glm-5.2": {
    "name": "Z.ai: GLM 5.2",
    "prompt": "0.000000007",
-   "completion": "0.0000068",
+   "completion": "0.0000058",
    "created": 1781631930,
    "expiration_date": null
   },
   "moonshotai/kimi-k2.7-code": {
    "name": "MoonshotAI: Kimi K2.7 Code",
-   "prompt": "0.0000006",
-   "completion": "0.000003",
+   "prompt": "0.00000063",
+   "completion": "0.0000035",
    "created": 1781266361,
    "expiration_date": null
   },
@@ -1698,7 +1705,7 @@
   "deepseek/deepseek-v4-pro": {
    "name": "DeepSeek: DeepSeek V4 Pro 0423",
    "prompt": "0.000000888188",
-   "completion": "0.0000015069",
+   "completion": "0.0000015082",
    "created": 1777000679,
    "expiration_date": null
   },
@@ -2341,8 +2348,8 @@
   },
   "openai/gpt-oss-safeguard-20b": {
    "name": "OpenAI: gpt-oss-safeguard-20b",
-   "prompt": "0.000000075",
-   "completion": "0.0000003",
+   "prompt": "0.00000017",
+   "completion": "0.00000036",
    "created": 1761752836,
    "expiration_date": null
   },
@@ -2423,13 +2430,6 @@
    "created": 1759161676,
    "expiration_date": null
   },
-  "anthropic/claude-sonnet-4.5:batch": {
-   "name": "Anthropic: Claude Sonnet 4.5 (batch)",
-   "prompt": "0.0000015",
-   "completion": "0.0000075",
-   "created": 1759161676,
-   "expiration_date": null
-  },
   "deepseek/deepseek-v3.2-exp": {
    "name": "DeepSeek: DeepSeek V3.2 Exp",
    "prompt": "0.00000027",
@@ -2484,7 +2484,7 @@
    "prompt": "0.0000006",
    "completion": "0.0000025",
    "created": 1757021147,
-   "expiration_date": null
+   "expiration_date": "2026-12-31"
   },
   "nousresearch/hermes-4-405b": {
    "name": "Nous: Hermes 4 405B",
@@ -2565,8 +2565,8 @@
   },
   "openai/gpt-oss-20b": {
    "name": "OpenAI: gpt-oss-20b",
-   "prompt": "0.000000075",
-   "completion": "0.0000003",
+   "prompt": "0.00000017",
+   "completion": "0.00000036",
    "created": 1754414229,
    "expiration_date": null
   },
@@ -2866,8 +2866,8 @@
   },
   "google/gemma-3-4b-it": {
    "name": "Google: Gemma 3 4B",
-   "prompt": "0.00000004",
-   "completion": "0.00000005",
+   "prompt": "0.00000005",
+   "completion": "0.0000001",
    "created": 1741905510,
    "expiration_date": null
   },
@@ -2895,7 +2895,7 @@
   "google/gemma-3-27b-it": {
    "name": "Google: Gemma 3 27B",
    "prompt": "0.00000008",
-   "completion": "0.00000016",
+   "completion": "0.00000045",
    "created": 1741756359,
    "expiration_date": null
   },
@@ -3093,14 +3093,14 @@
    "prompt": "0.00000085",
    "completion": "0.00000085",
    "created": 1724803200,
-   "expiration_date": null
+   "expiration_date": "2026-12-01"
   },
   "sao10k/l3-lunaris-8b": {
    "name": "Sao10K: Llama 3 8B Lunaris",
    "prompt": "0.00000004",
    "completion": "0.00000005",
    "created": 1723507200,
-   "expiration_date": null
+   "expiration_date": "2026-12-01"
   },
   "openai/gpt-4o-2024-08-06": {
    "name": "OpenAI: GPT-4o (2024-08-06)",

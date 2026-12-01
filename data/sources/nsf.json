@@ -43,9 +43,10 @@
     "value": "美國聯邦補助（金額見公告）",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  },
  {
   "category": "grant",
@@ -91,8 +92,9 @@
     "value": "美國聯邦補助（金額見公告）",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-11-30T09:06:01Z"
+    "fetched_at": "2026-12-01T12:00:18Z"
    }
-  ]
+  ],
+  "student_only": false
  }
 ]
