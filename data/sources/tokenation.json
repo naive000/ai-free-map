@@ -48,7 +48,7 @@
     "value": "Gemini 4 Hydrogen and 3.8 Flash…",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-01T12:00:18Z"
+    "fetched_at": "2026-12-02T18:23:57Z"
    }
   ],
   "student_only": false
@@ -58,7 +58,7 @@
   "title": "AMD Radeon Cloud 免費層",
   "provider": "AMD Radeon Cloud",
   "description": "最高分模型 deepseek-v4.1-flash：October 2026 snapshot of DeepSeek V4.1 Flash 可用模型：deepseek-v4.1-flash, qwen3.8-flash-next, glm-5.3-flash, mimo-v2.6-flash, qwen3.8-27b, deepseek-v4-flash, gemma-4-31b-it, minicpm-v-4.7-35b-a3b",
-  "value": "15 hosted models",
+  "value": "16 hosted models",
   "url": "https://developer.amd.com.cn/radeon/tokenfactory",
   "claim_deadline": null,
   "validity": null,
@@ -105,10 +105,10 @@
     "name": "tokenation",
     "url": "https://github.com/precis1onz/tokenation/blob/main/EVERGREEN.md",
     "ref": "evergreen:AMD Radeon Cloud",
-    "value": "15 hosted models; daily point cap…",
+    "value": "16 hosted models; daily point cap…",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-01T12:00:18Z"
+    "fetched_at": "2026-12-02T18:23:57Z"
    }
   ],
   "student_only": false
@@ -161,7 +161,7 @@
     "value": "Ternary Bonsai 27B free in/out",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-01T12:00:18Z"
+    "fetched_at": "2026-12-02T18:23:57Z"
    }
   ],
   "student_only": false
@@ -218,7 +218,7 @@
     "value": "Several Flash models free in/out; rate …",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-01T12:00:18Z"
+    "fetched_at": "2026-12-02T18:23:57Z"
    }
   ],
   "student_only": false
@@ -228,7 +228,7 @@
   "title": "AiHubMix 免費層",
   "provider": "AiHubMix",
   "description": "最高分模型 xiaomi-mimo-v2.6-pro-free：Xiaomi MiMo V2.6 Pro flagship 可用模型：xiaomi-mimo-v2.6-pro-free, qwen3.8-max-free, coding-glm-5.3-free, coding-glm-5.3-flash-free, gemini-3.8-flash-free, xiaomi-mimo-v2.6-flash-free, hy3-free, gemini-3.5-flash-lite-free, coding-glm-4.6-free, coding-glm-4.7-free, coding-glm-5-free, coding-glm-5-turbo-free, coding-glm-5.1-free, coding-glm-5.2-free, coding-glm-5.4-free",
-  "value": "77 models at $0",
+  "value": "78 models at $0",
   "url": "https://aihubmix.com/models/free",
   "claim_deadline": null,
   "validity": null,
@@ -282,10 +282,10 @@
     "name": "tokenation",
     "url": "https://github.com/precis1onz/tokenation/blob/main/EVERGREEN.md",
     "ref": "evergreen:AiHubMix",
-    "value": "77 models at $0; 100 req/day, 1M tokens…",
+    "value": "78 models at $0; 100 req/day, 1M tokens…",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-01T12:00:18Z"
+    "fetched_at": "2026-12-02T18:23:57Z"
    }
   ],
   "student_only": false
@@ -343,7 +343,7 @@
     "value": ":free models $0, 20 RPM, 50 RPD",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-01T12:00:18Z"
+    "fetched_at": "2026-12-02T18:23:57Z"
    }
   ],
   "student_only": false
@@ -396,7 +396,7 @@
     "value": "30 RPM, 1,000 RPD, 200K TPD",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-01T12:00:18Z"
+    "fetched_at": "2026-12-02T18:23:57Z"
    }
   ],
   "student_only": false
@@ -454,7 +454,7 @@
     "value": "12 limited-time free models; OpenCode…",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-01T12:00:18Z"
+    "fetched_at": "2026-12-02T18:23:57Z"
    }
   ],
   "student_only": false
@@ -508,7 +508,7 @@
     "value": "2 limited-time free models; outside the…",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-01T12:00:18Z"
+    "fetched_at": "2026-12-02T18:23:57Z"
    }
   ],
   "student_only": false
@@ -559,10 +559,10 @@
     "name": "tokenation",
     "url": "https://github.com/precis1onz/tokenation/blob/main/LIMIT-TIME.md",
     "ref": "limited-time:Vercel AI Gateway",
-    "value": "4 free models rendered (22 promo slots …",
+    "value": "4 free models rendered (20 promo slots …",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-01T12:00:18Z"
+    "fetched_at": "2026-12-02T18:23:57Z"
    }
   ],
   "student_only": false
@@ -615,7 +615,7 @@
     "value": "Efficient tier free of Credits",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-01T12:00:18Z"
+    "fetched_at": "2026-12-02T18:23:57Z"
    }
   ],
   "student_only": false

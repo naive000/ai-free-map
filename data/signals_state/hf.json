@@ -1,15 +1,15 @@
 {
- "fetched_at": "2026-12-01T12:00:38Z",
+ "fetched_at": "2026-12-02T18:24:14Z",
  "board": [
-  "thinkingmachines/Inkling-2-Mini",
-  "SulphurAI/Sulphur-3",
-  "kandinskylab/Kandinsky-ImageSR-2.0",
+  "Amazon-FMR/Ergo",
   "baidu/Unlimited-SVG",
+  "thinkingmachines/Inkling-2-Mini",
+  "kandinskylab/Kandinsky-ImageSR-2.0",
+  "SulphurAI/Sulphur-3",
   "Lightricks/LTX-2.5",
   "nvidia/Nemotron-Labs-Image-30B-A3B",
   "ibm-granite/granite-docling-v2-2b",
-  "mistralai/Mistral-Multimodal-Embed-1B",
-  "llamaindex/OCRia-nano-1",
-  "sand-ai/MAGI-2-preview"
+  "inclusionAI/Ming-Image-0.2-Design",
+  "mistralai/Mistral-Multimodal-Embed-1B"
  ]
 }

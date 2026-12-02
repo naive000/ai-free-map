@@ -1,41 +1,41 @@
 {
- "generated_at": "2026-12-01T12:00:38Z",
- "today": "2026-12-01",
+ "generated_at": "2026-12-02T18:24:14Z",
+ "today": "2026-12-03",
  "sources": [
   {
    "name": "openrouter",
    "status": "ok",
-   "count": 13,
+   "count": 25,
    "error": null,
-   "last_item_at": "2026-12-01"
+   "last_item_at": "2026-12-02"
   },
   {
    "name": "anthropic",
    "status": "ok",
-   "count": 2,
+   "count": 3,
    "error": null,
-   "last_item_at": "2026-11-30"
+   "last_item_at": "2026-12-01"
   },
   {
    "name": "openai",
    "status": "ok",
    "count": 2,
    "error": null,
-   "last_item_at": "2026-11-30"
+   "last_item_at": "2026-12-02"
   },
   {
    "name": "olshansk:google_ai",
    "status": "ok",
    "count": 1,
    "error": null,
-   "last_item_at": "2026-11-30"
+   "last_item_at": "2026-12-02"
   },
   {
    "name": "olshansk:mistral",
    "status": "ok",
-   "count": 1,
+   "count": 3,
    "error": null,
-   "last_item_at": "2026-11-30"
+   "last_item_at": "2026-12-02"
   },
   {
    "name": "olshansk:xainews",
@@ -46,10 +46,10 @@
   },
   {
    "name": "olshansk:groq",
-   "status": "stale",
+   "status": "ok",
    "count": 0,
    "error": null,
-   "last_item_at": "2026-10-15"
+   "last_item_at": "2026-12-02"
   },
   {
    "name": "olshansk:cohere",
@@ -75,26 +75,392 @@
   {
    "name": "hf",
    "status": "ok",
-   "count": 5,
+   "count": 8,
    "error": null,
    "last_item_at": "2026-11-25"
   },
   {
    "name": "hn",
    "status": "ok",
-   "count": 8,
+   "count": 13,
    "error": null,
-   "last_item_at": "2026-12-01"
+   "last_item_at": "2026-12-03"
   },
   {
    "name": "pages",
    "status": "ok",
-   "count": 1,
+   "count": 2,
    "error": null,
-   "last_item_at": "2026-12-01"
+   "last_item_at": "2026-12-03"
   }
  ],
  "items": [
+  {
+   "id": "openrouter:free_removed:particle-ai/particle-1:free",
+   "date": "2026-12-03",
+   "published_at": null,
+   "kind": "free_removed",
+   "source": "openrouter",
+   "title": "OpenRouter 免費模型下架 Particle AI: Particle-1",
+   "summary": "particle-ai/particle-1:free 已從 OpenRouter 模型清單消失。",
+   "url": "https://openrouter.ai/particle-ai/particle-1:free",
+   "score": 90,
+   "tags": [
+    "free",
+    "model",
+    "quota"
+   ]
+  },
+  {
+   "id": "openrouter:free_added:scaledown/toolcall:free",
+   "date": "2026-12-03",
+   "published_at": "2026-12-01",
+   "kind": "free_added",
+   "source": "openrouter",
+   "title": "OpenRouter 新增免費模型 ScaleDown: Toolcall",
+   "summary": "scaledown/toolcall:free 上架於 OpenRouter 免費額度（ScaleDown: Toolcall）。",
+   "url": "https://openrouter.ai/scaledown/toolcall:free",
+   "score": 90,
+   "tags": [
+    "free",
+    "model",
+    "quota"
+   ]
+  },
+  {
+   "id": "anthropic:official:2026-12-01",
+   "date": "2026-12-03",
+   "published_at": "2026-12-01",
+   "kind": "official",
+   "source": "anthropic",
+   "title": "Anthropic 平台更新（2026-12-01）：We’ve launched Claude Managed Agents in beta on Amazon Bedrock.",
+   "summary": "We’ve launched Claude Managed Agents in beta on Amazon Bedrock.",
+   "url": "https://platform.claude.com/docs/en/release-notes/overview#december-1-2026",
+   "score": 85,
+   "tags": [
+    "official",
+    "anthropic",
+    "release-notes"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:~deepseek/deepseek-v4-flash-latest:completion=0.00000013596",
+   "date": "2026-12-03",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "DeepSeek: DeepSeek V4 Flash Latest 輸出價 $0.27 → $0.14（-50%） /M tokens",
+   "summary": "~deepseek/deepseek-v4-flash-latest 降價：輸出價 $0.27 → $0.14（-50%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/~deepseek/deepseek-v4-flash-latest",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:xiaomi/mimo-v2.6-flash-mopd:prompt=0.00000025,completion=0.0000005",
+   "date": "2026-12-03",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "Xiaomi: MiMo-V2.6-Flash-MOPD 輸入價 $0.50 → $0.25（-50%）、輸出價 $1.00 → $0.50（-50%） /M tokens",
+   "summary": "xiaomi/mimo-v2.6-flash-mopd 降價：輸入價 $0.50 → $0.25（-50%）；輸出價 $1.00 → $0.50（-50%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/xiaomi/mimo-v2.6-flash-mopd",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:tencent/hy3:prompt=0.0000000825,completion=0.00000033",
+   "date": "2026-12-03",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "Tencent: Hy3 輸入價 $0.13 → $0.08（-37%）、輸出價 $0.53 → $0.33（-37%） /M tokens",
+   "summary": "tencent/hy3 降價：輸入價 $0.13 → $0.08（-37%）；輸出價 $0.53 → $0.33（-37%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/tencent/hy3",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:openai/gpt-oss-120b:prompt=0.00000003,completion=0.000000187",
+   "date": "2026-12-03",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "OpenAI: gpt-oss-120b 輸入價 $0.05 → $0.03（-40%）、輸出價 $0.25 → $0.19（-25%） /M tokens",
+   "summary": "openai/gpt-oss-120b 降價：輸入價 $0.05 → $0.03（-40%）；輸出價 $0.25 → $0.19（-25%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/openai/gpt-oss-120b",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:nvidia/nemotron-3.5-lightning:prompt=0.00000005,completion=0.00000016",
+   "date": "2026-12-03",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "NVIDIA: Nemotron 3.5 Lightning 輸入價 $0.07 → $0.05（-29%）、輸出價 $0.20 → $0.16（-20%） /M tokens",
+   "summary": "nvidia/nemotron-3.5-lightning 降價：輸入價 $0.07 → $0.05（-29%）；輸出價 $0.20 → $0.16（-20%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/nvidia/nemotron-3.5-lightning",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:minimax/minimax-m3.1-flash:prompt=0.000000075,completion=0.0000003",
+   "date": "2026-12-03",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "MiniMax: MiniMax M3.1 Flash 輸入價 $0.15 → $0.07（-50%）、輸出價 $0.60 → $0.30（-50%） /M tokens",
+   "summary": "minimax/minimax-m3.1-flash 降價：輸入價 $0.15 → $0.07（-50%）；輸出價 $0.60 → $0.30（-50%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/minimax/minimax-m3.1-flash",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "hn:community:50726701",
+   "date": "2026-12-03",
+   "published_at": "2026-12-02",
+   "kind": "community",
+   "source": "hn",
+   "title": "HN 熱議：CellGemma – Model built to help accelerate discovery of new cancer therapies（503 分，104 則留言）",
+   "summary": "Hacker News 503 分、104 則留言；討論串 https://news.ycombinator.com/item?id=50726701",
+   "url": "https://deepmind.google/models/gemma/cellgemma/",
+   "score": 75,
+   "tags": [
+    "hn",
+    "community"
+   ]
+  },
+  {
+   "id": "hn:community:50718402",
+   "date": "2026-12-03",
+   "published_at": "2026-12-02",
+   "kind": "community",
+   "source": "hn",
+   "title": "HN 熱議：Amazon Ergo: A fast, cost-effective open-weights model（1734 分，670 則留言）",
+   "summary": "Hacker News 1734 分、670 則留言；討論串 https://news.ycombinator.com/item?id=50718402",
+   "url": "https://www.aboutamazon.com/amazon-ergo",
+   "score": 75,
+   "tags": [
+    "hn",
+    "community"
+   ]
+  },
+  {
+   "id": "hn:community:50716345",
+   "date": "2026-12-03",
+   "published_at": "2026-12-01",
+   "kind": "community",
+   "source": "hn",
+   "title": "HN 熱議：Anthropic suspended us in the busiest week of the year（490 分，359 則留言）",
+   "summary": "Hacker News 490 分、359 則留言；討論串 https://news.ycombinator.com/item?id=50716345",
+   "url": "https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/",
+   "score": 75,
+   "tags": [
+    "hn",
+    "community"
+   ]
+  },
+  {
+   "id": "hn:community:50717029",
+   "date": "2026-12-03",
+   "published_at": "2026-12-02",
+   "kind": "community",
+   "source": "hn",
+   "title": "HN 熱議：Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses（449 分，199 則留言）",
+   "summary": "Hacker News 449 分、199 則留言；討論串 https://news.ycombinator.com/item?id=50717029",
+   "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
+   "score": 74,
+   "tags": [
+    "hn",
+    "community"
+   ]
+  },
+  {
+   "id": "hf:trending:Amazon-FMR/Ergo",
+   "date": "2026-12-03",
+   "published_at": "2026-11-24",
+   "kind": "trending",
+   "source": "hf",
+   "title": "Hugging Face 熱門模型 Amazon-FMR/Ergo（趨勢第 1，1383 讚）",
+   "summary": "近 14 天新模型；text-generation、transformers；下載 3035，趨勢分 1269。",
+   "url": "https://huggingface.co/Amazon-FMR/Ergo",
+   "score": 74,
+   "tags": [
+    "hf",
+    "model",
+    "trending"
+   ]
+  },
+  {
+   "id": "olshansk:mistral:https://mistral.ai/news/keyrings-textorca-watermark",
+   "date": "2026-12-03",
+   "published_at": "2026-12-02",
+   "kind": "official",
+   "source": "olshansk:mistral",
+   "title": "Mistral 公告：Keyrings and TextOrca: a diversity-preserving, distortion-free watermark and a stronger detector, served under speculative decoding",
+   "summary": "Keyrings and TextOrca: a diversity-preserving, distortion-free watermark and a stronger detector, served under speculative decoding",
+   "url": "https://mistral.ai/news/keyrings-textorca-watermark",
+   "score": 72,
+   "tags": [
+    "official",
+    "mistral"
+   ]
+  },
+  {
+   "id": "olshansk:mistral:https://mistral.ai/news/glm-5-4",
+   "date": "2026-12-03",
+   "published_at": "2026-12-02",
+   "kind": "official",
+   "source": "olshansk:mistral",
+   "title": "Mistral 公告：GLM-5.4 is now available on Mistral Cloud, on day zero.",
+   "summary": "Mistral Cloud now offers GLM-5.4 featuring advanced reasoning, image input support, and a 1M-token context window.",
+   "url": "https://mistral.ai/news/glm-5-4",
+   "score": 72,
+   "tags": [
+    "official",
+    "mistral"
+   ]
+  },
+  {
+   "id": "hn:community:50724017",
+   "date": "2026-12-03",
+   "published_at": "2026-12-02",
+   "kind": "community",
+   "source": "hn",
+   "title": "HN 熱議：Code-driven AI illustrations are more useful than images from image models（424 分，192 則留言）",
+   "summary": "Hacker News 424 分、192 則留言；討論串 https://news.ycombinator.com/item?id=50724017",
+   "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+   "score": 72,
+   "tags": [
+    "hn",
+    "community"
+   ]
+  },
+  {
+   "id": "openrouter:model_new:z-ai/glm-5.4",
+   "date": "2026-12-03",
+   "published_at": "2026-12-02",
+   "kind": "model_new",
+   "source": "openrouter",
+   "title": "OpenRouter 新模型 Z.ai: GLM 5.4",
+   "summary": "z-ai/glm-5.4 於 2026-12-02 上架。 輸入 $1.40／輸出 $4.40 每百萬 tokens。",
+   "url": "https://openrouter.ai/z-ai/glm-5.4",
+   "score": 70,
+   "tags": [
+    "model",
+    "new"
+   ]
+  },
+  {
+   "id": "openrouter:model_new:amazon/ergo-1.0",
+   "date": "2026-12-03",
+   "published_at": "2026-12-02",
+   "kind": "model_new",
+   "source": "openrouter",
+   "title": "OpenRouter 新模型 Amazon Ergo",
+   "summary": "amazon/ergo-1.0 於 2026-12-02 上架。 輸入 $1.00／輸出 $3.00 每百萬 tokens。",
+   "url": "https://openrouter.ai/amazon/ergo-1.0",
+   "score": 70,
+   "tags": [
+    "model",
+    "new"
+   ]
+  },
+  {
+   "id": "hf:trending:ibm-granite/granite-docling-v2-2b",
+   "date": "2026-12-03",
+   "published_at": "2026-11-23",
+   "kind": "trending",
+   "source": "hf",
+   "title": "Hugging Face 熱門模型 ibm-granite/granite-docling-v2-2b（趨勢第 8，284 讚）",
+   "summary": "近 14 天新模型；image-text-to-text、transformers；下載 3088，趨勢分 262。",
+   "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
+   "score": 67,
+   "tags": [
+    "hf",
+    "model",
+    "trending"
+   ]
+  },
+  {
+   "id": "hf:trending:inclusionAI/Ming-Image-0.2-Design",
+   "date": "2026-12-03",
+   "published_at": "2026-11-25",
+   "kind": "trending",
+   "source": "hf",
+   "title": "Hugging Face 熱門模型 inclusionAI/Ming-Image-0.2-Design（趨勢第 9，266 讚）",
+   "summary": "近 14 天新模型；text-to-image、custom；下載 1979，趨勢分 255。",
+   "url": "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design",
+   "score": 66,
+   "tags": [
+    "hf",
+    "model",
+    "trending"
+   ]
+  },
+  {
+   "id": "openrouter:expiring:openai/gpt-5-mini:batch:2026-12-11",
+   "date": "2026-12-03",
+   "published_at": null,
+   "kind": "expiring",
+   "source": "openrouter",
+   "title": "OpenRouter 模型 OpenAI: GPT-5 Mini (batch) 將於 2026-12-11 下架（剩 8 天）",
+   "summary": "openai/gpt-5-mini:batch 的 expiration_date 為 2026-12-11，請改用替代模型。",
+   "url": "https://openrouter.ai/openai/gpt-5-mini:batch",
+   "score": 65,
+   "tags": [
+    "model",
+    "expiring"
+   ]
+  },
+  {
+   "id": "openrouter:expiring:openai/gpt-5-mini:2026-12-11",
+   "date": "2026-12-03",
+   "published_at": null,
+   "kind": "expiring",
+   "source": "openrouter",
+   "title": "OpenRouter 模型 OpenAI: GPT-5 Mini 將於 2026-12-11 下架（剩 8 天）",
+   "summary": "openai/gpt-5-mini 的 expiration_date 為 2026-12-11，請改用替代模型。",
+   "url": "https://openrouter.ai/openai/gpt-5-mini",
+   "score": 65,
+   "tags": [
+    "model",
+    "expiring"
+   ]
+  },
+  {
+   "id": "pages:cloudflare_startups:aece1f16",
+   "date": "2026-12-03",
+   "published_at": null,
+   "kind": "page_change",
+   "source": "pages",
+   "title": "Cloudflare 新創方案 方案頁內容更新",
+   "summary": "As a Startup Plan participant, you will only be able to use up to $10,000 of Credits for any R2 service and $50,000 for Planetscale, the actual amount depends on your tier.",
+   "url": "https://www.cloudflare.com/forstartups/",
+   "score": 50,
+   "tags": [
+    "page",
+    "startup"
+   ]
+  },
   {
    "id": "anthropic:official:2026-11-30",
    "date": "2026-12-01",
