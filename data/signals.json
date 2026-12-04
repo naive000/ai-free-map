@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-03T22:14:32Z",
+ "generated_at": "2026-12-04T11:38:05Z",
  "today": "2026-12-04",
  "sources": [
   {
    "name": "openrouter",
    "status": "ok",
-   "count": 39,
+   "count": 40,
    "error": null,
    "last_item_at": "2026-12-03"
   },
@@ -77,7 +77,7 @@
    "status": "ok",
    "count": 10,
    "error": null,
-   "last_item_at": "2026-12-01"
+   "last_item_at": "2026-12-03"
   },
   {
    "name": "hn",
@@ -89,7 +89,7 @@
   {
    "name": "pages",
    "status": "ok",
-   "count": 3,
+   "count": 4,
    "error": null,
    "last_item_at": "2026-12-04"
   }
@@ -229,6 +229,21 @@
    "title": "DeepSeek: DeepSeek V4 Flash 0423 輸入價 $0.12 → $0.09（-25%） /M tokens",
    "summary": "deepseek/deepseek-v4-flash 降價：輸入價 $0.12 → $0.09（-25%）（每百萬 tokens）。",
    "url": "https://openrouter.ai/deepseek/deepseek-v4-flash",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:deepseek/deepseek-v4-flash-0731:prompt=0.0000000458",
+   "date": "2026-12-04",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "DeepSeek: DeepSeek V4 Flash 0731 輸入價 $0.13 → $0.05（-65%） /M tokens",
+   "summary": "deepseek/deepseek-v4-flash-0731 降價：輸入價 $0.13 → $0.05（-65%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/deepseek/deepseek-v4-flash-0731",
    "score": 80,
    "tags": [
     "price",
@@ -456,6 +471,21 @@
    "title": "OpenAI 新創方案 方案頁內容更新",
    "summary": "StartupDec 2, 2026",
    "url": "https://openai.com/startups/",
+   "score": 50,
+   "tags": [
+    "page",
+    "startup"
+   ]
+  },
+  {
+   "id": "pages:nvidia_inception:dd641e54",
+   "date": "2026-12-04",
+   "published_at": null,
+   "kind": "page_change",
+   "source": "pages",
+   "title": "NVIDIA Inception 方案頁內容更新",
+   "summary": "主要文字有變動（無新增句子，僅刪減）。",
+   "url": "https://www.nvidia.com/en-us/startups/",
    "score": 50,
    "tags": [
     "page",

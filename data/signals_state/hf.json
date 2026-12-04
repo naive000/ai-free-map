@@ -1,6 +1,7 @@
 {
- "fetched_at": "2026-12-03T22:14:32Z",
+ "fetched_at": "2026-12-04T11:38:05Z",
  "board": [
+  "Qwen/Qwen4-35B-A3B",
   "Amazon-FMR/Ergo",
   "baidu/Unlimited-SVG",
   "thinkingmachines/Inkling-2-Mini",
@@ -8,7 +9,6 @@
   "Lightricks/LTX-2.5",
   "ibm-granite/granite-docling-v2-2b",
   "google/cellgemma-e4b",
-  "SulphurAI/Sulphur-3",
   "mistralai/Mistral-Multimodal-Embed-1B",
   "poseljacob/Inkling-2-Mini-tweet-v5"
  ]
