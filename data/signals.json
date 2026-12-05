@@ -1,27 +1,27 @@
 {
- "generated_at": "2026-12-04T11:38:05Z",
- "today": "2026-12-04",
+ "generated_at": "2026-12-05T04:37:42Z",
+ "today": "2026-12-05",
  "sources": [
   {
    "name": "openrouter",
    "status": "ok",
-   "count": 40,
+   "count": 51,
    "error": null,
-   "last_item_at": "2026-12-03"
+   "last_item_at": "2026-12-04"
   },
   {
    "name": "anthropic",
    "status": "ok",
-   "count": 4,
+   "count": 5,
    "error": null,
-   "last_item_at": "2026-12-03"
+   "last_item_at": "2026-12-04"
   },
   {
    "name": "openai",
    "status": "ok",
    "count": 2,
    "error": null,
-   "last_item_at": "2026-12-03"
+   "last_item_at": "2026-12-05"
   },
   {
    "name": "olshansk:google_ai",
@@ -56,7 +56,7 @@
    "status": "ok",
    "count": 0,
    "error": null,
-   "last_item_at": "2026-11-30"
+   "last_item_at": "2026-12-04"
   },
   {
    "name": "olshansk:ollama",
@@ -75,26 +75,316 @@
   {
    "name": "hf",
    "status": "ok",
-   "count": 10,
+   "count": 13,
    "error": null,
    "last_item_at": "2026-12-03"
   },
   {
    "name": "hn",
    "status": "ok",
-   "count": 18,
+   "count": 21,
    "error": null,
-   "last_item_at": "2026-12-04"
+   "last_item_at": "2026-12-05"
   },
   {
    "name": "pages",
    "status": "ok",
-   "count": 4,
+   "count": 5,
    "error": null,
-   "last_item_at": "2026-12-04"
+   "last_item_at": "2026-12-05"
   }
  ],
  "items": [
+  {
+   "id": "anthropic:official:2026-12-04",
+   "date": "2026-12-05",
+   "published_at": "2026-12-04",
+   "kind": "official",
+   "source": "anthropic",
+   "title": "Anthropic 平台更新（2026-12-04）：File checks for Inference hooks are in beta for Claude Enterprise org…",
+   "summary": "File checks for Inference hooks are in beta for Claude Enterprise organizations.",
+   "url": "https://platform.claude.com/docs/en/release-notes/overview#december-4-2026",
+   "score": 85,
+   "tags": [
+    "official",
+    "anthropic",
+    "release-notes"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:~deepseek/deepseek-pro-latest:prompt=0.0000001307",
+   "date": "2026-12-05",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "DeepSeek: DeepSeek Pro Latest 輸入價 $0.30 → $0.13（-56%） /M tokens",
+   "summary": "~deepseek/deepseek-pro-latest 降價：輸入價 $0.30 → $0.13（-56%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/~deepseek/deepseek-pro-latest",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:gryphe/mythomax-l2-13b:prompt=0.00000008,completion=0.00000011",
+   "date": "2026-12-05",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "MythoMax 13B 輸入價 $0.30 → $0.08（-73%）、輸出價 $0.50 → $0.11（-78%） /M tokens",
+   "summary": "gryphe/mythomax-l2-13b 降價：輸入價 $0.30 → $0.08（-73%）；輸出價 $0.50 → $0.11（-78%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/gryphe/mythomax-l2-13b",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:google/gemma-4-26b-a4b-it:prompt=0.0000000675,completion=0.000000225",
+   "date": "2026-12-05",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "Google: Gemma 4 26B A4B 輸入價 $0.09 → $0.07（-25%）、輸出價 $0.30 → $0.22（-25%） /M tokens",
+   "summary": "google/gemma-4-26b-a4b-it 降價：輸入價 $0.09 → $0.07（-25%）；輸出價 $0.30 → $0.22（-25%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/google/gemma-4-26b-a4b-it",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:deepseek/deepseek-v4-pro:prompt=0.00000048348",
+   "date": "2026-12-05",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "DeepSeek: DeepSeek V4 Pro 0423 輸入價 $0.89 → $0.48（-46%） /M tokens",
+   "summary": "deepseek/deepseek-v4-pro 降價：輸入價 $0.89 → $0.48（-46%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/deepseek/deepseek-v4-pro",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:deepseek/deepseek-v4-pro-0813:prompt=0.0000001307",
+   "date": "2026-12-05",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "DeepSeek: DeepSeek V4 Pro 0813 輸入價 $0.30 → $0.13（-56%） /M tokens",
+   "summary": "deepseek/deepseek-v4-pro-0813 降價：輸入價 $0.30 → $0.13（-56%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/deepseek/deepseek-v4-pro-0813",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:expiring:openai/o3:batch:2026-12-11",
+   "date": "2026-12-05",
+   "published_at": null,
+   "kind": "expiring",
+   "source": "openrouter",
+   "title": "OpenRouter 模型 OpenAI: o3 (batch) 將於 2026-12-11 下架（剩 6 天）",
+   "summary": "openai/o3:batch 的 expiration_date 為 2026-12-11，請改用替代模型。",
+   "url": "https://openrouter.ai/openai/o3:batch",
+   "score": 75,
+   "tags": [
+    "model",
+    "expiring"
+   ]
+  },
+  {
+   "id": "openrouter:expiring:openai/o3:2026-12-11",
+   "date": "2026-12-05",
+   "published_at": null,
+   "kind": "expiring",
+   "source": "openrouter",
+   "title": "OpenRouter 模型 OpenAI: o3 將於 2026-12-11 下架（剩 6 天）",
+   "summary": "openai/o3 的 expiration_date 為 2026-12-11，請改用替代模型。",
+   "url": "https://openrouter.ai/openai/o3",
+   "score": 75,
+   "tags": [
+    "model",
+    "expiring"
+   ]
+  },
+  {
+   "id": "openrouter:expiring:openai/o3-pro:2026-12-11",
+   "date": "2026-12-05",
+   "published_at": null,
+   "kind": "expiring",
+   "source": "openrouter",
+   "title": "OpenRouter 模型 OpenAI: o3 Pro 將於 2026-12-11 下架（剩 6 天）",
+   "summary": "openai/o3-pro 的 expiration_date 為 2026-12-11，請改用替代模型。",
+   "url": "https://openrouter.ai/openai/o3-pro",
+   "score": 75,
+   "tags": [
+    "model",
+    "expiring"
+   ]
+  },
+  {
+   "id": "openrouter:expiring:openai/gpt-5:batch:2026-12-11",
+   "date": "2026-12-05",
+   "published_at": null,
+   "kind": "expiring",
+   "source": "openrouter",
+   "title": "OpenRouter 模型 OpenAI: GPT-5 (batch) 將於 2026-12-11 下架（剩 6 天）",
+   "summary": "openai/gpt-5:batch 的 expiration_date 為 2026-12-11，請改用替代模型。",
+   "url": "https://openrouter.ai/openai/gpt-5:batch",
+   "score": 75,
+   "tags": [
+    "model",
+    "expiring"
+   ]
+  },
+  {
+   "id": "hn:community:50762585",
+   "date": "2026-12-05",
+   "published_at": "2026-12-05",
+   "kind": "community",
+   "source": "hn",
+   "title": "HN 熱議：Did AI rediscover a cryptographic attack NSA had known since 2015?（818 分，577 則留言）",
+   "summary": "Hacker News 818 分、577 則留言；討論串 https://news.ycombinator.com/item?id=50762585",
+   "url": "https://an.dywa.ng/ecc.html",
+   "score": 75,
+   "tags": [
+    "hn",
+    "community"
+   ]
+  },
+  {
+   "id": "hn:community:50760520",
+   "date": "2026-12-05",
+   "published_at": "2026-12-04",
+   "kind": "community",
+   "source": "hn",
+   "title": "HN 熱議：Google sent me to collections: GCP's 20-min AI alert fired 10h late ($76K bill)（583 分，324 則留言）",
+   "summary": "Hacker News 583 分、324 則留言；討論串 https://news.ycombinator.com/item?id=50760520",
+   "url": "https://www.reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_20min_vertex_ai/",
+   "score": 75,
+   "tags": [
+    "hn",
+    "community"
+   ]
+  },
+  {
+   "id": "hn:community:50754860",
+   "date": "2026-12-05",
+   "published_at": "2026-12-04",
+   "kind": "community",
+   "source": "hn",
+   "title": "HN 熱議：I quit big tech to build with AI（844 分，462 則留言）",
+   "summary": "Hacker News 844 分、462 則留言；討論串 https://news.ycombinator.com/item?id=50754860",
+   "url": "https://drawsolve.com/blog/building-with-ai",
+   "score": 75,
+   "tags": [
+    "hn",
+    "community"
+   ]
+  },
+  {
+   "id": "hf:trending:Qwen/Qwen4-35B-A3B",
+   "date": "2026-12-05",
+   "published_at": "2026-12-03",
+   "kind": "trending",
+   "source": "hf",
+   "title": "Hugging Face 熱門模型 Qwen/Qwen4-35B-A3B（趨勢第 1，4430 讚）",
+   "summary": "近 14 天新模型；image-text-to-text、transformers；下載 33535，趨勢分 4020。",
+   "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+   "score": 74,
+   "tags": [
+    "hf",
+    "model",
+    "trending"
+   ]
+  },
+  {
+   "id": "openrouter:model_new:stealth/tinsel-alpha",
+   "date": "2026-12-05",
+   "published_at": "2026-12-04",
+   "kind": "model_new",
+   "source": "openrouter",
+   "title": "OpenRouter 新模型 Tinsel Alpha",
+   "summary": "stealth/tinsel-alpha 於 2026-12-04 上架。 輸入 $0.00／輸出 $0.00 每百萬 tokens。",
+   "url": "https://openrouter.ai/stealth/tinsel-alpha",
+   "score": 70,
+   "tags": [
+    "model",
+    "new",
+    "free"
+   ]
+  },
+  {
+   "id": "openrouter:model_new:qwen/qwen4-35b-a3b",
+   "date": "2026-12-05",
+   "published_at": "2026-12-04",
+   "kind": "model_new",
+   "source": "openrouter",
+   "title": "OpenRouter 新模型 Qwen: Qwen4 35B A3B",
+   "summary": "qwen/qwen4-35b-a3b 於 2026-12-04 上架。 輸入 $0.06／輸出 $0.36 每百萬 tokens。",
+   "url": "https://openrouter.ai/qwen/qwen4-35b-a3b",
+   "score": 70,
+   "tags": [
+    "model",
+    "new"
+   ]
+  },
+  {
+   "id": "hf:trending:Qwen/Qwen4-35B-A3B-FP8",
+   "date": "2026-12-05",
+   "published_at": "2026-12-03",
+   "kind": "trending",
+   "source": "hf",
+   "title": "Hugging Face 熱門模型 Qwen/Qwen4-35B-A3B-FP8（趨勢第 8，451 讚）",
+   "summary": "近 14 天新模型；image-text-to-text、transformers；下載 18379，趨勢分 311。",
+   "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
+   "score": 67,
+   "tags": [
+    "hf",
+    "model",
+    "trending"
+   ]
+  },
+  {
+   "id": "hf:trending:google/medgemma-2-26B-A4B-it",
+   "date": "2026-12-05",
+   "published_at": "2026-12-01",
+   "kind": "trending",
+   "source": "hf",
+   "title": "Hugging Face 熱門模型 google/medgemma-2-26B-A4B-it（趨勢第 10，284 讚）",
+   "summary": "近 14 天新模型；image-text-to-text、transformers；下載 2280，趨勢分 225。",
+   "url": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
+   "score": 65,
+   "tags": [
+    "hf",
+    "model",
+    "trending"
+   ]
+  },
+  {
+   "id": "pages:openai_startups:f4e9a1a5",
+   "date": "2026-12-05",
+   "published_at": null,
+   "kind": "page_change",
+   "source": "pages",
+   "title": "OpenAI 新創方案 方案頁內容更新",
+   "summary": "StartupDec 4, 2026",
+   "url": "https://openai.com/startups/",
+   "score": 50,
+   "tags": [
+    "page",
+    "startup"
+   ]
+  },
   {
    "id": "openrouter:free_removed:recursive/flint-v1.0:free",
    "date": "2026-12-04",
