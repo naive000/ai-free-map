@@ -1,89 +1,89 @@
 {
- "generated_at": "2026-12-05T04:37:27Z",
+ "generated_at": "2026-12-06T04:10:20Z",
  "sources": [
   {
    "name": "freetokens",
    "status": "ok",
-   "count": 333,
-   "ms": 154,
-   "at": "2026-12-05T04:37:27Z"
+   "count": 327,
+   "ms": 231,
+   "at": "2026-12-06T04:10:20Z"
   },
   {
    "name": "aifree",
    "status": "ok",
-   "count": 396,
-   "ms": 4989,
-   "at": "2026-12-05T04:37:27Z"
+   "count": 397,
+   "ms": 4409,
+   "at": "2026-12-06T04:10:20Z"
   },
   {
    "name": "sourcey",
    "status": "ok",
    "count": 684,
-   "ms": 4086,
-   "at": "2026-12-05T04:37:27Z"
+   "ms": 2209,
+   "at": "2026-12-06T04:10:20Z"
   },
   {
    "name": "free_llm",
    "status": "ok",
-   "count": 86,
-   "ms": 118,
-   "at": "2026-12-05T04:37:27Z"
+   "count": 87,
+   "ms": 149,
+   "at": "2026-12-06T04:10:20Z"
   },
   {
    "name": "mnfst",
    "status": "ok",
    "count": 16,
-   "ms": 131,
-   "at": "2026-12-05T04:37:27Z"
+   "ms": 120,
+   "at": "2026-12-06T04:10:20Z"
   },
   {
    "name": "tokenation",
    "status": "ok",
    "count": 11,
-   "ms": 254,
-   "at": "2026-12-05T04:37:27Z"
+   "ms": 256,
+   "at": "2026-12-06T04:10:20Z"
   },
   {
    "name": "hackathons",
    "status": "ok",
-   "count": 444,
-   "ms": 266,
-   "at": "2026-12-05T04:37:27Z"
+   "count": 451,
+   "ms": 249,
+   "at": "2026-12-06T04:10:20Z"
   },
   {
    "name": "freebie_radar",
    "status": "ok",
-   "count": 86,
-   "ms": 264,
-   "at": "2026-12-05T04:37:27Z"
+   "count": 87,
+   "ms": 238,
+   "at": "2026-12-06T04:10:20Z"
   },
   {
    "name": "superteam",
    "status": "ok",
    "count": 2,
-   "ms": 1450,
-   "at": "2026-12-05T04:37:27Z"
+   "ms": 1485,
+   "at": "2026-12-06T04:10:20Z"
   },
   {
    "name": "grants_gov",
    "status": "ok",
    "count": 7,
-   "ms": 1678,
-   "at": "2026-12-05T04:37:27Z"
+   "ms": 1576,
+   "at": "2026-12-06T04:10:20Z"
   },
   {
    "name": "nsf",
    "status": "ok",
    "count": 2,
-   "ms": 142,
-   "at": "2026-12-05T04:37:27Z"
+   "ms": 197,
+   "at": "2026-12-06T04:10:20Z"
   }
  ],
  "warnings": [],
  "coverage": {
   "checkin": {
    "value": 100,
-   "claim_deadline": 19
+   "claim_deadline": 18
   },
   "credit": {
    "value": 100,

@@ -1,15 +1,15 @@
 {
- "fetched_at": "2026-12-05T04:37:42Z",
+ "fetched_at": "2026-12-06T04:10:31Z",
  "board": [
   "Qwen/Qwen4-35B-A3B",
   "Amazon-FMR/Ergo",
   "baidu/Unlimited-SVG",
   "thinkingmachines/Inkling-2-Mini",
-  "kandinskylab/Kandinsky-ImageSR-2.0",
   "ibm-granite/granite-docling-v2-2b",
   "google/cellgemma-e4b",
-  "Qwen/Qwen4-35B-A3B-FP8",
-  "poseljacob/Inkling-2-Mini-tweet-v5",
-  "google/medgemma-2-26B-A4B-it"
+  "kandinskylab/Kandinsky-ImageSR-2.0",
+  "google/medgemma-2-26B-A4B-it",
+  "openbmb/MiniCPM5-15B-A2.5B",
+  "Lightricks/LTX-2.5"
  ]
 }

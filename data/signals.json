@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-05T04:37:42Z",
- "today": "2026-12-05",
+ "generated_at": "2026-12-06T04:10:31Z",
+ "today": "2026-12-06",
  "sources": [
   {
    "name": "openrouter",
    "status": "ok",
-   "count": 51,
+   "count": 53,
    "error": null,
    "last_item_at": "2026-12-04"
   },
@@ -75,16 +75,16 @@
   {
    "name": "hf",
    "status": "ok",
-   "count": 13,
+   "count": 15,
    "error": null,
    "last_item_at": "2026-12-03"
   },
   {
    "name": "hn",
    "status": "ok",
-   "count": 21,
+   "count": 25,
    "error": null,
-   "last_item_at": "2026-12-05"
+   "last_item_at": "2026-12-06"
   },
   {
    "name": "pages",
@@ -95,6 +95,128 @@
   }
  ],
  "items": [
+  {
+   "id": "openrouter:price_drop:openai/gpt-oss-20b:prompt=0.00000003,completion=0.00000013",
+   "date": "2026-12-06",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "OpenAI: gpt-oss-20b 輸入價 $0.17 → $0.03（-82%）、輸出價 $0.36 → $0.13（-64%） /M tokens",
+   "summary": "openai/gpt-oss-20b 降價：輸入價 $0.17 → $0.03（-82%）；輸出價 $0.36 → $0.13（-64%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/openai/gpt-oss-20b",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:deepseek/deepseek-v4-flash-0731:completion=0.00000018",
+   "date": "2026-12-06",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "DeepSeek: DeepSeek V4 Flash 0731 輸出價 $0.27 → $0.18（-33%） /M tokens",
+   "summary": "deepseek/deepseek-v4-flash-0731 降價：輸出價 $0.27 → $0.18（-33%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/deepseek/deepseek-v4-flash-0731",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "hn:community:50775641",
+   "date": "2026-12-06",
+   "published_at": "2026-12-06",
+   "kind": "community",
+   "source": "hn",
+   "title": "HN 熱議：Joint statement from Anthropic and OpenAI on recent advances in cryptography（974 分，694 則留言）",
+   "summary": "Hacker News 974 分、694 則留言；討論串 https://news.ycombinator.com/item?id=50775641",
+   "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+   "score": 75,
+   "tags": [
+    "hn",
+    "community"
+   ]
+  },
+  {
+   "id": "hn:community:50768834",
+   "date": "2026-12-06",
+   "published_at": "2026-12-05",
+   "kind": "community",
+   "source": "hn",
+   "title": "HN 熱議：My OpenAI Dot made a discovery without me asking（798 分，414 則留言）",
+   "summary": "Hacker News 798 分、414 則留言；討論串 https://news.ycombinator.com/item?id=50768834",
+   "url": "https://echo.ls/dots-cwc/",
+   "score": 75,
+   "tags": [
+    "hn",
+    "community"
+   ]
+  },
+  {
+   "id": "hn:community:50764475",
+   "date": "2026-12-06",
+   "published_at": "2026-12-05",
+   "kind": "community",
+   "source": "hn",
+   "title": "HN 熱議：Claude still falls for old jailbreak exploits（404 分，238 則留言）",
+   "summary": "Hacker News 404 分、238 則留言；討論串 https://news.ycombinator.com/item?id=50764475",
+   "url": "https://spectrum.ieee.org/anthropic-ipo-security",
+   "score": 70,
+   "tags": [
+    "hn",
+    "community"
+   ]
+  },
+  {
+   "id": "hn:community:50774578",
+   "date": "2026-12-06",
+   "published_at": "2026-12-05",
+   "kind": "community",
+   "source": "hn",
+   "title": "HN 熱議：Mistral Vibe: The coding agent for chonky codebases（350 分，122 則留言）",
+   "summary": "Hacker News 350 分、122 則留言；討論串 https://news.ycombinator.com/item?id=50774578",
+   "url": "https://mistral.ai/products/vibe/",
+   "score": 65,
+   "tags": [
+    "hn",
+    "community"
+   ]
+  },
+  {
+   "id": "hf:trending:openbmb/MiniCPM5-15B-A2.5B",
+   "date": "2026-12-06",
+   "published_at": "2026-11-18",
+   "kind": "trending",
+   "source": "hf",
+   "title": "Hugging Face 熱門模型 openbmb/MiniCPM5-15B-A2.5B（趨勢第 9，769 讚）",
+   "summary": "首次進榜；text-generation、transformers；下載 6248，趨勢分 206。",
+   "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+   "score": 51,
+   "tags": [
+    "hf",
+    "model",
+    "trending"
+   ]
+  },
+  {
+   "id": "hf:trending:Lightricks/LTX-2.5",
+   "date": "2026-12-06",
+   "published_at": "2026-07-23",
+   "kind": "trending",
+   "source": "hf",
+   "title": "Hugging Face 熱門模型 Lightricks/LTX-2.5（趨勢第 10，14367 讚）",
+   "summary": "首次進榜；image-to-video、diffusion-single-file；下載 3112413，趨勢分 185.5。",
+   "url": "https://huggingface.co/Lightricks/LTX-2.5",
+   "score": 50,
+   "tags": [
+    "hf",
+    "model",
+    "trending"
+   ]
+  },
   {
    "id": "anthropic:official:2026-12-04",
    "date": "2026-12-05",
