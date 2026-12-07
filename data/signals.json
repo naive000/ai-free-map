@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-06T04:10:31Z",
- "today": "2026-12-06",
+ "generated_at": "2026-12-07T04:26:15Z",
+ "today": "2026-12-07",
  "sources": [
   {
    "name": "openrouter",
    "status": "ok",
-   "count": 53,
+   "count": 57,
    "error": null,
    "last_item_at": "2026-12-04"
   },
@@ -75,16 +75,16 @@
   {
    "name": "hf",
    "status": "ok",
-   "count": 15,
+   "count": 16,
    "error": null,
-   "last_item_at": "2026-12-03"
+   "last_item_at": "2026-12-05"
   },
   {
    "name": "hn",
    "status": "ok",
-   "count": 25,
+   "count": 29,
    "error": null,
-   "last_item_at": "2026-12-06"
+   "last_item_at": "2026-12-07"
   },
   {
    "name": "pages",
@@ -95,6 +95,143 @@
   }
  ],
  "items": [
+  {
+   "id": "openrouter:free_removed:baidu/ernie-5.5-flash-preview:free",
+   "date": "2026-12-07",
+   "published_at": null,
+   "kind": "free_removed",
+   "source": "openrouter",
+   "title": "OpenRouter 免費模型下架 Baidu: ERNIE-5.5-Flash-Preview",
+   "summary": "baidu/ernie-5.5-flash-preview:free 已從 OpenRouter 模型清單消失。",
+   "url": "https://openrouter.ai/baidu/ernie-5.5-flash-preview:free",
+   "score": 90,
+   "tags": [
+    "free",
+    "model",
+    "quota"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:z-ai/glm-5.3-flash:prompt=0.0000000356,completion=0.0000000815",
+   "date": "2026-12-07",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "Z.ai: GLM 5.3 Flash 輸入價 $0.22 → $0.04（-84%）、輸出價 $0.75 → $0.08（-89%） /M tokens",
+   "summary": "z-ai/glm-5.3-flash 降價：輸入價 $0.22 → $0.04（-84%）；輸出價 $0.75 → $0.08（-89%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/z-ai/glm-5.3-flash",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:google/gemma-3-27b-it:completion=0.00000016",
+   "date": "2026-12-07",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "Google: Gemma 3 27B 輸出價 $0.45 → $0.16（-64%） /M tokens",
+   "summary": "google/gemma-3-27b-it 降價：輸出價 $0.45 → $0.16（-64%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/google/gemma-3-27b-it",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:deepseek/deepseek-v3.2:completion=0.00000042",
+   "date": "2026-12-07",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "DeepSeek: DeepSeek V3.2 輸出價 $0.80 → $0.42（-48%） /M tokens",
+   "summary": "deepseek/deepseek-v3.2 降價：輸出價 $0.80 → $0.42（-48%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/deepseek/deepseek-v3.2",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "hn:community:50784883",
+   "date": "2026-12-07",
+   "published_at": "2026-12-07",
+   "kind": "community",
+   "source": "hn",
+   "title": "HN 熱議：Making open-source models reliable research assistants for mathematicians（825 分，299 則留言）",
+   "summary": "Hacker News 825 分、299 則留言；討論串 https://news.ycombinator.com/item?id=50784883",
+   "url": "https://hy.tencent.ai/research/hymath?langVersion=en",
+   "score": 75,
+   "tags": [
+    "hn",
+    "community"
+   ]
+  },
+  {
+   "id": "hn:community:50783703",
+   "date": "2026-12-07",
+   "published_at": "2026-12-06",
+   "kind": "community",
+   "source": "hn",
+   "title": "HN 熱議：LLM UI smells and how to avoid them（837 分，292 則留言）",
+   "summary": "Hacker News 837 分、292 則留言；討論串 https://news.ycombinator.com/item?id=50783703",
+   "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+   "score": 75,
+   "tags": [
+    "hn",
+    "community"
+   ]
+  },
+  {
+   "id": "hn:community:50783316",
+   "date": "2026-12-07",
+   "published_at": "2026-12-06",
+   "kind": "community",
+   "source": "hn",
+   "title": "HN 熱議：Local models are good enough now（546 分，432 則留言）",
+   "summary": "Hacker News 546 分、432 則留言；討論串 https://news.ycombinator.com/item?id=50783316",
+   "url": "https://www.potluria.com/blog/local-models-are-good-enough-now",
+   "score": 75,
+   "tags": [
+    "hn",
+    "community"
+   ]
+  },
+  {
+   "id": "hn:community:50779419",
+   "date": "2026-12-07",
+   "published_at": "2026-12-06",
+   "kind": "community",
+   "source": "hn",
+   "title": "HN 熱議：The bitter lesson for agent memory（585 分，180 則留言）",
+   "summary": "Hacker News 585 分、180 則留言；討論串 https://news.ycombinator.com/item?id=50779419",
+   "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+   "score": 75,
+   "tags": [
+    "hn",
+    "community"
+   ]
+  },
+  {
+   "id": "hf:trending:sliderforthewin/Looped-Qwen4-35B-A3B",
+   "date": "2026-12-07",
+   "published_at": "2026-12-05",
+   "kind": "trending",
+   "source": "hf",
+   "title": "Hugging Face 熱門模型 sliderforthewin/Looped-Qwen4-35B-A3B（趨勢第 10，247 讚）",
+   "summary": "近 14 天新模型；safetensors；下載 0，趨勢分 214。",
+   "url": "https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B",
+   "score": 65,
+   "tags": [
+    "hf",
+    "model",
+    "trending"
+   ]
+  },
   {
    "id": "openrouter:price_drop:openai/gpt-oss-20b:prompt=0.00000003,completion=0.00000013",
    "date": "2026-12-06",

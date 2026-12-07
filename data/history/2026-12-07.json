@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-07",
+ "bootstrap": false,
+ "added": [
+  "checkin:coze扣子:品牌升级期每日登录120积分",
+  "credit:aethercomputee:aethercomputee-deepseek-v4-1-flash-glm-5"
+ ],
+ "gone": [
+  "checkin:trae:minimax-m4-新用户限时体验",
+  "checkin:trae:邀请好友双方各得-500-积分",
+  "deal:adobe:adobe-firefly-plans-black-friday",
+  "deal:clipugc:clipugc-plans-black-friday",
+  "deal:contentforce:contentforce-ai-plans-black-friday",
+  "deal:imagen:imagen-limitless-monthly-cyber-monday",
+  "deal:moises:moises-premium-and-pro-black-friday",
+  "deal:orchard:orchard-pro-black-friday",
+  "deal:podwise:podwise-annual-plans-black-friday",
+  "deal:sintra:sintra-ai-plans-black-friday",
+  "deal:techivation:techivation-ai-bundle-black-friday",
+  "deal:transcribex:transcribex-pro-black-friday",
+  "deal:whispermemos:whisper-memos-pro-black-friday"
+ ]
+}

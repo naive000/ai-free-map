@@ -46,7 +46,7 @@
     "value": "API access requires verifying a payment card, which is never charged",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-12-06T04:10:20Z"
+    "fetched_at": "2026-12-07T04:26:03Z"
    }
   ],
   "student_only": false
@@ -98,7 +98,7 @@
     "value": "Free \"Trial\" API key, no credit card. 1,000 API calls/month. Non-commercial use only.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-12-06T04:10:20Z"
+    "fetched_at": "2026-12-07T04:26:03Z"
    }
   ],
   "student_only": false
@@ -107,7 +107,7 @@
   "category": "credit",
   "title": "Google Gemini：gemini-3.8-flash、gemini-3.6-flash、gemini-3.5-flash-lite",
   "provider": "Google Gemini",
-  "description": "Free tier, no credit card. Free-tier prompts may be used by Google to improve products. 模型：gemini-3.8-flash, gemini-3.6-flash, gemini-3.5-flash-lite, gemini-3.1-flash-lite, gemini-2.5-flash, gemini-2.5-flash-lite, gemma-4-31b-it, gemma-4-26b-a4b-it",
+  "description": "Free tier, no credit card. Free-tier prompts may be used by Google to improve products. 模型：gemini-3.8-flash, gemini-3.6-flash, gemini-3.5-flash-lite, gemini-3.1-flash-lite, gemini-2.5-flash-lite, gemma-4-31b-it, gemma-4-26b-a4b-it",
   "value": "Free-tier prompts may be used by Google to improve products.",
   "url": "https://aistudio.google.com/app/apikey",
   "claim_deadline": null,
@@ -150,7 +150,7 @@
     "value": "Free-tier prompts may be used by Google to improve products.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-12-06T04:10:20Z"
+    "fetched_at": "2026-12-07T04:26:03Z"
    }
   ],
   "student_only": false
@@ -202,7 +202,7 @@
     "value": "Permanent free models, no credit card required.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-12-06T04:10:20Z"
+    "fetched_at": "2026-12-07T04:26:03Z"
    }
   ],
   "student_only": false
@@ -254,7 +254,7 @@
     "value": "Permanent free tier: 3M tokens every 30 days, shared across models, after a card check (nothing charged). Open models hosted in the EU (Stockholm, Sweden). OpenAI SDK-compatible.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-12-06T04:10:20Z"
+    "fetched_at": "2026-12-07T04:26:03Z"
    }
   ],
   "student_only": false
@@ -306,7 +306,7 @@
     "value": "10,000 Neurons/day free, no credit card required. 60+ models available on the free tier.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-12-06T04:10:20Z"
+    "fetched_at": "2026-12-07T04:26:03Z"
    }
   ],
   "student_only": false
@@ -358,7 +358,7 @@
     "value": "Permanent free tier, no credit card required; phone verification required. ~1M tokens/month (shared, varies by model), resets monthly. Model lineup rotates with network governance — live list at /v1/models.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-12-06T04:10:20Z"
+    "fetched_at": "2026-12-07T04:26:03Z"
    }
   ],
   "student_only": false
@@ -410,7 +410,59 @@
     "value": "Ultra-fast LPU inference.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-12-06T04:10:20Z"
+    "fetched_at": "2026-12-07T04:26:03Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "credit",
+  "title": "Inpherio：qwen3.5:2b、qwen3.5:0.8b、granite3.3:2b",
+  "provider": "Inpherio",
+  "description": "Permanent free tier, no credit card: any account with a verified email can call the models marked Free*, up to 100 free calls a day across them. A UK marketplace where independent hosts serve open models on their own GPUs and Macs. OpenAI SDK-compatible. 模型：qwen3.5:2b, qwen3.5:0.8b, granite3.3:2b",
+  "value": "Permanent free tier, no credit card: any account with a verified email can call the models marked Free*, up to 100 free calls a day across them. A UK marketplace where independent hosts serve open mo…",
+  "url": "https://inpherio.co.uk/register",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "unknown"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": false,
+  "signup": null,
+  "tags": [
+   "inference-provider",
+   "permanent"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "api_base": "https://inpherio.co.uk/v1",
+   "country": "GB"
+  },
+  "refs": [
+   "mnfst:Inpherio"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": true,
+  "_source": "mnfst",
+  "sources": [
+   {
+    "name": "mnfst",
+    "url": "https://github.com/mnfst/awesome-free-llm-apis",
+    "ref": "Inpherio",
+    "value": "Permanent free tier, no credit card: any account with a verified email can call the models marked Free*, up to 100 free calls a day across them. A UK marketplace where independent hosts serve open models on their own GP…",
+    "verified_at": "2026-11-15",
+    "status": null,
+    "fetched_at": "2026-12-07T04:26:03Z"
    }
   ],
   "student_only": false
@@ -462,16 +514,16 @@
     "value": "Free models with no credit card and no API key required. `kilo-auto/free` auto-router dynamically routes to models in the free pool.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-12-06T04:10:20Z"
+    "fetched_at": "2026-12-07T04:26:03Z"
    }
   ],
   "student_only": false
  },
  {
   "category": "credit",
-  "title": "LLM7.io：gpt-oss:20b、codestral-latest",
+  "title": "LLM7.io：gpt-oss:20b",
   "provider": "LLM7.io",
-  "description": "API gateway whose `turbo` models answer with no key and no account. LLM7 no longer documents this free access or its limits, so it can end without notice. 模型：gpt-oss:20b, codestral-latest",
+  "description": "API gateway whose `turbo` models answer with no key and no account. LLM7 no longer documents this free access or its limits, so it can end without notice. 模型：gpt-oss:20b",
   "value": "API gateway whose `turbo` models answer with no key and no account. LLM7 no longer documents this free access or its limits, so it can end without notice.",
   "url": "https://token.llm7.io",
   "claim_deadline": null,
@@ -514,7 +566,7 @@
     "value": "API gateway whose `turbo` models answer with no key and no account. LLM7 no longer documents this free access or its limits, so it can end without notice.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-12-06T04:10:20Z"
+    "fetched_at": "2026-12-07T04:26:03Z"
    }
   ],
   "student_only": false
@@ -566,7 +618,7 @@
     "value": "Free API-Inference for registered users. Requires Alibaba Cloud account binding + real-name verification.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-12-06T04:10:20Z"
+    "fetched_at": "2026-12-07T04:26:03Z"
    }
   ],
   "student_only": false
@@ -618,7 +670,7 @@
     "value": "Free with NVIDIA Developer Program membership. 100+ models. Rate-limited per model.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-12-06T04:10:20Z"
+    "fetched_at": "2026-12-07T04:26:03Z"
    }
   ],
   "student_only": false
@@ -627,7 +679,7 @@
   "category": "credit",
   "title": "OpenRouter：google/gemma-4-26b-a4b-it:free、google/gemma-4-31b-it:free、nvidia/nemotron-3.5-lightning:free",
   "provider": "OpenRouter",
-  "description": "17 free models (marked with `:free` suffix). OpenAI SDK-compatible. 模型：google/gemma-4-26b-a4b-it:free, google/gemma-4-31b-it:free, nvidia/nemotron-3.5-lightning:free, nvidia/nemotron-3-ultra-550b-a55b:free, recursive/flint-v1.0:free, nvidia/nemotron-3.5-super-vl:free, nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+  "description": "17 free models (marked with `:free` suffix). OpenAI SDK-compatible. 模型：google/gemma-4-26b-a4b-it:free, google/gemma-4-31b-it:free, nvidia/nemotron-3.5-lightning:free, nvidia/nemotron-3-ultra-550b-a55b:free, nvidia/nemotron-3.5-super-vl:free, nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
   "value": "17 free models",
   "url": "https://openrouter.ai/keys",
   "claim_deadline": null,
@@ -670,7 +722,7 @@
     "value": "17 free models (marked with `:free` suffix). OpenAI SDK-compatible.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-12-06T04:10:20Z"
+    "fetched_at": "2026-12-07T04:26:03Z"
    }
   ],
   "student_only": false
@@ -722,7 +774,7 @@
     "value": "Free anonymous tier (no API key, no signup): 2 RPM per IP per model. 20+ open-weight models hosted in EU. OpenAI SDK-compatible.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-12-06T04:10:20Z"
+    "fetched_at": "2026-12-07T04:26:03Z"
    }
   ],
   "student_only": false
@@ -774,16 +826,16 @@
     "value": "Free usage on five open models with a GitHub sign-in, no credit card required (the no-card free usage applies to GitHub sign-ins only; a Google sign-up needs a card on file). One allowance per GitHub account at least 30…",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-12-06T04:10:20Z"
+    "fetched_at": "2026-12-07T04:26:03Z"
    }
   ],
   "student_only": false
  },
  {
   "category": "credit",
-  "title": "SiliconFlow：tencent/Hunyuan-MT-7B、XingChenAGI/Xing4.0-29B",
+  "title": "SiliconFlow：tencent/Hunyuan-MT-7B",
   "provider": "SiliconFlow",
-  "description": "Permanently free models, no credit card required. Identity verification required. 100+ models in the catalog, most of them paid. 模型：tencent/Hunyuan-MT-7B, XingChenAGI/Xing4.0-29B",
+  "description": "Permanently free models, no credit card required. Identity verification required. 100+ models in the catalog, most of them paid. 模型：tencent/Hunyuan-MT-7B",
   "value": "Permanently free models, no credit card required. Identity verification required. 100+ models in the catalog, most of them paid.",
   "url": "https://cloud.siliconflow.cn/account/ak",
   "claim_deadline": null,
@@ -826,7 +878,7 @@
     "value": "Permanently free models, no credit card required. Identity verification required. 100+ models in the catalog, most of them paid.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-12-06T04:10:20Z"
+    "fetched_at": "2026-12-07T04:26:03Z"
    }
   ],
   "student_only": false

@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-06T04:10:31Z",
+ "fetched_at": "2026-12-07T04:26:15Z",
  "models": {
   "stealth/tinsel-alpha": {
    "name": "Tinsel Alpha",
@@ -246,10 +246,10 @@
    "created": 1794506460,
    "expiration_date": null
   },
-  "baidu/ernie-5.5-flash-preview:free": {
-   "name": "Baidu: ERNIE-5.5-Flash-Preview (free)",
-   "prompt": "0",
-   "completion": "0",
+  "baidu/ernie-5.5-flash-preview": {
+   "name": "Baidu: ERNIE-5.5-Flash-Preview",
+   "prompt": "0.00000028",
+   "completion": "0.00000113",
    "created": 1794333533,
    "expiration_date": null
   },
@@ -822,7 +822,7 @@
   },
   "~deepseek/deepseek-pro-latest": {
    "name": "DeepSeek: DeepSeek Pro Latest",
-   "prompt": "0.0000001307",
+   "prompt": "0.0000003",
    "completion": "0.0000044",
    "created": 1789399174,
    "expiration_date": null
@@ -1039,8 +1039,8 @@
   },
   "z-ai/glm-5.3-flash": {
    "name": "Z.ai: GLM 5.3 Flash",
-   "prompt": "0.000000225",
-   "completion": "0.00000075",
+   "prompt": "0.0000000356",
+   "completion": "0.0000000815",
    "created": 1787752741,
    "expiration_date": null
   },
@@ -1158,7 +1158,7 @@
   },
   "deepseek/deepseek-v4-pro-0813": {
    "name": "DeepSeek: DeepSeek V4 Pro 0813",
-   "prompt": "0.0000001307",
+   "prompt": "0.0000003",
    "completion": "0.0000044",
    "created": 1786549364,
    "expiration_date": null
@@ -1417,8 +1417,8 @@
   },
   "openai/gpt-5.6-sol": {
    "name": "OpenAI: GPT-5.6 Sol",
-   "prompt": "0.000005",
-   "completion": "0.00003",
+   "prompt": "0.0000055",
+   "completion": "0.000033",
    "created": 1783590850,
    "expiration_date": null
   },
@@ -1746,8 +1746,8 @@
   },
   "qwen/qwen3.6-35b-a3b": {
    "name": "Qwen: Qwen3.6 35B A3B",
-   "prompt": "0.000000107",
-   "completion": "0.000000805",
+   "prompt": "0.000000117",
+   "completion": "0.000000875",
    "created": 1777260255,
    "expiration_date": null
   },
@@ -1991,8 +1991,8 @@
   },
   "qwen/qwen3.5-9b": {
    "name": "Qwen: Qwen3.5-9B",
-   "prompt": "0.000000083",
-   "completion": "0.000000122",
+   "prompt": "0.000000085",
+   "completion": "0.000000125",
    "created": 1773152396,
    "expiration_date": null
   },
@@ -2348,8 +2348,8 @@
   },
   "deepseek/deepseek-v3.2": {
    "name": "DeepSeek: DeepSeek V3.2",
-   "prompt": "0.000000259",
-   "completion": "0.0000008",
+   "prompt": "0.00000028",
+   "completion": "0.00000042",
    "created": 1764594642,
    "expiration_date": null
   },
@@ -2930,7 +2930,7 @@
   "google/gemma-3-27b-it": {
    "name": "Google: Gemma 3 27B",
    "prompt": "0.00000008",
-   "completion": "0.00000045",
+   "completion": "0.00000016",
    "created": 1741756359,
    "expiration_date": null
   },
