@@ -108,7 +108,7 @@ function newsHTML() {
 /* ---------- 問一句（把一句話拆成篩選條件，答案先講結論） ---------- */
 const AK = { text: null, off: {}, cat: "all", shown: 30 };
 const AK_SUG = ["7 天內截止 免綁卡 的免費額度", "獎金超過 10k 的線上黑客松", "AA 分數最高的", "中國平台 簽到", "新創 獎金最大",
-  "新出現的", "已驗證 的 API 額度", "本週 折扣", "補助"];
+  "新出現的", "已驗證 的 API 額度", "本週 折扣", "補助與就業"];
 const fmtUsd = (v) => "$" + (v >= 1e6 ? +(v / 1e6).toFixed(1) + "M" : v >= 1e3 ? +(v / 1e3).toFixed(1) + "K" : v);
 
 function parseAsk(s) {
@@ -129,7 +129,7 @@ function parseAsk(s) {
   take(/中國平台|簽到|签到|積分|积分/, { k: "cat", v: "checkin", l: "分類＝中國平台積分" })
     || take(/黑客松|hackathon|比賽|比赛|賞金|bounty/i, { k: "cat", v: "hackathon", l: "分類＝黑客松" })
     || take(/新創|新创|startup|雲端方案/i, { k: "cat", v: "startup", l: "分類＝新創雲端" })
-    || take(/補助|补助|grant|資助|經費/i, { k: "cat", v: "grant", l: "分類＝補助" })
+    || take(/補助|补助|grant|資助|經費|就業|就业|職缺|职缺|培訓|培训|實習|实习|工作/i, { k: "cat", v: "grant", l: "分類＝補助與就業" })
     || take(/折扣|優惠|优惠|deal|黑五/i, { k: "cat", v: "deal", l: "分類＝折扣" })
     || take(/免費額度|額度|额度|credit|\bapi\b/i, { k: "cat", v: "credit", l: "分類＝免費額度" });
   take(/免綁卡|免信用卡|不綁卡|不用卡|免卡|no\s*card/i, { k: "nocard", l: "標明免信用卡" });
@@ -283,7 +283,7 @@ function todayHTML() {
     ${tdSection("mine", "我收下、快到期", "收下的項目 7 天內截止或已失效", mineSoon, "take")}
     ${newBlock}
     ${sigBlock()}
-    ${tdSection("soon", "即將截止", "免費額度、新創、黑客松、補助，7 天內", soon, "week")}
+    ${tdSection("soon", "即將截止", "免費額度、新創、黑客松、補助與就業，7 天內", soon, "week")}
     ${tdSection("gone", "從來源消失", "可能已結束或被下架", gone, "gone", 5)}
     ${dealSoon ? `<p class="td-foot">另有 <b>${dealSoon}</b> 筆付費折扣 7 天內到期（多為限時促銷），在<button type="button" class="linkbtn" data-act="td-cards" data-v="deal">折扣分頁</button>看。</p>` : ""}`;
 }

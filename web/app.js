@@ -4,7 +4,7 @@ const CATS = [
   { key: "hackathon", label: "黑客松" },
   { key: "startup", label: "新創雲端" },
   { key: "deal", label: "折扣" },
-  { key: "grant", label: "補助" },
+  { key: "grant", label: "補助與就業" },
   { key: "checkin", label: "中國平台積分" },
 ];
 const REGION_LABEL = { global: "全球／線上", taiwan: "台灣", india: "印度", china: "中國", us: "美國", canada: "加拿大", uk: "英國", multi: "多國（限部分國家）", other: "其他地區", unknown: "未標示" };

@@ -47,6 +47,15 @@ def atomic_write(path, obj):
     os.replace(tmp, path)
 
 
+def write_status(level, message, name="daily-fetch"):
+    """給專案看板讀的健康回報（data/status.json）；message 單句、120 字內。"""
+    import datetime as dt
+    tw = dt.timezone(dt.timedelta(hours=8))
+    atomic_write(DATA / "status.json", {
+        "name": name, "level": level, "message": message[:120],
+        "updatedAt": dt.datetime.now(tw).replace(microsecond=0).isoformat(), "staleAfterHours": 26})
+
+
 def load_json(path, default):
     try:
         return json.loads(path.read_text())
@@ -152,6 +161,7 @@ def main():
         print("✗ schema 驗證失敗，不寫入：")
         for e in errs[:20]:
             print("   ", e)
+        write_status("fail", f"schema 驗證失敗：{errs[0]}")
         sys.exit(1)
 
     atomic_write(DATA / "data.json", data)
@@ -170,6 +180,16 @@ def main():
         print(f"   ⚠ {w}")
     for cat, c in sorted(counts.items()):
         print(f"   {cat:10s} 有效 {c['active']:4d}  過期 {c['expired']:4d}  消失 {c['gone']:3d}")
+    ran_failed = [x["name"] for x in status if x["status"] == "failed" and not x.get("skipped") and x["name"] in wanted]
+    reused = all(x.get("used_snapshot") for x in status if x["name"] in failed_names)
+    if ran_failed and len(ran_failed) == len([n for n in SOURCES if n in wanted]):
+        write_status("fail", f"本次要跑的來源全部失敗：{'、'.join(ran_failed)}")
+    elif failed_names:
+        write_status("warn", f"來源失敗：{'、'.join(failed_names)}" + ("（沿用上一份）" if reused else ""))
+    elif warnings:
+        write_status("warn", warnings[0])
+    else:
+        write_status("ok", f"共 {len(items)} 筆，新增 {len(new_ids) if prev_items else '首次建立'}、消失 {len(gone_ids)}")
     if failed_names and len(failed_names) == len(wanted):
         sys.exit(2)          # 全部來源都失敗才回非 0
 

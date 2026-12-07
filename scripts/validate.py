@@ -106,7 +106,7 @@ SOURCE_DROP = 0.30          # 來源筆數比上次少這個比例就警告
 COVERAGE_DROP = 10          # 覆蓋率掉超過這個百分點就警告
 MIN_SOURCE_BASE = 20        # 上次筆數少於這個的小來源不比（少 1 筆就超過 30%，會天天誤報）
 MIN_CAT_SIZE = 30           # 筆數少於這個的分類不比覆蓋率（一筆就差 10 個百分點以上）
-CAT_NAME = {"credit": "額度", "hackathon": "比賽", "startup": "新創雲端", "deal": "折扣", "checkin": "中國平台積分", "grant": "補助"}
+CAT_NAME = {"credit": "額度", "hackathon": "比賽", "startup": "新創雲端", "deal": "折扣", "checkin": "中國平台積分", "grant": "補助與就業"}
 # 這些網域是聚合平台，同網域不代表同一件事（每個黑客松各有自己的頁面）
 HOST_PLATFORMS = ("unstop.com", "devpost.com", "devfolio.co", "github.com", "mlh.io", "kaggle.com", "lu.ma", "hackerearth.com",
                   "superteam.fun", "grants.gov")
