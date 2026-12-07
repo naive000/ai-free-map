@@ -5,8 +5,11 @@
   kfqgw     北京經開區（亦莊）政策文件列表
   jxj       北京市經信局 通知公告＋政策文件列表
   cqjxw     重慶市經信委 政策文件列表
-研究報告標「連不上／逾時／TLS 錯誤／JS 殼」的站（深圳、上海、廣州、工信部列表、開源之夏等）不試，見研究報告第 A 節。
-單一自動來源失敗不讓 fetch() 失敗：記到 ERRORS 並 print 警告；全部自動來源失敗且人工清單讀不到才 raise。
+2026-12-08 實測連不上、逾時、TLS 錯誤或只回 JS 殼的站（深圳、上海、廣州、工信部列表、開源之夏等）不試。
+單一自動來源（或人工清單）失敗不讓 fetch() 失敗：改沿用上一份快照（data/sources/cn_grants.json）裡屬於該來源的項目
+（ref 前綴 auto-<來源>-；人工清單是 extra.curated），失敗原因記到模組層級 ERRORS（格式「來源：原因」）並 print 警告，
+fetch.py 會在該來源的 status 加 partial 並把 data/status.json 升為 warn。
+全部自動來源失敗且人工清單讀不到才 raise（fetch.py 會整份沿用上一份）。
 description 一律自己寫的短摘要（≤200 字），不轉貼公告原文；extra.license = "unknown"。
 """
 import datetime as dt
@@ -17,7 +20,7 @@ import time
 import urllib.parse
 from pathlib import Path
 
-from ..common import BROWSER_UA, OFFLINE, ROOT, http_get, make_item, today, clean
+from ..common import BROWSER_UA, OFFLINE, ROOT, http_get, item_ref, make_item, previous_items, today, clean
 
 NAME = "cn_grants"
 CURATED_PATH = ROOT / "curated" / "cn_grants.yaml"
@@ -27,7 +30,7 @@ TIMEOUT = 20
 RETRIES = 1
 MAX_AGE_NO_DEADLINE = 45        # 解析不出截止日時，公告超過這麼久就不收
 
-ERRORS = []                     # 每次 fetch() 重置：各來源的失敗訊息
+ERRORS = []                     # 每次 fetch() 重置：各來源的失敗訊息（「來源：原因」）；非空代表這次是部分失敗
 DROPPED = []                    # 每次 fetch() 重置：被丟掉的公告與原因（probe 腳本會印）
 
 # ---- 標題篩選：要是 AI 相關、是徵集／申報類，且不是名單／結果／規劃／政策解讀 ----
@@ -187,14 +190,19 @@ def _build(cli, ref, title, url, pub, site, site_tag, day, fetched_at):
 
 def _run(cli, cands, day, fetched_at):
     """cands: [(ref, title, url, pub)]；依剩餘請求額度逐筆讀內頁。"""
-    out = []
+    out, cut = [], 0
     for ref, title, url, pub, site, tag in cands:
         if cli.left() <= 0:
             DROPPED.append(("本站請求額度用完", title))
+            cut += 1
+            kept = previous_items(NAME, lambda p, r=ref: item_ref(p) == r)   # 沒讀到內頁：沿用上一份同 ref 的項目
+            out += kept[:1]
             continue
         it = _build(cli, ref, title, url, pub, site, tag, day, fetched_at)
         if it:
             out.append(it)
+    if cut:
+        ERRORS.append(f"{cands[0][5]}：請求額度用完，{cut} 筆沒讀內頁（有上一份的沿用）")
     return out
 
 
@@ -347,16 +355,20 @@ def fetch(fetched_at):
         try:
             auto += fn(fetched_at)
             auto_ok += 1
-        except Exception as e:  # noqa: BLE001  單一來源失敗不拖垮整體
-            ERRORS.append(f"{name}：{e}")
-            _warn(f"自動來源 {name} 失敗：{e}")
+        except Exception as e:  # noqa: BLE001  單一來源失敗不拖垮整體：沿用上一份屬於它的項目
+            pfx = f"auto-{name}-"
+            kept = previous_items(NAME, lambda it, p=pfx: item_ref(it).startswith(p))
+            auto += kept
+            ERRORS.append(f"{name}：{e}（沿用上一份 {len(kept)} 筆）")
+            _warn(f"自動來源 {name} 失敗，沿用上一份 {len(kept)} 筆：{e}")
     curated, curated_ok = [], True
     try:
         curated = _curated(fetched_at)
     except Exception as e:  # noqa: BLE001
         curated_ok = False
-        ERRORS.append(f"curated：{e}")
-        _warn(f"人工清單讀取失敗：{e}")
+        curated = previous_items(NAME, lambda it: bool((it.get("extra") or {}).get("curated")))
+        ERRORS.append(f"curated：{e}（沿用上一份 {len(curated)} 筆）")
+        _warn(f"人工清單讀取失敗，沿用上一份 {len(curated)} 筆：{e}")
     if not auto_ok and not curated_ok:
         raise RuntimeError("cn_grants：自動來源全部失敗且人工清單讀不到：" + "；".join(ERRORS))
     seen, out = set(), []

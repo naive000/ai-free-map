@@ -3,13 +3,15 @@
 每筆再開一次個別公募頁（/koubo/<id>.html）讀「公募期間」「対象者」「応募要件」「上限」。
 claim_deadline＝公募期間的結束日（日本當地日期）；予告（尚未開始公募）沒有截止日 → None，extra.status="予告"。
 轉載條款（https://www.nedo.go.jp/qinf/copyright.html）：須明示出處；商業目的轉載須先聯絡 NEDO → extra.license 照寫。
-抓不到、格式不對 raise RuntimeError；正常但 0 筆回 []。"""
+抓不到、格式不對 raise RuntimeError；正常但 0 筆回 []。
+請求額度（MAX_REQUESTS）用完時不 raise：停止讀個別公募頁，剩下的候選（依截止日、公募 id 的穩定順序）沿用上一份快照同 ref 的項目，
+沒有就只用列表資訊建立（公募中但列表沒有截止日的略過）；記進模組層級 ERRORS，fetch.py 會標 partial 並讓 status.json 升為 warn。"""
 import datetime as dt
 import html
 import re
 import time
 
-from ..common import BROWSER_UA, OFFLINE, clean, http_get, make_item, today
+from ..common import BROWSER_UA, OFFLINE, clean, http_get, item_ref, make_item, previous_items, today
 
 NAME = "nedo"
 BASE = "https://www.nedo.go.jp"
@@ -19,6 +21,7 @@ CAT_AI = "&category=AI"
 PROVIDER = "NEDO（日本新能源產業技術總合開發機構）"
 MAX_ITEMS = 40
 MAX_REQUESTS = 25
+ERRORS = []                                                # 每次 fetch() 重置：部分失敗的訊息（「項目：原因」）
 NOTICE_MAX_AGE_DAYS = 120                                  # 予告超過這麼久沒轉成公募就不收
 LICENSE = "unknown"                                        # 官網：須明示出處、商業轉載須先聯絡 NEDO（未訂明確開放授權）
 
@@ -40,6 +43,9 @@ _MONEY = re.compile(r"((?:\d[\d,]*(?:\.\d+)?億)?(?:\d[\d,]*(?:\.\d+)?万)?(?:\d
 class _Client:
     def __init__(self):
         self.n = 0
+
+    def left(self):
+        return MAX_REQUESTS - self.n
 
     def get(self, url):
         if self.n >= MAX_REQUESTS:
@@ -177,7 +183,33 @@ def parse_detail(h):
             "field": _after_label(lines, "技術・事業分野"), "summary": clean(summary, 300)}
 
 
+NO_DETAIL = {"period": None, "deadline_text": None, "target": None, "eligibility": None, "value": None,
+             "amount": None, "biz_class": None, "field": None, "summary": None}
+
+
+def _item(r, d, deadline, fetched_at):
+    """列表列 r＋個別公募頁 d（沒讀就傳 NO_DETAIL）→ item。"""
+    notice = r["state"] == "予告"
+    extra = {k: v for k, v in {
+        "kind": "grant", "region_raw": "japan", "lang": "ja", "license": LICENSE,
+        "status": r["state"], "nedo_field": d["field"] or r["field"], "business_class": d["biz_class"] or r["kind"],
+        "target": d["target"], "amount": d["amount"], "currency": "JPY" if d["amount"] else None,
+        "deadline_local": (f"{d['period'][0]}～{d['period'][1]}" if d["period"] else None) if not notice else None,
+        "deadline_note": d["deadline_text"], "posted": r["posted"],
+        "attribution": "出典：NEDO（https://www.nedo.go.jp/koubo/）",
+        "list_only": True if d is NO_DETAIL else None,
+    }.items() if v}
+    return make_item(
+        source=NAME, ref=r["id"], category="grant", title=r["title"], provider=PROVIDER,
+        url=BASE + r["path"], fetched_at=fetched_at, value=d["value"],
+        description=d["summary"] or r["title"], claim_deadline=None if notice else deadline,
+        starts_at=d["period"][0] if d["period"] and not notice else None, region=["other"],
+        tags=["nedo", "japan", "grant"] + (["upcoming"] if notice else []),
+        eligibility=d["eligibility"], src_status=r["state"], extra=extra)
+
+
 def fetch(fetched_at):
+    ERRORS.clear()
     cli = _Client()
     day = today()
     rows, seen = [], set()
@@ -212,29 +244,26 @@ def fetch(fetched_at):
         else:
             continue                                        # 決定（已選定實施者）
         cands.append(r)
-    out = []
+    cands.sort(key=lambda r: (r["deadline"] or "9999-99-99", r["id"]))
+    out, cut = [], []
     for r in cands:
+        if cli.left() <= 0:                                 # 額度用完：不 raise，剩下的不讀個別公募頁
+            cut.append(r)
+            continue
         d = parse_detail(cli.get(BASE + r["path"]))
         deadline = d["period"][1] if d["period"] else r["deadline"]
         if r["state"] == "公募" and deadline and deadline < day:
             continue
         if r["state"] == "公募" and not deadline:
             raise RuntimeError(f"NEDO {r['id']}：公募中卻解析不出截止日")
-        notice = r["state"] == "予告"
-        extra = {k: v for k, v in {
-            "kind": "grant", "region_raw": "japan", "lang": "ja", "license": LICENSE,
-            "status": r["state"], "nedo_field": d["field"] or r["field"], "business_class": d["biz_class"] or r["kind"],
-            "target": d["target"], "amount": d["amount"], "currency": "JPY" if d["amount"] else None,
-            "deadline_local": (f"{d['period'][0]}～{d['period'][1]}" if d["period"] else None) if not notice else None,
-            "deadline_note": d["deadline_text"], "posted": r["posted"],
-            "attribution": "出典：NEDO（https://www.nedo.go.jp/koubo/）",
-        }.items() if v}
-        out.append(make_item(
-            source=NAME, ref=r["id"], category="grant", title=r["title"], provider=PROVIDER,
-            url=BASE + r["path"], fetched_at=fetched_at, value=d["value"],
-            description=d["summary"] or r["title"], claim_deadline=None if notice else deadline,
-            starts_at=d["period"][0] if d["period"] and not notice else None, region=["other"],
-            tags=["nedo", "japan", "grant"] + (["upcoming"] if notice else []),
-            eligibility=d["eligibility"], src_status=r["state"], extra=extra))
+        out.append(_item(r, d, deadline, fetched_at))
+    for r in cut:
+        prev = previous_items(NAME, lambda it, i=r["id"]: item_ref(it) == i)
+        if prev:
+            out.append(prev[0])                             # 沿用上一份同 ref 的項目
+        elif r["state"] != "公募" or r["deadline"]:         # 公募沒有截止日就不建（資料不全）
+            out.append(_item(r, NO_DETAIL, r["deadline"], fetched_at))
+    if cut:
+        ERRORS.append(f"公募頁：請求額度 {MAX_REQUESTS} 用完，{len(cut)} 筆候選沒讀個別頁（沿用上一份或只用列表資訊）")
     out.sort(key=lambda it: (it["claim_deadline"] or "9999-99-99", it["refs"][0]))
     return out[:MAX_ITEMS]

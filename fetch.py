@@ -204,10 +204,13 @@ def main():
             got = prepare(name, mod.fetch(fetched_at))
             if not got and name not in ALLOW_EMPTY:
                 raise RuntimeError("回傳 0 筆")
+            partial = [str(x)[:200] for x in (getattr(mod, "ERRORS", None) or [])]   # 子來源／個別頁失敗（已沿用舊資料）
             raw += got
             atomic_write(snap, got)
             status.append({"name": name, "status": "ok", "count": len(got),
-                           "ms": int((time.time() - s0) * 1000), "at": fetched_at})
+                           "ms": int((time.time() - s0) * 1000), "at": fetched_at, **({"partial": partial} if partial else {})})
+            for m in partial:
+                print(f"    ⚠ {name} 部分失敗：{m}")
             print(f"  ✓ {name:14s} {len(got):5d} 筆  {time.time() - s0:5.1f}s")
         except Exception as e:  # noqa: BLE001
             failed.add(name)
@@ -278,16 +281,24 @@ def main():
         print(f"   {cat:10s} 有效 {c['active']:4d}  過期 {c['expired']:4d}  消失 {c['gone']:3d}")
     ran_failed = [x["name"] for x in status if x["status"] == "failed" and not x.get("skipped") and x["name"] in wanted]
     reused = all(x.get("used_snapshot") for x in status if x["name"] in failed_names)
+    partial_msgs = [partial_message(x) for x in status if x.get("partial") and x["status"] == "ok" and not x.get("skipped")]
     if ran_failed and len(ran_failed) == len([n for n in SOURCES if n in wanted]):
         write_status("fail", f"本次要跑的來源全部失敗：{'、'.join(ran_failed)}")
-    elif failed_names:
-        write_status("warn", f"來源失敗：{'、'.join(failed_names)}" + ("（沿用上一份）" if reused else ""))
+    elif failed_names or partial_msgs:
+        msg = [f"來源失敗：{'、'.join(failed_names)}" + ("（沿用上一份）" if reused else "")] if failed_names else []
+        write_status("warn", "；".join(msg + partial_msgs))
     elif warnings:
         write_status("warn", warnings[0])
     else:
         write_status("ok", f"共 {len(items)} 筆，新增 {len(new_ids) if prev_items else '首次建立'}、消失 {len(gone_ids)}")
-    if failed_names and len(failed_names) == len(wanted):
-        sys.exit(2)          # 全部來源都失敗才回非 0
+    if ran_failed and len(ran_failed) == len([n for n in SOURCES if n in wanted]):
+        sys.exit(2)          # 這次要跑的來源全部失敗才回非 0（--only 成功跑完不算）
+
+
+def partial_message(st):
+    """status 裡 partial 的來源 → 一句話，例如「cn_grants 部分失敗：ncsti」（取各訊息「：」前的標籤）。"""
+    labels = list(dict.fromkeys(m.split("：", 1)[0].strip() for m in st["partial"]))
+    return f"{st['name']} 部分失敗：{'、'.join(labels)}"
 
 
 def _plus(day, n):

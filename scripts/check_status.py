@@ -23,6 +23,30 @@ def run(env_extra, args=()):
     return r, st
 
 
+PARTIAL_RUNNER = """
+import runpy, sys
+sys.path.insert(0, %r)
+from fetch.sources import cn_grants as cg
+_orig = cg.fetch
+def _fetch(at):
+    out = _orig(at)
+    cg.ERRORS.append("ncsti：模擬單一子來源失敗（沿用上一份）")      # 模擬子來源失敗：fetch() 仍回傳其餘項目
+    return out
+cg.fetch = _fetch
+sys.argv = ["fetch.py"]
+runpy.run_path(%r, run_name="__main__")
+"""
+
+
+def run_partial():
+    """跑 fetch.py，但讓 cn_grants.fetch() 帶著 ERRORS 回傳（模擬單一子來源失敗）。"""
+    env = dict(os.environ, AIINTEL_OFFLINE="1")
+    env.pop("AIINTEL_FAIL", None)
+    code = PARTIAL_RUNNER % (str(ROOT), str(ROOT / "fetch.py"))
+    r = subprocess.run([sys.executable, "-c", code], cwd=ROOT, env=env, capture_output=True, text=True)
+    return r, json.loads((DATA / "status.json").read_text())
+
+
 def check_shape(st):
     assert st["name"] == "daily-fetch" and st["level"] in ("ok", "warn", "fail"), st
     assert st["updatedAt"].endswith("+08:00") and st["staleAfterHours"] == 26, st
@@ -52,6 +76,23 @@ def main():
             check_shape(st)
             assert st["level"] == "fail" and r.returncode == 2 and "aifree" in st["message"], st   # 要跑的全失敗
             print("--only 全失敗：", st["level"], st["message"])
+            # --only 成功跑完不該 exit 2：就算「沒跑的來源」上次失敗又沒有上一份快照（舊寫法拿它的數量去跟 --only 的來源數比）
+            (DATA / "sources" / "superteam.json").unlink(missing_ok=True)
+            r, st = run({"AIINTEL_FAIL": "superteam"})
+            assert st["level"] == "warn" and "superteam" in st["message"], st
+            r, st = run({}, ["--only", "aifree"])
+            check_shape(st)
+            assert r.returncode == 0, ("--only 成功跑完不該 exit 非 0", r.returncode, r.stdout[-500:])
+            assert st["level"] in ("ok", "warn") and st["level"] != "fail", st
+            print("--only 成功：exit 0，", st["level"], st["message"])
+            r, st = run_partial()
+            check_shape(st)
+            assert r.returncode == 0, r.stdout[-500:]
+            assert st["level"] == "warn" and "cn_grants 部分失敗：ncsti" in st["message"], st
+            cg = next(s for s in json.loads((DATA / "run.json").read_text())["sources"] if s["name"] == "cn_grants")
+            assert cg["status"] == "ok" and cg["partial"] and cg["partial"][0].startswith("ncsti："), cg
+            print("來源部分失敗：", st["level"], st["message"])
+            run({})                                       # 清掉 partial
         finally:
             shutil.rmtree(DATA)
             shutil.copytree(bak, DATA)

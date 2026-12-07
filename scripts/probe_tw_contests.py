@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT))
 from fetch.common import now_iso, today  # noqa: E402
 from fetch.sources import bhuntr, kktix  # noqa: E402
 
-# 研究報告 B1 表當時還開放的 bhuntr 競賽：id → (名稱關鍵字, 預期截止日, 預期金額字樣)
+# 2026-12-08 實測時還開放的 bhuntr 競賽（頁面與簡章核對過）：id → (名稱關鍵字, 預期截止日, 預期金額字樣)
 BHUNTR_EXPECTED = {
     "AIforPets": ("AI for Pets", "2027-01-06", "40 萬"),
     "8xlybqqrb1bq0ff7bo": ("反詐騙", "2027-02-21", "萬"),
@@ -90,7 +90,7 @@ def main():
         if mod is bhuntr:
             assert len(items) >= 5, f"bhuntr 預期 >= 5 筆，只有 {len(items)}"
             by = {i["sources"][0]["ref"]: i for i in items}
-            print("\n  預期 vs 抓到（研究報告 B1）：")
+            print("\n  預期 vs 抓到（2026-12-08 人工核對的截止日與金額）：")
             for ref, (kw, dl, val) in BHUNTR_EXPECTED.items():
                 i = by.get(ref)
                 got = (i["claim_deadline"], i["value"]) if i else None

@@ -2,13 +2,15 @@
 列表 bizpbanc-ongoing.do（伺服器端渲染 HTML，免登入）以關鍵字搜尋（schStr）找 AI 相關公告，再開每則公告頁讀
 접수기간／신청대상／지원내용。claim_deadline＝접수기간 結束日（韓國當地日期）；沒寫結束日（常時受理）→ None。
 行事／網絡活動（행사ㆍ네트워크）、創業教育（창업교육）、諮詢教育（멘토링ㆍ컨설팅ㆍ교육）不是補助或資源，不收。
-抓不到、格式不對 raise RuntimeError；正常但 0 筆回 []。"""
+抓不到、格式不對 raise RuntimeError；正常但 0 筆回 []。
+請求額度（MAX_REQUESTS）用完時不 raise：停止讀詳情頁，剩下的候選（依截止日、公告號的穩定順序）沿用上一份快照同 ref 的項目，
+沒有就只用列表資訊建立（標題要含 AI 字樣才收）；這件事記進模組層級 ERRORS，fetch.py 會標 partial 並讓 status.json 升為 warn。"""
 import html
 import re
 import time
 import urllib.parse
 
-from ..common import BROWSER_UA, OFFLINE, clean, http_get, make_item, today
+from ..common import BROWSER_UA, OFFLINE, clean, http_get, item_ref, make_item, previous_items, today
 
 NAME = "kstartup"
 BASE = "https://www.k-startup.go.kr"
@@ -21,6 +23,7 @@ MAX_REQUESTS = 25
 PAGE_SIZE = 15
 SKIP_TITLE = re.compile(r"세미나|특강|설명회|교육|데모데이|참관|포럼|컨퍼런스|네트워킹|간담회|워크숍|워크샵|밋업|콘서트")
 SKIP_FIELDS = ("행사ㆍ네트워크", "창업교육", "멘토링ㆍ컨설팅ㆍ교육")
+ERRORS = []                # 每次 fetch() 重置：部分失敗的訊息（「項目：原因」）
 LICENSE = "unknown"        # 版權頁（/web/contents/webCOPYRIGHT.do）研究時未見明確的轉載／再利用條文
 
 # 韓文／英文 AI 關鍵字（common.is_ai_related 只認中英文）
@@ -38,6 +41,9 @@ _LIMIT = re.compile(r"(최대|한도|up to|이내|상한)", re.I)
 class _Client:
     def __init__(self):
         self.n = 0
+
+    def left(self):
+        return MAX_REQUESTS - self.n
 
     def get(self, url):
         if self.n >= MAX_REQUESTS:
@@ -171,7 +177,29 @@ def parse_detail(h, title=None):
             "intro": clean(_intro(lines, title), 300), "support": clean(" ".join(support), 300), "has_body": bool(kv)}
 
 
+NO_DETAIL = {"field": None, "agency": None, "region": None, "period": "", "start": None, "end": None,
+             "eligibility": None, "value": None, "amount": None, "intro": None, "support": None}
+
+
+def _item(r, d, fetched_at, deadline):
+    """列表列 r＋詳情 d（沒讀詳情就傳 NO_DETAIL）→ item。"""
+    return make_item(
+        source=NAME, ref=r["sn"], category="grant", title=r["title"], provider=PROVIDER,
+        url=VIEW_URL.format(sn=r["sn"]), fetched_at=fetched_at, value=d["value"],
+        description=d["intro"] or d["support"] or r["title"], claim_deadline=deadline,
+        starts_at=d["start"] or r["start"], region=["other"], eligibility=d["eligibility"],
+        tags=["k-startup", "korea", "grant"], src_status="모집중",
+        extra={k: v for k, v in {
+            "kind": "grant", "region_raw": "korea", "lang": "ko", "license": LICENSE,
+            "support_field": d["field"], "agency": d["agency"], "area": d["region"],
+            "amount": d["amount"], "currency": "KRW" if d["amount"] else None,
+            "deadline_local": d["period"] or None, "open_ended": None if deadline else True,
+            "list_only": True if d is NO_DETAIL else None,
+        }.items() if v})
+
+
 def fetch(fetched_at):
+    ERRORS.clear()
     cli = _Client()
     day = today()
     found = {}
@@ -190,8 +218,11 @@ def fetch(fetched_at):
             continue                                        # 行事、教育、說明會類
         cands.append(r)
     cands.sort(key=lambda r: (r["deadline"] or "9999-99-99", r["sn"]))
-    out = []
+    out, cut = [], []
     for r in cands:
+        if cli.left() <= 0:                                 # 額度用完：不 raise，剩下的不讀詳情
+            cut.append(r)
+            continue
         d = parse_detail(cli.get(VIEW_URL.format(sn=r["sn"])), r["title"])
         if not d["has_body"]:
             raise RuntimeError(f"K-Startup 公告 {r['sn']}：頁面解析不到內容（版面可能改了）")
@@ -200,17 +231,14 @@ def fetch(fetched_at):
         deadline = d["end"] or r["deadline"]
         if deadline and deadline < day:
             continue
-        out.append(make_item(
-            source=NAME, ref=r["sn"], category="grant", title=r["title"], provider=PROVIDER,
-            url=VIEW_URL.format(sn=r["sn"]), fetched_at=fetched_at, value=d["value"],
-            description=d["intro"] or d["support"] or r["title"], claim_deadline=deadline,
-            starts_at=d["start"] or r["start"], region=["other"], eligibility=d["eligibility"],
-            tags=["k-startup", "korea", "grant"], src_status="모집중",
-            extra={k: v for k, v in {
-                "kind": "grant", "region_raw": "korea", "lang": "ko", "license": LICENSE,
-                "support_field": d["field"], "agency": d["agency"], "area": d["region"],
-                "amount": d["amount"], "currency": "KRW" if d["amount"] else None,
-                "deadline_local": d["period"] or None, "open_ended": None if deadline else True,
-            }.items() if v}))
+        out.append(_item(r, d, fetched_at, deadline))
+    for r in cut:
+        prev = previous_items(NAME, lambda it, sn=r["sn"]: item_ref(it) == sn)
+        if prev:
+            out.append(prev[0])                             # 沿用上一份同 ref 的項目
+        elif AI_KO.search(r["title"] or ""):
+            out.append(_item(r, NO_DETAIL, fetched_at, r["deadline"]))   # 只用列表資訊
+    if cut:
+        ERRORS.append(f"詳情頁：請求額度 {MAX_REQUESTS} 用完，{len(cut)} 筆候選沒讀詳情（沿用上一份或只用列表資訊）")
     out.sort(key=lambda it: (it["claim_deadline"] or "9999-99-99", it["refs"][0]))
     return out[:MAX_ITEMS]

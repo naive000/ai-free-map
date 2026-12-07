@@ -11,13 +11,13 @@
   ok       最終 2xx／3xx
   broken   最終 404、410，或 DNS 查無此主機（NXDOMAIN）
   unknown  其他一切（401／403／405／429／5xx、逾時、連線重設、TLS 錯誤…多半是對方擋程式）
-  fails    連續 broken 的天數（同一天不重複加；ok 歸零；unknown 不變動）
-  dead     fails >= 2
+  fails    連續 broken 的檢查次數（同一天不重複加；ok 或 unknown 都歸零：中間夾了一次被擋或逾時，就不算連續）
+  dead     fails >= 2（連續兩次檢查都是 broken；寧可放過，不可誤殺）
 
 環境變數：
   AIINTEL_OFFLINE=1   不連網，只把狀態檔的結果附上去
   AIINTEL_TODAY       假裝今天（fetch.common.today）
-  LINKCHECK_BUDGET    整體執行秒數上限（預設 480）
+  LINKCHECK_BUDGET    整體執行秒數上限（預設 300）
 整支腳本一定 exit 0，除非 data.json 讀不到。
 """
 import argparse
@@ -41,7 +41,7 @@ TIMEOUT = 12
 WORKERS = 8
 HOST_GAP = 1.0            # 同主機兩次請求的最小間隔（秒）
 MAX_REDIRECTS = 5
-BUDGET = float(os.environ.get("LINKCHECK_BUDGET") or 480)
+BUDGET = float(os.environ.get("LINKCHECK_BUDGET") or 300)   # GitHub Actions 的 job 有時限，與 enrich 的預算合計要留餘裕
 GONE_KEEP_DAYS = 30
 DEAD_FAILS = 2
 HEADERS = {"User-Agent": BROWSER_UA, "Accept-Language": "zh-TW,zh;q=0.9,en;q=0.8",
@@ -252,7 +252,7 @@ def pick_urls(active_urls, urls_state, today_s, limit, force=False):
 
 
 def apply_result(rec, code, state, today_s):
-    """更新單一 url 的紀錄。fails：broken 才加（同一天不重複）、ok 歸零、unknown 不變。"""
+    """更新單一 url 的紀錄。fails＝連續 broken 的檢查次數：broken 才加（同一天不重複）、ok 與 unknown 都歸零。"""
     rec = dict(rec or {})
     fails = int(rec.get("fails") or 0)
     first_fail = rec.get("first_fail")
@@ -262,7 +262,7 @@ def apply_result(rec, code, state, today_s):
             fails += 1
             last_fail = today_s
         first_fail = first_fail or today_s
-    elif state == "ok":
+    else:                          # ok、unknown：連續中斷，歸零
         fails, first_fail, last_fail = 0, None, None
     rec.update({"code": code, "state": state, "checked_at": today_s, "fails": fails,
                 "first_fail": first_fail, "last_fail": last_fail})

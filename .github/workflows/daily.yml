@@ -11,7 +11,7 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,19 +19,37 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - name: daily（fetch → AI 加值 → 連結檢查 → 今日精選 → validate）
+        id: daily
+        timeout-minutes: 24          # 比整個 job 的 30 分鐘短，job 被砍之前下面的 commit 步驟還有時間跑
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}   # 沒設 secret 時 enrich 只附快取
+          ENRICH_BUDGET_SEC: "420"   # AI 加值整體上限 7 分鐘
+          LINKCHECK_BUDGET: "300"    # 連結檢查整體上限 5 分鐘
         run: python3 daily.py
       - name: signals（AI 動態；失敗不擋資源資料的 commit）
         run: python3 signals.py
         continue-on-error: true
       - name: commit data
+        if: always()                 # daily 失敗或逾時也要執行：狀態檔（status.json 等）才不會遺失
+        env:
+          DAILY_OUTCOME: ${{ steps.daily.outcome }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
+          if [ "$DAILY_OUTCOME" = "success" ]; then
+            git add data
+          else
+            # daily 沒成功（fetch 失敗、validate 沒過、逾時）：只提交狀態檔，不提交可能壞掉的 data.json
+            echo "daily 結果：$DAILY_OUTCOME，只提交狀態檔"
+            for f in data/enrich.json data/enrich_usage.json data/linkcheck.json data/status.json; do
+              if [ -e "$f" ]; then git add "$f"; fi
+            done
+          fi
           if git diff --cached --quiet; then echo "沒有變化"; exit 0; fi
           git commit -m "data: daily fetch $(TZ=Asia/Taipei date +%F)"
+          if [ "$DAILY_OUTCOME" != "success" ]; then
+            git checkout -- data && git clean -fdq data    # 沒提交的其餘變更丟掉，不然 git pull --rebase 會拒絕
+          fi
           for i in 1 2 3; do
             git pull --rebase && git push && exit 0
             sleep 5

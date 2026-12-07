@@ -113,13 +113,14 @@ class Sim:
     """換掉 enrich 內的 urlopen／sleep，記錄呼叫並捕捉輸出。handler(n, req) 回 FakeResp 或丟例外。"""
 
     def __init__(self, handler):
-        self.handler, self.calls, self.sleeps = handler, 0, []
+        self.handler, self.calls, self.sleeps, self.timeouts = handler, 0, [], []
 
     def run(self, argv):
         real_open, real_sleep = enrich.urllib.request.urlopen, enrich.time.sleep
 
         def fake_open(req, timeout=None):
             self.calls += 1
+            self.timeouts.append(timeout)
             return self.handler(self.calls, req)
 
         enrich.urllib.request.urlopen = fake_open
@@ -439,6 +440,83 @@ def main():
     check("舊快取：讀進來就修正（data.json 與 enrich.json 都是 unknown）",
           all(got2[it["id"]]["ai"]["tw"] == "unknown" and cache2["items"][it["id"]]["tw"] == "unknown"
               for it in empty if "taiwan" not in it["region"]) and "已改成資格未寫明" in p.stdout, p.stdout)
+
+    # k. 回覆夾簡體字：用對照表轉成繁體再驗，轉得過就進快取；第二次不再呼叫 API
+    def simp(o):
+        o["title_zh"], o["summary_zh"], o["tw_reason"] = "硅基流动", "提供额度与网络服务", "原文未写资格"
+    sim, d, new = scenario("簡體轉換", lambda n, r: FakeResp(chat_body(good_rows(r, mutate=simp))), ("--max", "8"))
+    got = [i for i in new["items"] if "ai" in i]
+    check("簡體轉換：8 筆都收進 ai、呼叫 1 次", len(got) == 8 and sim.calls == 1, (len(got), sim.calls))
+    check("簡體轉換：硅基流动 → 矽基流動，其餘也轉繁體",
+          all(i["ai"]["title_zh"] == "矽基流動" and i["ai"]["summary_zh"] == "提供額度與網路服務"
+              and i["ai"]["tw_reason"] == "原文未寫資格" for i in got), got[0]["ai"] if got else None)
+    check("簡體轉換：ai 不含簡體字（validate 的簡體字集）", not any(enrich.has_simplified(i["ai"][k]) for i in got for k in ("title_zh", "summary_zh")))
+    check("簡體轉換：快取有 8 筆且沒有 rejected", sum(1 for c in json.loads((d / "enrich.json").read_text())["items"].values()
+                                             if "rejected" not in c) == 8)
+    ids8 = [i["id"] for i in got]
+    dj = json.loads((d / "data.json").read_text())
+    for i in dj["items"]:
+        i.pop("ai", None)
+    (d / "data.json").write_text(dump(dj))
+    sim = Sim(lambda n, r: (_ for _ in ()).throw(AssertionError("不該連網"))).run(
+        ["--data-dir", str(d), "--max", "8", "--only-ids", ",".join(ids8)])
+    again = {i["id"]: i for i in json.loads((d / "data.json").read_text())["items"]}
+    check("簡體轉換：第二次 0 次 API 呼叫、ai 從快取附回", sim.calls == 0 and all("ai" in again[i] for i in ids8), sim.calls)
+
+    # l. 轉完仍有簡體字（把對照表換成什麼都不轉）→ 存 rejected（帶 hash 與原因），不附 ai，之後同 hash 不再重問
+    real_to_trad = enrich.to_trad
+    enrich.to_trad = lambda x: x
+    try:
+        sim, d, new = scenario("rejected", lambda n, r: FakeResp(chat_body(good_rows(r, mutate=simp))), ("--max", "8"))
+    finally:
+        enrich.to_trad = real_to_trad
+    cache = json.loads((d / "enrich.json").read_text())["items"]
+    rej = {k: c for k, c in cache.items() if c.get("rejected")}
+    check("rejected：8 筆都存 rejected 標記（含 hash、原因）、呼叫 1 次",
+          len(rej) == 8 and sim.calls == 1 and all(c.get("hash") and c["rejected"] == "simplified" for c in rej.values()),
+          (len(rej), sim.calls))
+    check("rejected：這 8 筆沒有 ai（畫面照原文顯示）", not any("ai" in i for i in new["items"] if i["id"] in rej))
+    check("rejected：meta.enrich.pending 不含 rejected 的", new["meta"]["enrich"]["pending"] == ACTIVE(d) - 8, new["meta"]["enrich"])
+    sim = Sim(lambda n, r: (_ for _ in ()).throw(AssertionError("不該連網"))).run(
+        ["--data-dir", str(d), "--max", "8", "--only-ids", ",".join(rej)])
+    check("rejected：同 hash 第二次 0 次 API 呼叫", sim.calls == 0, sim.calls)
+    dj = json.loads((d / "data.json").read_text())
+    victim = next(i for i in dj["items"] if i["id"] in rej)
+    victim["title"] += " (改)"
+    (d / "data.json").write_text(dump(dj))
+    sim = Sim(lambda n, r: FakeResp(chat_body(good_rows(r, mutate=simp)))).run(
+        ["--data-dir", str(d), "--max", "8", "--only-ids", victim["id"]])
+    check("rejected：內容改了（hash 不同）才會再問", sim.calls == 1, sim.calls)
+    check("rejected：validate 的簡體字斷言不會被擋（data.json 沒有簡體 ai）",
+          not any("ai" in i and enrich.has_simplified(i["ai"]["title_zh"]) for i in json.loads((d / "data.json").read_text())["items"]))
+
+    # m. 整體牆鐘預算（假時鐘：每次 API 呼叫過 100 秒）
+    clock = [0.0]
+    real_mono, old_budget = enrich.time.monotonic, enrich.BUDGET_SEC
+
+    def slow(n, r):
+        clock[0] += 100
+        return FakeResp(chat_body(good_rows(r)))
+    enrich.time.monotonic, enrich.BUDGET_SEC = (lambda: clock[0]), 250
+    try:
+        sim, d, new = scenario("牆鐘預算", slow, ("--max", "80"))
+    finally:
+        enrich.time.monotonic, enrich.BUDGET_SEC = real_mono, old_budget
+    check("牆鐘預算：預算 250 秒、每次 100 秒 → 只呼叫 3 次後停止", sim.calls == 3, sim.calls)
+    check("牆鐘預算：meta.enrich.stopped == time_budget、已完成的 24 筆寫回",
+          new["meta"]["enrich"].get("stopped") == "time_budget" and sum(1 for i in new["items"] if "ai" in i) == 24,
+          (new["meta"]["enrich"], sum(1 for i in new["items"] if "ai" in i)))
+    check("牆鐘預算：快取也有那 24 筆", len(json.loads((d / "enrich.json").read_text())["items"]) == 24)
+    check("牆鐘預算：stderr 有說明", "ENRICH_BUDGET_SEC" in sim.err, sim.err)
+    check("預設值 420 秒、單次請求 timeout 60 秒", old_budget == 420 and enrich.TIMEOUT == 60, (old_budget, enrich.TIMEOUT))
+    check("每次請求的 timeout <= 60", all(t and t <= 60 for t in sim.timeouts), sim.timeouts)
+    clock[0] = 0.0
+    enrich.time.monotonic, enrich.BUDGET_SEC = (lambda: clock[0]), 30
+    try:
+        sim, d, new = scenario("剩餘預算限縮 timeout", lambda n, r: (clock.__setitem__(0, clock[0] + 40), FakeResp(chat_body(good_rows(r))))[1], ("--max", "80"))
+    finally:
+        enrich.time.monotonic, enrich.BUDGET_SEC = real_mono, old_budget
+    check("單次請求 timeout 不超過剩餘預算（30 秒）且只呼叫 1 次", sim.timeouts == [30] and sim.calls == 1, (sim.timeouts, sim.calls))
 
     # j. 執行鎖：活著的 pid 持鎖 → 略過；死鎖自動清掉；結束後鎖檔消失
     d = fresh(work, snapshot)

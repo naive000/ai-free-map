@@ -15,7 +15,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LOG, MODE = [], {"gone": 404}
+LOG, MODE = [], {"gone": 404, "flap": 404}
 LOCK = threading.Lock()
 
 
@@ -31,6 +31,8 @@ class H(http.server.BaseHTTPRequestHandler):
         p = self.path
         if p == "/gone":
             code = MODE["gone"]
+        elif p == "/flap":
+            code = MODE["flap"]
         elif p == "/forbidden":
             code = 403
         elif p == "/head405" and head:
@@ -181,6 +183,24 @@ def main():
     gaps = [b - a for a, b in zip(ts, ts[1:])]
     print("  請求 %d 次，最小間隔 %.3f 秒" % (len(ts), min(gaps) if gaps else -1))
     check("10 個 url 都有請求且間隔 >= 1 秒（容許 0.02 計時誤差）", len(ts) >= 10 and min(gaps) >= 0.98, gaps)
+
+    print("[7] 非連續的兩次 broken 不算 dead（中間夾 unknown 歸零）")
+    tmp4 = Path(tempfile.mkdtemp(prefix="lc-"))
+    (tmp4 / "data.json").write_text(json.dumps({"meta": {}, "items": [item("flap", base + "/flap")]}))
+
+    def flap(day, code, want_state, want_fails, want_dead):
+        MODE["flap"] = code
+        run(tmp4, day)
+        rec = json.loads((tmp4 / "linkcheck.json").read_text())["urls"][base + "/flap"]
+        lk = json.loads((tmp4 / "data.json").read_text())["items"][0]["link"]
+        check("%s %s -> %s fails=%d dead=%s" % (day, code, want_state, want_fails, want_dead),
+              rec["state"] == want_state and rec["fails"] == want_fails and lk["dead"] is want_dead, (rec, lk))
+    flap("2026-04-01", 404, "broken", 1, False)
+    flap("2026-04-02", 403, "unknown", 0, False)        # 被擋：連續中斷
+    flap("2026-04-03", 404, "broken", 1, False)          # 又 broken：從 1 重算，不是 2
+    flap("2026-04-04", 404, "broken", 2, True)           # 連續兩次 broken 才 dead
+    flap("2026-04-05", 403, "unknown", 0, False)         # dead 之後被擋 → 解除
+    flap("2026-04-06", 200, "ok", 0, False)
 
     print("[預算] LINKCHECK_BUDGET 到時就停")
     tmp3 = Path(tempfile.mkdtemp(prefix="lc-"))

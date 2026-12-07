@@ -129,7 +129,7 @@ function parseAsk(s) {
   take(/中國平台|簽到|签到|積分|积分/, { k: "cat", v: "checkin", l: "分類＝中國平台積分" })
     || take(/黑客松|hackathon|比賽|比赛|賞金|bounty/i, { k: "cat", v: "hackathon", l: "分類＝黑客松" })
     || take(/新創|新创|startup|雲端方案/i, { k: "cat", v: "startup", l: "分類＝新創雲端" })
-    || take(/補助|补助|grant|資助|經費|就業|就业|職缺|职缺|培訓|培训|實習|实习|工作/i, { k: "cat", v: "grant", l: "分類＝補助與就業" })
+    || take(/補助|补助|grant|資助|經費|就業|就业|職缺|职缺|培訓|培训|實習|实习|找工作|工作機會|工作机会|求職|求职/i, { k: "cat", v: "grant", l: "分類＝補助與就業" })
     || take(/折扣|優惠|优惠|deal|黑五/i, { k: "cat", v: "deal", l: "分類＝折扣" })
     || take(/免費額度|額度|额度|credit|\bapi\b/i, { k: "cat", v: "credit", l: "分類＝免費額度" });
   take(/免綁卡|免信用卡|不綁卡|不用卡|免卡|no\s*card/i, { k: "nocard", l: "標明免信用卡" });

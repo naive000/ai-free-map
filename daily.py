@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """每日流程入口（本機與 GitHub Actions 共用）：fetch → enrich → linkcheck → featured → validate。
 
-  fetch      失敗（非 0）就停，回傳它的 exit code。
+  fetch      失敗（非 0）就停，回傳它的 exit code，並把 data/status.json 寫成 fail（沒有就建立；fetch 自己剛寫了 fail 就保留它的訊息）。
   enrich     AI 中文化與台灣可否判讀（DEEPSEEK_API_KEY；沒設就只附快取）
   linkcheck  連結檢查
   featured   今日精選打分
              以上三步任一失敗都不擋後面（印警告、繼續），並把 data/status.json 升成 warn。
-  validate   沒過就回非 0。
+  validate   沒過就回非 0，並把 data/data.json 還原成 fetch 之前備份的樣子（enrich／linkcheck／featured 寫壞時不留壞檔），
+             status.json 升成 fail。
 
 fetch.py 重建 data.json 時會丟掉 ai／link／featured_score，後三步靠各自的狀態檔（enrich.json、linkcheck.json）附回來。
 
@@ -51,12 +52,50 @@ def load_json(path, default):
         return default
 
 
+def _write_status(st):
+    tw = dt.timezone(dt.timedelta(hours=8))
+    st["updatedAt"] = dt.datetime.now(tw).replace(microsecond=0).isoformat()
+    path = DATA / "status.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(st, ensure_ascii=False, indent=1) + "\n")
+    os.replace(tmp, path)
+
+
+def set_status(level, message):
+    """直接覆寫 data/status.json（沒有就建立）；格式與 fetch.py 的 write_status 相同。"""
+    _write_status({"name": "daily-fetch", "level": level, "message": message[:120], "staleAfterHours": 26})
+
+
+def fail_after_fetch(rc, lines, t_start):
+    """fetch 非 0 結束：status.json 不能還停在上次的 ok。fetch 這次自己已寫 fail（mtime 在本次開始之後）就保留它的訊息。"""
+    path = DATA / "status.json"
+    st = load_json(path, None)
+    if isinstance(st, dict) and st.get("level") == "fail" and path.stat().st_mtime >= t_start - 1:
+        return
+    tail = next((ln.strip() for ln in reversed(lines) if ln.strip()), "")
+    set_status("fail", "fetch 失敗（exit %d）%s" % (rc, "：" + tail if tail else ""))
+
+
+def restore_data(backup):
+    """把 data/data.json 還原成 backup（bytes）；backup 是 None（fetch 前沒有這個檔）就刪掉。"""
+    path = DATA / "data.json"
+    if backup is None:
+        path.unlink(missing_ok=True)
+        return
+    tmp = path.with_suffix(".json.tmp")
+    tmp.write_bytes(backup)
+    os.replace(tmp, path)
+
+
 def bump_status(level, sentence):
     """把 data/status.json 升到 level（warn 或 fail）並附一句話；已經是 fail 就不降。
-    沒有 status.json（fetch 沒寫）就略過。"""
+    沒有 status.json：要升 fail 就建立一份，升 warn 就略過（沒有東西可補充）。"""
     path = DATA / "status.json"
     st = load_json(path, None)
     if not isinstance(st, dict):
+        if level == "fail":
+            set_status("fail", sentence)
         return
     if st.get("level") == "fail":
         return
@@ -64,11 +103,7 @@ def bump_status(level, sentence):
     st["level"] = level
     # 原本就是 warn（來源失敗等）時兩句都留；原本是 ok 的訊息（共 N 筆…）不必保留
     st["message"] = (sentence + ("；" + old if old and old_level == "warn" and old not in sentence else ""))[:120]
-    tw = dt.timezone(dt.timedelta(hours=8))
-    st["updatedAt"] = dt.datetime.now(tw).replace(microsecond=0).isoformat()
-    tmp = path.with_suffix(".json.tmp")
-    tmp.write_text(json.dumps(st, ensure_ascii=False, indent=1) + "\n")
-    os.replace(tmp, path)
+    _write_status(st)
 
 
 def main(argv=None):
@@ -83,11 +118,16 @@ def main(argv=None):
 
     t_all = time.time()
     summary, problems = [], []
+    try:
+        pre_fetch = (DATA / "data.json").read_bytes()       # validate 沒過時還原用
+    except OSError:
+        pre_fetch = None
 
-    rc, _, sec = run_step("fetch")
+    rc, lines, sec = run_step("fetch")
     summary.append(("fetch", rc, sec))
     if rc != 0:
         print("\n✗ fetch 失敗（exit %d），不往下跑" % rc, file=sys.stderr)
+        fail_after_fetch(rc, lines, t_all)
         return rc
 
     for name in OPTIONAL:
@@ -114,6 +154,8 @@ def main(argv=None):
 
     if rc != 0:
         first = next((ln.strip(" -") for ln in lines if ln.startswith("  -")), "validate 未通過")
+        restore_data(pre_fetch)
+        print("✗ validate 未通過：data/data.json 已還原成 fetch 之前的版本（不留壞檔）", file=sys.stderr)
         bump_status("fail", "validate 未通過：%s" % first)
     elif problems:
         bump_status("warn", "；".join(problems))

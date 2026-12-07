@@ -13,6 +13,7 @@
   ENRICH_MODEL         覆寫模型名（預設 deepseek-flash）
   ENRICH_MONTHLY_USD   每月花費上限（預設 8）
   ENRICH_RUN_USD       單次執行花費上限（預設 1.5）
+  ENRICH_BUDGET_SEC    整體牆鐘上限秒數（預設 420）：到時停止呼叫 API，已完成的照常寫回，剩下的明天再做
 """
 import argparse
 import datetime as dt
@@ -26,6 +27,7 @@ import urllib.request
 from pathlib import Path
 
 from fetch.common import now_iso, run_lock, today
+from s2t_table import to_trad
 from scripts.validate import has_simplified
 
 ROOT = Path(__file__).resolve().parent
@@ -39,11 +41,12 @@ PRICE_IN_HIT = 0.006      # 輸入（快取命中）
 PRICE_OUT = 1.20          # 輸出
 MONTHLY_USD = float(os.environ.get("ENRICH_MONTHLY_USD") or 8)
 RUN_USD = float(os.environ.get("ENRICH_RUN_USD") or 1.5)
+BUDGET_SEC = float(os.environ.get("ENRICH_BUDGET_SEC") or 420)   # GitHub Actions 整個 job 有時限，不能讓 enrich 吃掉全部
 
 BATCH = 8
 RETRY_SLEEPS = (3, 8)     # 每批最多重試 2 次
 MAX_CONSECUTIVE_FAIL = 3
-TIMEOUT = 120
+TIMEOUT = 60              # 單次請求；與 BUDGET_SEC 一起把最壞情況壓在預算內
 GONE_KEEP_DAYS = 30
 PROMPT_VERSION = 1        # 改 prompt 想讓舊結果重跑時加一
 
@@ -191,7 +194,7 @@ def priority_queue(items, today_s):
 
 
 # ---------- 驗證模型回傳 ----------
-STATS = {"truncated": 0, "guarded": 0}
+STATS = {"truncated": 0, "guarded": 0, "converted": 0, "rejected": 0}
 
 
 def no_basis(it):
@@ -238,19 +241,30 @@ def clean_ai(raw, it):
     nc, ncard = _tri(raw.get("needs_company")), _tri(raw.get("needs_card"))
     if nc == "bad" or ncard == "bad":
         return None
+    # 模型偶爾夾簡體字：用對照表轉成繁體再驗（只動模型輸出，原文標題不碰）
+    conv = [to_trad(x) for x in (t, s, r)]
+    if conv != [t, s, r]:
+        STATS["converted"] += 1
+    t, s, r = conv
     if it.get("requires_card") is not None:
         ncard = bool(it["requires_card"])
     out = {"title_zh": _trunc(t, TITLE_MAX), "summary_zh": _trunc(s, SUMMARY_MAX), "tw": tw,
            "tw_reason": _trunc(r, REASON_MAX), "needs_company": nc, "needs_card": ncard}
     if has_simplified(out["title_zh"]) or has_simplified(out["summary_zh"]):
-        STATS["simplified"] = STATS.get("simplified", 0) + 1
-        return None          # 夾簡體字：不收（validate 的斷言5 會擋），留待下次重問
+        # 轉完仍有簡體字（對照表沒涵蓋）：不能放進 ai（validate 的斷言5 會擋），也不能每天重問同一筆。
+        # 回 rejected 標記，呼叫端存進快取（帶 hash）；內容變了（hash 不同）才會再問，畫面沒有 ai 就照原文顯示。
+        STATS["rejected"] += 1
+        return {"rejected": "simplified"}
     guard_ai(out, it)
     return out
 
 
 class Fatal(Exception):
     """401／402：金鑰錯或餘額不足，立刻停。"""
+
+
+class BudgetExceeded(Exception):
+    """整體牆鐘預算（BUDGET_SEC）用完：不再開新的請求或重試。"""
 
 
 class Usage:
@@ -272,7 +286,7 @@ class Usage:
         self.usd += cost_usd(int(miss), hit, out)
 
 
-def call_api(messages, key):
+def call_api(messages, key, timeout=None):
     """POST 一次；回傳 (content 字串, usage dict)。HTTP 401/402 丟 Fatal，其他錯誤丟 RuntimeError（訊息已遮金鑰）。"""
     body = {"model": MODEL, "messages": messages, "temperature": 0, "max_tokens": 4000,
             "response_format": {"type": "json_object"}, "thinking": {"type": "disabled"}}
@@ -280,7 +294,7 @@ def call_api(messages, key):
                                  headers={"Content-Type": "application/json",
                                           "Authorization": "Bearer " + key})
     try:
-        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+        with urllib.request.urlopen(req, timeout=timeout or TIMEOUT) as r:
             obj = json.loads(r.read().decode("utf-8"))
         return obj["choices"][0]["message"]["content"], obj.get("usage") or {}
     except urllib.error.HTTPError as e:
@@ -291,15 +305,21 @@ def call_api(messages, key):
         raise RuntimeError(redact("%s: %s" % (type(e).__name__, e))) from None
 
 
-def run_batch(batch, key, usage):
-    """處理一批。回傳 {批次內索引: ai}（可能少於整批）；重試用盡仍壞回 None。"""
+def run_batch(batch, key, usage, deadline=None):
+    """處理一批。回傳 {批次內索引: ai 或 rejected 標記}（可能少於整批）；重試用盡仍壞回 None。
+    deadline（time.monotonic 時間）到了就丟 BudgetExceeded；單次請求的 timeout 不超過剩餘時間。"""
     messages = build_messages(batch)
     last = None
     for attempt in range(len(RETRY_SLEEPS) + 1):
         if attempt:
+            if deadline is not None and time.monotonic() + RETRY_SLEEPS[attempt - 1] >= deadline:
+                raise BudgetExceeded()
             time.sleep(RETRY_SLEEPS[attempt - 1])
+        left = None if deadline is None else deadline - time.monotonic()
+        if left is not None and left <= 1:
+            raise BudgetExceeded()
         try:
-            content, u = call_api(messages, key)
+            content, u = call_api(messages, key, timeout=None if left is None else min(TIMEOUT, left))
             usage.calls += 1
             usage.add(u)           # 付費了就記帳，即使內容壞掉
             obj = json.loads(content)
@@ -337,13 +357,19 @@ def attach(items, cache, today_s):
         if not (c and c.get("hash") == h) and isinstance(old, dict) and old.get("hash") == h:
             cache["items"][it["id"]] = c = dict(old)
             cache_changed = True
-        if c and c.get("hash") == h:
+        if c and c.get("hash") == h and not c.get("rejected"):
             if guard_ai(c, it):          # 舊快取裡沒有資格文字卻判 yes 的，讀進來就修正（也寫回快取）
                 cache_changed = True
             it["ai"] = dict(c)
         if it.get("ai") != old:
             changed = True
     return changed, cache_changed
+
+
+def is_rejected(it, cache):
+    """快取裡有同 hash 的 rejected 標記（模型輸出轉繁體後仍有簡體字）：不再重問，畫面照原文顯示。"""
+    c = cache["items"].get(it["id"])
+    return bool(c and c.get("rejected") and c.get("hash") == item_hash(it))
 
 
 def prune_cache(cache, ids, today_s):
@@ -398,6 +424,7 @@ def main(argv=None):
 
 def _main(args):
     ddir = Path(args.data_dir)
+    t_start = time.monotonic()
     data_path, cache_path, usage_path = ddir / "data.json", ddir / "enrich.json", ddir / "enrich_usage.json"
     if not data_path.exists():
         print("找不到 %s" % data_path, file=sys.stderr)
@@ -417,7 +444,7 @@ def _main(args):
 
     # 待處理：active 且沒有（相符的）ai
     only = {x for x in args.only_ids.split(",") if x}
-    pending_all = [it for it in items if it.get("status") == "active" and "ai" not in it]
+    pending_all = [it for it in items if it.get("status") == "active" and "ai" not in it and not is_rejected(it, cache)]
     queue = priority_queue([it for it in pending_all if not only or it["id"] in only], today_s)
     queue = queue[:max(args.max, 0)]
 
@@ -461,7 +488,7 @@ def _main(args):
         return sum(1 for it in items if "ai" in it)
 
     def pending_count():
-        return sum(1 for it in items if it.get("status") == "active" and "ai" not in it)
+        return sum(1 for it in items if it.get("status") == "active" and "ai" not in it and not is_rejected(it, cache))
 
     # --- dry-run ---
     if args.dry_run:
@@ -499,8 +526,16 @@ def _main(args):
             print("警告：單次執行估算花費達 $%.2f（ENRICH_RUN_USD），停止呼叫" % RUN_USD, file=sys.stderr)
             meta_extra["stopped"] = "run_budget"
             break
+        if time.monotonic() - t_start >= BUDGET_SEC:
+            print("警告：整體時間已達上限 %.0f 秒（ENRICH_BUDGET_SEC），停止呼叫，剩下的明天再做" % BUDGET_SEC, file=sys.stderr)
+            meta_extra["stopped"] = "time_budget"
+            break
         try:
-            good = run_batch(batch, key, usage)
+            good = run_batch(batch, key, usage, deadline=t_start + BUDGET_SEC)
+        except BudgetExceeded:
+            print("警告：整體時間已達上限 %.0f 秒（ENRICH_BUDGET_SEC），停止呼叫，剩下的明天再做" % BUDGET_SEC, file=sys.stderr)
+            meta_extra["stopped"] = "time_budget"
+            break
         except Fatal as e:
             msg = "DeepSeek 回 %s（%s），已停止呼叫；請檢查金鑰或餘額" % (e, "金鑰無效" if str(e) == "401" else "餘額不足")
             print("錯誤：" + msg, file=sys.stderr)
@@ -519,6 +554,8 @@ def _main(args):
             it = batch[idx]
             ai.update({"model": MODEL, "at": today_s, "hash": item_hash(it)})
             cache["items"][it["id"]] = ai
+            if ai.get("rejected"):
+                continue                 # 存標記就好，不附 ai
             it["ai"] = dict(ai)
             new += 1
         # 每批存一次：花了錢的結果與帳不會因為中途中斷而丟失
@@ -528,8 +565,10 @@ def _main(args):
               "，已截斷過長文字 %d 處" % STATS["truncated"] if STATS["truncated"] else ""), flush=True)
 
     save_usage()
-    if STATS.get("simplified"):
-        print("提醒：%d 筆回覆夾簡體字，沒收進快取（留待下次）" % STATS["simplified"])
+    if STATS["converted"]:
+        print("提醒：%d 筆回覆夾簡體字，已用對照表轉成繁體" % STATS["converted"])
+    if STATS["rejected"]:
+        print("提醒：%d 筆回覆轉繁體後仍有簡體字，已在快取標 rejected（內容沒變就不再重問，畫面照原文顯示）" % STATS["rejected"])
     finish(meta_extra, new, write_data=True)
     return 0
 

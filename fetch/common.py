@@ -54,6 +54,31 @@ def http_get(url, timeout=60, retries=2, binary=False, headers=None):
     raise RuntimeError(f"GET {url} 失敗：{last}")
 
 
+SNAP_DIR = ROOT / "data" / "sources"        # 各來源上一份輸出（fetch.py 每次成功後寫入）
+
+
+def item_ref(it):
+    """make_item 產生的 item → 來源內的 ref（不含 'source:' 前綴）。"""
+    srcs = it.get("sources") or []
+    if srcs and srcs[0].get("ref") is not None:
+        return str(srcs[0]["ref"])
+    return str((it.get("refs") or [""])[0]).split(":", 1)[-1]
+
+
+def previous_items(name, pred=None):
+    """上一份快照（data/sources/<name>.json）裡符合 pred(item) 的項目，給「部分失敗時沿用舊資料」用。
+    已過截止日的不沿用（和新抓時一樣會被丟掉）；快照不存在或壞掉回 []。"""
+    try:
+        items = json.loads((SNAP_DIR / f"{name}.json").read_text())
+    except (OSError, ValueError):
+        return []
+    if not isinstance(items, list):
+        return []
+    day = today()
+    return [it for it in items if isinstance(it, dict) and (pred is None or pred(it))
+            and not (it.get("claim_deadline") and it["claim_deadline"] < day)]
+
+
 def get_json(url, **kw):
     return json.loads(http_get(url, **kw))
 
@@ -119,9 +144,13 @@ def post_form(url, fields, headers=None, timeout=60, retries=2):
 
 
 # ---- 台灣來源共用：AI 關鍵字、中文／民國日期 ----
+# 英文縮寫（AI、A.I.、AIGC、GenAI、LLM、GPT、ML）要區分大小寫、前後不可接英文字母：
+# 否則 MAIL、TRAIN 會命中 AI，「5 ml sample kits」會命中 ML。
+# 英文詞（generative 等）不分大小寫但要詞界：regenerative、neurodegenerative 不算。
 AI_RX = re.compile(
-    r"(?<![A-Za-z])(AI|A\.I\.|AIGC|GenAI|LLM|GPT|ML)(?![A-Za-z])|人工智慧|人工智能|生成式|機器學習|深度學習|大語言模型|"
-    r"大模型|智慧代理|資料科學|machine learning|deep learning|artificial intelligence|generative", re.I)
+    r"(?<![A-Za-z])(?:AI|A\.I\.|AIGC|GenAI|LLM|GPT|ML)(?![A-Za-z])"
+    r"|人工智慧|人工智能|生成式|機器學習|深度學習|大語言模型|大模型|智慧代理|資料科學"
+    r"|(?i:(?<![a-z])(?:machine learning|deep learning|artificial intelligence|generative)(?![a-z]))")
 
 
 def is_ai_related(*texts):

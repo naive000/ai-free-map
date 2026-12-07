@@ -9,6 +9,8 @@
    - JSON-LD Event：organizer、offers（總獎金／各獎項金額，TWD）、subEvents（各階段起迄）。時間是 UTC 但沒帶時區，要加 8 小時。
      注意 Event.endDate 對還在收件的競賽是「頁面產生當下」的佔位值，不是截止日，只能拿來判斷「已經結束」。
    - `<meta id="description">` 是簡章全文前約 3000 字：JSON-LD 沒給截止日時，用正則抓「截止／報名至／收件至」附近的日期。
+某幾個競賽頁載入或解析失敗不讓整次失敗：沿用上一份快照裡同 ref 的項目、失敗記進模組層級 ERRORS（fetch.py 會標 partial 並讓
+status.json 升為 warn）；失敗頁超過要開頁數的一半就 raise（被擋或改版，fetch.py 會整份沿用上一份）。
 robots.txt：`Content-Signal: search=yes, ai-input=yes, ai-train=no`；條款沒查到轉載規定，所以 description 只放自己擷取的短摘要。
 """
 import datetime as dt
@@ -18,7 +20,8 @@ import re
 import time
 import unicodedata
 
-from ..common import (BROWSER_UA, OFFLINE, TZ, clean, http_get, is_ai_related, make_item, today)
+from ..common import (BROWSER_UA, OFFLINE, TZ, clean, http_get, is_ai_related, item_ref, make_item, previous_items,
+                      today)
 
 NAME = "bhuntr"
 SITE = "https://bhuntr.com"
@@ -29,6 +32,7 @@ WINDOW_DAYS = 150
 MAX_PAGES = 80                 # 單次執行對 bhuntr 的請求上限（sitemap 與競賽頁合計）
 SLEEP = 0.4
 HACK_TITLE = re.compile(r"黑客松|hackathon|datathon|careerhack|黑客", re.I)
+ERRORS = []                    # 每次 fetch() 重置：部分失敗的訊息（「項目：原因」）；非空代表這次是部分失敗
 
 _URL_BLOCK = re.compile(r"<url>(.*?)</url>", re.S)
 
@@ -361,6 +365,7 @@ def _parse(row, html, day, hack_tier):
 
 
 def fetch(fetched_at):
+    ERRORS.clear()
     day = today()
     requests = 0
 
@@ -396,13 +401,14 @@ def fetch(fetched_at):
            [(r, True) for r in sorted(hack, key=by_new, reverse=True)]
     pick = pick[:MAX_PAGES - requests]
 
-    out, seen, bad, why = [], set(), 0, {}
+    out, seen, bad, why, failed_ids = [], set(), 0, {}, []
     for r, hack_tier in pick:
         try:
             html = get(PAGE.format(id=r["id"]))
             parsed, reason = _parse(r, html, day, hack_tier)
         except (RuntimeError, ValueError):
             bad += 1
+            failed_ids.append(r["id"])
             continue
         why[reason] = why.get(reason, 0) + 1
         if not parsed or r["id"] in seen:
@@ -418,6 +424,12 @@ def fetch(fetched_at):
         ))
     if pick and bad * 2 > len(pick):
         raise RuntimeError(f"bhuntr 競賽頁 {bad}/{len(pick)} 頁抓取或解析失敗（被擋或格式變了？）")
+    if failed_ids:                                     # 少數頁失敗：沿用上一份同 ref 的項目，不讓它們被誤判消失
+        want = set(failed_ids)
+        kept = [it for it in previous_items(NAME, lambda it: item_ref(it) in want) if item_ref(it) not in seen]
+        out += kept
+        ERRORS.append(f"競賽頁：{bad}/{len(pick)} 頁抓取或解析失敗（{'、'.join(failed_ids[:3])}{'…' if bad > 3 else ''}），"
+                      f"沿用上一份 {len(kept)} 筆")
     fetch.last_stats = {"sitemap_rows": len(rows), "recent": len(recent), "picked": len(pick), "bad": bad,
                         "reasons": why, "requests": requests}
     return out
