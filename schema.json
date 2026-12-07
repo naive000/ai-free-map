@@ -27,7 +27,10 @@
             }
           }
         },
-        "warnings": {"type": "array", "items": {"type": "string"}}
+        "warnings": {"type": "array", "items": {"type": "string"}},
+        "enrich": {"type": "object"},
+        "linkcheck": {"type": "object"},
+        "featured": {"type": "array", "items": {"type": "string"}}
       }
     },
     "items": {
@@ -89,7 +92,30 @@
           "first_seen_at": {"type": "string"},
           "last_seen_at": {"type": "string"},
           "gone_at": {"type": ["string", "null"]},
-          "status": {"enum": ["active", "expired", "gone"]}
+          "status": {"enum": ["active", "expired", "gone"]},
+          "ai": {
+            "type": "object",
+            "properties": {
+              "title_zh": {"type": "string"},
+              "summary_zh": {"type": "string"},
+              "tw": {"enum": ["yes", "no", "unknown"]},
+              "tw_reason": {"type": "string"},
+              "needs_company": {"type": ["boolean", "null"]},
+              "needs_card": {"type": ["boolean", "null"]},
+              "model": {"type": "string"},
+              "at": {"type": "string"},
+              "hash": {"type": "string"}
+            }
+          },
+          "link": {
+            "type": "object",
+            "properties": {
+              "state": {"enum": ["ok", "broken", "unknown", "unchecked"]},
+              "checked_at": {"type": ["string", "null"]},
+              "dead": {"type": "boolean"}
+            }
+          },
+          "featured_score": {"type": ["number", "null"]}
         }
       }
     }

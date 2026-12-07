@@ -1,0 +1,475 @@
+#!/usr/bin/env python3
+"""enrich.py 的驗收：全部用 data/data.json 的「複本」，不碰真的 data/。
+
+用法：python3 scripts/check_enrich.py [--workdir DIR] [--keep] [--skip-live] [--table-out FILE]
+  步驟 1 沒金鑰 → exit 0、data.json 位元不變
+  步驟 2 --dry-run 沒有網路呼叫、印估算
+  步驟 3 真的呼叫 DeepSeek 處理 40 筆（需要 DEEPSEEK_API_KEY；沒有就略過 3、4 並說明）
+  步驟 4 同參數再跑一次 → 0 次 API 呼叫
+  步驟 5 假 urlopen：JSON 壞、缺一筆、欄位不合法、401、連續逾時、重試後成功、預算上限；輸出絕不含金鑰
+"""
+import argparse
+import contextlib
+import hashlib
+import io
+import json
+import os
+import random
+import shutil
+import subprocess
+import sys
+import tempfile
+import urllib.error
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+import enrich  # noqa: E402
+
+FAKE_KEY = "sk-FAKEKEY-do-not-leak-0123456789abcdef"
+SIMPLIFIED = "这个为发时国会过还开关应级亿务术员奖获"
+CJK = lambda s: any("一" <= c <= "鿿" for c in s)  # noqa: E731
+SIMP_SET = set(SIMPLIFIED) | set("额积领费户请认证资网络动态环线简体数据实现创办评选")
+results = []
+
+
+def check(name, ok, detail=""):
+    results.append((name, bool(ok)))
+    print(("  ✓ " if ok else "  ✗ ") + name + (("：" + str(detail)) if detail and not ok else ""))
+    return ok
+
+
+def sha(p):
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def fresh(workdir, src):
+    d = Path(workdir)
+    if d.exists():
+        shutil.rmtree(d)
+    d.mkdir(parents=True)
+    shutil.copy(src, d / "data.json")
+    return d
+
+
+def strip_ai(data):
+    d = json.loads(json.dumps(data))
+    for it in d["items"]:
+        it.pop("ai", None)
+    d["meta"].pop("enrich", None)
+    return d
+
+
+def dump(d):
+    return json.dumps(d, ensure_ascii=False, indent=1) + "\n"
+
+
+def run_cli(d, args, env_extra=None, drop_key=False):
+    env = dict(os.environ)
+    if drop_key:
+        env.pop("DEEPSEEK_API_KEY", None)
+    env.update(env_extra or {})
+    p = subprocess.run([sys.executable, str(ROOT / "enrich.py"), "--data-dir", str(d)] + args,
+                       capture_output=True, text=True, env=env, cwd=str(ROOT))
+    return p
+
+
+class FakeResp:
+    def __init__(self, body):
+        self.body = body if isinstance(body, bytes) else body.encode("utf-8")
+
+    def read(self):
+        return self.body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+
+def chat_body(content, usage=None):
+    return json.dumps({"choices": [{"message": {"content": content}}],
+                       "usage": usage or {"prompt_tokens": 1000, "completion_tokens": 500,
+                                          "prompt_cache_hit_tokens": 0, "prompt_cache_miss_tokens": 1000}})
+
+
+def good_rows(req, drop=(), mutate=None):
+    msgs = json.loads(req.data.decode())["messages"]
+    rows = json.loads(msgs[1]["content"].split("\n", 1)[1])
+    out = []
+    for r in rows:
+        if r["id"] in drop:
+            continue
+        o = {"id": r["id"], "title_zh": "測試標題 " + r["title"][:10], "summary_zh": "測試重點", "tw": "unknown",
+             "tw_reason": "原文未寫資格", "needs_company": None, "needs_card": None}
+        if mutate:
+            mutate(o)
+        out.append(o)
+    return json.dumps({"items": out}, ensure_ascii=False)
+
+
+class Sim:
+    """換掉 enrich 內的 urlopen／sleep，記錄呼叫並捕捉輸出。handler(n, req) 回 FakeResp 或丟例外。"""
+
+    def __init__(self, handler):
+        self.handler, self.calls, self.sleeps = handler, 0, []
+
+    def run(self, argv):
+        real_open, real_sleep = enrich.urllib.request.urlopen, enrich.time.sleep
+
+        def fake_open(req, timeout=None):
+            self.calls += 1
+            return self.handler(self.calls, req)
+
+        enrich.urllib.request.urlopen = fake_open
+        enrich.time.sleep = lambda s: self.sleeps.append(s)
+        out, err = io.StringIO(), io.StringIO()
+        try:
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                self.rc = enrich.main(argv)
+        finally:
+            enrich.urllib.request.urlopen, enrich.time.sleep = real_open, real_sleep
+        self.out, self.err = out.getvalue(), err.getvalue()
+        return self
+
+
+def no_leak(d, *texts):
+    blob = "".join(texts)
+    for p in Path(d).glob("*"):
+        blob += p.read_text(errors="ignore")
+    return FAKE_KEY not in blob and os.environ.get("DEEPSEEK_API_KEY", "\0") not in blob
+
+
+def pick_ids(items, n=40, seed=7):
+    act = sorted((i for i in items if i["status"] == "active"), key=lambda i: i["id"])
+    rnd = random.Random(seed)
+    used = set()
+
+    def en(it):
+        return not CJK((it.get("title") or "") + (it.get("description") or "")[:200])
+
+    def simp(it):
+        t = (it.get("title") or "") + (it.get("description") or "")
+        return any(c in SIMP_SET for c in t)
+
+    def take(pred, k):
+        c = [i for i in act if i["id"] not in used and pred(i)]
+        rnd.shuffle(c)
+        got = c[:k]
+        used.update(i["id"] for i in got)
+        return got
+
+    picks = take(lambda i: i["category"] == "hackathon" and en(i), 8)
+    picks += take(lambda i: i["category"] in ("credit", "startup", "deal") and en(i), 8)
+    picks += take(lambda i: i["category"] == "checkin" and simp(i), 8)
+    picks += take(lambda i: i["category"] == "grant" and "us" in (i.get("region") or []), 6)
+    picks += take(lambda i: "taiwan" in (i.get("region") or []), 3)
+    picks += take(lambda i: True, n - len(picks))
+    return picks[:n]
+
+
+def validate_ai(it):
+    """回傳錯誤字串清單。"""
+    ai, errs = it.get("ai"), []
+    if not isinstance(ai, dict):
+        return ["沒有 ai"]
+    spec = {"title_zh": str, "summary_zh": str, "tw": str, "tw_reason": str, "model": str, "at": str, "hash": str}
+    for k, t in spec.items():
+        if not isinstance(ai.get(k), t) or not ai[k]:
+            errs.append("欄位 %s 缺或型別錯" % k)
+    for k in ("needs_company", "needs_card"):
+        if k not in ai or not (ai[k] is None or isinstance(ai[k], bool)):
+            errs.append("欄位 %s 型別錯" % k)
+    if ai.get("tw") not in ("yes", "no", "unknown"):
+        errs.append("tw 不合法")
+    if len(ai.get("title_zh", "")) > enrich.TITLE_MAX:
+        errs.append("title_zh 超長")
+    if len(ai.get("summary_zh", "")) > enrich.SUMMARY_MAX:
+        errs.append("summary_zh 超長")
+    if len(ai.get("tw_reason", "")) > enrich.REASON_MAX:
+        errs.append("tw_reason 超長")
+    bad = [c for c in ai.get("title_zh", "") + ai.get("summary_zh", "") + ai.get("tw_reason", "") if c in SIMP_SET]
+    if bad:
+        errs.append("含簡體字 " + "".join(sorted(set(bad))))
+    if it.get("requires_card") is not None and ai.get("needs_card") != bool(it["requires_card"]):
+        errs.append("needs_card 沒沿用 requires_card")
+    return errs
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--workdir")
+    ap.add_argument("--keep", action="store_true")
+    ap.add_argument("--skip-live", action="store_true")
+    ap.add_argument("--table-out")
+    ap.add_argument("--src", help="要複製的 data.json（預設 data/data.json）；固定一份可讓多輪比較挑到同樣 40 筆")
+    a = ap.parse_args()
+    tmp = None
+    if a.workdir:
+        base = Path(a.workdir)
+    else:
+        tmp = tempfile.mkdtemp(prefix="enrich-test-")
+        base = Path(tmp)
+    src = Path(a.src) if a.src else ROOT / "data" / "data.json"
+    snapshot = base / "_src_data.json"
+    base.mkdir(parents=True, exist_ok=True)
+    shutil.copy(src, snapshot)               # 之後全部用這份凍結的複本，避免別人同時改 data/
+    # 每日流程跑完的 data.json 已附好 ai；這支驗收的前提是「還沒加值的 data.json」，所以複本先拿掉 ai 與 meta.enrich
+    snapshot.write_text(dump(strip_ai(json.loads(snapshot.read_text()))))
+    live_key = os.environ.get("DEEPSEEK_API_KEY")
+    work = base / "w"
+
+    print("步驟 1：不帶金鑰")
+    d = fresh(work, snapshot)
+    before = sha(d / "data.json")
+    p = run_cli(d, [], drop_key=True)
+    check("exit 0", p.returncode == 0, p.stderr[-300:])
+    check("data.json 位元不變", sha(d / "data.json") == before)
+    check("印出說明", "沒有 DEEPSEEK_API_KEY" in p.stdout, p.stdout)
+    print("   ", p.stdout.strip())
+    p = run_cli(d, [], env_extra={"AIINTEL_OFFLINE": "1"})
+    check("AIINTEL_OFFLINE=1 也 exit 0 且不變", p.returncode == 0 and sha(d / "data.json") == before)
+
+    print("步驟 2：--dry-run 無網路呼叫")
+    d = fresh(work, snapshot)
+    before = sha(d / "data.json")
+    os.environ["DEEPSEEK_API_KEY"] = FAKE_KEY
+    sim = Sim(lambda n, r: (_ for _ in ()).throw(AssertionError("dry-run 不該連網"))).run(["--data-dir", str(d), "--dry-run", "--max", "40"])
+    check("0 次 urlopen", sim.calls == 0, sim.calls)
+    check("exit 0 且印估算", sim.rc == 0 and "[dry-run]" in sim.out and "$" in sim.out)
+    check("dry-run 不寫任何檔", sha(d / "data.json") == before and sorted(x.name for x in d.iterdir()) == ["data.json"])
+    print("   ", sim.out.splitlines()[0]); print("   ", sim.out.splitlines()[1])
+    if live_key:
+        os.environ["DEEPSEEK_API_KEY"] = live_key
+    else:
+        os.environ.pop("DEEPSEEK_API_KEY", None)
+
+    table_rows = []
+    if live_key and not a.skip_live:
+        print("步驟 3：真的呼叫（40 筆）")
+        d = fresh(work, snapshot)
+        orig_raw = (d / "data.json").read_text()
+        orig = json.loads(orig_raw)
+        picks = pick_ids(orig["items"])
+        ids = [i["id"] for i in picks]
+        check("挑到 40 筆", len(ids) == 40, len(ids))
+        cats = {}
+        for i in picks:
+            cats[i["category"]] = cats.get(i["category"], 0) + 1
+        print("    類別分布", cats)
+        p = run_cli(d, ["--max", "40", "--only-ids", ",".join(ids)])
+        print("   ", p.stdout.strip().splitlines()[-1] if p.stdout.strip() else "", p.stderr.strip()[-300:])
+        check("exit 0", p.returncode == 0, p.stderr[-300:])
+        new_raw = (d / "data.json").read_text()
+        new = json.loads(new_raw)
+        by = {i["id"]: i for i in new["items"]}
+        errs = {i: validate_ai(by[i]) for i in ids}
+        bad = {i: e for i, e in errs.items() if e}
+        check("40 筆 ai 欄位齊全、型別對、無簡體字、長度合規", not bad, json.dumps(bad, ensure_ascii=False)[:600])
+        check("沒被挑的 item 沒有 ai", all("ai" not in i for i in new["items"] if i["id"] not in set(ids)))
+        check("除了 ai 與 meta.enrich，data.json 逐字相同", dump(strip_ai(new)) == orig_raw)
+        check("meta.enrich 有 done/pending/at", {"done", "pending", "at"} <= set(new["meta"].get("enrich", {})))
+        cache = json.loads((d / "enrich.json").read_text())
+        check("enrich.json 有 40 筆且 version=1", cache.get("version") == 1 and len(cache["items"]) == 40)
+        usage = json.loads((d / "enrich_usage.json").read_text())
+        print("    用量", json.dumps(usage, ensure_ascii=False))
+        check("金鑰不在任何輸出與檔案", live_key not in p.stdout + p.stderr + "".join(
+            f.read_text(errors="ignore") for f in d.glob("*.json")))
+        for i in picks:
+            ai = by[i["id"]].get("ai") or {}
+            table_rows.append((i["category"], i["title"], ai))
+
+        print("步驟 4：同參數再跑一次")
+        before = (d / "data.json").read_text()
+        calls = []
+        real = enrich.urllib.request.urlopen
+        enrich.urllib.request.urlopen = lambda *x, **k: calls.append(1) or (_ for _ in ()).throw(AssertionError("不該連網"))
+        out = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(out):
+                rc = enrich.main(["--data-dir", str(d), "--max", "40", "--only-ids", ",".join(ids)])
+        finally:
+            enrich.urllib.request.urlopen = real
+        check("0 次 API 呼叫", not calls and rc == 0, len(calls))
+        check("這次新增 0", "這次新增 0" in out.getvalue(), out.getvalue())
+        again = json.loads((d / "data.json").read_text())
+        check("ai 與上次完全相同", {i["id"]: i.get("ai") for i in again["items"]} == {i["id"]: i.get("ai") for i in new["items"]})
+        print("   ", out.getvalue().strip())
+        if a.table_out:
+            Path(a.table_out).write_text(json.dumps(
+                [{"category": c, "title": t, "ai": ai} for c, t, ai in table_rows], ensure_ascii=False, indent=1))
+    else:
+        print("步驟 3、4：略過（沒有 DEEPSEEK_API_KEY 或指定 --skip-live）")
+
+    print("步驟 5：假 urlopen 模擬")
+    os.environ["DEEPSEEK_API_KEY"] = FAKE_KEY
+    ACTIVE = lambda dd: sum(1 for i in json.loads((dd / "data.json").read_text())["items"] if i["status"] == "active")  # noqa: E731
+
+    def scenario(label, handler, argv_extra=("--max", "16"), setup=None):
+        d = fresh(work, snapshot)
+        if setup:
+            setup(d)
+        raw = (d / "data.json").read_text()
+        sim = Sim(handler).run(["--data-dir", str(d)] + list(argv_extra))
+        new = json.loads((d / "data.json").read_text())
+        check(label + "：exit 0", sim.rc == 0, sim.rc)
+        check(label + "：除 ai／meta.enrich 外 data.json 不變", dump(strip_ai(new)) == raw)
+        check(label + "：輸出與檔案不含金鑰", no_leak(d, sim.out, sim.err))
+        return sim, d, new
+
+    # a. JSON 壞掉：每批重試 2 次（共 3 次呼叫），連 3 批失敗就停
+    sim, d, new = scenario("JSON 壞掉", lambda n, r: FakeResp(chat_body("{not json")), ("--max", "80"))
+    check("JSON 壞掉：呼叫 9 次（3 批 × 3 次）後停止", sim.calls == 9, sim.calls)
+    check("JSON 壞掉：重試間隔 3、8 秒", sim.sleeps[:2] == [3, 8], sim.sleeps)
+    check("JSON 壞掉：沒寫任何 ai", not any("ai" in i for i in new["items"]))
+    check("JSON 壞掉：meta.enrich.error 有一句話", "連續 3 批" in new["meta"]["enrich"].get("error", ""), new["meta"].get("enrich"))
+
+    # b. 缺一筆
+    sim, d, new = scenario("缺一筆", lambda n, r: FakeResp(chat_body(good_rows(r, drop={"3"}))), ("--max", "8"))
+    got = [i for i in new["items"] if "ai" in i]
+    check("缺一筆：寫入 7 筆、第 3 筆跳過", len(got) == 7 and sim.calls == 1, (len(got), sim.calls))
+    check("缺一筆：待處理比總數少 7", new["meta"]["enrich"]["pending"] == ACTIVE(d) - 7, new["meta"]["enrich"])
+
+    # c. 欄位不合法（tw=maybe、needs_card 是字串、缺 summary_zh）→ 該筆跳過
+    state = {"i": 0}
+
+    def mut(o):
+        state["i"] += 1
+        if state["i"] == 1:
+            o["tw"] = "maybe"
+        elif state["i"] == 2:
+            o["needs_card"] = "no"
+        elif state["i"] == 3:
+            del o["summary_zh"]
+    sim, d, new = scenario("欄位不合法", lambda n, r: FakeResp(chat_body(good_rows(r, mutate=mut))), ("--max", "8"))
+    check("欄位不合法：只收 5 筆", sum(1 for i in new["items"] if "ai" in i) == 5)
+
+    # d. 401
+    def h401(n, r):
+        raise urllib.error.HTTPError("https://x", 401, "Unauthorized", {}, io.BytesIO(b"Bearer " + FAKE_KEY.encode()))
+    sim, d, new = scenario("401", h401, ("--max", "80"))
+    check("401：只呼叫 1 次", sim.calls == 1, sim.calls)
+    check("401：meta.enrich.error 寫明原因", "401" in new["meta"]["enrich"].get("error", ""), new["meta"]["enrich"])
+    check("401：stderr 有明確訊息", "金鑰" in sim.err, sim.err)
+    sim, d, new = scenario("402", lambda n, r: (_ for _ in ()).throw(urllib.error.HTTPError("https://x", 402, "x", {}, io.BytesIO(b""))), ("--max", "80"))
+    check("402：只呼叫 1 次且說明餘額", sim.calls == 1 and "餘額" in new["meta"]["enrich"].get("error", ""), (sim.calls, new["meta"]["enrich"]))
+
+    # e. 連續逾時（例外訊息故意帶金鑰，測遮罩）
+    def timeout(n, r):
+        raise urllib.error.URLError("timed out (Authorization: Bearer %s)" % FAKE_KEY)
+    sim, d, new = scenario("連續逾時", timeout, ("--max", "80"))
+    check("連續逾時：呼叫 9 次後停止", sim.calls == 9, sim.calls)
+    check("連續逾時：stderr 有訊息", "批次失敗" in sim.err and "***" in sim.err, sim.err[:300])
+    check("連續逾時：meta.enrich.error", "連續 3 批" in new["meta"]["enrich"].get("error", ""))
+
+    # f. 第 1 次失敗、重試成功
+    def flaky(n, r):
+        if n == 1:
+            raise urllib.error.HTTPError("https://x", 503, "busy", {}, io.BytesIO(b""))
+        return FakeResp(chat_body(good_rows(r)))
+    sim, d, new = scenario("重試後成功", flaky, ("--max", "8"))
+    check("重試後成功：呼叫 2 次、寫入 8 筆、睡 3 秒", sim.calls == 2 and sum(1 for i in new["items"] if "ai" in i) == 8 and sim.sleeps == [3], (sim.calls, sim.sleeps))
+
+    # g. 預算：單次上限、月上限
+    big = {"prompt_tokens": 1000000, "completion_tokens": 1000000, "prompt_cache_hit_tokens": 0, "prompt_cache_miss_tokens": 1000000}
+    old = enrich.RUN_USD
+    enrich.RUN_USD = 0.5
+    sim, d, new = scenario("單次預算", lambda n, r: FakeResp(chat_body(good_rows(r), big)), ("--max", "80"))
+    enrich.RUN_USD = old
+    check("單次預算：第一批用掉 $1.5 後停止（呼叫 1 次）", sim.calls == 1 and new["meta"]["enrich"].get("stopped") == "run_budget", (sim.calls, new["meta"]["enrich"]))
+
+    def seed_month(d):
+        (d / "enrich_usage.json").write_text(json.dumps({"version": 1, "months": {enrich.month_key(): {"prompt_tokens": 1, "completion_tokens": 1, "usd": 99.0}}}))
+    sim, d, new = scenario("月預算", lambda n, r: (_ for _ in ()).throw(AssertionError("不該連網")), ("--max", "80"), setup=seed_month)
+    check("月預算：0 次呼叫並警告", sim.calls == 0 and "已達上限" in sim.err, (sim.calls, sim.err))
+
+    # h. 快取失效：內容改了就重問；消失的 id 清理
+    d = fresh(work, snapshot)
+    Sim(lambda n, r: FakeResp(chat_body(good_rows(r)))).run(["--data-dir", str(d), "--max", "8"])
+    dj = json.loads((d / "data.json").read_text())
+    first = next(i for i in dj["items"] if "ai" in i)
+    first["title"] += " (改)"
+    ghost = dj["items"].pop(next(k for k, i in enumerate(dj["items"]) if "ai" in i and i["id"] != first["id"]))
+    for i in dj["items"]:
+        i.pop("ai", None)
+    (d / "data.json").write_text(dump(dj))
+    sim = Sim(lambda n, r: (_ for _ in ()).throw(AssertionError("不連網"))).run(["--data-dir", str(d), "--max", "0"])
+    cache = json.loads((d / "enrich.json").read_text())
+    after = {i["id"]: i for i in json.loads((d / "data.json").read_text())["items"]}
+    check("快取：內容沒變的 ai 附回、改過的不附", "ai" in after[next(k for k, i in after.items() if "ai" in i)] and "ai" not in after[first["id"]],
+          sum(1 for i in after.values() if "ai" in i))
+    check("快取：消失的 id 先保留（30 天內）", ghost["id"] in cache["items"] and ghost["id"] in cache["gone"])
+
+    # i. 沒有資格文字（description、eligibility 都空）的項目，tw 不得為 yes（後處理強制；region 含 taiwan 例外）
+    def yes_all(o):
+        o["tw"], o["tw_reason"] = "yes", "模型說可以"
+    d = fresh(work, snapshot)
+    dj = json.loads((d / "data.json").read_text())
+    act = [i for i in dj["items"] if i["status"] == "active"]
+    for k, it in enumerate(act[:8]):          # 前 8 筆：一半有資格文字、一半沒有；其中一筆沒文字但 region 含 taiwan
+        it["description"], it["eligibility"] = ("", None) if k % 2 == 0 else ("開放全球申請，不限國籍。", "")
+        it["region"] = ["global"]
+        it["extra"] = {}
+        it["title"] = "Sample item %d" % k       # 假回覆會把 title 抄進 title_zh，避免原標題的簡體字害該筆被擋
+    act[2]["region"] = ["taiwan"]               # 沒資格文字 + taiwan → 維持 yes
+    ids = [i["id"] for i in act[:8]]
+    (d / "data.json").write_text(dump(dj))
+    Sim(lambda n, r: FakeResp(chat_body(good_rows(r, mutate=yes_all)))).run(
+        ["--data-dir", str(d), "--max", "8", "--only-ids", ",".join(ids)])
+    got = {i["id"]: i for i in json.loads((d / "data.json").read_text())["items"]}
+    # 這批還要看它們有沒有 link-only 來源（只送 title／value，等於沒資格文字）；用 enrich.no_basis 當標準答案
+    pick = [got[i] for i in ids]
+    empty = [it for it in pick if enrich.no_basis(it)]
+    check("沒資格文字：測試資料裡兩種都有", 0 < len(empty) < 8, len(empty))
+    check("沒資格文字（非 taiwan）：tw 一律改 unknown、理由「原文未寫資格」",
+          all(it["ai"]["tw"] == "unknown" and it["ai"]["tw_reason"] == "原文未寫資格" for it in empty if "taiwan" not in it["region"]))
+    check("有資格文字：維持模型判斷 yes", all(it["ai"]["tw"] == "yes" for it in pick if not enrich.no_basis(it)))
+    check("沒資格文字但 region 含 taiwan：維持 yes", got[ids[2]]["ai"]["tw"] == "yes" and enrich.no_basis(got[ids[2]]))
+    # 舊快取讀進來時也套用：把快取改回 yes 再離線跑一次
+    cache = json.loads((d / "enrich.json").read_text())
+    for it in empty:
+        if "taiwan" not in it["region"]:
+            cache["items"][it["id"]]["tw"] = "yes"
+            cache["items"][it["id"]]["tw_reason"] = "舊結果"
+    (d / "enrich.json").write_text(dump(cache))
+    p = run_cli(d, [], env_extra={"AIINTEL_OFFLINE": "1"})
+    cache2 = json.loads((d / "enrich.json").read_text())
+    got2 = {i["id"]: i for i in json.loads((d / "data.json").read_text())["items"]}
+    check("舊快取：讀進來就修正（data.json 與 enrich.json 都是 unknown）",
+          all(got2[it["id"]]["ai"]["tw"] == "unknown" and cache2["items"][it["id"]]["tw"] == "unknown"
+              for it in empty if "taiwan" not in it["region"]) and "已改成資格未寫明" in p.stdout, p.stdout)
+
+    # j. 執行鎖：活著的 pid 持鎖 → 略過；死鎖自動清掉；結束後鎖檔消失
+    d = fresh(work, snapshot)
+    lock = d / ".enrich.lock"
+    holder = subprocess.Popen(["sleep", "30"])
+    try:
+        lock.write_text(str(holder.pid))
+        raw = (d / "data.json").read_bytes()
+        p = run_cli(d, [], env_extra={"AIINTEL_OFFLINE": "1"})
+        check("執行鎖：被活著的 pid 持有 → exit 0、印訊息、檔案不動",
+              p.returncode == 0 and "另一個 enrich" in p.stdout and (d / "data.json").read_bytes() == raw, p.stdout)
+        check("執行鎖：別人的鎖不被刪", lock.exists() and lock.read_text() == str(holder.pid))
+    finally:
+        holder.kill()
+        holder.wait()
+    p = run_cli(d, [], env_extra={"AIINTEL_OFFLINE": "1"})
+    check("執行鎖：死 pid 的殘留鎖自動清掉並照常執行", p.returncode == 0 and "另一個 enrich" not in p.stdout and "加值：" in p.stdout, p.stdout)
+    check("執行鎖：結束後鎖檔已刪", not lock.exists())
+
+    if tmp and not a.keep:
+        shutil.rmtree(tmp, ignore_errors=True)
+    elif not a.keep:
+        shutil.rmtree(work, ignore_errors=True)
+
+    ok = sum(1 for _, v in results if v)
+    print("\n%d/%d 項通過" % (ok, len(results)))
+    for n, v in results:
+        if not v:
+            print("  失敗：" + n)
+    return 0 if ok == len(results) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

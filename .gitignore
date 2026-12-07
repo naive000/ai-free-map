@@ -50,3 +50,7 @@ design/shots*/
 /docs/DESIGN-BRIEF.md
 /docs/research-2026-12/
 /docs/MVP-PLAN.md
+
+# 執行鎖（enrich.py、linkcheck.py）
+.enrich.lock
+.linkcheck.lock

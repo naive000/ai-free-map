@@ -135,6 +135,15 @@ def _url_key(u):
     return u if "/" in u else None   # 只有網域不算（太多不同 offer 共用首頁）
 
 
+# 同一個頁面上的額度、新創方案、中國平台積分是同一件事的不同分類寫法（freetokens 的 credit、aifree 的 startup、
+# freebie_radar 的 checkin）：網址相同時可以跨這幾個分類互併。黑客松、補助、折扣各有自己的頁面，不跨分類。
+URL_FAMILY = {"credit": "resource", "startup": "resource", "checkin": "resource"}
+
+
+def _fam(cat):
+    return URL_FAMILY.get(cat, cat)
+
+
 def _prio(src):
     return PRIORITY.index(src) if src in PRIORITY else len(PRIORITY)
 
@@ -214,16 +223,28 @@ def dedupe(items, aliases):
     for it in items:
         it["_origins"] = {_origin(it)}
         it["_toks"] = _tokens(it["title"], it["provider"])
+    # 同一個來源裡，「標題完全一樣的對應項目出現在優先序更高的來源」者先處理：
+    # 否則標題相近的兄弟方案（AWS Activate AI Credits 與 AWS Activate Credits）會搶走對應位置，
+    # 真正同名的那筆落單，變成兩張一樣的卡。
+    seen_titles = collections.defaultdict(set)         # 來源名 -> {(分類, provider_key, 學生版, 正規化標題)}
+    tkey = lambda it_: (it_["category"], it_["provider_key"], bool(it_.get("student_only")), _htitle(it_["title"]))  # noqa: E731
+    for it in items:
+        seen_titles[it["_source"]].add(tkey(it))
+    earlier = {}
+    for src in sorted(seen_titles, key=_prio):
+        earlier[src] = set().union(*(seen_titles[o] for o in seen_titles if _prio(o) < _prio(src)), set())
+    items.sort(key=lambda it_: (_prio(it_["_source"]), 0 if tkey(it_) in earlier[it_["_source"]] else 1))
 
     out = []
     buckets = collections.defaultdict(list)    # (category, provider_key, student_only) -> [merged]
-    by_url = collections.defaultdict(list)     # (category, url_key, student_only) -> [merged]，跨供應商
+    by_url = collections.defaultdict(list)     # (category 家族, url_key, student_only) -> [merged]，跨供應商
     by_title = collections.defaultdict(list)   # 黑客松：標題 -> [merged]，跨平台
 
     def register(t, it_):
         u = _url_key(it_["url"])
-        if u and t not in by_url[(t["category"], u, bool(t.get("student_only")))]:
-            by_url[(t["category"], u, bool(t.get("student_only")))].append(t)
+        k = (_fam(t["category"]), u, bool(t.get("student_only")))
+        if u and t not in by_url[k]:
+            by_url[k].append(t)
 
     for it in items:
         cat, uk = it["category"], _url_key(it["url"])
@@ -233,7 +254,7 @@ def dedupe(items, aliases):
         target = None
         # 1. 網址相同（跨供應商；同一來源的不同條目不互併）
         if uk:
-            target = next((b for b in by_url[(cat, uk, so)]
+            target = next((b for b in by_url[(_fam(cat), uk, so)]
                            if not (b["_origins"] & it["_origins"]) and _related_keys(b["provider_key"], it["provider_key"])), None)
         # 2. 黑客松：正規化標題相同，且開始日或結束日相同（devfolio ↔ unstop ↔ devpost）
         if target is None and cat == "hackathon" and len(_htitle(it["title"]).split()) >= 2:
@@ -322,20 +343,28 @@ def merge_series(items):
 
 def assign_ids(items, prev_items, today):
     """沿用前一版 id（任一 ref 對得上），新項目產生 id；回傳 (items, 新增 id 集合)。"""
-    by_ref = {}
+    by_ref = collections.defaultdict(list)     # ref -> [前一版項目]；舊項目帶著別筆併進來的 ref，同一個 ref 可能對到好幾筆
     for p in prev_items:
         for r in p.get("refs", []):
-            by_ref.setdefault(r, p)
+            by_ref[r].append(p)
     used, new_ids = set(), set()
     for it in items:
-        prev = next((by_ref[r] for r in it["refs"] if r in by_ref and by_ref[r]["id"] not in used), None)
+        base = f"{it['category']}:{it['provider_key']}:{slugify(it['title'], 40)}"
+        # 候選：任一 ref 對得上、id 還沒被別筆用掉的前一版項目。重疊 ref 多者優先，再來 id 剛好等於這筆的 id 者優先，
+        # 否則兄弟方案（AWS Activate Credits／AWS credits for AI startups）會因舊的 refs 殘留而每天被當成新增。
+        cands = {}
+        for r in it["refs"]:
+            for p in by_ref.get(r, ()):
+                if p["id"] not in used:
+                    cands.setdefault(p["id"], p)
+        prev = min(cands.values(), key=lambda p: (-len(set(it["refs"]) & set(p.get("refs", []))), p["id"] != base),
+                   default=None) if cands else None
         if prev:
             it["id"] = prev["id"]
             it["first_seen_at"] = prev.get("first_seen_at", today)
             # 舊項目的 refs 也帶著，避免來源 slug 改名後對不回來
             it["refs"] = sorted(set(it["refs"]) | set(prev.get("refs", [])))
         else:
-            base = f"{it['category']}:{it['provider_key']}:{slugify(it['title'], 40)}"
             iid, n = base, 2
             while iid in used:
                 iid, n = f"{base}-{n}", n + 1

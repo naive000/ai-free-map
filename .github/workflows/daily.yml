@@ -11,17 +11,17 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - name: fetch
-        run: python3 fetch.py
-      - name: validate
-        run: python3 scripts/validate.py
+      - name: daily（fetch → AI 加值 → 連結檢查 → 今日精選 → validate）
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}   # 沒設 secret 時 enrich 只附快取
+        run: python3 daily.py
       - name: signals（AI 動態；失敗不擋資源資料的 commit）
         run: python3 signals.py
         continue-on-error: true

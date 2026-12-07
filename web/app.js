@@ -77,8 +77,10 @@ function syncURL() {
 }
 
 /* 雜訊過濾偏好（只存本機瀏覽器）：套用到今天、卡片、收件匣、名錄 */
-const PREF = Object.assign({ hideCats: [], hideCard: false, hideRegions: [], showStudent: false }, store.get("prefs", {}));
+const PREF = Object.assign({ hideCats: [], hideCard: false, hideRegions: [], showStudent: false, showNoTw: false }, store.get("prefs", {}));
 function prefOK(it) {
+  if (it.link?.dead === true) return false;                      // 連結失效＝下架，不提供開關（直接用網址仍能開詳情）
+  if (it.ai?.tw === "no" && !PREF.showNoTw) return false;         // AI 判讀台灣不可申請：預設隱藏
   if (it.student_only && !PREF.showStudent) return false;   // 只限學生的方案預設隱藏
   if (PREF.hideCats.includes(it.category)) return false;
   if (PREF.hideCard && it.requires_card === true) return false;
@@ -88,6 +90,35 @@ function prefOK(it) {
 }
 const visibleCats = () => CATS.filter((c) => !PREF.hideCats.includes(c.key));
 let current = null;
+
+/* ---------- AI 加值欄位（it.ai：title_zh、summary_zh、tw、tw_reason、needs_company、needs_card）的顯示 helper ---------- */
+const titleOf = (it) => it.ai?.title_zh || it.title;                 // 中文標題優先，沒有就原標題
+const summaryOf = (it) => it.ai?.summary_zh || "";                   // 一句話重點（沒有就不顯示）
+const origTitleOf = (it) => (it.ai?.title_zh && it.ai.title_zh.trim() !== (it.title || "").trim() ? it.title : "");
+const twOf = (it) => (["yes", "no"].includes(it.ai?.tw) ? it.ai.tw : "unknown");
+const TW_LABEL = { yes: "台灣可", no: "台灣不可", unknown: "資格未寫明" };
+const needsCard = (it) => it.requires_card === true || (it.requires_card == null && it.ai?.needs_card === true);
+const isDead = (it) => it.link?.dead === true;
+const AI_NOTE = "AI 判讀，以官方為準";
+const DISCLAIMER = "資格判讀與中文摘要由 AI 產生，可能有誤，申請前請以官方頁面為準。";
+const REPORT_URL = "https://github.com/naive000/ai-free-map/issues/new";
+let ATTR = {};   // meta.attribution 依 source key 索引：{name 顯示名稱, url, license…}
+const srcLabel = (key) => ATTR[key]?.name || key;
+/* 標籤：台灣可否（有 ai 時帶「AI」記號與 title 提示）＋需公司＋需綁卡（只出現一個） */
+function twPill(it) {
+  const k = twOf(it), ai = !!it.ai;
+  const tip = ai ? `${AI_NOTE}${it.ai.tw_reason ? "：" + it.ai.tw_reason : ""}` : "尚無 AI 判讀，資格請看官方頁面";
+  return `<span class="pill tw tw-${k}" title="${esc(tip)}">${TW_LABEL[k]}${ai ? `<span class="ai-mark">AI</span>` : ""}</span>`;
+}
+function flagPills(it) {
+  return twPill(it)
+    + (it.ai?.needs_company === true ? `<span class="pill need" title="${esc(AI_NOTE)}">需公司</span>` : "")
+    + (needsCard(it) ? `<span class="pill need">需綁卡</span>` : "");
+}
+function reportURL(it) {
+  const body = `項目 id：${it.id}\n官方連結：${it.url || ""}\n\n請描述哪裡有誤：\n`;
+  return `${REPORT_URL}?title=${encodeURIComponent("[回報] " + titleOf(it))}&body=${encodeURIComponent(body)}`;
+}
 
 function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : "#"; }   // 外部來源的網址只收 http(s)
 function esc(s) { return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
@@ -107,8 +138,9 @@ async function load() {
   DATA = await r.json();
   ITEMS = DATA.items;
   TODAY = DATA.meta.today;
+  ATTR = Object.fromEntries((DATA.meta.attribution || []).map((a) => [a.source, a]));
   for (const it of ITEMS) {
-    it._hay = [it.title, it.provider, it.value, it.description, (it.tags || []).join(" "), it.location].join(" ").toLowerCase();
+    it._hay = [it.title, it.ai?.title_zh, it.ai?.summary_zh, it.provider, it.value, it.description, (it.tags || []).join(" "), it.location].join(" ").toLowerCase();
   }
   computeBaseline();
 }
@@ -188,6 +220,7 @@ function card(it) {
   if (KIND_LABEL[it.extra?.kind]) meta.unshift(`<span class="pill kind">${KIND_LABEL[it.extra.kind]}</span>`);
   if (it.score != null) meta.push(`<span class="pill score">AA ${Math.round(it.score)}</span>`);
   if (it.mode) meta.push(`<span class="pill">${it.mode === "online" ? "線上" : it.mode === "offline" ? "線下" : "混合"}</span>`);
+  meta.push(flagPills(it));
   if (it.requires_card === false) meta.push(`<span class="pill">免信用卡</span>`);
   if (it.student_only) meta.push(`<span class="pill">限學生</span>`);
   if (it.sources.length > 1) meta.push(`<span class="pill">${it.sources.length} 個來源</span>`);
@@ -196,10 +229,11 @@ function card(it) {
     + (d === "take" ? `<span class="badge take">已收下</span>` : d === "skip" ? `<span class="badge gone">已略過</span>` : "");
   return `<article class="card ${it.status !== "active" ? "dim" : ""}" tabindex="0" data-id="${esc(it.id)}">
     <div class="c-top"><span class="dot ${rs}" title="覆核：${REVIEW_LABEL[rs]}"></span><span class="c-prov">${esc(it.provider)}</span>${badge}</div>
-    <h3 class="c-title">${esc(it.title)}</h3>
+    <h3 class="c-title" ${origTitleOf(it) ? `title="${esc("原文標題：" + it.title)}"` : ""}>${esc(titleOf(it))}</h3>
+    ${summaryOf(it) ? `<p class="c-sum">${esc(summaryOf(it))}</p>` : ""}
     <div class="c-value ${valText(it) ? "" : "none"}">${esc(valText(it) || (it.category === "hackathon" ? "獎金未公布" : "詳見官方頁面"))}</div>
     <div class="c-meta">${meta.join("")}</div>
-    <div class="c-foot"><span class="c-tags">${esc((it.tags || []).slice(0, 4).join(" · "))}</span>
+    <div class="c-foot"><span class="c-foot-l"><span class="c-src">來源：${esc(srcLabel(it.sources[0]?.name || ""))}</span><span class="c-tags">${esc((it.tags || []).slice(0, 4).join(" · "))}</span></span>
       <a class="btn go" href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener" data-go>前往 ↗</a></div>
   </article>`;
 }
@@ -275,10 +309,11 @@ function renderPrefs() {
   $("prefBody").innerHTML = `<h3>隱藏整個分類</h3><div class="pf-row">${CATS.map((c) => box("cat", c.key, c.label, PREF.hideCats.includes(c.key))).join("")}</div>
     <h3>隱藏需要信用卡的</h3><div class="pf-row">${box("card", "1", "需要綁信用卡的額度／方案", PREF.hideCard)}</div>
     <h3>學生方案</h3><div class="pf-row">${box("student", "1", "顯示只限學生的額度、黑客松（預設隱藏）", PREF.showStudent)}</div>
+    <h3>台灣不可申請</h3><div class="pf-row">${box("notw", "1", "顯示 AI 判讀台灣不可申請的項目（預設隱藏，卡片會標「台灣不可」）", PREF.showNoTw)}</div>
     <h3>隱藏「只限這些地區」的</h3><div class="pf-row">${regions.map((r) => box("region", r, REGION_LABEL[r] || r, PREF.hideRegions.includes(r))).join("")}</div>
     <p class="sm">${STATIC ? "偏好與分流決定都只存在這個瀏覽器，換裝置不會同步" : "只存在這台電腦的瀏覽器"}；不影響資料本身。全球／未標示地區的項目不會被地區偏好隱藏。</p>`;
 }
-function prefCount() { return PREF.hideCats.length + (PREF.hideCard ? 1 : 0) + PREF.hideRegions.length + (PREF.showStudent ? 1 : 0); }
+function prefCount() { return PREF.hideCats.length + (PREF.hideCard ? 1 : 0) + PREF.hideRegions.length + (PREF.showStudent ? 1 : 0) + (PREF.showNoTw ? 1 : 0); }
 function savePrefs() {
   store.set("prefs", PREF);
   $("prefN").textContent = prefCount() ? ` ${prefCount()}` : "";
@@ -316,10 +351,19 @@ function openDetail(id) {
   if (!it) return;
   current = it;
   $("dProv").textContent = `${it.provider} · ${CATS.find((c) => c.key === it.category)?.label || ""}${KIND_LABEL[it.extra?.kind] ? " · " + KIND_LABEL[it.extra.kind] : ""}`;
-  $("dTitle").textContent = it.title;
+  $("dTitle").textContent = titleOf(it);
+  $("dOrig").textContent = origTitleOf(it) ? `原文標題：${it.title}` : "";
+  $("dOrig").hidden = !origTitleOf(it);
   $("dValue").textContent = valText(it);
+  $("dSum").textContent = summaryOf(it);
+  $("dSum").hidden = !summaryOf(it);
+  const why = it.ai ? `依據：${it.ai.tw_reason || "（無）"}（${AI_NOTE}）` : "尚無 AI 判讀，資格請看官方頁面。";
+  $("dFlags").innerHTML = `<div class="flag-row">${flagPills(it)}${isDead(it) ? `<span class="pill dead">連結失效</span>` : ""}</div>
+    <p class="tw-why">${esc(why)}</p>
+    ${isDead(it) ? `<p class="dead-note">連結失效：官方連結連續多日打不開，這筆已從列表下架，僅供直接開網址時查看。</p>` : ""}`;
   const f = [];
   const add = (k, v) => { if (v != null && v !== "" && !(Array.isArray(v) && !v.length)) f.push(`<dt>${k}</dt><dd>${esc(v)}</dd>`); };
+  const addHtml = (k, html) => f.push(`<dt>${k}</dt><dd>${html}</dd>`);
   add(it.category === "hackathon" ? "報名截止" : "領取截止", it.claim_deadline ? `${it.claim_deadline}（${((n) => n > 0 ? "剩 " + n + " 天" : n === 0 ? "今天截止" : "已截止")(daysBetween(TODAY, it.claim_deadline))}）` : (it.category === "hackathon" ? null : "無截止日"));
   add("額度有效期", it.validity);
   if (it.starts_at) add("活動期間", `${it.starts_at.slice(0, 10)} → ${(it.ends_at || "").slice(0, 10)}`);
@@ -335,7 +379,11 @@ function openDetail(id) {
   if (it.extra?.promo_code) add("優惠碼", it.extra.promo_code);
   add("標籤", (it.tags || []).join("、"));
   add("首次出現", it.first_seen_at + (it.gone_at ? `；${it.gone_at} 從來源消失` : ""));
-  add("最後確認", lastChecked(it));
+  add("最後確認", `${it.last_seen_at}（來源頁面最後一次還看得到這筆）`);
+  { const v = verifiedOn(it); if (v) add("驗證／覆核", `${v}（來源標的驗證日或人工覆核日）`); }
+  addHtml("來源", it.sources.map((s) => ATTR[s.name]?.url
+    ? `<a href="${esc(safeUrl(ATTR[s.name].url))}" target="_blank" rel="noopener">${esc(srcLabel(s.name))}</a>` : esc(srcLabel(s.name))).join("、"));
+  add("連結檢查", linkText(it));
   if (STATIC) add("覆核狀態", REVIEW_LABEL[it.review?.status || "pending"] + (it.review?.note ? `（${it.review.note}）` : ""));
   $("dFacts").innerHTML = f.join("");
   $("dDesc").textContent = it.description || "（來源沒有提供描述）";
@@ -349,13 +397,22 @@ function openDetail(id) {
   $("dSaved").textContent = it.review?.reviewed_at ? `上次覆核：${it.review.reviewed_at.slice(0, 16).replace("T", " ")}` : "";
   $("dSaved").className = "saved";
   $("dGo").href = safeUrl(it.url);
+  $("dReport").href = reportURL(it);
   $("detail").showModal();
 }
 
-/* 最後確認：來源標的驗證日、人工覆核日取較新的；都沒有就用最後一次在來源看到的日期 */
-function lastChecked(it) {
+/* 來源標的驗證日、人工覆核日取較新的（沒有就空字串） */
+function verifiedOn(it) {
   const v = [...it.sources.map((s) => s.verified_at || ""), (it.review?.reviewed_at || "").slice(0, 10)].filter(Boolean).sort().pop();
-  return v ? `${v.slice(0, 10)}（來源驗證或人工覆核）` : `${it.last_seen_at}（最後一次在來源看到；條件以官方頁面為準）`;
+  return v ? v.slice(0, 10) : "";
+}
+/* 連結檢查結果（linkcheck.py 的 it.link）：正常／被擋無法確認／尚未檢查；連續打不開＝連結失效 */
+function linkText(it) {
+  const l = it.link;
+  if (!l || !l.state) return "尚未檢查";
+  const at = l.checked_at ? `（${l.checked_at}）` : "";
+  if (l.dead) return `連結失效${at}`;
+  return ({ ok: "正常", unknown: "被擋無法確認", broken: "打不開，待複查" }[l.state] || "尚未檢查") + at;
 }
 
 async function saveReview() {
@@ -444,6 +501,7 @@ function bind() {
   });
   window.addEventListener("hashchange", () => {   // 書籤／連結切換檢視或分頁
     const { key, p } = parseHash();
+    if (key === "item") { if (DATA && p.get("id")) openDetail(p.get("id")); return; }   // #item?id=… 直接開某筆詳情（連結失效的也開得到）
     if (VIEWS.includes(key)) { S.view = key; if (key === "ask" && typeof askFromHash === "function") askFromHash(p); }
     else if (CATS.some((c) => c.key === key)) { S.view = "cards"; S.tab = key; applyParams(p); }
     else return;
@@ -462,12 +520,13 @@ function bind() {
     const list = { cat: PREF.hideCats, region: PREF.hideRegions }[c.dataset.pg];
     if (c.dataset.pg === "card") PREF.hideCard = c.checked;
     else if (c.dataset.pg === "student") PREF.showStudent = c.checked;
+    else if (c.dataset.pg === "notw") PREF.showNoTw = c.checked;
     else if (c.checked) list.push(c.value);
     else list.splice(list.indexOf(c.value), 1);
     savePrefs();
   });
   $("prefReset").addEventListener("click", () => {
-    PREF.hideCats = []; PREF.hideCard = false; PREF.hideRegions = []; PREF.showStudent = false;
+    PREF.hideCats = []; PREF.hideCard = false; PREF.hideRegions = []; PREF.showStudent = false; PREF.showNoTw = false;
     renderPrefs(); savePrefs();
   });
   $("dSave").addEventListener("click", saveReview);
@@ -486,6 +545,8 @@ function bind() {
     if (typeof loadTriage === "function") await loadTriage();
     if (typeof loadSignals === "function") await loadSignals();
     render(); renderFoot();
+    const h = parseHash();
+    if (h.key === "item" && h.p.get("id")) openDetail(h.p.get("id"));
   } catch (e) {
     $("grid").innerHTML = `<div class="empty">載入失敗：${esc(e.message)}</div>`;
     $("updated").textContent = "無法載入資料";

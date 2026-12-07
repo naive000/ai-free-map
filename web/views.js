@@ -43,7 +43,7 @@ function byUrgency(a, b) {
   return (da ?? 9999) - (db ?? 9999) || worth(b) - worth(a) || a.title.localeCompare(b.title);
 }
 function matchQ(it, q) {
-  const ws = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const ws = q.trim().toLowerCase().split(/\s+/).filter(Boolean);   // _hay 含原標題、title_zh、summary_zh
   return !ws.length || ws.every((w) => it._hay.includes(w));
 }
 function catChips(cur, act) {
@@ -188,7 +188,7 @@ function askHTML() {
   const newTok = toks.some((t) => t.k === "new") && !DIFF_READY;
   const ans = !xs.length
     ? `沒有符合的項目。${newTok ? "今天是首次建立日，還沒有「新出現」可以比較。" : "試著按 × 拿掉一個條件，或換個說法。"}`
-    : `${toks.length ? "" : "還沒有條件，先列出全部有效項目。"}找到 <b>${xs.length}</b> 筆。最值得先看的是「${esc(top.title)}」${top.value ? `（${esc(top.value.length > 40 ? top.value.slice(0, 40) + "…" : top.value)}）` : ""}。`
+    : `${toks.length ? "" : "還沒有條件，先列出全部有效項目。"}找到 <b>${xs.length}</b> 筆。最值得先看的是「${esc(titleOf(top))}」${top.value ? `（${esc(top.value.length > 40 ? top.value.slice(0, 40) + "…" : top.value)}）` : ""}。`
       + (soon !== null ? `最快的${soon === 0 ? "今天" : ` ${soon} 天後`}截止。` : "這些都沒有截止日。");
   const shown = xs.slice(0, AK.shown);
   return `<div class="aq">
@@ -202,7 +202,7 @@ function askHTML() {
     <p class="ask-ans" aria-live="polite">${ans}</p>
     ${cats.size > 1 || AK.cat !== "all" ? `<div class="chips">${["all", ...CATS.map((c) => c.key).filter((c) => cats.has(c) || c === AK.cat)].map((c) =>
       `<button type="button" class="chip ${AK.cat === c ? "on" : ""}" data-act="ak-cat" data-v="${c}">${c === "all" ? "不限分類" : CAT_LABEL[c]}</button>`).join("")}</div>` : ""}
-    <div class="tl-list ask-rs">${shown.map(tdRow).join("")}</div>
+    <div class="tl-list ask-rs">${shown.map((it) => tdRow(it)).join("")}</div>
     ${xs.length > shown.length ? `<button type="button" class="btn" data-act="ak-more">再顯示 30 筆（共 ${xs.length}）</button>` : ""}
   </div>`;
 }
@@ -223,23 +223,23 @@ document.addEventListener("submit", (e) => {
 /* ---------- 今天（每日首頁） ---------- */
 const soonKey = (it) => KEY_CATS.has(it.category) && dLeft(it) !== null && dLeft(it) >= 0 && dLeft(it) <= 7;
 
-function tdRow(it) {
+function tdRow(it, showTw = false) {
   const d = decOf(it);
   return `<button type="button" class="tl" data-act="detail" data-id="${esc(it.id)}">
     <span class="cdot c-${it.category}" title="${CAT_LABEL[it.category]}"></span>
-    <span class="tt">${esc(it.title)}</span>
+    <span class="tt">${esc(titleOf(it))}</span>
     <span class="dd ${dlCls(it)}">${dlShort(it)}</span>
-    <span class="sub">${esc(it.provider)}${valText(it) ? " · " + esc(valText(it)) : ""}${d ? ` · <b>${DEC_LABEL[d]}</b>` : ""}</span>
+    <span class="sub">${esc(it.provider)}${valText(it) ? " · " + esc(valText(it)) : ""}${showTw ? ` · <i class="tw-txt tw-${twOf(it)}">${TW_LABEL[twOf(it)]}</i>` : ""}${d ? ` · <b>${DEC_LABEL[d]}</b>` : ""}</span>
   </button>`;
 }
 
-function tdSection(key, title, hint, list, folder, limit = 8) {
+function tdSection(key, title, hint, list, folder, limit = 8, rowFn = (it) => tdRow(it)) {
   if (!list.length) return "";
   const open = TD.open[key], shown = open ? list : list.slice(0, limit);
   return `<section class="td-sec" data-sec="${key}">
     <header><h3>${title}<em>${list.length}</em></h3>${hint ? `<span class="hint">${hint}</span>` : ""}
       ${folder ? `<button type="button" class="linkbtn" data-act="td-inbox" data-v="${folder}">到收件匣處理 →</button>` : ""}</header>
-    <div class="tl-list">${shown.map(tdRow).join("")}</div>
+    <div class="tl-list">${shown.map((it) => rowFn(it)).join("")}</div>
     ${list.length > limit ? `<button type="button" class="linkbtn more" data-act="td-more" data-v="${key}">${open ? "收合" : `顯示全部 ${list.length} 筆`}</button>` : ""}
   </section>`;
 }
@@ -252,6 +252,14 @@ function sigBlock() {
     ${a.length ? `<div class="tl-list">${shown.map(sigRow).join("")}</div>` : `<p class="sm">自上次之後沒有新動態。</p>`}
     ${a.length > 8 ? `<button type="button" class="linkbtn more" data-act="td-more" data-v="sig">${open ? "收合" : `顯示全部 ${a.length} 則`}</button>` : ""}
   </section>`;
+}
+
+/* 今日精選：照 meta.featured 的順序，套用隱藏規則（isLive：有效、非失效、非台灣不可、偏好）與略過／已領取分流；限學生的前端再擋一次 */
+function featuredList() {
+  const by = new Map(ITEMS.map((it) => [it.id, it]));
+  return (DATA.meta.featured || []).map((id) => by.get(id))
+    .filter((it) => it && isLive(it) && !it.student_only && !["skip", "done"].includes(decOf(it)))
+    .slice(0, 12);
 }
 
 function todayHTML() {
@@ -272,7 +280,7 @@ function todayHTML() {
     ? `<section class="td-sec" data-sec="new"><header><h3>新出現<em>${added.length}</em></h3><span class="hint">自 ${esc(since)} 之後</span>
         <button type="button" class="linkbtn" data-act="td-inbox" data-v="new">到收件匣處理 →</button></header>
         ${byCat.map(([c, a]) => `<h4 class="td-cat"><span class="cdot c-${c.key}"></span>${c.label}<em>${a.length}</em></h4>
-          <div class="tl-list">${(TD.open["new-" + c.key] ? a : a.slice(0, 6)).map(tdRow).join("")}</div>
+          <div class="tl-list">${(TD.open["new-" + c.key] ? a : a.slice(0, 6)).map((it) => tdRow(it)).join("")}</div>
           ${a.length > 6 ? `<button type="button" class="linkbtn more" data-act="td-more" data-v="new-${c.key}">${TD.open["new-" + c.key] ? "收合" : `顯示全部 ${a.length} 筆`}</button>` : ""}`).join("")}
       </section>`
     : `<section class="td-sec"><header><h3>新出現<em>0</em></h3><span class="hint">自 ${esc(since)} 之後沒有新項目</span></header></section>`;
@@ -282,6 +290,7 @@ function todayHTML() {
       <div class="td-pills">${pill(DIFF_READY ? added.length : "—", "新出現", "new")}${pill(gone.length, "消失")}${pill(soon.length, "7 天內截止", "soon")}${pill(mine.length, "我收下")}${SIG.items.length ? pill(sigSince().length, "AI 動態") : ""}${later ? pill(later, "明天再看回來了") : ""}</div>
     </div>
     ${note}
+    ${tdSection("featured", "今日精選", "自動挑選：新、快截止、金額高、台灣能拿", featuredList(), null, 12, (it) => tdRow(it, true))}
     ${tdSection("mine", "我收下、快到期", "收下的項目 7 天內截止或已失效", mineSoon, "take")}
     ${newBlock}
     ${sigBlock()}
@@ -337,7 +346,7 @@ function inboxHTML() {
             const d = decOf(it);
             return `<button type="button" class="rw ${it.id === TR.sel ? "on" : ""} ${d ? "dec" : ""}" role="option" aria-selected="${it.id === TR.sel}" data-act="tr-sel" data-id="${esc(it.id)}">
               <span class="cdot c-${it.category}" title="${CAT_LABEL[it.category]}"></span>
-              <span class="tt">${esc(it.title)}</span>
+              <span class="tt">${esc(titleOf(it))}</span>
               <span class="dd ${dlCls(it)}">${dlShort(it)}</span>
               <span class="sub">${esc(it.provider)}${valText(it) ? " · " + esc(valText(it)) : ""}</span>
               ${d ? `<span class="tag">${DEC_LABEL[d]}</span>` : ""}
@@ -357,6 +366,7 @@ function readPane(it) {
     ["分類", CAT_LABEL[it.category]],
     ["形式", it.mode && { online: "線上", offline: "線下", hybrid: "混合" }[it.mode]],
     ["地點", it.location],
+    ["台灣可否", `${TW_LABEL[twOf(it)]}${it.ai ? `（${it.ai.tw_reason || ""}；${AI_NOTE}）` : ""}`],
     ["資格", it.eligibility],
     ["信用卡", it.requires_card == null ? null : it.requires_card ? "需要" : "不需要"],
     ["AA 評分", it.score != null ? it.score.toFixed(1) : null],
@@ -372,7 +382,9 @@ function readPane(it) {
     </div>
     ${d ? `<button type="button" class="linkbtn" data-act="tr-dec" data-v="">撤銷決定（${DEC_LABEL[d]}）</button>` : ""}
     <p class="rp-prov">${esc(it.provider)} · ${CAT_LABEL[it.category]}</p>
-    <h2 class="rp-title">${esc(it.title)}</h2>
+    <h2 class="rp-title">${esc(titleOf(it))}</h2>
+    ${origTitleOf(it) ? `<p class="rp-orig">原文標題：${esc(it.title)}</p>` : ""}
+    ${summaryOf(it) ? `<p class="rp-sum">${esc(summaryOf(it))}</p>` : ""}
     ${valText(it) ? `<p class="rp-value">${esc(valText(it))}</p>` : ""}
     <dl class="facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
     ${it.description ? `<p class="desc">${esc(it.description)}</p>` : ""}
@@ -396,7 +408,7 @@ async function triageDecide(decision) {
   if (narrow() && decision) TR.reading = !!TR.sel;
   render();
   UNDO = { id: it.id, prev: prev || null };
-  toast(decision ? `${DEC_LABEL[decision]}：${it.title.slice(0, 28)}` : "已撤銷", true);
+  toast(decision ? `${DEC_LABEL[decision]}：${titleOf(it).slice(0, 28)}` : "已撤銷", true);
   try {
     await postTriage(it.id, decision ? TR.dec[it.id] : null);
   } catch (e) {
@@ -534,7 +546,7 @@ function provPanel(P) {
       <div><h3>${esc(P.name)}</h3><p>${P.items.length} 筆有效優惠${Object.keys(P.names).length > 1 ? ` · 也寫作 ${esc(Object.keys(P.names).filter((n) => n !== P.name).slice(0, 3).join("、"))}` : ""}</p></div></div>
     ${groups.map(([c, a]) => `<h4>${c.label}<em>${a.length}</em></h4><div class="offs">${a.map((it) => `
       <button type="button" class="off" data-act="detail" data-id="${esc(it.id)}">
-        <span class="tt">${esc(it.title)}</span><span class="dd ${dlCls(it)}">${dlShort(it)}</span>
+        <span class="tt">${esc(titleOf(it))}</span><span class="dd ${dlCls(it)}">${dlShort(it)}</span>
         <small>${esc(valText(it) || "詳見官方頁面")}${it.sources.length > 1 ? ` · ${it.sources.length} 個來源` : ""}</small>
         ${decOf(it) ? `<span class="tag">${DEC_LABEL[decOf(it)]}</span>` : ""}
       </button>`).join("")}</div>`).join("")}`;

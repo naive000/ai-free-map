@@ -541,3 +541,60 @@ def make_item(*, source, ref, category, title, provider, url, fetched_at,
             "fetched_at": fetched_at,
         }],
     }
+
+
+# ---------- 執行鎖（避免兩個行程同時寫同一份狀態檔） ----------
+def _pid_alive(pid):
+    if pid == os.getpid():
+        return False                      # 自己不會同時持有鎖：這是舊的殘留
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True                       # 行程存在，只是不是我們的
+    except OSError:
+        return False
+    return True
+
+
+class run_lock:
+    """`with run_lock(path) as got:`。拿到鎖 got=True（檔內存 pid，離開時刪除）。
+    鎖檔存在且該 pid 還活著 → got=False（呼叫端印訊息後 exit 0）；殘留的死鎖（pid 已不存在或內容壞掉）自動清掉。"""
+
+    def __init__(self, path):
+        self.path = Path(path)
+        self.held = False
+
+    def __enter__(self):
+        for _ in range(3):
+            try:
+                fd = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            except FileNotFoundError:
+                return True               # 資料夾不存在：沒有狀態檔可護，交給呼叫端回報找不到 data.json
+            except FileExistsError:
+                try:
+                    pid = int(self.path.read_text().strip())
+                except (OSError, ValueError):
+                    pid = 0
+                if pid and _pid_alive(pid):
+                    return False
+                try:
+                    self.path.unlink()
+                except FileNotFoundError:
+                    pass
+                continue
+            with os.fdopen(fd, "w") as f:
+                f.write(str(os.getpid()))
+            self.held = True
+            return True
+        return False
+
+    def __exit__(self, *a):
+        if self.held:
+            try:
+                if self.path.read_text().strip() == str(os.getpid()):
+                    self.path.unlink()
+            except OSError:
+                pass
+        return False

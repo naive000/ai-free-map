@@ -60,7 +60,16 @@ def static_checks(b, port, ok):
             ok("唯讀版：詳情不能覆核、改列覆核狀態與最後確認",
                not pg.locator("#dSave").is_visible() and "覆核狀態" in facts and "最後確認" in facts)
             pg.screenshot(path=str(SHOTS / "static-detail.png"))
+            href = pg.locator("#dReport").get_attribute("href") or ""
+            ok("唯讀版：詳情有「回報有誤」連結（GitHub issue）", href.startswith("https://github.com/naive000/ai-free-map/issues/new?title=")
+               and "回報有誤" in pg.locator("#dReport").inner_text() and "body=" in href, href[:100])
+            ok("唯讀版：詳情有原文標題、AI 判讀依據、來源與連結檢查", pg.locator("#dTitle").inner_text() != "" and "AI 判讀，以官方為準" in pg.locator("#dFlags").inner_text()
+               and "來源" in facts and "連結檢查" in facts, pg.locator("#dFlags").inner_text().replace("\n", " "))
             pg.keyboard.press("Escape")
+            first_card = pg.locator(".card").first
+            zh = pg.evaluate("id => ITEMS.find((x) => x.id === id).ai?.title_zh", first_card.get_attribute("data-id"))
+            ok("唯讀版：卡片顯示中文標題（title_zh）與台灣可否標籤", bool(zh) and zh in first_card.locator(".c-title").inner_text() and first_card.locator(".pill.tw").count() == 1, str(zh))
+            ok("唯讀版：頁尾有 AI 免責聲明", "資格判讀與中文摘要由 AI 產生" in pg.locator("footer.foot").inner_text())
             pg.click('[data-view="inbox"]')
             pg.wait_for_selector(".ib .rw")
             first = pg.locator(".rw.on").get_attribute("data-id")
@@ -80,6 +89,188 @@ def static_checks(b, port, ok):
         finally:
             st.terminate()
             st.wait(timeout=5)
+
+
+def ai_checks(b, url, ok):
+    """AI 加值欄位的畫面：中文標題與一句話、台灣可否標籤、預設隱藏規則與偏好開關、連結失效、今日精選、中文搜尋、手機版面。"""
+    from urllib.parse import quote
+    pg = b.new_page(viewport={"width": 1366, "height": 900})
+    errors = []
+    pg.on("pageerror", lambda e: errors.append(str(e)))
+    pg.goto(url)
+    pg.wait_for_selector(".td-hero", timeout=10000)
+    n_ai = pg.evaluate("ITEMS.filter((it) => it.ai).length")
+    ok("AI 欄位：資料裡有 ai 項目（後續檢查的前提）", n_ai > 0 and pg.evaluate("(DATA.meta.featured || []).length") > 0, f"ai {n_ai} 筆")
+
+    # ===== 今日精選（先測，偏好還是預設） =====
+    exp = pg.evaluate("""() => { const by = new Map(ITEMS.map((x) => [x.id, x]));
+        return DATA.meta.featured.map((i) => by.get(i)).filter((it) => it && it.status === 'active' && !it.link?.dead
+          && it.ai?.tw !== 'no' && !it.student_only && it.review?.status !== 'broken' && !['skip', 'done'].includes(decOf(it))).map((it) => it.id); }""")
+    got = pg.locator('[data-sec="featured"] .tl').evaluate_all("a => a.map(x => x.dataset.id)")
+    ok("今天首頁有「今日精選」區，筆數 1–12", pg.locator('[data-sec="featured"]').count() == 1 and 1 <= len(got) <= 12, f"{len(got)} 筆")
+    ok("今日精選：順序與 meta.featured（扣掉被隱藏的）一致", got == exp and len(got) > 0, f"{len(got)}/{len(exp)}")
+    bad = pg.evaluate("""(ids) => ids.filter((id) => { const it = ITEMS.find((x) => x.id === id);
+        return it.student_only || it.ai?.tw === 'no' || it.link?.dead || it.status !== 'active'; })""", got)
+    ok("今日精選：沒有限學生、台灣不可、連結失效的", not bad, str(bad))
+    first_sec = pg.locator("#viewRoot .td-sec").first.get_attribute("data-sec")
+    hint = pg.locator('[data-sec="featured"] .hint').inner_text()
+    ok("今日精選：在最上方、標題旁有「自動挑選」說明", first_sec == "featured" and "自動挑選：新、快截止、金額高、台灣能拿" in hint, f"{first_sec}｜{hint}")
+    row = pg.locator('[data-sec="featured"] .tl').first
+    t0 = pg.evaluate("id => titleOf(ITEMS.find((x) => x.id === id))", got[0])
+    sub = row.locator(".sub").inner_text()
+    ok("今日精選：列出中文標題與台灣可否", t0 in row.locator(".tt").inner_text() and ("台灣可" in sub or "台灣不可" in sub or "資格未寫明" in sub), f"{t0}｜{sub}")
+    pg.screenshot(path=str(SHOTS / "today-featured.png"), full_page=True)
+    hidden = pg.evaluate("() => { const f = DATA.meta.featured; DATA.meta.featured = []; render(); const n = document.querySelectorAll('[data-sec=\"featured\"]').length; DATA.meta.featured = f; render(); return n; }")
+    ok("今日精選：一筆都沒有時整區不顯示", hidden == 0)
+    pg.evaluate("() => { const ids = new Set(DATA.meta.featured); DATA.meta.featured = DATA.meta.featured.concat(ITEMS.filter((x) => !ids.has(x.id) && x.status === 'active').slice(0, 5).map((x) => x.id)); render(); }")
+    ok("今日精選：超過 12 筆也只列 12 筆", pg.locator('[data-sec="featured"] .tl').count() <= 12)
+    pg.reload()
+    pg.wait_for_selector(".td-hero")
+
+    # ===== 卡片：中文標題、一句話、標籤、來源 =====
+    pick = pg.evaluate("""() => { const it = ITEMS.find((x) => x.status === 'active' && x.ai && !/[\\u4e00-\\u9fff]/.test(x.title) && baseFilter(x)
+        && x.ai.tw !== 'no' && x.ai.title_zh && x.ai.summary_zh && x.sources.length);
+        return it && { id: it.id, cat: it.category, title: it.title, zh: it.ai.title_zh, sum: it.ai.summary_zh, reason: it.ai.tw_reason,
+          tw: it.ai.tw, seen: it.last_seen_at, src: srcLabel(it.sources[0].name) }; }""")
+    ok("找得到「原文是英文且有 title_zh」的項目", bool(pick))
+    pg.click('[data-view="cards"]')
+    pg.click(f'[data-tab="{pick["cat"]}"]')
+    pg.fill("#q", pick["title"][:30])
+    pg.wait_for_timeout(400)
+    card = pg.locator(f'.card[data-id="{pick["id"]}"]')
+    ok("卡片標題顯示中文（title_zh），不是原文", card.count() == 1 and pick["zh"] in card.locator(".c-title").inner_text()
+       and pick["title"] not in card.locator(".c-title").inner_text(), pick["zh"])
+    ok("卡片顯示一句話重點（summary_zh）", pick["sum"] in card.locator(".c-sum").inner_text())
+    tw_pill = card.locator(".pill.tw")
+    ok("卡片有台灣可否標籤，且有「AI」記號與提示", tw_pill.count() == 1 and tw_pill.inner_text().replace("\n", "").startswith({"yes": "台灣可", "unknown": "資格未寫明"}[pick["tw"]])
+       and "AI" in tw_pill.inner_text() and "AI 判讀" in (tw_pill.get_attribute("title") or ""), tw_pill.inner_text())
+    ok("卡片小字顯示來源名稱（對 meta.attribution 取顯示名稱）", pick["src"] in card.locator(".c-src").inner_text(), pick["src"])
+    pg.screenshot(path=str(SHOTS / "card-ai.png"))
+    syn = pg.evaluate("""() => { const base = ITEMS.find((x) => x.ai && x.category === 'credit');
+        const c1 = card({ ...base, ai: undefined, requires_card: null });
+        const c2 = card({ ...base, requires_card: true, ai: { ...base.ai, needs_card: true, needs_company: true } });
+        const c3 = card({ ...base, requires_card: null, ai: { ...base.ai, needs_card: true } });
+        const n = (h, w) => h.split(w).length - 1;
+        return { noai: c1.includes('資格未寫明') && !c1.includes('ai-mark'), card2: n(c2, '需綁卡'), co: n(c2, '需公司'), card3: n(c3, '需綁卡') }; }""")
+    ok("沒有 ai → 標「資格未寫明」且沒有 AI 記號", syn["noai"])
+    ok("需綁卡只出現一個（requires_card 與 needs_card 同時為真也一樣）、需公司有標", syn["card2"] == 1 and syn["card3"] == 1 and syn["co"] == 1, str(syn))
+
+    # ===== 詳情 =====
+    card.click()
+    pg.wait_for_selector("dialog[open]")
+    d_title, d_orig = pg.locator("#dTitle").inner_text(), pg.locator("#dOrig").inner_text()
+    ok("詳情：標題是中文、小字「原文標題：…」", d_title == pick["zh"] and d_orig == "原文標題：" + pick["title"], f"{d_title}｜{d_orig}")
+    flags = pg.locator("#dFlags").inner_text()
+    ok("詳情：台灣可否標籤、依據、「AI 判讀」字樣", {"yes": "台灣可", "unknown": "資格未寫明"}[pick["tw"]] in flags
+       and "依據：" + pick["reason"] in flags and "AI 判讀，以官方為準" in flags, flags.replace("\n", " "))
+    facts = pg.locator("#dFacts").inner_text()
+    ok("詳情：最後確認日、來源名稱、連結檢查", "最後確認" in facts and pick["seen"] in facts and pick["src"] in facts and "連結檢查" in facts
+       and any(w in facts for w in ("正常", "被擋無法確認", "尚未檢查")), facts.replace("\n", " ")[-200:])
+    href = pg.locator("#dReport").get_attribute("href") or ""
+    ok("詳情：「回報有誤」連結（GitHub issue、標題帶 [回報]、內文含 id 與官方連結）",
+       href.startswith("https://github.com/naive000/ai-free-map/issues/new?title=") and quote("[回報] ", safe="") in href
+       and quote(pick["id"], safe="") in href and "body=" in href and pg.locator("#dReport").get_attribute("target") == "_blank"
+       and "回報有誤" in pg.locator("#dReport").inner_text(), href[:140])
+    pg.screenshot(path=str(SHOTS / "detail-ai.png"))
+    pg.keyboard.press("Escape")
+    ok("頁尾有 AI 免責聲明", "資格判讀與中文摘要由 AI 產生，可能有誤，申請前請以官方頁面為準。" in pg.locator("footer.foot").inner_text())
+
+    # ===== 中文搜尋 =====
+    zh_q = pg.evaluate("""(it) => { const run = (it.ai.title_zh.match(/[\\u4e00-\\u9fff]{3,}/g) || []).find((r) => !it.title.includes(r.slice(0, 3)));
+        return run ? run.slice(0, 3) : ''; }""", pg.evaluate("id => ITEMS.find((x) => x.id === id)", pick["id"]))
+    if not zh_q:
+        zh_q = pick["zh"][:2]
+    pg.fill("#q", zh_q)
+    pg.wait_for_timeout(400)
+    while pg.locator("#more").is_visible():
+        pg.click("#more")
+        pg.wait_for_timeout(100)
+    ok("搜尋中文關鍵字（取自 title_zh）找得到那筆", pg.locator(f'.card[data-id="{pick["id"]}"]').count() == 1, f"「{zh_q}」")
+    sq = pg.evaluate("""(it) => { const w = ((it.ai.summary_zh.match(/[\\u4e00-\\u9fff]{3,}/g) || [''])[0]).slice(0, 3); S.q = w; S.tab = it.category; return [w, filtered().some((x) => x.id === it.id)]; }""",
+                     pg.evaluate("id => ITEMS.find((x) => x.id === id)", pick["id"]))
+    ok("搜尋也比對 summary_zh", sq[1] is True, f"「{sq[0]}」")
+    pg.fill("#q", "")
+
+    # ===== 台灣不可：預設隱藏、偏好開關 =====
+    no = pg.evaluate("""() => { const it = ITEMS.find((x) => x.ai?.tw === 'no' && x.status === 'active' && !x.link?.dead && !x.student_only && x.review?.status !== 'broken');
+        return it && { id: it.id, cat: it.category, title: it.ai.title_zh }; }""")
+    ok("資料裡有 ai.tw=no 的有效項目（後續檢查的前提）", bool(no))
+    leak = pg.evaluate("ITEMS.filter((it) => it.ai?.tw === 'no' && (baseFilter(it) || isLive(it))).length")
+    ok("預設：所有列表（卡片、今天、收件匣、名錄、問一句的篩選）都沒有 ai.tw=no", leak == 0, f"{leak} 筆")
+    tab_total = pg.evaluate("CATS.reduce((n, c) => n + ITEMS.filter((it) => it.category === c.key && baseFilter(it)).length, 0)")
+    pg.click('[data-view="cards"]')
+    pg.click(f'[data-tab="{no["cat"]}"]')
+    pg.fill("#q", no["title"][:6])
+    pg.wait_for_timeout(300)
+    ok("預設：台灣不可的項目不在卡片分頁", pg.locator(f'.card[data-id="{no["id"]}"]').count() == 0)
+    pg.fill("#q", "")
+    pg.click("#prefBtn")
+    pg.wait_for_selector("#prefs[open]")
+    pg.check('#prefBody [data-pg="notw"]')
+    pg.keyboard.press("Escape")
+    pg.click(f'[data-tab="{no["cat"]}"]')
+    pg.fill("#q", no["title"][:6])
+    pg.wait_for_timeout(300)
+    while pg.locator("#more").is_visible():
+        pg.click("#more")
+        pg.wait_for_timeout(100)
+    c_no = pg.locator(f'.card[data-id="{no["id"]}"]')
+    ok("偏好打開「顯示台灣不可申請的項目」→ 看得到，且標「台灣不可」", c_no.count() == 1 and "台灣不可" in c_no.locator(".pill.tw").inner_text(), no["title"])
+    tab_total_on = pg.evaluate("CATS.reduce((n, c) => n + ITEMS.filter((it) => it.category === c.key && baseFilter(it)).length, 0)")
+    ok("偏好打開後計數變多", tab_total_on > tab_total, f"{tab_total} → {tab_total_on}")
+    pg.screenshot(path=str(SHOTS / "card-notw.png"))
+    pg.reload()
+    pg.wait_for_selector(".card")
+    ok("重新整理後偏好保留（開關仍打開）", pg.evaluate("PREF.showNoTw") is True and "1" in pg.locator("#prefN").inner_text())
+    pg.click("#prefBtn")
+    pg.uncheck('#prefBody [data-pg="notw"]')
+    pg.keyboard.press("Escape")
+    pg.click(f'[data-tab="{no["cat"]}"]')
+    pg.fill("#q", no["title"][:6])
+    pg.wait_for_timeout(300)
+    ok("關掉偏好後又消失", pg.locator(f'.card[data-id="{no["id"]}"]').count() == 0 and pg.evaluate("PREF.showNoTw") is False)
+    pg.fill("#q", "")
+
+    # ===== 連結失效：列表下架、直接開網址仍能看 =====
+    dead = pg.evaluate("""() => { const it = ITEMS.find((x) => x.status === 'active' && x.ai && x.ai.tw !== 'no' && !x.student_only && x.review?.status !== 'broken' && baseFilter(x));
+        return { id: it.id, cat: it.category, zh: titleOf(it) }; }""")
+    pg.evaluate("""(id) => { ITEMS.find((x) => x.id === id).link = { state: 'broken', checked_at: TODAY, dead: true }; S.tab = ITEMS.find((x) => x.id === id).category; render(); }""", dead["id"])
+    ok("link.dead=true → 卡片列表看不到", pg.evaluate("(id) => !filtered().some((x) => x.id === id) && !isLive(ITEMS.find((x) => x.id === id))", dead["id"])
+       and pg.locator(f'.card[data-id="{dead["id"]}"]').count() == 0)
+    pg.evaluate("(id) => { location.hash = '#item?id=' + encodeURIComponent(id); }", dead["id"])
+    pg.wait_for_selector("dialog[open]")
+    dtxt = pg.locator("#detail").inner_text()
+    ok("link.dead=true → 直接用網址開詳情仍看得到，標「連結失效」", dead["zh"] in pg.locator("#dTitle").inner_text() and "連結失效" in dtxt and pg.locator(".dead-note").count() == 1)
+    pg.screenshot(path=str(SHOTS / "detail-dead.png"))
+    pg.keyboard.press("Escape")
+    pg.evaluate("(id) => { ITEMS.find((x) => x.id === id).link = { state: 'ok', checked_at: TODAY, dead: false }; history.replaceState(null, '', '#today'); render(); }", dead["id"])
+    ok("AI 欄位畫面：沒有 JS 錯誤（桌面）", not errors, "; ".join(errors[:2]))
+    pg.close()
+
+    # ===== 手機寬度：新標籤不撐爆卡片，長中文標題換行 =====
+    m = b.new_page(viewport={"width": 375, "height": 812}, device_scale_factor=2, is_mobile=True)
+    merr = []
+    m.on("pageerror", lambda e: merr.append(str(e)))
+    m.goto(url + "#hackathon")
+    m.wait_for_selector(".card")
+    m.evaluate("() => { PREF.showNoTw = true; savePrefs(); }")
+    for tab in ("hackathon", "grant", "credit"):
+        m.goto(url + "#" + tab)
+        m.wait_for_selector(".card")
+        m.evaluate("() => { document.querySelectorAll('.card .c-title')[0].textContent = '這是一個非常非常非常長的中文標題測試用來確認卡片會換行而不是撐爆整個版面或出現水平捲動'.repeat(2); }")
+        over = m.evaluate("() => [...document.querySelectorAll('.card')].filter((c) => c.scrollWidth > c.clientWidth + 1).length")
+        sw = m.evaluate("document.documentElement.scrollWidth")
+        ok(f"手機寬度：{tab} 卡片（含新標籤）不水平捲動、沒有卡片被撐爆", sw <= 375 and over == 0, f"scrollWidth={sw}、被撐爆 {over} 張")
+    m.screenshot(path=str(SHOTS / "mobile-card-ai.png"))
+    m.evaluate("() => { PREF.showNoTw = false; savePrefs(); }")
+    m.goto(url + "#today")
+    m.wait_for_selector('[data-sec="featured"]')
+    sw = m.evaluate("document.documentElement.scrollWidth")
+    ok("手機寬度：今天首頁含「今日精選」不水平捲動", sw <= 375, f"scrollWidth={sw}")
+    m.screenshot(path=str(SHOTS / "mobile-today-featured.png"), full_page=True)
+    ok("AI 欄位畫面：沒有 JS 錯誤（手機）", not merr, "; ".join(merr[:2]))
+    m.close()
+
 
 
 def main():
@@ -524,6 +715,7 @@ def main():
             sw = m.evaluate("document.documentElement.scrollWidth")
             ok("手機名錄點供應商 → 顯示優惠且不橫向捲動", m.locator(".pp .off").first.is_visible() and sw <= 375, f"scrollWidth={sw}")
             m.screenshot(path=str(SHOTS / "mobile-dir.png"))
+            ai_checks(b, url, ok)
             static_checks(b, a.port + 1, ok)
             b.close()
     finally:

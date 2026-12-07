@@ -55,7 +55,7 @@
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<footer class="wrap foot" id="foot"></footer>
+<footer class="wrap foot"><div id="foot"></div><p class="disclaimer" id="disclaimer">資格判讀與中文摘要由 AI 產生，可能有誤，申請前請以官方頁面為準。</p></footer>
 
 <dialog id="detail" aria-labelledby="dTitle">
   <form method="dialog" class="dlg">
@@ -63,11 +63,14 @@
       <div>
         <p class="dlg-prov" id="dProv"></p>
         <h2 id="dTitle"></h2>
+        <p class="dlg-orig" id="dOrig" hidden></p>
       </div>
       <button class="x" value="close" aria-label="關閉">×</button>
     </header>
     <div class="dlg-body">
       <p class="dlg-value" id="dValue"></p>
+      <p class="dlg-sum" id="dSum" hidden></p>
+      <div class="dlg-flags" id="dFlags"></div>
       <dl class="facts" id="dFacts"></dl>
       <p class="desc" id="dDesc"></p>
       <h3>來源說法</h3>
@@ -88,6 +91,7 @@
       </div>
     </div>
     <footer class="dlg-foot">
+      <a class="btn" id="dReport" target="_blank" rel="noopener" title="在 GitHub 開一則 issue 回報這筆的錯誤">回報有誤 ↗</a>
       <a class="btn primary" id="dGo" target="_blank" rel="noopener">前往官方頁面 ↗</a>
     </footer>
   </form>

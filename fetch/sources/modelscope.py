@@ -153,7 +153,7 @@ def fetch(fetched_at):
             source=NAME, ref=ref, category="hackathon",
             title=title, provider="、".join(orgs)[:80] if orgs else PLATFORM,
             url=DETAIL.format(id=ref),
-            value=(f"獎金池 ¥{prize:,}" if prize else bonus_desc) if has_prize else None,
+            value=(f"獎金池 ¥{prize:,}" if prize else (bonus_desc if re.search(r"[¥￥$元万萬奖獎]|RMB|USD", bonus_desc or "") else None)) if has_prize else None,  # 「200w」這種沒幣別的不顯示
             description=clean(r.get("Brief"), 600),
             claim_deadline=deadline, starts_at=_date(r.get("SignUpStart")),
             ends_at=end, region=["china"], prize_usd=None, eligibility=None,

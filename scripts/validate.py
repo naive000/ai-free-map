@@ -68,17 +68,26 @@ def validate(data):
     dup = {x for x in ids if ids.count(x) > 1} if len(ids) < 5000 else set()
     if dup:
         errs.append(f"重複 id：{sorted(dup)[:5]}")
-    errs += hard_assertions(data.get("items", []), (data.get("meta") or {}).get("attribution"))
+    meta = data.get("meta") or {}
+    errs += hard_assertions(data.get("items", []), meta.get("attribution"), meta.get("featured"))
     return errs
+
+
+# 常見簡體字（AI 產出的 title_zh／summary_zh 不可夾簡體；沿用 scripts/check_enrich.py 那組）
+SIMPLIFIED = set("这个为发时国会过还开关应级亿务术员奖获" "额积领费户请认证资网络动态环线简体数据实现创办评选")
+
+
+def has_simplified(s):
+    return any(c in SIMPLIFIED for c in (s or ""))
 
 
 NO_CARD_TEXT = re.compile(r"no credit card", re.I)
 CJK_STUDENT_ELIG = re.compile(r"(?<!不)限學生")
 
 
-def hard_assertions(items, attribution=None):
+def hard_assertions(items, attribution=None, featured=None):
     """資料品質硬斷言（任一筆違反就讓 validate / fetch 失敗）。
-    attribution = meta.attribution（含各來源 usage）；沒給就略過斷言4。"""
+    attribution = meta.attribution（含各來源 usage）；沒給就略過斷言4。featured = meta.featured；沒給就略過斷言6。"""
     errs = []
     # 1. 文字寫「no credit card」卻標需要信用卡
     bad = [i["id"] for i in items if i.get("requires_card") is True
@@ -105,6 +114,20 @@ def hard_assertions(items, attribution=None):
                and (i.get("description") or i.get("eligibility"))]
         if bad:
             errs.append(f"斷言4 link-only 來源卻有 description／eligibility {len(bad)} 筆：{bad[:5]}")
+    # 5. AI 加值：有 ai 的項目 title_zh、summary_zh 非空，而且不夾簡體字
+    bad = [i["id"] for i in items if "ai" in i and not all(
+        isinstance(i["ai"].get(k), str) and i["ai"][k].strip() and not has_simplified(i["ai"][k])
+        for k in ("title_zh", "summary_zh"))]
+    if bad:
+        errs.append(f"斷言5 ai.title_zh／summary_zh 為空或含簡體字 {len(bad)} 筆：{bad[:5]}")
+    # 6. 今日精選：id 都存在、都是 active、沒有重複
+    if featured is not None:
+        status = {i["id"]: i.get("status") for i in items}
+        if len(set(featured)) != len(featured):
+            errs.append(f"斷言6 meta.featured 有重複 id：{sorted({x for x in featured if featured.count(x) > 1})[:5]}")
+        bad = [x for x in featured if status.get(x) != "active"]
+        if bad:
+            errs.append(f"斷言6 meta.featured 有不存在或非 active 的 id {len(bad)} 筆：{bad[:5]}")
     return errs
 
 
@@ -171,6 +194,11 @@ def quality_warnings(items, prev_meta=None, cur_sources=None):
     pairs = duplicate_pairs(items)
     if len(pairs) > DUP_PAIR_LIMIT:
         w.append(f"重複疑似 {len(pairs)} 組（同主網域、標題相似），超過門檻 {DUP_PAIR_LIMIT}")
+    from scripts import dupes      # 延後匯入，理由同 _tokens
+    groups, n_dup, _, dup_rate = dupes.rate(items)
+    if dup_rate > dupes.LIMIT:
+        w.append(f"重複率 {dup_rate * 100:.1f}%（疑似重複 {n_dup} 筆、{len(groups)} 組），超過門檻 {dupes.LIMIT * 100:.0f}%；"
+                 f"跑 python3 scripts/dupes.py 看清單")
     n = sum(1 for i in items if i.get("status") != "gone" and is_domain_provider(i.get("provider")))
     if n > DOMAIN_PROVIDER_LIMIT:
         w.append(f"供應商名稱還是網域寫法的有 {n} 筆，超過門檻 {DOMAIN_PROVIDER_LIMIT}")

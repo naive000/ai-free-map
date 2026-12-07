@@ -367,3 +367,28 @@ kbd { font: 11px var(--mono); border: 1px solid var(--line); border-bottom-width
 .ask-rs { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 12px; }
 .ask-rs:empty { display: none; }
 @media (max-width: 640px) { .v-ask { margin-top: 10px; } .aq h2 { font-size: 20px; } .ask-box input { font-size: 16px; } }
+
+/* ===== AI 加值：中文標題、台灣可否標籤、精選、回報 ===== */
+.c-sum { margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pill.tw { font-weight: 600; }
+.pill.tw-yes { background: var(--green-soft); color: var(--green); }
+.pill.tw-no { background: var(--red-soft); color: var(--red); }
+.pill.tw-unknown { background: var(--gray-soft); color: var(--muted); font-weight: 500; }
+.ai-mark { font-size: 9px; font-weight: 700; letter-spacing: .02em; margin-left: 4px; padding: 0 3px; border: 1px solid currentColor; border-radius: 4px; opacity: .75; vertical-align: 1px; }
+.pill.need { background: var(--amber-soft); color: var(--amber); }
+.pill.dead { background: var(--red-soft); color: var(--red); font-weight: 700; }
+.c-foot-l { display: flex; flex-direction: column; min-width: 0; flex: 1; line-height: 1.35; }
+.c-src { font-size: 11px; color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dlg-orig { margin: 2px 0 0; font-size: 12px; color: var(--faint); overflow-wrap: anywhere; }
+.dlg-sum { margin: 0 0 10px; font-size: 14px; color: var(--text); overflow-wrap: anywhere; }
+.dlg-flags { margin: 0 0 12px; }
+.flag-row { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; }
+.tw-why { margin: 6px 0 0; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.dead-note { margin: 8px 0 0; padding: 8px 10px; border-radius: 8px; background: var(--red-soft); color: var(--red); font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.dlg-foot { gap: 8px; flex-wrap: wrap; }
+.tw-txt { font-style: normal; font-weight: 600; }
+.tw-txt.tw-yes { color: var(--green); } .tw-txt.tw-no { color: var(--red); }
+.rp-orig { margin: -6px 0 0; font-size: 12px; color: var(--faint); overflow-wrap: anywhere; }
+.rp-sum { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+.foot .disclaimer { margin: 8px 0 0; color: var(--muted); }
+.td-sec[data-sec="featured"] { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }

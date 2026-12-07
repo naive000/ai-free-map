@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""驗 data/status.json 的三種 level（用 .cache 離線跑 fetch.py；會備份並還原 data/，status.json 除外）。
+"""驗 data/status.json 的三種 level（用 .cache 離線跑 fetch.py；會備份整個 data/，跑完全部還原，包含 status.json，
+不會把測試用的 fail／warn 留在真的 status.json）。
 用法：python3 scripts/check_status.py
 """
 import json
@@ -32,6 +33,7 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         bak = Path(tmp) / "data"
         shutil.copytree(DATA, bak)
+        status_before = (DATA / "status.json").read_bytes() if (DATA / "status.json").exists() else None
         try:
             run({})                                       # 先跑一次讓上一份快照齊全
             r, st = run({})
@@ -51,10 +53,12 @@ def main():
             assert st["level"] == "fail" and r.returncode == 2 and "aifree" in st["message"], st   # 要跑的全失敗
             print("--only 全失敗：", st["level"], st["message"])
         finally:
-            keep = (DATA / "status.json").read_text()
             shutil.rmtree(DATA)
             shutil.copytree(bak, DATA)
-            (DATA / "status.json").write_text(keep)
+            if status_before is None:
+                (DATA / "status.json").unlink(missing_ok=True)
+            else:
+                (DATA / "status.json").write_bytes(status_before)
     print("check_status ✓")
 
 
