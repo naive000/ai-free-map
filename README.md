@@ -4,7 +4,7 @@
 
 **Live (read-only): https://naive000.github.io/ai-free-map/** — rebuilt after every daily fetch. Your triage choices there stay in your browser only.
 
-A daily-updated map of **free AI resources you can actually claim**: free LLM API credits, hackathons, startup cloud programs, AI tool deals, grants, and check-in credits on Chinese AI platforms — merged from 19 upstream sources, de-duplicated, and browsable on a small local dashboard with manual review.
+A daily-updated map of **free AI resources you can actually claim**: free LLM API credits, hackathons, startup cloud programs, AI tool deals, grants, and check-in credits on Chinese AI platforms — merged from 30 upstream sources, de-duplicated, and browsable on a small local dashboard with manual review.
 
 - **~1,700 live items** across 6 categories, refreshed every day by GitHub Actions (23:30 UTC)
 - **What changed since your last visit**: new items, items that disappeared, deadlines within 7 days
@@ -21,10 +21,10 @@ A daily-updated map of **free AI resources you can actually claim**: free LLM AP
 |---|---|---|
 | `credit` | Free LLM API credits and free tiers | 502 |
 | `startup` | Startup cloud / AI credit programs | 743 |
-| `hackathon` | Hackathons and AI bounties (online, regional, in-person) | 148 |
+| `hackathon` | Hackathons, AI contests and bounties (online, regional, in-person; incl. China contest platforms and Zindi) | 171 |
 | `deal` | Paid AI tool discounts | 25 |
 | `checkin` | Daily check-in credits on Chinese AI platforms | 87 |
-| `grant` | Grants, government training courses and AI jobs (US Grants.gov and NSF; Taiwan SBIR, MODA, TTMS, Taiwan Jobs, Yourator) | 102 |
+| `grant` | Grants, government training courses and AI jobs (US Grants.gov and NSF; Taiwan SBIR, MODA, TTMS, Taiwan Jobs, Yourator; China official notices; EU Funding & Tenders, Innovate UK, NLnet; Japan NEDO, Korea K-Startup) | 175 |
 
 Student-only programs are included but hidden by default (turn them on in ⚙ Preferences); teacher-only and K-12 programs are excluded.
 
@@ -102,6 +102,16 @@ Key item fields: `category`, `provider`, `title`, `value`, `claim_deadline` (las
 | [TTMS](https://ttms.etraining.gov.tw) | Taiwan Ministry of Labor AI training courses | government open-data notice | summary |
 | [Taiwan Jobs](https://www.taiwanjobs.gov.tw) | Taiwan public job listings, mostly Taipei (AI-related) | Government Open Data License v1 | summary |
 | [Yourator](https://www.yourator.co) | Taiwan startup jobs (AI-related) | copyright held by the platform | link only |
+| [ModelScope competitions](https://modelscope.cn/competition) | China AI contests | not stated | own summary |
+| [Tianchi](https://tianchi.aliyun.com/competition) | China AI contests (Alibaba Cloud) | not stated | own summary |
+| [Baidu AI Studio](https://aistudio.baidu.com/competition) | China AI contests | not stated | own summary |
+| China grants (official notices + a hand-kept list) | China AI grants and support programs | not stated | own summary |
+| [EU Funding & Tenders Portal](https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/home) | EU funding calls (AI-related) | CC BY 4.0 | summary |
+| [Innovate UK Business Connect](https://iuk-business-connect.org.uk) | UK innovation funding (AI-related) | not stated | own summary |
+| [NLnet Foundation](https://nlnet.nl) | Open-source / open-internet grants | not stated | own summary |
+| [NEDO](https://www.nedo.go.jp) | Japan R&D calls (AI-related) | attribution required; contact NEDO before commercial reuse | own summary |
+| [K-Startup](https://www.k-startup.go.kr) | Korea startup support announcements (AI-related) | not stated | own summary |
+| [Zindi](https://zindi.africa) | AI contests with prizes (Africa-focused, open worldwide) | not stated | own summary |
 
 AI signals: [OpenRouter](https://openrouter.ai) models API, Anthropic and OpenAI news, [Olshansk/rss-feeds](https://github.com/Olshansk/rss-feeds), Hugging Face trending, Hacker News.
 

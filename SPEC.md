@@ -61,11 +61,23 @@ scripts/build_site.py → _site/（web/ ＋ data/data.json 套好覆核 ＋ data
 | `ttms` | 青年職訓資源網 ttms.etraining.gov.tw（產業新尖兵課程） | grant（`extra.kind=training`） | 政府網站資料開放宣告；usage full |
 | `taiwanjobs` | 台灣就業通職缺（勞動力發展署開放資料，以台北市為主） | grant（`extra.kind=job`） | 政府資料開放授權條款-第1版；usage full |
 | `yourator` | Yourator 站內職缺 JSON | grant（`extra.kind=job`） | 著作權屬平台 → usage link-only，只留職稱、公司、地點、薪資、連結 |
+| `modelscope` | 魔搭社區 modelscope.cn 比賽列表 API | hackathon | 中國 AI 比賽；ALLOW_EMPTY；usage own-summary |
+| `tianchi` | 天池 tianchi.aliyun.com 比賽列表 | hackathon | 中國 AI 比賽；報名截止為 null 時用比賽結束日；ALLOW_EMPTY；usage own-summary |
+| `aistudio` | 百度 AI Studio 比賽列表 | hackathon | 只收學習賽；ALLOW_EMPTY；usage own-summary |
+| `cn_grants` | 中國政府公告頁（自動）＋ `curated/cn_grants.yaml`（人工清單，每週更新，`as_of` 超過 21 天警告） | grant | 回 0 筆代表壞了（不在 ALLOW_EMPTY）；usage own-summary |
+| `eu_ft` | EU Funding & Tenders Portal 搜尋 API（deadline ≥ 今天、AI 相關） | grant | `region_raw=eu` → 歐洲；CC BY 4.0；usage full；ALLOW_EMPTY |
+| `innovate_uk` | Innovate UK Business Connect「目前開放」列表＋詳情頁 | grant | 英國（歐盟資助的項目標歐洲）；今天截止且英國當地時刻已過的不收；ALLOW_EMPTY；usage own-summary |
+| `nlnet` | NLnet Foundation 開放徵件 | grant | 歐洲；0 筆代表壞了；usage own-summary |
+| `nedo` | NEDO 公募一覧（日本） | grant | 亞洲；需標示出處、商業轉載須先聯絡 NEDO → usage own-summary；ALLOW_EMPTY |
+| `kstartup` | K-Startup 진행중 公告（韓國） | grant | 亞洲；ALLOW_EMPTY；usage own-summary |
+| `zindi` | Zindi 競賽 API | hackathon | 全球可參加（以非洲議題為主）；0 筆代表壞了；usage own-summary |
 | ~~`kaggle`~~ | kaggle.com 內部 `ListCompetitions` | hackathon | **暫停**：非瀏覽器請求回 reCAPTCHA，轉接器保留未排程 |
 
 另有獨立的 **AI 動態** 管線 `signals.py` → `data/signals.json`（OpenRouter 模型 diff、Anthropic／OpenAI／Olshansk 官方公告、HF trending、HN、大廠新創方案頁監控）。
 
 `fetch.py` 的 `ATTRIBUTION` 每筆都要有 `license`（來源載明的授權，沒載明寫「未載明」）與 `usage`（`full` 可放摘要／`own-summary` 只放名稱金額截止日連結、摘要自寫並截 200 字／`link-only` 只放名稱日期連結）；`fetch.py` 統一套用，`scripts/validate.py` 斷言 link-only 來源不得有 description。
+
+地區詞彙：`global／china／india／us／canada／uk／europe／asia／taiwan／multi／other／unknown`。轉接器把真正的地區放在 `extra.region_raw`（`eu`／`europe`→europe；`japan`／`korea`／`singapore`／`asia`→asia；`uk`→uk；`africa`→other；`global`→global），`fetch.py` 的 `prepare` 統一對回 `region`。前端地區篩選有群組：歐洲含 uk、亞洲含 india（台灣、中國各自獨立），見 `web/app.js` 的 `REGION_GROUP`。
 
 單一來源失敗不影響其他來源；失敗的來源沿用上一次的資料並在 `run.json` 標 `failed`。
 

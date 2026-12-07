@@ -22,10 +22,14 @@ ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 SOURCES = ["freetokens", "aifree", "sourcey", "free_llm", "mnfst", "tokenation", "devpost", "freebie_radar",
            "superteam", "grants_gov", "nsf",
-           "bhuntr", "kktix", "sbir", "moda_adi", "nstc", "ida", "ttms", "taiwanjobs", "yourator"]
+           "bhuntr", "kktix", "sbir", "moda_adi", "nstc", "ida", "ttms", "taiwanjobs", "yourator",
+           "modelscope", "tianchi", "aistudio", "cn_grants",
+           "eu_ft", "innovate_uk", "nlnet",
+           "nedo", "kstartup", "zindi"]
 # kaggle 轉接器保留在 fetch/sources/kaggle.py，但內部端點對非瀏覽器請求回 reCAPTCHA（2026-11-30 實測），
 # 每天都會失敗亮黃條，所以先不排進每日來源；能穩定取得時再加回 SOURCES 並核對欄位。
-ALLOW_EMPTY = {"kaggle", "superteam", "nsf", "kktix", "nstc", "ida", "moda_adi", "taiwanjobs", "ttms"}   # 回 0 筆是正常結果
+ALLOW_EMPTY = {"kaggle", "superteam", "nsf", "kktix", "nstc", "ida", "moda_adi", "taiwanjobs", "ttms",
+               "modelscope", "tianchi", "aistudio", "nedo", "kstartup", "eu_ft", "innovate_uk"}   # 回 0 筆是正常結果
 # 授權列表（網站頁尾與 README 會顯示）。每筆必填：
 #   source  對應的轉接器名稱（SOURCES 裡的名字）
 #   license 該來源載明的授權；沒載明寫「未載明」
@@ -71,11 +75,33 @@ ATTRIBUTION = [
      "license": "政府資料開放授權條款-第1版", "usage": "full"},
     {"name": "Yourator", "source": "yourator", "url": "https://www.yourator.co",
      "license": "著作權屬平台", "usage": "link-only"},
+    {"name": "ModelScope 魔搭社區 比賽", "source": "modelscope", "url": "https://modelscope.cn/competition",
+     "license": "未載明", "usage": "own-summary"},
+    {"name": "天池 Tianchi", "source": "tianchi", "url": "https://tianchi.aliyun.com/competition",
+     "license": "未載明", "usage": "own-summary"},
+    {"name": "百度 AI Studio 比賽", "source": "aistudio", "url": "https://aistudio.baidu.com/competition",
+     "license": "未載明", "usage": "own-summary"},
+    {"name": "中國補助與扶持（官方公告＋人工清單）", "source": "cn_grants", "url": "https://www.gov.cn",
+     "license": "未載明", "usage": "own-summary"},
+    {"name": "EU Funding & Tenders Portal", "source": "eu_ft",
+     "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/home",
+     "license": "CC BY 4.0", "usage": "full"},
+    {"name": "Innovate UK Business Connect", "source": "innovate_uk", "url": "https://iuk-business-connect.org.uk",
+     "license": "未載明", "usage": "own-summary"},
+    {"name": "NLnet Foundation", "source": "nlnet", "url": "https://nlnet.nl", "license": "未載明", "usage": "own-summary"},
+    {"name": "NEDO 新エネルギー・産業技術総合開発機構", "source": "nedo", "url": "https://www.nedo.go.jp",
+     "license": "需標示出處；商業轉載須先聯絡 NEDO", "usage": "own-summary"},
+    {"name": "K-Startup（韓國創業振興院）", "source": "kstartup", "url": "https://www.k-startup.go.kr",
+     "license": "未載明", "usage": "own-summary"},
+    {"name": "Zindi", "source": "zindi", "url": "https://zindi.africa", "license": "未載明", "usage": "own-summary"},
 ]
 USAGE = {a["source"]: a["usage"] for a in ATTRIBUTION}
 DESC_MAX_OWN = 200
 # 每天都會變的相對時間字串：留著會讓每日 data 出現假差異，所以整合時拿掉
-VOLATILE_EXTRA = {"yourator": ("last_active",), "devpost": ("time_left",)}
+# 階段 C 的來源逐一查過：只有參賽人數／隊伍數（modelscope、aistudio、zindi 的 participants、tianchi 的 teams）每天會變
+VOLATILE_EXTRA = {"yourator": ("last_active",), "devpost": ("time_left",),
+                  "modelscope": ("participants",), "aistudio": ("participants",), "zindi": ("participants",),
+                  "tianchi": ("teams",)}
 
 
 def apply_usage(name, items):
@@ -128,8 +154,21 @@ def audience_filter(items):
     return out
 
 
+# 轉接器把真正的地區放在 extra.region_raw（region 先填 other）：整合時統一對回 schema 詞彙
+REGION_RAW = {"eu": "europe", "europe": "europe", "japan": "asia", "korea": "asia", "singapore": "asia", "asia": "asia",
+              "uk": "uk", "africa": "other", "global": "global"}
+
+
+def apply_region_raw(items):
+    for it in items:
+        raw = str((it.get("extra") or {}).get("region_raw") or "").strip().lower()
+        if raw in REGION_RAW:
+            it["region"] = [REGION_RAW[raw]]
+    return items
+
+
 def prepare(name, items):
-    return apply_usage(name, audience_filter(items))
+    return apply_usage(name, apply_region_raw(audience_filter(items)))
 
 
 def main():

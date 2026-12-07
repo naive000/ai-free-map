@@ -337,6 +337,7 @@ REGION_MAP = {
     "global": "global", "worldwide": "global", "cn": "china", "china": "china", "in": "india", "india": "india",
     "us": "us", "usa": "us", "united states": "us", "ca": "canada", "canada": "canada",
     "gb": "uk", "uk": "uk", "united kingdom": "uk", "tw": "taiwan", "taiwan": "taiwan",
+    "europe": "europe", "eu": "europe", "asia": "asia",
     "unknown": "unknown", "other": "other", "multi": "multi",
 }
 MULTI_THRESHOLD = 5          # 超過這個國家數（但不到 150）就收斂成 multi
@@ -344,7 +345,7 @@ GLOBAL_THRESHOLD = 150       # 國家清單 ≥150 視為全球
 
 
 def normalize_regions(regions):
-    """任意 region 清單 → 小而固定的詞彙：global/china/india/us/canada/uk/taiwan/multi/other/unknown。"""
+    """任意 region 清單 → 小而固定的詞彙：global/china/india/us/canada/uk/europe/asia/taiwan/multi/other/unknown。"""
     raw = {str(r).strip().lower() for r in (regions or []) if r and str(r).strip()}
     if not raw:
         return ["unknown"]

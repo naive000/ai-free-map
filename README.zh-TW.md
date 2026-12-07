@@ -4,7 +4,7 @@
 
 **線上唯讀版：https://naive000.github.io/ai-free-map/** ——每天抓完資料後自動更新；在上面的收下／略過只存在你的瀏覽器。
 
-每天自動彙整「**可以白拿的 AI 資源**」：免費 LLM API 額度、黑客松、新創雲端方案、AI 工具折扣、補助與就業、中國平台簽到積分——從 19 個上游來源合併去重，在本機的小型儀表板瀏覽與人工覆核。
+每天自動彙整「**可以白拿的 AI 資源**」：免費 LLM API 額度、黑客松、新創雲端方案、AI 工具折扣、補助與就業、中國平台簽到積分——從 30 個上游來源合併去重，在本機的小型儀表板瀏覽與人工覆核。
 
 - 6 個分類、**約 1,700 筆有效項目**，GitHub Actions 每天台灣時間 07:30 更新
 - **自上次造訪以來的變化**：新出現、從來源消失、7 天內截止
@@ -19,10 +19,10 @@
 |---|---|---|
 | `credit` 額度 | 免費 LLM API 額度、免費方案 | 502 |
 | `startup` 新創雲端 | 新創雲端／AI 額度方案 | 743 |
-| `hackathon` 比賽 | 黑客松與 AI 賞金（線上、限地區、線下） | 148 |
+| `hackathon` 比賽 | 黑客松、AI 競賽與賞金（線上、限地區、線下；含中國比賽平台與 Zindi） | 171 |
 | `deal` 折扣 | 付費 AI 工具折扣 | 25 |
 | `checkin` 中國平台積分 | 中國 AI 平台每日簽到額度 | 87 |
-| `grant` 補助與就業 | 補助、政府培訓課程與 AI 職缺（美國 Grants.gov、NSF；台灣 SBIR、數位產業署、TTMS、台灣就業通、Yourator） | 102 |
+| `grant` 補助與就業 | 補助、政府培訓課程與 AI 職缺（美國 Grants.gov、NSF；台灣 SBIR、數位產業署、TTMS、台灣就業通、Yourator；中國官方公告；歐盟 EU Funding & Tenders、英國 Innovate UK、NLnet；日本 NEDO、韓國 K-Startup） | 175 |
 
 只限學生的方案有收錄但預設隱藏（在 ⚙ 偏好打開）；只限教師、K-12 的方案不收。
 
@@ -100,6 +100,16 @@ Windows：把 `tools/start-ai-intel.vbs` 複製到桌面，雙擊即可（會先
 | [青年職訓資源網 TTMS](https://ttms.etraining.gov.tw) | 勞動部 AI 培訓課程 | 政府網站資料開放宣告 | 可放摘要 |
 | [台灣就業通](https://www.taiwanjobs.gov.tw) | 台灣公立就業職缺，以台北市為主（AI 相關） | 政府資料開放授權條款-第1版 | 可放摘要 |
 | [Yourator](https://www.yourator.co) | 台灣新創職缺（AI 相關） | 著作權屬平台 | 只放名稱、日期、連結 |
+| [魔搭 ModelScope 比賽](https://modelscope.cn/competition) | 中國 AI 比賽 | 未載明 | 自寫摘要 |
+| [天池 Tianchi](https://tianchi.aliyun.com/competition) | 中國 AI 比賽（阿里雲） | 未載明 | 自寫摘要 |
+| [百度 AI Studio 比賽](https://aistudio.baidu.com/competition) | 中國 AI 比賽 | 未載明 | 自寫摘要 |
+| 中國補助與扶持（官方公告＋人工清單） | 中國 AI 補助與扶持計畫 | 未載明 | 自寫摘要 |
+| [EU Funding & Tenders Portal](https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/home) | 歐盟補助徵件（AI 相關） | CC BY 4.0 | 可放摘要 |
+| [Innovate UK Business Connect](https://iuk-business-connect.org.uk) | 英國創新補助（AI 相關） | 未載明 | 自寫摘要 |
+| [NLnet Foundation](https://nlnet.nl) | 開源／開放網路技術補助 | 未載明 | 自寫摘要 |
+| [NEDO](https://www.nedo.go.jp) | 日本研發公募（AI 相關） | 需標示出處；商業轉載須先聯絡 NEDO | 自寫摘要 |
+| [K-Startup](https://www.k-startup.go.kr) | 韓國創業支援公告（AI 相關） | 未載明 | 自寫摘要 |
+| [Zindi](https://zindi.africa) | 有獎金的 AI 競賽（以非洲為主、全球可參加） | 未載明 | 自寫摘要 |
 
 AI 動態：[OpenRouter](https://openrouter.ai) 模型 API、Anthropic 與 OpenAI 官方公告、[Olshansk/rss-feeds](https://github.com/Olshansk/rss-feeds)、Hugging Face 熱門、Hacker News。
 

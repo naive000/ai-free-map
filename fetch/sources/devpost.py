@@ -9,7 +9,7 @@ NAME = "devpost"
 URL = "https://devpost.com/api/hackathons?status[]=open&status[]=upcoming&page={page}"
 MAX_PAGES = 30
 
-# ---- 地區：地點字串 → schema 詞彙（global/china/india/us/canada/uk/taiwan/multi/other/unknown）----
+# ---- 地區：地點字串 → schema 詞彙（global/china/india/us/canada/uk/europe/asia/taiwan/multi/other/unknown）----
 _US_STATES = ("AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY "
               "NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC").replace(" ", "|")
 _LOC_REGION = [
@@ -18,10 +18,19 @@ _LOC_REGION = [
     ("canada", re.compile(r"\bcanada\b|\b(toronto|vancouver|montreal|ottawa|calgary|oakville)\b", re.I)),
     ("uk", re.compile(r"\b(uk|united kingdom|england|scotland|wales|london)\b", re.I)),
     ("taiwan", re.compile(r"taiwan|台灣|臺灣|\b(taipei|taichung|kaohsiung|hsinchu)\b", re.I)),
-    ("china", re.compile(r"\bchina\b|中國|中国|\b(beijing|shanghai|shenzhen|hong kong)\b", re.I)),
-    # 下面這些 schema 沒有專屬詞彙，統一歸 other；列出來只是明確表示「認得、但沒有專屬分類」
-    ("other", re.compile(r"\b(singapore|japan|tokyo|korea|seoul|germany|france|spain|barcelona|australia|nepal|"
-                         r"brazil|nigeria|kenya|uae|dubai|israel|netherlands|italy|indonesia|vietnam|thailand)\b", re.I)),
+    ("china", re.compile(r"\bchina\b|中國|中国|\b(beijing|shanghai|shenzhen)\b", re.I)),
+    # 亞洲（日韓星、東南亞、香港等；印度、台灣、中國各自獨立）
+    ("asia", re.compile(r"\b(singapore|japan|tokyo|osaka|korea|seoul|hong kong|malaysia|kuala lumpur|thailand|bangkok|"
+                        r"vietnam|hanoi|ho chi minh|indonesia|jakarta|bali|philippines|manila|pakistan|karachi|lahore|"
+                        r"bangladesh|dhaka|sri lanka|colombo|nepal|kathmandu)\b", re.I)),
+    # 歐洲（英國另有 uk 詞彙）
+    ("europe", re.compile(r"\b(germany|berlin|munich|hamburg|france|paris|spain|madrid|barcelona|italy|milan|rome|"
+                          r"netherlands|amsterdam|poland|warsaw|krakow|sweden|stockholm|switzerland|zurich|geneva|"
+                          r"austria|vienna|belgium|brussels|ireland|dublin|portugal|lisbon|denmark|copenhagen|norway|oslo|"
+                          r"finland|helsinki|czech(?:ia| republic)?|prague|hungary|budapest|romania|bucharest|greece|athens|"
+                          r"ukraine|estonia|tallinn|lithuania|latvia|croatia|serbia|bulgaria|slovenia|slovakia|luxembourg)\b", re.I)),
+    # 下面這些沒有專屬詞彙，統一歸 other；列出來只是明確表示「認得、但沒有專屬分類」
+    ("other", re.compile(r"\b(australia|brazil|nigeria|kenya|uae|dubai|israel)\b", re.I)),
 ]
 # 地點字串認不出來時，用獎金幣別當弱線索（只對實體活動用）
 _CUR_REGION = {"CAD": "canada", "INR": "india", "GBP": "uk"}
@@ -116,7 +125,10 @@ def _selftest():
     assert parse_prize("$<span data-currency-value>0</span>") == (None, None)
     assert parse_prize("Other stuff") == (None, None) and parse_prize(None) == (None, None)
     assert _loc_region("San Francisco, California, USA") == "us" and _loc_region("Austin, TX, USA") == "us"
-    assert _loc_region("Singapore") == "other" and _loc_region("Gurugram, Delhi NCR") == "india"
+    assert _loc_region("Singapore") == "asia" and _loc_region("Tokyo, Japan") == "asia" and _loc_region("Hong Kong") == "asia"
+    assert _loc_region("Berlin, Germany") == "europe" and _loc_region("Paris, France") == "europe" and _loc_region("London, UK") == "uk"
+    assert _loc_region("Paris, TX, USA") == "us" and _loc_region("Beijing") == "china" and _loc_region("Dubai") == "other"
+    assert _loc_region("Gurugram, Delhi NCR") == "india"
     assert _loc_region("Rice Hall") == "other" and _loc_region("Rice Hall", "CAD") == "canada"
 
 

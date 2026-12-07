@@ -1,0 +1,25 @@
+# 中國 AI 補助與扶持：人工清單（每週更新一次；as_of 超過 21 天 fetch 會警告）。
+# 只收有官方網址、確認「已開」、現在仍可申請或常態開放的項目；摘要為自己寫的短文。ref 是固定 slug，之後不要改。
+as_of: "2026-12-08"
+items:
+  - ref: huawei-cloud-startup
+    title: 华为云初创计划
+    provider: 华为云
+    url: https://www.huaweicloud.com/startup/
+    value: 最高 ¥1,000,000 代金券
+    amount_cny: 1000000
+    eligibility: 成立不超過 5 年、未上市、未被上市公司控股的初創企業；頁面稱面向全球初創企業，是否須為大陸公司頁面未說明
+    summary: 華為雲給初創企業的扶持計畫，提供最高 100 萬人民幣的雲服務代金券，並附技術支持與培訓；常年受理，頁面未見截止日。
+    confirmed: 已開
+    rolling: true
+
+  # 來源為騰訊新聞稿，非官方規則頁，官方入口在微信小程序後台
+  - ref: tencent-ai-miniprogram-growth
+    title: AI 小程序成长计划
+    provider: 腾讯（微信小程序）
+    url: https://news.qq.com/rain/a/20260105A04PRF00
+    value: 混元文生文共 1 億 Token＋文生圖 1 萬張
+    claim_deadline: "2026-12-31"
+    eligibility: 工具類、AI 原生類、娛樂類的微信小程序開發者，須在微信小程序後台報名；其他門檻頁面未說明
+    summary: 騰訊對微信小程序開發者的 AI 激勵計畫，送混元模型 Token 與文生圖額度，新開發者另有雲開發與數據分析的免費期；激勵期到 2026 年底。
+    confirmed: 已開（騰訊新聞稿，非官方規則頁）

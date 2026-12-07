@@ -7,7 +7,14 @@ const CATS = [
   { key: "grant", label: "補助與就業" },
   { key: "checkin", label: "中國平台積分" },
 ];
-const REGION_LABEL = { global: "全球／線上", taiwan: "台灣", india: "印度", china: "中國", us: "美國", canada: "加拿大", uk: "英國", multi: "多國（限部分國家）", other: "其他地區", unknown: "未標示" };
+const REGION_LABEL = { global: "全球／線上", taiwan: "台灣", india: "印度", china: "中國", us: "美國", canada: "加拿大", uk: "英國", europe: "歐洲", asia: "亞洲", multi: "多國（限部分國家）", other: "其他地區", unknown: "未標示" };
+/* 地區群組：篩選選到群組 key 時，群組內所有地區都算命中（歐洲含英國；亞洲含印度；台灣、中國各自獨立）。
+   地區篩選（renderControls／filtered）與自然語句解析（views.js 的 parseAsk／askResults）都走這張表 */
+const REGION_GROUP = { europe: ["europe", "uk"], asia: ["asia", "india"] };
+function regionHit(it, key) {
+  const set = REGION_GROUP[key] || [key];
+  return (it.region || []).some((r) => set.includes(r));
+}
 const KIND_LABEL = { training: "培訓", job: "職缺" };   // grant 分類下的子類型（extra.kind）
 function twdText(n) { return n >= 1e4 ? `NT$${+(n / 1e4).toFixed(1)} 萬` : `NT$${n.toLocaleString()}`; }
 /* 金額文字：來源有 value 就用它；沒有時改用 extra.prize_twd／grant_twd 的台幣數字 */
@@ -145,7 +152,7 @@ function filtered() {
     if (it.category !== S.tab) return false;
     if (!baseFilter(it)) return false;
     if (q.length && !q.every((w) => it._hay.includes(w))) return false;
-    if (S.region && !(it.region || []).includes(S.region)) return false;
+    if (S.region && !regionHit(it, S.region)) return false;
     if (S.mode && it.mode !== S.mode) return false;
     if (S.nocard && it.requires_card !== false) return false;
     for (const t of S.tags) if (!(it.tags || []).includes(t)) return false;
@@ -231,7 +238,9 @@ function renderBanner() {
 
 function renderControls() {
   const inTab = ITEMS.filter((it) => it.category === S.tab && baseFilter(it));
-  const regions = [...new Set(inTab.flatMap((it) => it.region || []))].sort();
+  const regions = [...new Set(inTab.flatMap((it) => it.region || []))];
+  for (const [g, members] of Object.entries(REGION_GROUP)) if (members.some((m) => regions.includes(m)) && !regions.includes(g)) regions.push(g);   // 只有英國／印度時也要有「歐洲」「亞洲」可選
+  regions.sort();
   if (S.region && !regions.includes(S.region)) S.region = "";
   $("region").innerHTML = `<option value="">所有地區</option>` + regions.map((r) => `<option value="${r}" ${S.region === r ? "selected" : ""}>${REGION_LABEL[r] || r}</option>`).join("");
   $("region").hidden = regions.length < 2;

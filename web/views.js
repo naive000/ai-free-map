@@ -135,7 +135,9 @@ function parseAsk(s) {
   take(/免綁卡|免信用卡|不綁卡|不用卡|免卡|no\s*card/i, { k: "nocard", l: "標明免信用卡" });
   take(/線上|线上|online|遠端/i, { k: "mode", v: "online", l: "線上" }) || take(/線下|线下|實體|offline/i, { k: "mode", v: "offline", l: "線下" });
   take(/印度|india/i, { k: "region", v: "india", l: "地區＝印度（含全球）" }) || take(/美國|美国/, { k: "region", v: "us", l: "地區＝美國（含全球）" })
-    || take(/台灣|臺灣|台湾/, { k: "region", v: "taiwan", l: "地區＝台灣（含全球）" }) || take(/中國|中国/, { k: "region", v: "china", l: "地區＝中國（含全球）" });
+    || take(/台灣|臺灣|台湾/, { k: "region", v: "taiwan", l: "地區＝台灣（含全球）" }) || take(/中國|中国/, { k: "region", v: "china", l: "地區＝中國（含全球）" })
+    || take(/歐洲|欧洲|europe/i, { k: "region", v: "europe", l: "地區＝歐洲（含英國、全球）" })
+    || take(/亞洲|亚洲|日本|韓國|韩国|japan|korea/i, { k: "region", v: "asia", l: "地區＝亞洲（含印度、全球）" });
   // 金額：要有「獎金／超過／$／k／萬／美元／以上」其中一個，避免把 GPT-5 的 5 當成金額
   const mm = rest.match(/(獎金|奖金|價值)?\s*(超過|大於|至少|>=?|≥)?\s*(\$)?\s*(\d+(?:\.\d+)?)\s*(k|K|萬|万|千|m|M)?\s*(美元|美金|USD|usd)?\s*(以上)?/);
   if (mm && (mm[1] || mm[2] || mm[3] || mm[5] || mm[6] || mm[7])) {
@@ -163,7 +165,7 @@ function askResults() {
     else if (t.k === "cat") xs = xs.filter((it) => it.category === t.v);
     else if (t.k === "nocard") xs = xs.filter((it) => it.requires_card === false);
     else if (t.k === "mode") xs = xs.filter((it) => it.mode === t.v);
-    else if (t.k === "region") xs = xs.filter((it) => (it.region || []).some((r) => r === t.v || r === "global"));
+    else if (t.k === "region") xs = xs.filter((it) => regionHit(it, t.v) || (it.region || []).includes("global"));
     else if (t.k === "min") xs = xs.filter((it) => (it.prize_usd || 0) >= t.v);
     else if (t.k === "new") xs = xs.filter(isNew);
     else if (t.k === "ver") xs = xs.filter((it) => it.review?.status === "verified");
