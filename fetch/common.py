@@ -16,6 +16,8 @@ CACHE = ROOT / ".cache"
 UA = "ai-intel-dashboard/2.0 (+https://github.com)"
 OFFLINE = os.environ.get("AIINTEL_OFFLINE") == "1"   # 1 = 只讀 .cache，不連網（開發用）
 TZ = dt.timezone(dt.timedelta(hours=8))               # 「今天」以台灣時間計
+DEFAULT_TIMEOUT = 30       # http_get／post_json／post_form 單次請求逾時秒數（要更久的轉接器自己帶 timeout=）
+PRIVATE_TEXT = CACHE / "private_text.json"   # own-summary 來源的原文（description／eligibility）：只留本機，供 enrich 組 prompt
 
 
 def now_iso():
@@ -27,7 +29,24 @@ def today():
     return override or dt.datetime.now(TZ).date().isoformat()
 
 
-def http_get(url, timeout=60, retries=2, binary=False, headers=None):
+def load_private_text():
+    """讀 .cache/private_text.json：{"<來源>:<ref>": {"description":…, "eligibility":…}}；沒有或壞掉回 {}。"""
+    try:
+        d = json.loads(PRIVATE_TEXT.read_text())
+    except (OSError, ValueError):
+        return {}
+    return d if isinstance(d, dict) else {}
+
+
+def save_private_text(d):
+    """原子寫入 .cache/private_text.json（.cache/ 已 gitignore，不會公開）。"""
+    CACHE.mkdir(exist_ok=True)
+    tmp = PRIVATE_TEXT.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
+    os.replace(tmp, PRIVATE_TEXT)
+
+
+def http_get(url, timeout=DEFAULT_TIMEOUT, retries=2, binary=False, headers=None):
     """GET 並寫入 .cache；AIINTEL_OFFLINE=1 時直接讀快取。headers 可覆寫預設（例如 {"User-Agent": BROWSER_UA}）。"""
     CACHE.mkdir(exist_ok=True)
     key = CACHE / hashlib.sha1(url.encode()).hexdigest()
@@ -79,6 +98,37 @@ def previous_items(name, pred=None):
             and not (it.get("claim_deadline") and it["claim_deadline"] < day)]
 
 
+CARRY_DAYS = 14             # 滑動視窗來源：上一份快照有、這次沒抓到的職缺，最多沿用幾天
+CARRY_MAX_TOTAL = 120       # 沿用後的輸出總數上限（超過丟最舊的）
+
+
+def carry_window(name, fresh, max_days=CARRY_DAYS, max_total=CARRY_MAX_TOTAL):
+    """滑動視窗來源（只取排序前 N 筆，例如 yourator、taiwanjobs）：職缺只是排序掉出視窗，不該被當成「消失」。
+    上一份快照有、這次沒抓到、而且還沒過 max_days 天的項目沿用進輸出；輸出總數不超過 max_total（超過時丟最舊的沿用項）。
+    天數起點＝extra.published 與 extra.first_fetched 中較晚者。first_fetched 是首次進快照的日期（穩定值，不會每天變）：
+    新項目寫入今天，已在快照裡的沿用舊值，快照裡沒有這個欄位的補今天。"""
+    day = today()
+    prev = {item_ref(i): i for i in previous_items(name)}
+    for it in fresh:
+        old = prev.get(item_ref(it)) or {}
+        it.setdefault("extra", {})["first_fetched"] = (old.get("extra") or {}).get("first_fetched") or day
+    seen = {item_ref(i) for i in fresh}
+    t0 = dt.date.fromisoformat(day)
+    kept = []
+    for ref, old in prev.items():
+        if ref in seen:
+            continue
+        ex = old.setdefault("extra", {})
+        first = to_date(ex.get("first_fetched")) or day
+        ex["first_fetched"] = first
+        basis = max(first, to_date(ex.get("published")) or first)
+        if (t0 - dt.date.fromisoformat(basis)).days > max_days:
+            continue
+        kept.append((basis, ref, old))
+    kept.sort(key=lambda x: (x[0], x[1]), reverse=True)           # 新的在前，超過上限時丟最舊的
+    return fresh + [o for _, _, o in kept[:max(0, max_total - len(fresh))]]
+
+
 def get_json(url, **kw):
     return json.loads(http_get(url, **kw))
 
@@ -86,7 +136,7 @@ def get_json(url, **kw):
 BROWSER_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 
 
-def post_json(url, body, headers=None, timeout=60, retries=2):
+def post_json(url, body, headers=None, timeout=DEFAULT_TIMEOUT, retries=2):
     """POST JSON 並回傳解析後的 JSON；寫入／讀取 .cache（key = url + body），AIINTEL_OFFLINE=1 時只讀快取。
     回應不是 JSON（例如被擋下的 HTML 驗證頁）就丟 RuntimeError，不會把垃圾寫進快取。"""
     CACHE.mkdir(exist_ok=True)
@@ -116,7 +166,7 @@ def post_json(url, body, headers=None, timeout=60, retries=2):
     raise RuntimeError(f"POST {url} 失敗：{last}")
 
 
-def post_form(url, fields, headers=None, timeout=60, retries=2):
+def post_form(url, fields, headers=None, timeout=DEFAULT_TIMEOUT, retries=2):
     """POST 表單（application/x-www-form-urlencoded）回傳文字；快取 key = url + 欄位，AIINTEL_OFFLINE=1 時只讀快取。"""
     CACHE.mkdir(exist_ok=True)
     payload = urllib.parse.urlencode(fields, doseq=True).encode("utf-8")
@@ -232,6 +282,52 @@ def clean(s, maxlen=None):
     if maxlen and len(s) > maxlen:
         s = s[: maxlen - 1].rstrip() + "…"
     return s or None
+
+
+# ---- 公開文字裡的聯絡資訊（電話、email、聯絡人字句）----
+EMAIL_RX = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+")
+_PHONE_ALT = "|".join([
+    r"\+886[\s-]*\(?0?\d{1,2}\)?[\s-]*\d{3,4}[\s-]*\d{3,4}",                    # +886-2-2701-9808、+886 912 345 678
+    r"[(（]0\d{1,2}[)）][\s-]*\d{3,4}[\s-]*\d{3,4}",                              # (02) 2701-9808
+    r"(?<![\d\-.])0\d{1,2}[\s-]\d{3,4}[\s-]\d{3,4}(?!\d)",                       # 02-2701-9808、0912-345-678
+    r"(?<!\d)09\d{8}(?!\d)",                                                    # 0912345678
+    r"(?<!\d)0[2-8]\d{7,8}(?!\d)",                                              # 0227019808
+    r"\+\d{1,3}[\s-]*\(?\d{1,4}\)?(?:[\s-]*\d{2,4}){2,3}",                      # 國際格式
+    r"(?<!\d)\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}(?!\d)",                          # (415) 555-1234
+])
+_EXT = r"(?:#|＃|分機|分机|ext\.?|Ext\.?|轉)\s*\d{1,6}(?:\s*[（(][^）)]{1,6}[）)])?"
+_PHONE_LABEL = r"(?:(?:聯絡|連絡|聯繫|公司|辦公室)?電話|電　話|傳真|手機|Tel\.?|TEL|Phone|Fax|FAX|Mobile)\s*[:：]?\s*"
+PHONE_RX = re.compile(rf"(?:{_PHONE_LABEL})?(?:{_PHONE_ALT})(?:\s*{_EXT}(?:\s*[、,，/]\s*{_EXT})*)?")
+_CONTACT_KW = "聯絡人|聯絡電話|聯絡資訊|聯絡方式|聯絡窗口|連絡人|連絡電話|聯繫電話|聯繫窗口|洽詢|承辦人員|承辦人|諮詢專線"
+CONTACT_RX = re.compile(rf"(?:[一二三四五六七八九十]+[、.]\s*)?(?:歡迎|請)?(?:{_CONTACT_KW})[^。！？!?]*(?:[。！？!?]|$)")
+_HONORIFIC_RX = re.compile(r"\s*[（(][^()（）]{1,4}(?:小姐|先生|女士)[)）]")
+_EMAIL_LABELED = re.compile(r"(?:(?:e-?mail|電子郵件|信箱)\s*[:：]?\s*)?" + EMAIL_RX.pattern, re.I)
+
+
+def _is_phone(m):
+    return len(re.sub(r"\D", "", m.group(0))) >= 8
+
+
+def has_contact(text):
+    """文字是否含電話或 email 樣式（validate 的品質警告用）。"""
+    t = text or ""
+    return bool(EMAIL_RX.search(t)) or any(_is_phone(m) for m in PHONE_RX.finditer(t))
+
+
+def scrub_contact(text):
+    """公開文字拿掉聯絡資訊：「聯絡人／洽詢／承辦人／聯絡資訊／聯絡電話」起頭到該句結尾、電話樣式（市話、手機、分機、+886、
+    (02) xxxx-xxxx #123 與括號稱謂）、email。清完沒字了回 None；沒有聯絡資訊的文字原樣回傳（不改動空白）。"""
+    if not text:
+        return text
+    t = CONTACT_RX.sub(" ", text)
+    t = PHONE_RX.sub(lambda m: " " if _is_phone(m) else m.group(0), t)
+    t = _HONORIFIC_RX.sub("", t)
+    t = _EMAIL_LABELED.sub(" ", t)
+    if t == text:
+        return text
+    t = re.sub(r"\s+", " ", t).strip()
+    t = re.sub(r"[，、；;,\s]+$", "", t)
+    return t or None
 
 
 # ---- 受眾排除：學生、教師、K-12 ----

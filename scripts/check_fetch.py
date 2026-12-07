@@ -6,12 +6,20 @@
   2. cn_grants：單一子來源失敗 → 沿用上一份屬於它的項目、ERRORS 記錄、其他來源不受影響；已過期的不沿用；全死才 raise
   3. bhuntr：個別競賽頁失敗 → 沿用上一份同 ref 的項目、ERRORS 記錄；失敗頁超過一半 → raise
   4. kstartup／zindi／nedo：請求額度用完不 raise，剩下的不讀詳情（沿用上一份或只用列表資訊）並記 ERRORS
+  5. fetch.py 牆鐘上限：某來源睡 5 秒、預算 1 秒 → 該來源 failed（逾時）並沿用上一份、其他來源正常、整體不卡；
+     整體上限用完 → 還沒跑的來源當失敗沿用上一份；http_get／post_json／post_form 預設 timeout 30 秒、modelscope 仍 180 秒
+  6. apply_usage：own-summary 公開的 description／eligibility 清空（curated 例外）、extra 只留白名單鍵或短值、
+     原文進私有檔、student_only／ai_specific 旗標保留、重讀快照冪等；link-only 照舊
+  7. scrub_contact：電話、email、聯絡人字句清掉（含 moda_adi 那筆：電話(02) 2701-9808 #113(趙小姐)）
+  8. 滑動視窗（yourator、taiwanjobs）：掉出視窗但未滿 14 天的職缺沿用、first_fetched 穩定、輸出總數 <= 120
+  9. 來源已被移除（不在 SOURCES）的項目：整筆清掉、不算消失、歷史 gone 清單也不含
 """
 import contextlib
 import datetime as dt
 import io
 import json
 import os
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -22,7 +30,19 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from fetch import common  # noqa: E402
-from fetch.sources import bhuntr, cn_grants as cg, kstartup, nedo, zindi  # noqa: E402
+from fetch.sources import bhuntr, cn_grants as cg, kstartup, nedo, taiwanjobs, yourator, zindi  # noqa: E402
+import importlib.util  # noqa: E402
+import inspect  # noqa: E402
+import shutil  # noqa: E402
+import threading  # noqa: E402
+import time  # noqa: E402
+import types  # noqa: E402
+
+import merge  # noqa: E402
+
+_spec = importlib.util.spec_from_file_location("_fetch_entry", ROOT / "fetch.py")   # fetch.py 與 fetch/ 同名，用路徑載入
+F = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(F)
 
 DAY = "2026-12-08"
 FAILS = []
@@ -336,8 +356,346 @@ def t_nedo():
         snap.close()
 
 
+# ---------------------------------------------------------------- 5. 牆鐘上限
+def fake_item(src, n, **kw):
+    return common.make_item(source=src, ref=str(n), category="credit", title=f"{src} offer {n}", provider=f"{src} corp",
+                            url=f"https://{src}.example.invalid/offer/{n}", fetched_at="2026-12-08T00:00:00Z",
+                            region=["global"], **kw)
+
+
+def install_fake(name, fn, errors=()):
+    mod = types.ModuleType(f"fetch.sources.{name}")
+    mod.fetch = fn
+    mod.ERRORS = list(errors)
+    sys.modules[f"fetch.sources.{name}"] = mod
+    return mod
+
+
+class MainEnv:
+    """把 fetch.py 的 DATA／SOURCES 指到暫存資料夾與假來源，呼叫 F.main()；回傳（status 清單, data）。"""
+
+    def __init__(self, sources):
+        self.tmp = Path(tempfile.mkdtemp(prefix="chkmain-"))
+        self.saved = (F.DATA, F.SOURCES, F.SOURCE_BUDGET_SEC, F.SOURCE_BUDGETS, F.FETCH_BUDGET_SEC, sys.argv)
+        F.DATA, F.SOURCES = self.tmp, list(sources)
+        self.saved_priv, common.PRIVATE_TEXT = common.PRIVATE_TEXT, self.tmp / "private_text.json"   # 不碰真的 .cache
+        F.ALLOW_EMPTY.update(sources)
+        sys.argv = ["fetch.py"]
+
+    def run(self):
+        t0 = time.time()
+        with quiet():
+            try:
+                F.main()
+                self.exit = 0
+            except SystemExit as e:
+                self.exit = e.code
+        self.secs = time.time() - t0
+        self.run_json = json.loads((self.tmp / "run.json").read_text())
+        self.data = json.loads((self.tmp / "data.json").read_text())
+        self.st = {x["name"]: x for x in self.run_json["sources"]}
+        return self
+
+    def close(self):
+        F.DATA, F.SOURCES, F.SOURCE_BUDGET_SEC, F.SOURCE_BUDGETS, F.FETCH_BUDGET_SEC, sys.argv = self.saved
+        common.PRIVATE_TEXT = self.saved_priv
+        for n in list(sys.modules):
+            if n.startswith("fetch.sources.fake") or n.startswith("fetch.sources.gone"):
+                del sys.modules[n]
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+
+def t_budget():
+    print("[5] fetch.py 牆鐘上限")
+    sleep_for = [0]
+    env = MainEnv(["fakea", "fakeb", "fakec"])
+    try:
+        install_fake("fakea", lambda at: [fake_item("fakea", 1)])
+        install_fake("fakeb", lambda at: (time.sleep(sleep_for[0]), [fake_item("fakeb", 1), fake_item("fakeb", 2)])[1])
+        install_fake("fakec", lambda at: [fake_item("fakec", 1)])
+        F.SOURCE_BUDGET_SEC, F.SOURCE_BUDGETS, F.FETCH_BUDGET_SEC = 1, {}, 60
+        env.run()
+        check("基準：3 個來源都 ok、共 4 筆", all(x["status"] == "ok" for x in env.st.values()) and env.data["meta"]["total"] == 4,
+              env.run_json["sources"])
+        sleep_for[0] = 5
+        env.run()
+        b = env.st["fakeb"]
+        check("fakeb 睡 5 秒、預算 1 秒 → failed、error 寫「逾時 1 秒」", b["status"] == "failed" and "逾時 1 秒" in b["error"], b)
+        check("fakeb 沿用上一份（used_snapshot=2）、4 筆都還在、新增／消失 0",
+              b.get("used_snapshot") == 2 and env.data["meta"]["total"] == 4 and env.data["meta"]["gone_today"] == 0
+              and env.data["meta"]["added_today"] == 0, (b, env.data["meta"]["total"], env.data["meta"]["gone_today"]))
+        check("其他來源正常（fakea、fakec ok）", env.st["fakea"]["status"] == "ok" and env.st["fakec"]["status"] == "ok")
+        check("整體不卡：只多等約 1 秒（< 3.5 秒，不是 5 秒）", env.secs < 3.5, round(env.secs, 1))
+        check("status.json 是 warn（來源失敗沿用上一份）、不是 fail",
+              json.loads((env.tmp / "status.json").read_text())["level"] == "warn")
+        # SOURCE_BUDGETS 個別放寬：fakeb 預算 8 秒、睡 2 秒 → 成功
+        sleep_for[0] = 2
+        F.SOURCE_BUDGETS = {"fakeb": 8}
+        env.run()
+        check("SOURCE_BUDGETS 個別放寬：fakeb 預算 8 秒、睡 2 秒 → ok", env.st["fakeb"]["status"] == "ok", env.st["fakeb"])
+        # 整體上限：1 秒；fakea 很快、fakeb 要睡 5 秒被限縮到剩餘時間、fakec 沒機會跑
+        F.SOURCE_BUDGETS, F.SOURCE_BUDGET_SEC, F.FETCH_BUDGET_SEC = {}, 30, 1
+        sleep_for[0] = 5
+        env.run()
+        b, c = env.st["fakeb"], env.st["fakec"]
+        check("整體上限用完：fakeb 被限縮到剩餘時間而逾時（沿用上一份）", b["status"] == "failed" and "逾時" in b["error"]
+              and b.get("used_snapshot") == 2, b)
+        check("整體上限用完：fakec 直接當失敗（整體逾時）並沿用上一份", c["status"] == "failed" and "整體逾時" in c["error"]
+              and c.get("used_snapshot") == 1, c)
+        check("整體上限用完：共 4 筆沒少、消失 0、整體 < 3.5 秒",
+              env.data["meta"]["total"] == 4 and env.data["meta"]["gone_today"] == 0 and env.secs < 3.5,
+              (env.data["meta"]["total"], round(env.secs, 1)))
+    finally:
+        env.close()
+    # 預設值與環境變數
+    out = subprocess.run([sys.executable, "-c", "import importlib.util as u;s=u.spec_from_file_location('f','fetch.py');"
+                          "m=u.module_from_spec(s);s.loader.exec_module(m);print(m.SOURCE_BUDGET_SEC,m.FETCH_BUDGET_SEC,m.SOURCE_BUDGETS)"],
+                         capture_output=True, text=True, cwd=str(ROOT), env={k: v for k, v in os.environ.items()
+                                                                              if k not in ("SOURCE_BUDGET_SEC", "FETCH_BUDGET_SEC")})
+    check("預設 150／780 秒、modelscope 與 bhuntr 放寬到 240", out.stdout.startswith("150.0 780.0") and "'modelscope': 240" in out.stdout
+          and "'bhuntr': 240" in out.stdout, out.stdout + out.stderr)
+    out = subprocess.run([sys.executable, "-c", "import importlib.util as u;s=u.spec_from_file_location('f','fetch.py');"
+                          "m=u.module_from_spec(s);s.loader.exec_module(m);print(m.SOURCE_BUDGET_SEC,m.FETCH_BUDGET_SEC)"],
+                         capture_output=True, text=True, cwd=str(ROOT), env=dict(os.environ, SOURCE_BUDGET_SEC="7", FETCH_BUDGET_SEC="99"))
+    check("環境變數可覆寫兩個上限", out.stdout.split() == ["7.0", "99.0"], out.stdout + out.stderr)
+    for fn in (common.http_get, common.post_json, common.post_form):
+        sig = inspect.signature(fn).parameters
+        check(f"{fn.__name__} 預設 timeout 30、retries 2", sig["timeout"].default == 30 and sig["retries"].default == 2,
+              (sig["timeout"].default, sig["retries"].default))
+    from fetch.sources import modelscope
+    check("modelscope 明確帶 timeout=180（不受預設影響）", "timeout=180" in inspect.getsource(modelscope))
+
+
+# ---------------------------------------------------------------- 6. apply_usage
+def t_usage():
+    print("[6] apply_usage：own-summary 不公開原文")
+    LONG = "This challenge asks teams to predict crop yield from satellite images and weather data. " * 4
+    ELIG = "Open to everyone worldwide. Contact organizer: Jane Doe, jane@example.org, +1 415 555 1234."
+    ex = {"kind": "contest", "region_raw": "global", "ai_specific": True, "currency": "USD", "amount": 5000,
+          "image": "https://cdn.example.invalid/" + "a" * 90 + ".png", "award_text": "short award text",
+          "note": "short note", "ai_note": "Note that AI is out of scope", "prose": "x" * 120, "deadline_local": "2027-01-01",
+          "organizers": ["某單位"], "participants": 12}
+    it = common.make_item(source="zindi", ref="z1", category="hackathon", title="Zindi Student Challenge", provider="Zindi",
+                          url="https://zindi.example.invalid/1", fetched_at="2026-12-08T00:00:00Z", value="$5,000",
+                          description=LONG, eligibility="Students only. " + ELIG, claim_deadline="2027-01-01",
+                          location="Online", extra=dict(ex))
+    priv = {}
+    out = F.prepare("zindi", [it], priv)[0]
+    check("description／eligibility 清成 None", out["description"] is None and out["eligibility"] is None)
+    check("title、provider、value、location、日期保留", out["title"] == "Zindi Student Challenge" and out["provider"] == "Zindi"
+          and out["value"] and out["location"] == "Online" and out["claim_deadline"] == "2027-01-01")
+    check("student_only 在清掉原文之前算好（eligibility 寫 Students only）", out["student_only"] is True)
+    e = out["extra"]
+    check("extra：自由文字（award_text、note、ai_note、120 字的 prose）拿掉",
+          not ({"award_text", "note", "ai_note", "prose"} & set(e)), sorted(e))
+    check("extra：結構化欄位保留（kind、ai_specific、amount、currency、organizers、deadline_local）；participants 是每天會變的，照舊拿掉",
+          all(k in e for k in ("kind", "ai_specific", "amount", "currency", "organizers", "deadline_local")) and "participants" not in e, sorted(e))
+    check("extra：白名單的長網址（image 90+ 字）保留", e.get("image", "").startswith("https://cdn"), e.get("image"))
+    key = it["refs"][0]
+    check("原文進私有檔：key＝來源:ref，且已拿掉電話與 email（scrub 在前）",
+          key == "zindi:z1" and priv[key]["description"].startswith("This challenge") and "Open to everyone" in priv[key]["eligibility"]
+          and "jane@" not in priv[key]["eligibility"] and "555" not in priv[key]["eligibility"], priv)
+    # 重讀快照（已清掉原文）：冪等、旗標不丟、不覆蓋私有檔
+    snap = json.loads(json.dumps(out))
+    priv2 = {}
+    again = F.prepare("zindi", [snap], priv2)[0]
+    check("重讀快照：旗標 student_only／ai_specific 仍在、內容不變、私有檔沒有新寫入",
+          again["student_only"] is True and again["extra"] == out["extra"] and again["description"] is None and priv2 == {})
+    # curated 例外
+    cur = common.make_item(source="cn_grants", ref="curated-1", category="grant", title="人工清單", provider="x",
+                           url="https://example.invalid/c", fetched_at="2026-12-08T00:00:00Z", region=["china"],
+                           description="我們自己寫的摘要。" * 40, eligibility="我們自己寫的資格", extra={"kind": "grant", "curated": True})
+    priv3 = {}
+    c = F.prepare("cn_grants", [cur], priv3)[0]
+    check("curated：eligibility 保留、description 保留但截 200 字、不進私有檔",
+          c["eligibility"] == "我們自己寫的資格" and 0 < len(c["description"]) <= 200 and priv3 == {}, (len(c["description"] or ""), priv3))
+    # link-only 照舊；full 完全不動
+    lo = common.make_item(source="nstc", ref="n1", category="grant", title="t", provider="p", url="https://example.invalid/n",
+                          fetched_at="2026-12-08T00:00:00Z", description="d" * 50, eligibility="e", extra={"kind": "grant", "note": "n" * 100})
+    lo = F.prepare("nstc", [lo], {})[0]
+    check("link-only：description／eligibility 清空、extra 長文字拿掉", lo["description"] is None and lo["eligibility"] is None
+          and "note" not in lo["extra"])
+    fu = common.make_item(source="freetokens", ref="f1", category="credit", title="t", provider="p", url="https://example.invalid/f",
+                          fetched_at="2026-12-08T00:00:00Z", description="d" * 300, eligibility="e",
+                          extra={"catch": "c" * 200})
+    fu = F.prepare("freetokens", [fu], {})[0]
+    check("full：description 與 extra 不動", len(fu["description"]) == 300 and len(fu["extra"]["catch"]) == 200)
+    # validate 硬斷言
+    from scripts import validate as V
+    att = [{"source": "zindi", "usage": "own-summary"}, {"source": "cn_grants", "usage": "own-summary"}]
+    bad_it = {"id": "a", "sources": [{"name": "zindi"}], "description": "原文", "eligibility": None, "extra": {}}
+    bad_ex = {"id": "b", "sources": [{"name": "zindi"}], "description": None, "eligibility": None, "extra": {"note": "x" * 81}}
+    cur_ok = {"id": "c", "sources": [{"name": "cn_grants"}], "description": "我們寫的", "eligibility": "我們寫的", "extra": {"curated": True}}
+    url_ok = {"id": "d", "sources": [{"name": "zindi"}], "description": None, "eligibility": None, "extra": {"image": "https://x.invalid/" + "a" * 90}}
+    multi = {"id": "e", "sources": [{"name": "zindi"}, {"name": "freetokens"}], "description": "full 來源的", "eligibility": None, "extra": {}}
+    errs = V.hard_assertions([bad_it, bad_ex, cur_ok, url_ok, multi], att)
+    msg = " ".join(errs)
+    check("validate：own-summary 單一來源有原文 → 斷言4b 擋下（只擋 a）", "斷言4b" in msg and "['a']" in msg, errs)
+    check("validate：extra 有 > 80 字字串 → 斷言4c 擋下（只擋 b；網址、curated、多來源不擋）",
+          "斷言4c" in msg and "['b']" in msg, errs)
+    check("validate：乾淨資料沒有 4b／4c 錯誤", not V.hard_assertions([cur_ok, url_ok, multi], att))
+    w = V.quality_warnings([{"id": "t:1", "category": "grant", "status": "active", "title": "t", "provider": "p", "url": "https://x.invalid/1",
+                             "description": "洽詢 02-2701-9808", "sources": [{"name": "zindi"}], "student_only": False, "extra": {}}])
+    check("validate：active 項目文字含電話 → 品質警告", any("電話或 email" in x for x in w), w)
+    w = V.quality_warnings([{"id": "t:1", "category": "grant", "status": "gone", "title": "t", "provider": "p", "url": "https://x.invalid/1",
+                             "description": "a@b.com", "sources": [{"name": "zindi"}], "student_only": False, "extra": {}}])
+    check("validate：非 active 不警告", not any("電話或 email" in x for x in w), w)
+
+
+# ---------------------------------------------------------------- 7. 聯絡資訊
+def t_scrub():
+    print("[7] scrub_contact：電話、email、聯絡人字句")
+    s = common.scrub_contact
+    moda = ("四、聯絡資訊 (一) 資服業者申請相關，請聯繫台北市電腦商業同業公會，電話(02) 2701-9808 #113(趙小姐)、#116(陳小姐) "
+            "(二) 大專校院…")
+    for label, text in (("moda_adi 原句", moda),
+                        ("moda_adi 電話片段單獨出現", "請聯繫台北市電腦商業同業公會，電話(02) 2701-9808 #113(趙小姐)、#116(陳小姐) (二) 大專校院…")):
+        r = s(text) or ""
+        check(f"{label}：不留電話、分機、姓氏稱謂", not any(x in r for x in ("2701", "9808", "#113", "趙", "陳", "小姐", "電話")), r)
+    r = s("申請辦法如下。聯絡人：王先生 0912-345-678，信箱 a.b@c-d.com.tw。其他說明。")
+    check("聯絡人句整句拿掉、其餘保留", r == "申請辦法如下。 其他說明。" or (r and "王先生" not in r and "0912" not in r and "其他說明" in r and "申請辦法如下" in r), r)
+    for t in ("洽詢專線 02-2345-6789 分機 12", "承辦人 李小姐", "聯絡電話：+886-2-2701-9808", "手機 0912345678", "TEL (03) 123-4567 ext. 88"):
+        check("清掉：" + t, not common.has_contact(s(t) or "") and not any(c.isdigit() for c in (s(t) or "")), s(t))
+    check("email 與前面的標籤一起拿掉", s("email sealion@aisingapore.org to ask") == "to ask", s("email sealion@aisingapore.org to ask"))
+    check("整段都是聯絡資訊 → None", s("聯絡人：王先生 02-2701-9808") is None)
+    for t in ("Prize pool $1 000 000 USD, deadline 2026-12-08 12:00", "報名 2027/01/31 截止，獎金 100 萬元", "npm i @deveco/deveco-code@stable",
+              "Hack@Brown 2027 @ UVA", "model 5 000 000 tokens per month", "第 116 年度 計畫編號 1160108-0003"):
+        check("不誤傷：" + t, s(t) == t and not common.has_contact(t), s(t))
+    check("沒有聯絡資訊的文字原樣回傳", s("  兩個  空白 ") == "  兩個  空白 ")
+    check("None／空字串原樣", s(None) is None and s("") == "")
+
+
+# ---------------------------------------------------------------- 8. 滑動視窗
+def job(src, n, first, published=None, deadline=None):
+    ex = {"kind": "job"}
+    if first:
+        ex["first_fetched"] = first
+    if published:
+        ex["published"] = published
+    return common.make_item(source=src, ref=str(n), category="grant", title=f"AI 工程師 {n}", provider="某公司",
+                            url=f"https://{src}.example.invalid/{n}", fetched_at="2026-12-07T00:00:00Z", region=["taiwan"],
+                            claim_deadline=deadline, extra=ex)
+
+
+def t_carry():
+    print("[8] 滑動視窗：掉出前 N 名但未滿 14 天的職缺沿用")
+    snap = Snap()
+    saved = (yourator.get_json, yourator._pause)
+    state = {"ids": []}
+
+    def fake_get(url, headers=None):
+        page = int(url.split("page=")[1].split("&")[0])
+        chunk = state["ids"][(page - 1) * 20: page * 20]
+        jobs = [{"id": i, "name": f"AI 工程師 {i}", "path": f"/companies/x/jobs/{i}", "salary": None,
+                 "company": {"brand": "某公司"}, "location": "台北市", "lastActiveAt": "x"} for i in chunk]
+        return {"payload": {"jobs": jobs, "hasMore": page * 20 < len(state["ids"]) and page < yourator.MAX_PAGES}}
+
+    yourator.get_json, yourator._pause = fake_get, lambda: None
+    try:
+        snap.write("yourator", [job("yourator", 1, "2026-12-01"), job("yourator", 2, "2026-11-20"),
+                                job("yourator", 3, "2026-12-05"), job("yourator", 9, None)])
+        state["ids"] = [1, 4]                          # 1 還在、4 是新的；2、3、9 掉出視窗
+        out = yourator.fetch("2026-12-08T00:00:00Z")
+        r = {common.item_ref(i): i for i in out}
+        check("掉出視窗但未滿 14 天的 3、9 沿用；滿 14 天（19 天）的 2 不沿用", set(r) == {"1", "4", "3", "9"}, sorted(r))
+        check("first_fetched：舊項目沿用舊值、新項目＝今天、快照沒有這欄位的補今天",
+              r["1"]["extra"]["first_fetched"] == "2026-12-01" and r["4"]["extra"]["first_fetched"] == DAY
+              and r["9"]["extra"]["first_fetched"] == DAY, {k: v["extra"].get("first_fetched") for k, v in r.items()})
+        # 冪等：寫成快照後再跑一次，輸出完全相同（first_fetched 不會每天變）
+        snap.write("yourator", out)
+        out2 = yourator.fetch("2026-12-08T00:00:00Z")
+        check("同樣輸入再跑一次：輸出完全相同（穩定、不產生假差異）",
+              json.dumps(out2, sort_keys=True) == json.dumps(out, sort_keys=True))
+        # 過了 15 天：沒抓到的 1（12-01 首次）過期被丟、其餘照算
+        os.environ["AIINTEL_TODAY"] = "2026-12-16"
+        try:
+            snap.write("yourator", out)
+            state["ids"] = [4]
+            out3 = yourator.fetch("2026-12-16T00:00:00Z")
+            check("到 12-16：first_fetched 12-01（15 天）的 1 丟掉；12-05、12-08 的 3、9 還在",
+                  {common.item_ref(i) for i in out3} == {"4", "3", "9"}, sorted(common.item_ref(i) for i in out3))
+        finally:
+            os.environ["AIINTEL_TODAY"] = DAY
+        # 上限 120：新抓 60 筆＋快照 100 筆（first_fetched 12-01…12-08 輪流）→ 只留 120，丟最舊的
+        prev = [job("yourator", 1000 + n, f"2026-12-0{1 + n % 8}") for n in range(100)]
+        snap.write("yourator", prev)
+        state["ids"] = list(range(1, 61))
+        out4 = yourator.fetch("2026-12-08T00:00:00Z")
+        carried = [i for i in out4 if int(common.item_ref(i)) >= 1000]
+        check("輸出總數 <= 120（60 新＋60 沿用）", len(out4) == 120 and len(carried) == 60, (len(out4), len(carried)))
+        oldest_kept = min(i["extra"]["first_fetched"] for i in carried)
+        dropped = [p for p in prev if common.item_ref(p) not in {common.item_ref(i) for i in carried}]
+        check("超過上限時丟最舊的（被丟的都不比留下的新）",
+              all(p["extra"]["first_fetched"] <= oldest_kept for p in dropped) and len(dropped) == 40, (oldest_kept, len(dropped)))
+        # 已過截止日的快照項目不沿用
+        snap.write("yourator", [job("yourator", 7, "2026-12-07", deadline="2026-12-01")])
+        state["ids"] = [4]
+        out5 = yourator.fetch("2026-12-08T00:00:00Z")
+        check("已過截止日的不沿用", {common.item_ref(i) for i in out5} == {"4"})
+        # taiwanjobs：以 extra.published 與 first_fetched 較晚者起算
+        fresh_ = [job("taiwanjobs", 1, None)]
+        snap.write("taiwanjobs", [job("taiwanjobs", 2, "2026-11-01", published="2026-12-03"),     # 起算 12-03：沿用
+                                  job("taiwanjobs", 3, "2026-11-01", published="2026-11-10"),     # 起算 11-10：過期
+                                  job("taiwanjobs", 4, None, published="2026-11-10")])            # 沒 first_fetched → 今天：沿用
+        out6 = common.carry_window("taiwanjobs", fresh_)
+        check("carry_window：published／first_fetched 取較晚者起算", {common.item_ref(i) for i in out6} == {"1", "2", "4"},
+              sorted(common.item_ref(i) for i in out6))
+        check("兩個轉接器都有呼叫 carry_window", "carry_window(NAME" in inspect.getsource(yourator)
+              and "carry_window(NAME" in inspect.getsource(taiwanjobs))
+    finally:
+        yourator.get_json, yourator._pause = saved
+        snap.close()
+
+
+# ---------------------------------------------------------------- 9. 已移除來源
+def t_removed():
+    print("[9] 來源已被移除（不在 SOURCES）的項目：整筆清掉、不算消失")
+    prev = [{"id": "a", "sources": [{"name": "kept"}], "refs": ["kept:1"]},
+            {"id": "b", "sources": [{"name": "old"}], "refs": ["old:1"]},
+            {"id": "c", "sources": [{"name": "kept"}, {"name": "old"}], "refs": ["kept:2", "old:2"], "description": "x"},
+            {"id": "d", "refs": []}]
+    kept, dropped = merge.drop_removed_sources(prev, ["kept"])
+    ids = [p["id"] for p in kept]
+    check("所有來源都已移除 → 整筆丟（b）；部分移除 → 保留（c）；沒有 sources 的原樣（d）",
+          ids == ["a", "c", "d"] and dropped == {"b"}, (ids, dropped))
+    c = next(p for p in kept if p["id"] == "c")
+    check("部分移除：sources、refs 只留還在的來源", [s["name"] for s in c["sources"]] == ["kept"] and c["refs"] == ["kept:2"], c)
+    check("不改動傳入的資料", len(prev[2]["sources"]) == 2)
+    kept, _ = merge.drop_removed_sources([{"id": "e", "sources": [{"name": "kept"}], "refs": ["kept:1", "old:9"]}], ["kept"])
+    check("sources 都還在、但 refs 殘留已移除來源的 → 也清掉 refs", kept[0]["refs"] == ["kept:1"], kept)
+
+    env = MainEnv(["fakea", "goneb"])
+    try:
+        shared = lambda src: common.make_item(source=src, ref="s", category="credit", title="Shared offer", provider="Shared Corp",  # noqa: E731
+                                              url="https://shared.example.invalid/offer", fetched_at="2026-12-08T00:00:00Z",
+                                              region=["global"])
+        goneb = {"rows": [fake_item("goneb", 1), fake_item("goneb", 2), shared("goneb")]}
+        install_fake("fakea", lambda at: [fake_item("fakea", 1), shared("fakea")])
+        install_fake("goneb", lambda at: list(goneb["rows"]))
+        F.SOURCE_BUDGET_SEC, F.FETCH_BUDGET_SEC = 60, 600
+        env.run()                                      # 第 1 次：兩個來源都在
+        both = [i for i in env.data["items"] if len(i["sources"]) == 2]
+        check("基準：共 4 筆，其中 1 筆是兩個來源合併", env.data["meta"]["total"] == 4 and len(both) == 1, env.data["meta"]["total"])
+        goneb["rows"] = []                             # 第 2 次：goneb 還在 SOURCES 但沒資料 → 它獨有的 2 筆標「消失」
+        env.run()
+        check("goneb 還在清單時：它獨有的 2 筆算今日消失", env.data["meta"]["gone_today"] == 2, env.data["meta"]["gone_today"])
+        hist = json.loads((env.tmp / "history" / f"{DAY}.json").read_text())
+        check("歷史 gone 清單有那 2 筆", len(hist["gone"]) == 2, hist["gone"])
+        F.SOURCES = ["fakea"]                          # 第 3 次：goneb 從 SOURCES 移除
+        env.run()
+        names = {s["name"] for i in env.data["items"] for s in i["sources"]}
+        check("移除後：goneb 獨有的 2 筆整筆清掉（共 2 筆）、不再有 goneb 來源", env.data["meta"]["total"] == 2 and "goneb" not in names,
+              (env.data["meta"]["total"], names))
+        check("移除後：今日消失 0、歷史 gone 清單清空", env.data["meta"]["gone_today"] == 0
+              and json.loads((env.tmp / "history" / f"{DAY}.json").read_text())["gone"] == [], env.data["meta"]["gone_today"])
+        check("移除後：合併過的項目留著、refs 不含 goneb", any(len(i["sources"]) == 1 and i["title"] == "Shared offer" for i in env.data["items"])
+              and not any(r.startswith("goneb:") for i in env.data["items"] for r in i["refs"]))
+    finally:
+        env.close()
+
+
 def main():
-    for t in (t_ai_rx, t_cn_grants, t_bhuntr, t_kstartup, t_zindi, t_nedo):
+    for t in (t_ai_rx, t_cn_grants, t_bhuntr, t_kstartup, t_zindi, t_nedo, t_budget, t_usage, t_scrub, t_carry, t_removed):
         t()
     print("\n%s" % ("全部通過" if not FAILS else "失敗 %d 項：%s" % (len(FAILS), FAILS)))
     return 1 if FAILS else 0

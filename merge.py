@@ -377,6 +377,26 @@ def assign_ids(items, prev_items, today):
     return items, new_ids
 
 
+def drop_removed_sources(prev_items, known):
+    """前一版 data.json 的項目：來源已經不在目前的來源清單（known）裡的處理。
+    所有來源都已移除（例如授權有問題而拿掉的 hackathons）→ 整筆丟掉，不保留 GONE_KEEP_DAYS 天的「消失」狀態，
+    也不算當日「消失」；只部分來源移除 → 保留項目，把已移除來源的 sources／refs 拿掉（不留舊來源的內容）。
+    回傳 (清理後的前一版項目, 被整筆丟掉的 id 集合)。沒有 sources 的項目原樣保留。"""
+    known = set(known)
+    kept, dropped = [], set()
+    for p in prev_items:
+        srcs = p.get("sources") or []
+        names = {s.get("name") for s in srcs}
+        if srcs and not (names & known):
+            dropped.add(p["id"])
+            continue
+        refs = [r for r in p.get("refs", []) if r.split(":", 1)[0] in known]
+        if len(refs) != len(p.get("refs", [])) or any(n not in known for n in names):
+            p = dict(p, sources=[s for s in srcs if s.get("name") in known], refs=refs or p.get("refs", []))
+        kept.append(p)
+    return kept, dropped
+
+
 def carry_gone(items, prev_items, today, failed_sources):
     """前一版有、這次沒有的項目：來源失敗→原樣沿用；否則標 gone，保留 GONE_KEEP_DAYS 天。"""
     import datetime as dt

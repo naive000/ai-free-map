@@ -75,7 +75,13 @@ scripts/build_site.py → _site/（web/ ＋ data/data.json 套好覆核 ＋ data
 
 另有獨立的 **AI 動態** 管線 `signals.py` → `data/signals.json`（OpenRouter 模型 diff、Anthropic／OpenAI／Olshansk 官方公告、HF trending、HN、大廠新創方案頁監控）。
 
-`fetch.py` 的 `ATTRIBUTION` 每筆都要有 `license`（來源載明的授權，沒載明寫「未載明」）與 `usage`（`full` 可放摘要／`own-summary` 只放名稱金額截止日連結、摘要自寫並截 200 字／`link-only` 只放名稱日期連結）；`fetch.py` 統一套用，`scripts/validate.py` 斷言 link-only 來源不得有 description。
+`fetch.py` 的 `ATTRIBUTION` 每筆都要有 `license`（來源載明的授權，沒載明寫「未載明」）與 `usage`（`full` 可放摘要／`own-summary` 只放名稱金額截止日連結、摘要自寫、不轉貼原文／`link-only` 只放名稱日期連結）；`fetch.py` 統一套用（`data/sources/*.json` 寫入的也是套用後的版本），`scripts/validate.py` 斷言 link-only 來源不得有 description。
+`own-summary` 的做法：條款沒寫能否轉載的來源，公開資料只有名稱、金額、截止日、官方連結等結構化欄位——`description`、`eligibility` 一律是 `null`（人工清單 `extra.curated` 是我們自己寫的摘要，例外），`extra` 只留白名單鍵或 80 字以內的短值（`fetch.EXTRA_KEEP`；`award_text`、`note` 等自由文字拿掉），`student_only`、`extra.ai_specific` 這類從原文推導的旗標在清掉原文之前先算好。原文只存本機 `.cache/private_text.json`（不公開），`enrich.py` 組 prompt 時補回去，產生中文一句話重點；快取的 hash 只看公開欄位，所以拿不到私有原文時既有 AI 結果不會失效。`validate.py` 硬斷言 own-summary 單一來源項目沒有 description／eligibility、`extra` 沒有超過 80 字的字串（網址除外）；`scripts/check_public.py` 掃 `data.json` 與 `data/sources/*.json`。
+
+所有來源的 `description`／`eligibility` 在 `prepare` 階段統一拿掉電話、email 與「聯絡人／洽詢／承辦人／聯絡資訊／聯絡電話」字句（`fetch.common.scrub_contact`）；`validate.py` 對 active 項目文字欄位命中電話或 email 樣式發品質警告。
+
+每日抓取有牆鐘上限：每個來源最多 `SOURCE_BUDGET_SEC`（預設 150 秒；慢的來源在 `SOURCE_BUDGETS` 個別放寬）、整體 `FETCH_BUDGET_SEC`（預設 780 秒）；逾時視同該來源失敗，沿用上一份快照。來源從 `SOURCES` 移除後（例如授權有問題而拿掉的來源），只屬於它的項目直接清掉，不保留「消失」狀態、不計入當日消失數。
+滑動視窗來源（`yourator` 取前 60 筆、`taiwanjobs`）：上一份快照有、這次掉出視窗但不滿 14 天的職缺沿用（`extra.first_fetched` 記首次進快照的日期；輸出總數上限 120），避免職缺只因排序變動就被標成消失。
 
 地區詞彙：`global／china／india／us／canada／uk／europe／asia／taiwan／multi／other／unknown`。轉接器把真正的地區放在 `extra.region_raw`（`eu`／`europe`→europe；`japan`／`korea`／`singapore`／`asia`→asia；`uk`→uk；`africa`→other；`global`→global），`fetch.py` 的 `prepare` 統一對回 `region`。前端地區篩選有群組：歐洲含 uk、亞洲含 india（台灣、中國各自獨立），見 `web/app.js` 的 `REGION_GROUP`。
 

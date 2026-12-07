@@ -33,6 +33,8 @@ TW_MIN = 3                   # 有台灣項目時至少放幾筆（台灣項目 
 EXCLUDE_KINDS = {"job"}                  # 職缺不進精選
 EXCLUDE_EXTRA_STATUS = {"予告"}           # NEDO 預告：還不能申請
 NEED_DEADLINE_CATEGORIES = {"deal"}      # 折扣沒有截止日＝不知道還有沒有效
+# 分數照算（featured_score 仍會寫），但不入選 meta.featured：付費折扣不是「白拿」的資源
+NOT_FEATURED_CATEGORIES = {"deal"}
 
 # 新（最多 25）：(first_seen_at 距今天數 <= N 天, 分數)，由小到大取第一個符合的
 NEW_TIERS = [(2, 25), (7, 12)]
@@ -198,7 +200,7 @@ def _greedy(cands, reserved):
 
 
 def select(cands):
-    """cands：有 featured_score 的 active 項目。回傳精選清單（高分在前）。
+    """cands：有 featured_score 的 active 項目（run() 已濾掉 NOT_FEATURED_CATEGORIES）。回傳精選清單（高分在前）。
     先純依分數＋多樣性上限挑；台灣項目不足 TW_MIN 筆（而且還有台灣候選）時，保留最高分的台灣項目再重挑。"""
     cands = sorted(cands, key=sort_key)
     picked = _greedy(cands, [])
@@ -223,7 +225,8 @@ def run(data, t0):
             continue
         parts[it["id"]] = p
         it["featured_score"] = sum(p.values())
-        cands.append(it)
+        if it.get("category") not in NOT_FEATURED_CATEGORIES:
+            cands.append(it)
     chosen = select(cands)
     data.setdefault("meta", {})["featured"] = [it["id"] for it in chosen]
     return chosen, parts

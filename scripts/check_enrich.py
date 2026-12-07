@@ -518,6 +518,123 @@ def main():
         enrich.time.monotonic, enrich.BUDGET_SEC = real_mono, old_budget
     check("單次請求 timeout 不超過剩餘預算（30 秒）且只呼叫 1 次", sim.timeouts == [30] and sim.calls == 1, (sim.timeouts, sim.calls))
 
+    # o. own-summary 來源：公開資料沒有原文，原文在私有檔（.cache/private_text.json）
+    print("步驟 5o：own-summary 私有原文")
+    own_src = sorted(enrich.OWN_SUMMARY - {"cn_grants"})[0]
+    full_src = "freetokens"
+
+    def mkit(iid, src, ref, **kw):
+        it = {"id": iid, "category": "hackathon", "title": "Zindi Challenge", "provider": "Zindi", "value": "$5,000",
+              "region": ["global"], "claim_deadline": "2027-01-01", "status": "active", "description": None,
+              "eligibility": None, "requires_card": None, "extra": {"kind": "contest"},
+              "sources": [{"name": src, "ref": ref}], "refs": [src + ":" + ref]}
+        it.update(kw)
+        return it
+
+    real_priv_load, saved_priv = enrich.load_private_text, dict(enrich.PRIVATE)
+    long_desc = "Predict crop yield from satellite images. " * 12            # 500+ 字
+    elig = "Open to individuals and teams worldwide; no country restriction."
+    key = "%s:z1" % own_src
+    try:
+        o = mkit("own:1", own_src, "z1")
+        enrich.PRIVATE.clear()
+        h_none = enrich.item_hash(o)
+        pl_none = enrich.item_payload(o)
+        enrich.PRIVATE.update({key: {"description": long_desc, "eligibility": elig}})
+        pl = enrich.item_payload(o)
+        check("own-summary：payload 從私有檔補上 description／eligibility（description 截 %d 字）" % enrich.DESC_CAP,
+              pl.get("eligibility") == elig and pl.get("description") == long_desc[:enrich.DESC_CAP]
+              and "description" not in pl_none and "eligibility" not in pl_none)
+        check("own-summary：hash 不隨私有原文有無而變（只看公開欄位）", enrich.item_hash(o) == h_none)
+        o2 = mkit("own:1", own_src, "z1", title="Zindi Challenge 2")
+        check("own-summary：公開欄位（title）變了 hash 才變", enrich.item_hash(o2) != h_none)
+        f = mkit("full:1", full_src, "z1")
+        check("非 own-summary：不補私有原文（即使 key 撞名）", "description" not in enrich.item_payload(f)
+              and "eligibility" not in enrich.item_payload(f))
+        msgs = enrich.build_messages([o])[1]["content"]
+        check("build_messages 送出私有原文", elig in msgs and "Predict crop yield" in msgs)
+        lo = mkit("lo:1", sorted(enrich.LINK_ONLY)[0], "z1")
+        enrich.PRIVATE["%s:z1" % sorted(enrich.LINK_ONLY)[0]] = {"description": "SECRET", "eligibility": "SECRET"}
+        check("link-only 仍然不送原文", "SECRET" not in json.dumps(enrich.build_messages([lo])))
+
+        # 舊規則 hash（原文在公開資料裡、description 截 200 字）→ 遷移成新 hash，不重問
+        def old_hash(it, desc, el):
+            pay = {"category": it["category"], "title": it["title"], "provider": it["provider"], "value": it["value"],
+                   "region": it["region"], "description": (desc or "")[:500], "eligibility": (el or "")[:300],
+                   "claim_deadline": it["claim_deadline"], "kind": it["extra"].get("kind"), "mode": it.get("mode"),
+                   "location": it.get("location")}
+            pay = {k: v for k, v in pay.items() if v not in (None, "", [])}
+            return hashlib.sha1(json.dumps({"v": enrich.PROMPT_VERSION, "p": pay, "card": it.get("requires_card")},
+                                           ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
+        legacy_desc = long_desc[:199].rstrip() + "…"
+        oh = old_hash(o, legacy_desc, elig)
+        check("舊 hash 與新 hash 不同（遷移有意義）", oh != h_none)
+        check("legacy_hash 算得出舊規則的 hash", enrich.legacy_hash(o) == oh)
+        ai_old = {"title_zh": "某挑戰", "summary_zh": "預測作物產量", "tw": "yes", "tw_reason": "不限國籍", "needs_company": None,
+                  "needs_card": None, "model": "m", "at": "2026-12-01", "hash": oh}
+        cache = {"version": 1, "items": {"own:1": dict(ai_old), "own:x": dict(ai_old, hash="unrelated")}, "gone": {}}
+        n = enrich.migrate_hashes([o, mkit("own:x", own_src, "zz")], cache)
+        check("遷移：舊 hash 相符者改寫成新 hash（1 筆）、對不上的不動", n == 1 and cache["items"]["own:1"]["hash"] == h_none
+              and cache["items"]["own:x"]["hash"] == "unrelated", (n, cache["items"]["own:1"]["hash"]))
+        enrich.PRIVATE.clear()                                     # 私有檔不見：快取照樣命中
+        o_att = json.loads(json.dumps(o))
+        ch, cch = enrich.attach([o_att], cache, "2026-12-08")
+        check("私有檔不見：既有 ai 仍附著", o_att.get("ai", {}).get("title_zh") == "某挑戰" and ch)
+        check("私有檔不見：不把快取裡的 yes 降成 unknown（看不到原文無從判斷）",
+              o_att["ai"]["tw"] == "yes" and cache["items"]["own:1"]["tw"] == "yes" and not cch)
+        check("沒有私有檔時 legacy_hash＝新 hash（沒有可遷移的東西）", enrich.legacy_hash(o) == h_none)
+
+        # 後處理看送給模型的 payload（含私有原文），不是公開 item
+        ai_yes = {"title_zh": "x", "summary_zh": "y", "tw": "yes", "tw_reason": "z"}
+        enrich.PRIVATE.update({key: {"eligibility": elig}})
+        check("guard：公開 item 沒有資格文字、但 payload（私有原文）有 → yes 保留", not enrich.guard_ai(dict(ai_yes), o)
+              and not enrich.no_basis(o))
+        a1 = dict(ai_yes)
+        enrich.PRIVATE.clear()
+        check("guard：私有檔沒有原文、模型也沒看到資格文字 → yes 改 unknown", enrich.guard_ai(a1, o) and a1["tw"] == "unknown")
+        a2 = dict(ai_yes)
+        check("guard：讀快取（cached=True）時 own-summary 看不到私有原文 → 不動", not enrich.guard_ai(a2, o, cached=True) and a2["tw"] == "yes")
+        a3 = dict(ai_yes)
+        check("guard：非 own-summary 沒有資格文字 → 讀快取也照樣修正", enrich.guard_ai(a3, f, cached=True) and a3["tw"] == "unknown")
+
+        # 端到端：data.json 公開欄位沒有原文；請求內容有私有原文；第二次（私有檔不見）0 次呼叫
+        d = Path(tempfile.mkdtemp(prefix="enrich-own-"))
+        try:
+            data = {"meta": {}, "items": [mkit("own:1", own_src, "z1"), mkit("own:2", own_src, "z2", title="Other")]}
+            (d / "data.json").write_text(dump(data))
+            enrich.load_private_text = lambda: {key: {"description": long_desc, "eligibility": elig},
+                                                "%s:z2" % own_src: {"description": "Second one text"}}
+            seen = []
+
+            def h(n, r):
+                seen.append(r.data.decode())
+                return FakeResp(chat_body(good_rows(r)))
+            real_key = os.environ.get("DEEPSEEK_API_KEY")
+            os.environ["DEEPSEEK_API_KEY"], offl = FAKE_KEY, os.environ.pop("AIINTEL_OFFLINE", None)
+            try:
+                sim = Sim(h).run(["--data-dir", str(d)])
+                check("端到端：請求內容含私有原文", sim.calls == 1 and elig in seen[0] and "Second one text" in seen[0], sim.calls)
+                after = json.loads((d / "data.json").read_text())
+                check("端到端：data.json 的 description／eligibility 仍是空的、ai 已附上",
+                      all(not i["description"] and not i["eligibility"] and "ai" in i for i in after["items"]))
+                enrich.load_private_text = lambda: {}
+                sim = Sim(lambda n, r: (_ for _ in ()).throw(AssertionError("不該連網"))).run(["--data-dir", str(d)])
+                check("端到端：私有檔不見、第二次 0 次 API 呼叫", sim.calls == 0 and sim.rc == 0, sim.calls)
+                check("端到端：金鑰不外洩", no_leak(d, sim.out, sim.err))
+            finally:
+                if real_key is None:
+                    os.environ.pop("DEEPSEEK_API_KEY", None)
+                else:
+                    os.environ["DEEPSEEK_API_KEY"] = real_key
+                if offl is not None:
+                    os.environ["AIINTEL_OFFLINE"] = offl
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+    finally:
+        enrich.load_private_text = real_priv_load
+        enrich.PRIVATE.clear()
+        enrich.PRIVATE.update(saved_priv)
+
     # j. 執行鎖：活著的 pid 持鎖 → 略過；死鎖自動清掉；結束後鎖檔消失
     d = fresh(work, snapshot)
     lock = d / ".enrich.lock"

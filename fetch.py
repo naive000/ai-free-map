@@ -11,11 +11,12 @@ import importlib
 import json
 import os
 import sys
+import threading
 import time
 from pathlib import Path
 
 import merge
-from fetch.common import now_iso, today, audience_of
+from fetch.common import (now_iso, today, audience_of, scrub_contact, load_private_text, save_private_text)
 from scripts.validate import validate, quality_warnings, coverage
 
 ROOT = Path(__file__).resolve().parent
@@ -30,12 +31,21 @@ SOURCES = ["freetokens", "aifree", "sourcey", "free_llm", "mnfst", "tokenation",
 # 每天都會失敗亮黃條，所以先不排進每日來源；能穩定取得時再加回 SOURCES 並核對欄位。
 ALLOW_EMPTY = {"kaggle", "superteam", "nsf", "kktix", "nstc", "ida", "moda_adi", "taiwanjobs", "ttms",
                "modelscope", "tianchi", "aistudio", "nedo", "kstartup", "eu_ft", "innovate_uk"}   # 回 0 筆是正常結果
+# 每個來源的牆鐘上限（秒）：超過就當該來源失敗（改用上一份快照），不讓單一來源拖垮整個每日流程。
+# 慢來源個別放寬（SOURCE_BUDGETS）；其餘用 SOURCE_BUDGET_SEC。FETCH_BUDGET_SEC 是整體上限：
+# 用完後還沒跑的來源直接當失敗、沿用上一份。三者都可用環境變數覆寫（SOURCE_BUDGET_SEC、FETCH_BUDGET_SEC）。
+SOURCE_BUDGET_SEC = float(os.environ.get("SOURCE_BUDGET_SEC") or 150)
+FETCH_BUDGET_SEC = float(os.environ.get("FETCH_BUDGET_SEC") or 780)
+SOURCE_BUDGETS = {"modelscope": 240, "bhuntr": 240, "sourcey": 240, "eu_ft": 240}
 # 授權列表（網站頁尾與 README 會顯示）。每筆必填：
 #   source  對應的轉接器名稱（SOURCES 裡的名字）
 #   license 該來源載明的授權；沒載明寫「未載明」
-#   usage   我們能放多少內容：
+#   usage   我們能公開多少內容（apply_usage 統一套用；來源快照 data/sources/*.json 也是套用後的版本）：
 #           full        可放來源的摘要
-#           own-summary 只放名稱、金額、截止日、連結；摘要自己寫（fetch.py 會截到 200 字）
+#           own-summary 條款沒寫能否轉載：只公開名稱、金額、截止日、官方連結等結構化欄位，摘要自己寫、不轉貼原文。
+#                       公開的 description、eligibility 一律是 None，extra 裡的自由文字原文（award_text、note、
+#                       超過 80 字的字串）拿掉；原文只存本機 .cache/private_text.json，給 enrich.py 產生中文摘要用。
+#                       例外：人工清單（extra.curated）的 description／eligibility 是我們自己寫的摘要，保留（仍截 200 字）
 #           link-only   只放名稱、日期、連結；description／eligibility 一律清空
 ATTRIBUTION = [
     {"name": "freetokens", "source": "freetokens", "url": "https://github.com/luongnv89/freetokens",
@@ -102,20 +112,63 @@ DESC_MAX_OWN = 200
 VOLATILE_EXTRA = {"yourator": ("last_active",), "devpost": ("time_left",),
                   "modelscope": ("participants",), "aistudio": ("participants",), "zindi": ("participants",),
                   "tianchi": ("teams",)}
+# own-summary／link-only 來源的 extra 只留結構化欄位：白名單鍵（網址類允許超過 80 字）＋其餘的短值（非字串，或 ≤ 80 字）。
+EXTRA_TEXT_MAX = 80
+EXTRA_KEEP = {
+    "kind", "platform", "region_raw", "license", "license_limited", "ai_specific", "published", "posted",
+    "deadline_kind", "deadline_local", "deadline_tz", "platform_end", "data_date", "first_fetched",
+    "prize_twd", "grant_twd", "prize_cny", "amount_cny", "prize_usd", "prize_currency", "prize_amount_raw",
+    "amount", "amount_min", "currency", "currency_code", "reward_raw", "status", "confirmed", "curated", "rolling",
+    "lang", "organizer", "organizers", "organization", "sponsor", "funder", "fund", "agency", "area",
+    "participants", "submissions", "member_limit", "registration_type", "match_type", "is_series", "visual_tab",
+    "period", "image", "official_url", "apply_url", "signup_url", "ifs_competition_id", "opportunity_type",
+    "class_starts", "hours", "fee", "price", "branch", "list_only", "token", "support_field", "business_class",
+    "nedo_field", "category", "attribution", "editions"}
+EXTRA_ALWAYS_DROP = {"award_text", "note", "ai_note"}      # 原文自由文字：就算很短也不公開
 
 
-def apply_usage(name, items):
+def _is_url(v):
+    return isinstance(v, str) and v.startswith(("http://", "https://")) and not any(c.isspace() for c in v)
+
+
+def strip_extra(extra):
+    """extra 只留白名單鍵或短值；自由文字原文拿掉。回傳新 dict。"""
+    out = {}
+    for k, v in (extra or {}).items():
+        if k in EXTRA_ALWAYS_DROP:
+            continue
+        if isinstance(v, str) and len(v) > EXTRA_TEXT_MAX and not (k in EXTRA_KEEP and _is_url(v)):
+            continue
+        out[k] = v
+    return out
+
+
+def apply_usage(name, items, private=None):
     """依 ATTRIBUTION 的 usage 統一收斂內容（轉接器自己做了也沒關係，這裡是最後一道）。
-    link-only：description、eligibility 清成 None，value 保留（薪資、金額是事實）；own-summary：description 截到 200 字。"""
+    link-only：description、eligibility 清成 None，value 保留（薪資、金額是事實）。
+    own-summary：description、eligibility 清成 None（extra.curated 的人工清單例外：保留，description 截 200 字），
+    extra 只留結構化欄位（strip_extra）。清掉之前把原文放進 private（{refs[0]: {"description":…, "eligibility":…}}，只留本機）。
+    student_only、extra.ai_specific 這類從原文推導的旗標，在 audience_filter／轉接器裡已經算好，這裡不會再碰。"""
     usage = USAGE.get(name, "full")
     for it in items:
         for k in VOLATILE_EXTRA.get(name, ()):
             (it.get("extra") or {}).pop(k, None)
+        if usage == "full":
+            continue
+        curated = bool((it.get("extra") or {}).get("curated"))
+        it["extra"] = strip_extra(it.get("extra"))
         if usage == "link-only":
             it["description"] = None
             it["eligibility"] = None
-        elif usage == "own-summary" and it.get("description") and len(it["description"]) > DESC_MAX_OWN:
-            it["description"] = it["description"][:DESC_MAX_OWN - 1].rstrip() + "…"
+        elif curated:
+            if it.get("description") and len(it["description"]) > DESC_MAX_OWN:
+                it["description"] = it["description"][:DESC_MAX_OWN - 1].rstrip() + "…"
+        else:
+            text = {k: it[k] for k in ("description", "eligibility") if it.get(k)}
+            if text and private is not None:
+                private[it["refs"][0]] = text
+            it["description"] = None
+            it["eligibility"] = None
     return items
 
 
@@ -167,8 +220,43 @@ def apply_region_raw(items):
     return items
 
 
-def prepare(name, items):
-    return apply_usage(name, apply_region_raw(audience_filter(items)))
+def scrub_items(items):
+    """所有來源的公開文字拿掉聯絡資訊（電話、email、聯絡人字句），見 fetch.common.scrub_contact。"""
+    for it in items:
+        for k in ("description", "eligibility"):
+            if it.get(k):
+                it[k] = scrub_contact(it[k])
+    return items
+
+
+def prepare(name, items, private=None):
+    """audience_filter／region 要看原文，所以排在 apply_usage（清掉 own-summary 原文）之前。
+    private（dict）會收到 own-summary 來源的原文，見 apply_usage。"""
+    return apply_usage(name, scrub_items(apply_region_raw(audience_filter(items))), private)
+
+
+class SourceTimeout(RuntimeError):
+    pass
+
+
+def run_budgeted(fn, seconds, what="來源"):
+    """在 daemon 執行緒裡跑 fn()，最多等 seconds 秒；逾時丟 SourceTimeout（執行緒留在背景，行程結束時一併丟掉）。"""
+    box = {}
+
+    def target():
+        try:
+            box["ok"] = fn()
+        except BaseException as e:  # noqa: BLE001
+            box["err"] = e
+
+    th = threading.Thread(target=target, daemon=True)
+    th.start()
+    th.join(seconds)
+    if th.is_alive():
+        raise SourceTimeout(f"逾時 {seconds:g} 秒")
+    if "err" in box:
+        raise box["err"]
+    return box["ok"]
 
 
 def main():
@@ -179,12 +267,15 @@ def main():
 
     t0, fetched_at, day = time.time(), now_iso(), today()
     prev = load_json(DATA / "data.json", {"items": []})
-    prev_items = prev.get("items", [])
+    had_prev = bool(prev.get("items"))
+    # 來源已被移除（不在 SOURCES）的項目直接清掉，不算「消失」
+    prev_items, removed_ids = merge.drop_removed_sources(prev.get("items", []), SOURCES)
     reviews = load_json(ROOT / "review.json", {})
     prev_run_all = load_json(DATA / "run.json", {})
     prev_run = {s["name"]: s for s in prev_run_all.get("sources", [])}
 
     raw, status, failed = [], [], set()
+    private_new = {}                       # own-summary 來源這次抓到的原文（只留本機 .cache/private_text.json）
     for name in SOURCES:
         snap = DATA / "sources" / f"{name}.json"
         if name not in wanted:
@@ -200,8 +291,12 @@ def main():
         try:
             if name in os.environ.get("AIINTEL_FAIL", "").split(","):   # 測試用：模擬某來源掛掉
                 raise RuntimeError("AIINTEL_FAIL 模擬失敗")
+            left = FETCH_BUDGET_SEC - (time.time() - t0)
+            if left <= 0:
+                raise SourceTimeout(f"整體逾時：每日抓取已超過 {FETCH_BUDGET_SEC:g} 秒，這個來源沒跑")
             mod = importlib.import_module(f"fetch.sources.{name}")
-            got = prepare(name, mod.fetch(fetched_at))
+            budget = min(SOURCE_BUDGETS.get(name, SOURCE_BUDGET_SEC), left)
+            got = prepare(name, run_budgeted(lambda: mod.fetch(fetched_at), budget), private_new)
             if not got and name not in ALLOW_EMPTY:
                 raise RuntimeError("回傳 0 筆")
             partial = [str(x)[:200] for x in (getattr(mod, "ERRORS", None) or [])]   # 子來源／個別頁失敗（已沿用舊資料）
@@ -230,15 +325,17 @@ def main():
     items, new_ids = merge.assign_ids(items, prev_items, day)
     items, gone_ids = merge.carry_gone(items, prev_items, day, failed)
     items = merge.finalize(items, day, reviews)
+    if removed_ids:
+        print(f"  清掉來源已移除的項目 {len(removed_ids)} 筆（不算消失）")
 
     # 當日差異（同一天重跑會累加，不會歸零）
     hist_path = DATA / "history" / f"{day}.json"
     hist = load_json(hist_path, {"date": day, "added": [], "gone": []})
     ids_now = {i["id"] for i in items}
     added_today = sorted({i["id"] for i in items if i["first_seen_at"] == day} | (set(hist["added"]) & ids_now))
-    gone_today = sorted({i["id"] for i in items if i.get("gone_at") == day} | set(hist["gone"]))
+    gone_today = sorted(({i["id"] for i in items if i.get("gone_at") == day} | set(hist["gone"])) - removed_ids)
     # 首次建立的那一天都算 bootstrap（同日重跑不會把全部標成「今日新增」）
-    bootstrap = not prev_items or bool(hist.get("bootstrap"))
+    bootstrap = not had_prev or bool(hist.get("bootstrap"))
 
     counts = {}
     for it in items:
@@ -263,6 +360,7 @@ def main():
         write_status("fail", f"schema 驗證失敗：{errs[0]}")
         sys.exit(1)
 
+    save_private(private_new, items)
     atomic_write(DATA / "data.json", data)
     atomic_write(DATA / "run.json", {"generated_at": fetched_at, "sources": status, "warnings": warnings,
                                      "coverage": coverage(items)})
@@ -272,7 +370,7 @@ def main():
     failed_names = sorted(x["name"] for x in status if x["status"] == "failed")
     soon = sum(1 for i in items if i["status"] == "active" and i.get("claim_deadline")
                and i["claim_deadline"] <= _plus(day, 7))
-    print(f"\n摘要 {day}：共 {len(items)} 筆｜本次新增 {len(new_ids) if prev_items else '首次建立'}"
+    print(f"\n摘要 {day}：共 {len(items)} 筆｜本次新增 {len(new_ids) if had_prev else '首次建立'}"
           f"｜本次消失 {len(gone_ids)}｜7 天內截止 {soon}｜失敗來源 {failed_names or '無'}"
           f"｜{time.time() - t0:.1f}s")
     for w in warnings:
@@ -290,9 +388,19 @@ def main():
     elif warnings:
         write_status("warn", warnings[0])
     else:
-        write_status("ok", f"共 {len(items)} 筆，新增 {len(new_ids) if prev_items else '首次建立'}、消失 {len(gone_ids)}")
+        write_status("ok", f"共 {len(items)} 筆，新增 {len(new_ids) if had_prev else '首次建立'}、消失 {len(gone_ids)}")
     if ran_failed and len(ran_failed) == len([n for n in SOURCES if n in wanted]):
         sys.exit(2)          # 這次要跑的來源全部失敗才回非 0（--only 成功跑完不算）
+
+
+def save_private(private_new, items):
+    """own-summary 來源的原文寫進 .cache/private_text.json（合併舊檔；只留目前還在資料裡的項目；沒變就不寫）。
+    這次沒抓到原文的項目（來源失敗沿用快照、快照裡原文已清掉）保留舊檔裡的那一筆。"""
+    old = load_private_text()
+    live = {f"{s['name']}:{s['ref']}" for it in items for s in it.get("sources") or []}
+    new = {k: v for k, v in {**old, **private_new}.items() if k in live}
+    if new != old:
+        save_private_text(new)
 
 
 def partial_message(st):

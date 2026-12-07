@@ -5,10 +5,11 @@
 - 帶 sort=<任何值>（含亂打的值）：改成「最近更新」分桶排序（一天內→一週內→兩週內…），桶內順序不固定，
   前 8 頁 160 筆只有 29 筆職稱含 AI，且全是「一天內更新」，每天輪替很大。
 預設 SORT=None（相關度）：每天的 ref 集合較穩定，不會因職缺被重新編輯就整批「消失／新增」；要最新更新在前就改成 "recent_updated"。
+滑動視窗：上一份快照有、這次掉出前 60 名的職缺沿用最多 14 天（common.carry_window，輸出總數上限 120）。
 抓不到或格式不對 raise RuntimeError。"""
 import time
 
-from ..common import BROWSER_UA, OFFLINE, clean, get_json, is_ai_related, make_item
+from ..common import BROWSER_UA, OFFLINE, carry_window, clean, get_json, is_ai_related, make_item
 
 NAME = "yourator"
 BASE = "https://www.yourator.co"
@@ -63,4 +64,4 @@ def fetch(fetched_at):
             out.append(it)
         if not p["hasMore"]:
             break
-    return out[:LIMIT]
+    return carry_window(NAME, out[:LIMIT])      # 只是排序掉出前 60 名的職缺沿用最多 14 天，不標成消失

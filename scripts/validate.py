@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from fetch.common import (audience_of, is_domain_provider, has_tracking,  # noqa: E402
-                          registrable_domain, TITLE_BLACKLIST)
+                          registrable_domain, has_contact, TITLE_BLACKLIST)
 
 TYPES = {
     "object": dict, "array": list, "string": str, "integer": int,
@@ -85,6 +85,20 @@ NO_CARD_TEXT = re.compile(r"no credit card", re.I)
 CJK_STUDENT_ELIG = re.compile(r"(?<!不)限學生")
 
 
+EXTRA_TEXT_MAX = 80
+
+
+def long_extra_text(extra):
+    """extra 裡超過 EXTRA_TEXT_MAX 字的字串值（網址不算）的鍵名清單；list 內的字串也看。"""
+    def long(v):
+        if isinstance(v, str):
+            return len(v) > EXTRA_TEXT_MAX and not (v.startswith(("http://", "https://")) and not any(c.isspace() for c in v))
+        if isinstance(v, list):
+            return any(long(x) for x in v)
+        return False
+    return [k for k, v in (extra or {}).items() if long(v)]
+
+
 def hard_assertions(items, attribution=None, featured=None):
     """資料品質硬斷言（任一筆違反就讓 validate / fetch 失敗）。
     attribution = meta.attribution（含各來源 usage）；沒給就略過斷言4。featured = meta.featured；沒給就略過斷言6。"""
@@ -114,6 +128,20 @@ def hard_assertions(items, attribution=None, featured=None):
                and (i.get("description") or i.get("eligibility"))]
         if bad:
             errs.append(f"斷言4 link-only 來源卻有 description／eligibility {len(bad)} 筆：{bad[:5]}")
+    # 4b. own-summary 來源（條款沒寫能否轉載：只公開名稱、金額、截止日、連結，摘要自己寫）的單一來源項目：
+    #     不可有 description、eligibility（extra.curated 的人工清單是我們自己寫的，例外）；
+    #     extra 不可有超過 80 字的字串（網址不算）——自由文字原文一律不公開。link-only 的 extra 同樣檢查。
+    if attribution is not None:
+        own = {a.get("source") for a in attribution if a.get("usage") == "own-summary"}
+        restricted = own | {a.get("source") for a in attribution if a.get("usage") == "link-only"}
+        single = [i for i in items if len(i.get("sources") or []) == 1 and i["sources"][0]["name"] in restricted]
+        bad = [i["id"] for i in single if i["sources"][0]["name"] in own and not (i.get("extra") or {}).get("curated")
+               and (i.get("description") or i.get("eligibility"))]
+        if bad:
+            errs.append(f"斷言4b own-summary 來源卻有 description／eligibility {len(bad)} 筆：{bad[:5]}")
+        bad = [i["id"] for i in single if long_extra_text(i.get("extra"))]
+        if bad:
+            errs.append(f"斷言4c own-summary／link-only 來源的 extra 有超過 {EXTRA_TEXT_MAX} 字的原文 {len(bad)} 筆：{bad[:5]}")
     # 5. AI 加值：有 ai 的項目 title_zh、summary_zh 非空，而且不夾簡體字
     bad = [i["id"] for i in items if "ai" in i and not all(
         isinstance(i["ai"].get(k), str) and i["ai"][k].strip() and not has_simplified(i["ai"][k])
@@ -205,6 +233,10 @@ def quality_warnings(items, prev_meta=None, cur_sources=None):
     n = sum(1 for i in items if has_tracking(i.get("url")) or any(has_tracking(s.get("url")) for s in i.get("sources", [])))
     if n:
         w.append(f"有 {n} 筆網址帶追蹤或邀請參數（utm、ref 等）")
+    bad = [i for i in items if i.get("status") == "active"
+           and any(has_contact(i.get(k)) for k in ("title", "description", "eligibility", "value", "location", "validity"))]
+    if bad:
+        w.append(f"有 {len(bad)} 筆文字欄位含電話或 email 樣式（個資疑慮）：{'、'.join(i['id'][:40] for i in bad[:3])}")
     bad = [i for i in items if i["category"] == "hackathon" and TITLE_BLACKLIST.search(i.get("title") or "")]
     if bad:
         w.append(f"有 {len(bad)} 筆比賽標題疑似測試或內部活動：{'、'.join(i['title'] for i in bad[:3])}")

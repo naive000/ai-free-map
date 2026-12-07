@@ -26,7 +26,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from fetch.common import now_iso, run_lock, today
+from fetch.common import load_private_text, now_iso, run_lock, today
 from s2t_table import to_trad
 from scripts.validate import has_simplified
 
@@ -51,17 +51,22 @@ GONE_KEEP_DAYS = 30
 PROMPT_VERSION = 1        # 改 prompt 想讓舊結果重跑時加一
 
 
-def _load_link_only():
-    """讀 fetch.py 的 ATTRIBUTION：usage == link-only 的來源（授權只允許放名稱、日期、連結，不能把描述送去外部）。
+def _load_usage(kind):
+    """讀 fetch.py 的 ATTRIBUTION：usage == kind 的來源集合。
+    link-only：授權只允許放名稱、日期、連結，不能把描述送去外部。
+    own-summary：公開資料沒有原文（description／eligibility 已清空），原文在 .cache/private_text.json，這裡補回來給模型讀。
     fetch.py 與 fetch/ 套件同名，不能 import fetch，所以用路徑載入。"""
     import importlib.util
     spec = importlib.util.spec_from_file_location("_fetch_entry", ROOT / "fetch.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    return {a["source"] for a in mod.ATTRIBUTION if a.get("usage") == "link-only"}
+    return {a["source"] for a in mod.ATTRIBUTION if a.get("usage") == kind}
 
 
-LINK_ONLY = _load_link_only()
+LINK_ONLY = _load_usage("link-only")
+OWN_SUMMARY = _load_usage("own-summary")
+PRIVATE = {}              # {"<來源>:<ref>": {"description":…, "eligibility":…}}；_main 啟動時讀 .cache/private_text.json
+LEGACY_OWN_DESC_MAX = 200  # 舊規則：own-summary 的 description 在 data.json 裡被截到 200 字（算舊 hash 用）
 DESC_CAP, ELIG_CAP = 500, 300
 TITLE_MAX, SUMMARY_MAX, REASON_MAX = 40, 45, 30   # 驗收上限；prompt 要求得更短，超過就截斷
 EST_OUT_TOKENS_PER_ITEM = 80      # 實測 40 筆輸出約 74 token／筆
@@ -136,14 +141,42 @@ def month_key():
 
 
 # ---------- 送給模型的內容、雜湊 ----------
-def item_payload(it):
-    """送給模型的欄位（不含批次內暫用 id）。link-only 來源的項目只送 title、provider、value、region。"""
+def is_own_summary(it):
+    """項目有來源屬於 own-summary（公開資料沒有它的原文）。"""
+    return any(s.get("name") in OWN_SUMMARY for s in it.get("sources") or [])
+
+
+def private_text(it):
+    """own-summary 來源的原文（.cache/private_text.json）：回傳 (description, eligibility)，沒有就是空字串。"""
+    if not PRIVATE or not is_own_summary(it):
+        return "", ""
+    desc = elig = ""
+    for s in it.get("sources") or []:
+        if s.get("name") in OWN_SUMMARY:
+            t = PRIVATE.get("%s:%s" % (s.get("name"), s.get("ref"))) or {}
+            desc, elig = desc or t.get("description") or "", elig or t.get("eligibility") or ""
+    return desc, elig
+
+
+def has_private(it):
+    """是 own-summary 項目、而且私有檔有它的原文。"""
+    return any(private_text(it))
+
+
+def item_payload(it, private=True):
+    """送給模型的欄位（不含批次內暫用 id）。link-only 來源的項目只送 title、provider、value、region。
+    private=True：own-summary 項目公開的 description／eligibility 是空的，從私有檔補上（私有檔沒有就不補）；
+    算 hash 時用 private=False，只看公開欄位——私有原文暫時拿不到（來源失敗沿用快照、別台機器沒有 .cache）也不會讓舊結果失效。"""
     link_only = any(s.get("name") in LINK_ONLY for s in it.get("sources") or [])
     p = {"category": it.get("category"), "title": it.get("title"), "provider": it.get("provider"),
          "value": it.get("value"), "region": it.get("region")}
     if not link_only:
-        p["description"] = (it.get("description") or "")[:DESC_CAP]
-        p["eligibility"] = (it.get("eligibility") or "")[:ELIG_CAP]
+        desc, elig = it.get("description") or "", it.get("eligibility") or ""
+        if private and not (desc and elig):
+            pd, pe = private_text(it)
+            desc, elig = desc or pd, elig or pe
+        p["description"] = desc[:DESC_CAP]
+        p["eligibility"] = elig[:ELIG_CAP]
         p["claim_deadline"] = it.get("claim_deadline")
         p["kind"] = (it.get("extra") or {}).get("kind")
         p["mode"] = it.get("mode")          # online／offline／hybrid；黑客松常只有這個可寫
@@ -151,9 +184,40 @@ def item_payload(it):
     return {k: v for k, v in p.items() if v not in (None, "", [])}
 
 
-def item_hash(it):
-    material = {"v": PROMPT_VERSION, "p": item_payload(it), "card": it.get("requires_card")}
+def _hash(material):
     return hashlib.sha1(json.dumps(material, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+def item_hash(it):
+    material = {"v": PROMPT_VERSION, "p": item_payload(it, private=False), "card": it.get("requires_card")}
+    return _hash(material)
+
+
+def legacy_hash(it):
+    """舊規則（own-summary 原文還在公開資料裡）的 hash：description 是截到 200 字的原文、eligibility 是原文。
+    只有 own-summary 項目才和新 hash 不同；原文從私有檔取。拿不到私有原文時等於新 hash（沒有可遷移的東西）。"""
+    pd, pe = private_text(it)
+    if not (pd or pe):
+        return item_hash(it)
+    if len(pd) > LEGACY_OWN_DESC_MAX:
+        pd = pd[:LEGACY_OWN_DESC_MAX - 1].rstrip() + "…"
+    old = dict(it, description=it.get("description") or pd or None, eligibility=it.get("eligibility") or pe or None)
+    return item_hash(old)
+
+
+def migrate_hashes(items, cache):
+    """一次性遷移：own-summary 項目的快取 hash 對不上新規則、但對得上舊規則的，視為命中並改寫成新 hash。
+    回傳改寫筆數。"""
+    n = 0
+    for it in items:
+        c = cache["items"].get(it["id"])
+        if not c or not is_own_summary(it):
+            continue
+        h = item_hash(it)
+        if c.get("hash") != h and c.get("hash") == legacy_hash(it):
+            c["hash"] = h
+            n += 1
+    return n
 
 
 def build_messages(batch):
@@ -198,15 +262,20 @@ STATS = {"truncated": 0, "guarded": 0, "converted": 0, "rejected": 0}
 
 
 def no_basis(it):
-    """送給模型的欄位裡 description 與 eligibility 都是空的（含 link-only 來源本來就不送）＝沒有資格文字可判讀。"""
+    """送給模型的 payload（含 own-summary 的私有原文）裡 description 與 eligibility 都是空的
+    （link-only 來源本來就不送）＝沒有資格文字可判讀。看的是 payload，不是公開 item。"""
     p = item_payload(it)
     return not p.get("description") and not p.get("eligibility")
 
 
-def guard_ai(ai, it):
+def guard_ai(ai, it, cached=False):
     """後處理（不靠 prompt）：沒有資格文字的項目，tw 不得為 yes，改成 unknown。
-    例外：region 含 taiwan（台灣在地項目）維持模型判斷。回傳是否有改動。"""
+    例外：region 含 taiwan（台灣在地項目）維持模型判斷。回傳是否有改動。
+    cached=True（讀快取時）：own-summary 項目拿不到私有原文（沒有 .cache、來源失敗沿用快照）時無從判斷有沒有資格文字，
+    不動快取裡的結果，免得把原本有依據的 yes 永久改成 unknown。"""
     if ai.get("tw") != "yes" or "taiwan" in (it.get("region") or []) or not no_basis(it):
+        return False
+    if cached and is_own_summary(it) and not has_private(it):
         return False
     ai["tw"], ai["tw_reason"] = "unknown", "原文未寫資格"
     STATS["guarded"] += 1
@@ -358,7 +427,7 @@ def attach(items, cache, today_s):
             cache["items"][it["id"]] = c = dict(old)
             cache_changed = True
         if c and c.get("hash") == h and not c.get("rejected"):
-            if guard_ai(c, it):          # 舊快取裡沒有資格文字卻判 yes 的，讀進來就修正（也寫回快取）
+            if guard_ai(c, it, cached=True):          # 舊快取裡沒有資格文字卻判 yes 的，讀進來就修正（也寫回快取）
                 cache_changed = True
             it["ai"] = dict(c)
         if it.get("ai") != old:
@@ -439,6 +508,11 @@ def _main(args):
     cache.setdefault("gone", {})
     loaded_cache = json.dumps(cache, sort_keys=True)
 
+    PRIVATE.clear()
+    PRIVATE.update(load_private_text())        # own-summary 來源的原文（沒有檔案就是空的：不補原文，hash 也不受影響）
+    migrated = migrate_hashes(items, cache)
+    if migrated:
+        print("加值：own-summary 舊規則快取遷移 %d 筆（hash 改成不含原文的新規則，不重問）" % migrated)
     ai_changed, _ = attach(items, cache, today_s)
     prune_cache(cache, {it["id"] for it in items}, today_s)
 

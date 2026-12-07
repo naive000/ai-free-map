@@ -6,11 +6,12 @@ API：free.taiwanjobs.gov.tw/webservice_taipei/Webservice.ashx（XML，單次最
   不帶參數只回 1000 筆（約 1/3，且偏餐飲），所以改成依與 AI 相關的幾個大類別各查一次，合併去重後再用職務名稱過濾。
 - 標籤名稱含全形括號（例如 `<OCCU_DESC（職務名稱）>`），不是合法 XML 名稱，所以用 regex 解析，不用 ElementTree。
 - 只讀職務名稱、公司、地點、截止日、薪資、連結、更新日；工作內容（JOB_DETAIL）是雇主自由文字、可能夾帶聯絡方式，不讀。
+滑動視窗：上一份快照有、這次掉出前 60 筆的職缺沿用最多 14 天（common.carry_window，輸出總數上限 120）。
 抓不到或格式不對一律 raise RuntimeError。"""
 import re
 import time
 
-from ..common import BROWSER_UA, OFFLINE, clean, http_get, is_ai_related, make_item, today
+from ..common import BROWSER_UA, OFFLINE, carry_window, clean, http_get, is_ai_related, make_item, today
 
 NAME = "taiwanjobs"
 URL = "https://free.taiwanjobs.gov.tw/webservice_taipei/Webservice.ashx"
@@ -105,4 +106,4 @@ def fetch(fetched_at):
             region=["taiwan"], location=_field(rec, "CITYNAME"), tags=["job", "taiwan-gov"],
             extra={k: v for k, v in {"kind": "job", "published": published or None,
                                      "license": "OGDL-TW-1.0"}.items() if v}))
-    return out
+    return carry_window(NAME, out)      # 只是排序掉出前 60 筆的職缺沿用最多 14 天，不標成消失

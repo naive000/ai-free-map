@@ -74,6 +74,14 @@ def main():
             featured.run(d, T0)
             check(name + " → featured_score None、不進精選", d["items"][0]["featured_score"] is None and d["meta"]["featured"] == [])
     check("deal 有截止日可打分", parts(mk(category="deal", claim_deadline=day(5))) is not None)
+    # deal（付費折扣）：分數照算，但不進 meta.featured，也不佔精選名額
+    deal = mk(category="deal", claim_deadline=day(1), prize_usd=1e6, first_seen_at=day(0), ai={"tw": "yes"})
+    others = [mk(provider_key="o%d" % i, category=["credit", "startup", "hackathon", "grant"][i % 4]) for i in range(14)]
+    d = {"meta": {}, "items": [deal] + others}
+    chosen, _ = featured.run(d, T0)
+    check("deal 滿分也不進精選", deal["id"] not in d["meta"]["featured"] and all(it["category"] != "deal" for it in chosen))
+    check("deal 的 featured_score 仍照算（100）", deal["featured_score"] == 100, deal["featured_score"])
+    check("deal 不佔名額：其他項目補滿 12 筆", len(chosen) == 12, len(chosen))
     check("link.dead=false、ai.tw=yes 不排除", parts(mk(link={"dead": False}, ai={"tw": "yes"})) is not None)
 
     print("新（<=2 天 25、<=7 天 12）")

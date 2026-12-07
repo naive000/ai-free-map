@@ -175,6 +175,31 @@ def ai_checks(b, url, ok):
     pg.keyboard.press("Escape")
     ok("頁尾有 AI 免責聲明", "資格判讀與中文摘要由 AI 產生，可能有誤，申請前請以官方頁面為準。" in pg.locator("footer.foot").inner_text())
 
+    # ===== own-summary 來源：公開資料沒有原文（description／eligibility 是 null），畫面靠 AI 一句話，不能有空白區塊或 "null" =====
+    own = pg.evaluate("""() => { const own = new Set((DATA.meta.attribution || []).filter((a) => a.usage === 'own-summary').map((a) => a.source));
+        const it = ITEMS.find((x) => x.status === 'active' && x.ai?.summary_zh && x.sources.length === 1 && own.has(x.sources[0].name)
+          && x.description == null && x.eligibility == null && !x.extra?.curated && baseFilter(x));
+        return it && { id: it.id, cat: it.category, sum: it.ai.summary_zh, title: it.ai.title_zh }; }""")
+    ok("資料裡有 own-summary 來源、description／eligibility 為 null、且有 AI 一句話的項目（後續檢查的前提）", bool(own))
+    if own:
+        pg.evaluate("id => { S.view = 'cards'; S.tab = ITEMS.find((x) => x.id === id).category; S.q = ''; render(); }", own["id"])
+        pg.wait_for_timeout(300)
+        pg.evaluate("id => { S.q = titleOf(ITEMS.find((x) => x.id === id)).slice(0, 12); render(); }", own["id"])
+        pg.wait_for_timeout(300)
+        oc = pg.locator(f'.card[data-id="{own["id"]}"]')
+        card_txt = oc.inner_text() if oc.count() else ""
+        ok("own-summary 卡片：沒有 description 也顯示中文一句話，且沒有 null／undefined", oc.count() == 1 and own["sum"] in oc.locator(".c-sum").inner_text()
+           and "null" not in card_txt and "undefined" not in card_txt, card_txt[:120])
+        pg.evaluate("id => openDetail(id)", own["id"])
+        pg.wait_for_selector("dialog[open]")
+        dlg = pg.locator("dialog[open]").inner_text()
+        ok("own-summary 詳情：中文一句話顯示、description 區塊隱藏（沒有空白段落）、沒有 null／undefined",
+           own["sum"] in pg.locator("#dSum").inner_text() and pg.locator("#dSum").is_visible() and not pg.locator("#dDesc").is_visible()
+           and "null" not in dlg and "undefined" not in dlg, dlg[:160].replace("\n", " "))
+        pg.screenshot(path=str(SHOTS / "detail-own-summary.png"))
+        pg.keyboard.press("Escape")
+        pg.evaluate("tab => { S.view = 'cards'; S.tab = tab; S.q = ''; render(); }", pick["cat"])   # 還原成後面「中文搜尋」預期的分頁
+
     # ===== 中文搜尋 =====
     zh_q = pg.evaluate("""(it) => { const run = (it.ai.title_zh.match(/[\\u4e00-\\u9fff]{3,}/g) || []).find((r) => !it.title.includes(r.slice(0, 3)));
         return run ? run.slice(0, 3) : ''; }""", pg.evaluate("id => ITEMS.find((x) => x.id === id)", pick["id"]))
