@@ -3,7 +3,7 @@
 
 用法：
   python3 fetch.py                 全部來源
-  python3 fetch.py --only freetokens,hackathons
+  python3 fetch.py --only freetokens,devpost
   AIINTEL_OFFLINE=1 python3 fetch.py   只用 .cache（開發用，不連網）
 """
 import argparse
@@ -20,24 +20,77 @@ from scripts.validate import validate, quality_warnings, coverage
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
-SOURCES = ["freetokens", "aifree", "sourcey", "free_llm", "mnfst", "tokenation", "hackathons", "freebie_radar",
-           "superteam", "grants_gov", "nsf"]
+SOURCES = ["freetokens", "aifree", "sourcey", "free_llm", "mnfst", "tokenation", "devpost", "freebie_radar",
+           "superteam", "grants_gov", "nsf",
+           "bhuntr", "kktix", "sbir", "moda_adi", "nstc", "ida", "ttms", "taiwanjobs", "yourator"]
 # kaggle 轉接器保留在 fetch/sources/kaggle.py，但內部端點對非瀏覽器請求回 reCAPTCHA（2026-11-30 實測），
 # 每天都會失敗亮黃條，所以先不排進每日來源；能穩定取得時再加回 SOURCES 並核對欄位。
-ALLOW_EMPTY = {"kaggle", "superteam", "nsf"}     # 這些來源回 0 筆是正常結果（沒有未截止的、沒有符合 AI 的）
+ALLOW_EMPTY = {"kaggle", "superteam", "nsf", "kktix", "nstc", "ida", "moda_adi", "taiwanjobs", "ttms"}   # 回 0 筆是正常結果
+# 授權列表（網站頁尾與 README 會顯示）。每筆必填：
+#   source  對應的轉接器名稱（SOURCES 裡的名字）
+#   license 該來源載明的授權；沒載明寫「未載明」
+#   usage   我們能放多少內容：
+#           full        可放來源的摘要
+#           own-summary 只放名稱、金額、截止日、連結；摘要自己寫（fetch.py 會截到 200 字）
+#           link-only   只放名稱、日期、連結；description／eligibility 一律清空
 ATTRIBUTION = [
-    {"name": "freetokens", "url": "https://github.com/luongnv89/freetokens"},
-    {"name": "aifree.dev", "url": "https://aifree.dev", "license": "CC BY 4.0"},
-    {"name": "sourcey/startup-credits", "url": "https://github.com/sourcey/startup-credits"},
-    {"name": "Free-LLM", "url": "https://github.com/nejib1/Free-LLM"},
-    {"name": "awesome-free-llm-apis", "url": "https://github.com/mnfst/awesome-free-llm-apis"},
-    {"name": "tokenation", "url": "https://github.com/precis1onz/tokenation"},
-    {"name": "Hackathon-Radar", "url": "https://github.com/SEPURI-SAI-KRISHNA/Hackathon-Radar"},
-    {"name": "ai-freebie-radar", "url": "https://github.com/haiying-ai/ai-freebie-radar"},
-    {"name": "Superteam Earn", "url": "https://superteam.fun/earn"},
-    {"name": "Grants.gov", "url": "https://www.grants.gov"},
-    {"name": "NSF Program Announcements", "url": "https://www.nsf.gov/funding"},
+    {"name": "freetokens", "source": "freetokens", "url": "https://github.com/luongnv89/freetokens",
+     "license": "MIT", "usage": "full"},
+    {"name": "aifree.dev", "source": "aifree", "url": "https://aifree.dev", "license": "CC BY 4.0", "usage": "full"},
+    {"name": "sourcey/startup-credits", "source": "sourcey", "url": "https://github.com/sourcey/startup-credits",
+     "license": "MIT", "usage": "full"},
+    {"name": "Free-LLM", "source": "free_llm", "url": "https://github.com/nejib1/Free-LLM",
+     "license": "MIT", "usage": "full"},
+    {"name": "awesome-free-llm-apis", "source": "mnfst", "url": "https://github.com/mnfst/awesome-free-llm-apis",
+     "license": "CC0", "usage": "full"},
+    {"name": "tokenation", "source": "tokenation", "url": "https://github.com/precis1onz/tokenation",
+     "license": "MIT", "usage": "full"},
+    {"name": "Devpost", "source": "devpost", "url": "https://devpost.com/hackathons",
+     "license": "未載明", "usage": "own-summary"},
+    {"name": "ai-freebie-radar", "source": "freebie_radar", "url": "https://github.com/haiying-ai/ai-freebie-radar",
+     "license": "MIT", "usage": "full"},
+    {"name": "Superteam Earn", "source": "superteam", "url": "https://superteam.fun/earn",
+     "license": "未載明", "usage": "own-summary"},
+    {"name": "Grants.gov", "source": "grants_gov", "url": "https://www.grants.gov",
+     "license": "美國政府公開資料（公有領域）", "usage": "full"},
+    {"name": "NSF Program Announcements", "source": "nsf", "url": "https://www.nsf.gov/funding",
+     "license": "美國政府公開資料（公有領域）", "usage": "full"},
+    {"name": "Bhuntr", "source": "bhuntr", "url": "https://bhuntr.com", "license": "未載明", "usage": "own-summary"},
+    {"name": "KKTIX", "source": "kktix", "url": "https://kktix.com", "license": "未載明", "usage": "own-summary"},
+    {"name": "SBIR 小型企業創新研發計畫", "source": "sbir", "url": "https://www.sbir.org.tw",
+     "license": "未載明", "usage": "own-summary"},
+    {"name": "數位發展部 數位產業署（ADI）", "source": "moda_adi", "url": "https://moda.gov.tw/ADI/",
+     "license": "CC0", "usage": "full"},
+    {"name": "國科會 NSTC", "source": "nstc", "url": "https://www.nstc.gov.tw",
+     "license": "非商業用途", "usage": "link-only"},
+    {"name": "經濟部產業發展署 IDA", "source": "ida", "url": "https://www.ida.gov.tw",
+     "license": "非商業用途", "usage": "link-only"},
+    {"name": "青年職訓資源網 TTMS（勞動部）", "source": "ttms", "url": "https://ttms.etraining.gov.tw",
+     "license": "政府網站資料開放宣告", "usage": "full"},
+    {"name": "台灣就業通 職缺", "source": "taiwanjobs", "url": "https://www.taiwanjobs.gov.tw",
+     "license": "政府資料開放授權條款-第1版", "usage": "full"},
+    {"name": "Yourator", "source": "yourator", "url": "https://www.yourator.co",
+     "license": "著作權屬平台", "usage": "link-only"},
 ]
+USAGE = {a["source"]: a["usage"] for a in ATTRIBUTION}
+DESC_MAX_OWN = 200
+# 每天都會變的相對時間字串：留著會讓每日 data 出現假差異，所以整合時拿掉
+VOLATILE_EXTRA = {"yourator": ("last_active",), "devpost": ("time_left",)}
+
+
+def apply_usage(name, items):
+    """依 ATTRIBUTION 的 usage 統一收斂內容（轉接器自己做了也沒關係，這裡是最後一道）。
+    link-only：description、eligibility 清成 None，value 保留（薪資、金額是事實）；own-summary：description 截到 200 字。"""
+    usage = USAGE.get(name, "full")
+    for it in items:
+        for k in VOLATILE_EXTRA.get(name, ()):
+            (it.get("extra") or {}).pop(k, None)
+        if usage == "link-only":
+            it["description"] = None
+            it["eligibility"] = None
+        elif usage == "own-summary" and it.get("description") and len(it["description"]) > DESC_MAX_OWN:
+            it["description"] = it["description"][:DESC_MAX_OWN - 1].rstrip() + "…"
+    return items
 
 
 def atomic_write(path, obj):
@@ -70,9 +123,13 @@ def audience_filter(items):
         aud = audience_of(i)
         if aud == "exclude":
             continue
-        i["student_only"] = aud == "student"
+        i["student_only"] = bool(i.get("student_only")) or aud == "student"   # 重讀快照時（描述已被 usage 規則清掉）保留舊標記
         out.append(i)
     return out
+
+
+def prepare(name, items):
+    return apply_usage(name, audience_filter(items))
 
 
 def main():
@@ -92,7 +149,7 @@ def main():
     for name in SOURCES:
         snap = DATA / "sources" / f"{name}.json"
         if name not in wanted:
-            last = audience_filter(load_json(snap, None) or [])   # 沒跑的來源：用上一份原始輸出照常合併
+            last = prepare(name, load_json(snap, None) or [])   # 沒跑的來源：用上一份原始輸出照常合併
             if last:
                 raw += last
             else:
@@ -105,7 +162,7 @@ def main():
             if name in os.environ.get("AIINTEL_FAIL", "").split(","):   # 測試用：模擬某來源掛掉
                 raise RuntimeError("AIINTEL_FAIL 模擬失敗")
             mod = importlib.import_module(f"fetch.sources.{name}")
-            got = audience_filter(mod.fetch(fetched_at))
+            got = prepare(name, mod.fetch(fetched_at))
             if not got and name not in ALLOW_EMPTY:
                 raise RuntimeError("回傳 0 筆")
             raw += got
@@ -119,7 +176,7 @@ def main():
                            "ms": int((time.time() - s0) * 1000), "at": fetched_at,
                            "last_ok": prev_run.get(name, {}).get("at") if prev_run.get(name, {}).get("status") == "ok"
                            else prev_run.get(name, {}).get("last_ok")})
-            last = audience_filter(load_json(snap, None) or [])
+            last = prepare(name, load_json(snap, None) or [])
             if last:                           # 有上一份原始輸出 → 照常合併，不會被誤判成消失
                 raw += last
                 failed.discard(name)

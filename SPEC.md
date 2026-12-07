@@ -46,15 +46,26 @@ scripts/build_site.py → _site/（web/ ＋ data/data.json 套好覆核 ＋ data
 | `free_llm` | nejib1/Free-LLM `data/providers.json` | credit | 供應商層級 |
 | `mnfst` | mnfst/awesome-free-llm-apis `data.json` | credit | 永久免費權威清單 |
 | `tokenation` | precis1onz/tokenation `EVERGREEN.md`/`LIMIT-TIME.md` | credit | 補 AA 評分；限時項目可獨立成筆 |
-| `hackathons` | SEPURI-SAI-KRISHNA/Hackathon-Radar `hackathons.json` | hackathon | 失敗時備援 Devpost `/api/hackathons` |
+| `devpost` | devpost.com `/api/hackathons`（官方站內 JSON、免 key） | hackathon | 國際黑客松；授權未載明 → 只放名稱、獎金、截止日、連結與自寫摘要（≤200 字）。取代原本無授權的 Hackathon-Radar（`hackathons`，2026-12 移除） |
 | `sourcey` | sourcey/startup-credits（tarball） | startup | 每家公司一個 YAML |
 | `freebie_radar` | haiying-ai/ai-freebie-radar `activities.json` | checkin | 中國平台每日簽到／額度 |
 | `superteam` | earn.superteam.fun `/api/listings/` | hackathon（賞金） | 只收標題或描述含 AI 的；0 筆屬正常 |
 | `grants_gov` | api.grants.gov `search2`（POST、免 key） | **grant** | 標題須含 AI 相關詞（全文搜尋雜訊 97%） |
 | `nsf` | NSF 計畫公告 RSS | grant | 關鍵字過濾；截止日多半抽不到 |
+| `bhuntr` | 獎金獵人 bhuntr.com（sitemap → 個別競賽頁） | hackathon | 台灣 AI 比賽；usage own-summary |
+| `kktix` | KKTIX `events.atom` | hackathon | 台灣 AI 活動；常態 0 筆；usage own-summary |
+| `sbir` | 經濟部 SBIR 計畫 | grant | usage own-summary |
+| `moda_adi` | 數位發展部 數位產業署 | grant | CC0；usage full |
+| `nstc` | 國科會 RSS | grant | 非商業用途 → usage link-only（description／eligibility 清空） |
+| `ida` | 產業發展署新聞 RSS | grant | 非商業用途 → usage link-only |
+| `ttms` | 青年職訓資源網 ttms.etraining.gov.tw（產業新尖兵課程） | grant（`extra.kind=training`） | 政府網站資料開放宣告；usage full |
+| `taiwanjobs` | 台灣就業通職缺（勞動力發展署開放資料，以台北市為主） | grant（`extra.kind=job`） | 政府資料開放授權條款-第1版；usage full |
+| `yourator` | Yourator 站內職缺 JSON | grant（`extra.kind=job`） | 著作權屬平台 → usage link-only，只留職稱、公司、地點、薪資、連結 |
 | ~~`kaggle`~~ | kaggle.com 內部 `ListCompetitions` | hackathon | **暫停**：非瀏覽器請求回 reCAPTCHA，轉接器保留未排程 |
 
 另有獨立的 **AI 動態** 管線 `signals.py` → `data/signals.json`（OpenRouter 模型 diff、Anthropic／OpenAI／Olshansk 官方公告、HF trending、HN、大廠新創方案頁監控）。
+
+`fetch.py` 的 `ATTRIBUTION` 每筆都要有 `license`（來源載明的授權，沒載明寫「未載明」）與 `usage`（`full` 可放摘要／`own-summary` 只放名稱金額截止日連結、摘要自寫並截 200 字／`link-only` 只放名稱日期連結）；`fetch.py` 統一套用，`scripts/validate.py` 斷言 link-only 來源不得有 description。
 
 單一來源失敗不影響其他來源；失敗的來源沿用上一次的資料並在 `run.json` 標 `failed`。
 

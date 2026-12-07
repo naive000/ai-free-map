@@ -27,8 +27,8 @@ def today():
     return override or dt.datetime.now(TZ).date().isoformat()
 
 
-def http_get(url, timeout=60, retries=2, binary=False):
-    """GET 並寫入 .cache；AIINTEL_OFFLINE=1 時直接讀快取。"""
+def http_get(url, timeout=60, retries=2, binary=False, headers=None):
+    """GET 並寫入 .cache；AIINTEL_OFFLINE=1 時直接讀快取。headers 可覆寫預設（例如 {"User-Agent": BROWSER_UA}）。"""
     CACHE.mkdir(exist_ok=True)
     key = CACHE / hashlib.sha1(url.encode()).hexdigest()
     if OFFLINE:
@@ -39,7 +39,9 @@ def http_get(url, timeout=60, retries=2, binary=False):
     last = None
     for i in range(retries + 1):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "gzip"})
+            hdr = {"User-Agent": UA, "Accept-Encoding": "gzip"}
+            hdr.update(headers or {})
+            req = urllib.request.Request(url, headers=hdr)
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 raw = r.read()
                 if r.headers.get("Content-Encoding") == "gzip":
@@ -87,6 +89,62 @@ def post_json(url, body, headers=None, timeout=60, retries=2):
             last = e
             time.sleep(2 * (i + 1))
     raise RuntimeError(f"POST {url} 失敗：{last}")
+
+
+def post_form(url, fields, headers=None, timeout=60, retries=2):
+    """POST 表單（application/x-www-form-urlencoded）回傳文字；快取 key = url + 欄位，AIINTEL_OFFLINE=1 時只讀快取。"""
+    CACHE.mkdir(exist_ok=True)
+    payload = urllib.parse.urlencode(fields, doseq=True).encode("utf-8")
+    key = CACHE / hashlib.sha1(b"FORM " + url.encode() + b"\n" + payload).hexdigest()
+    if OFFLINE:
+        if not key.exists():
+            raise RuntimeError(f"離線模式但沒有快取：POST {url}")
+        return key.read_bytes().decode("utf-8")
+    hdr = {"User-Agent": UA, "Content-Type": "application/x-www-form-urlencoded", "Accept-Encoding": "gzip"}
+    hdr.update(headers or {})
+    last = None
+    for i in range(retries + 1):
+        try:
+            req = urllib.request.Request(url, data=payload, headers=hdr, method="POST")
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                raw = r.read()
+                if r.headers.get("Content-Encoding") == "gzip":
+                    raw = gzip.decompress(raw)
+            key.write_bytes(raw)
+            return raw.decode("utf-8")
+        except Exception as e:  # noqa: BLE001
+            last = e
+            time.sleep(2 * (i + 1))
+    raise RuntimeError(f"POST {url} 失敗：{last}")
+
+
+# ---- 台灣來源共用：AI 關鍵字、中文／民國日期 ----
+AI_RX = re.compile(
+    r"(?<![A-Za-z])(AI|A\.I\.|AIGC|GenAI|LLM|GPT|ML)(?![A-Za-z])|人工智慧|人工智能|生成式|機器學習|深度學習|大語言模型|"
+    r"大模型|智慧代理|資料科學|machine learning|deep learning|artificial intelligence|generative", re.I)
+
+
+def is_ai_related(*texts):
+    """標題／摘要是否與 AI 相關（台灣在地來源用來過濾一般活動、一般職缺）。"""
+    return any(t and AI_RX.search(t) for t in texts)
+
+
+_TW_DATE = re.compile(r"(?<!\d)(\d{2,4})\s*[年/.\-]\s*(\d{1,2})\s*[月/.\-]\s*(\d{1,2})\s*日?")
+
+
+def parse_tw_date(s):
+    """「2027/1/6」「2027年1月6日」「116年1月8日」「116.01.08」→ YYYY-MM-DD；民國年（<1911）自動加 1911。
+    抓不到或日期不合法回 None。只取字串裡第一個日期。"""
+    m = _TW_DATE.search(s or "")
+    if not m:
+        return None
+    y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    if y < 1911:
+        y += 1911
+    try:
+        return dt.date(y, mo, d).isoformat()
+    except ValueError:
+        return None
 
 
 def raw_gh(repo, path, branch="main"):

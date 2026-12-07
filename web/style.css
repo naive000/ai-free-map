@@ -86,6 +86,7 @@ a { color: var(--accent-text); }
 .dl.past { color: var(--faint); text-decoration: line-through; }
 .dl.open { background: var(--green-soft); color: var(--green); font-weight: 500; }
 .score { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
+.pill.kind { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
 .c-foot { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 4px; gap: 8px; }
 .c-tags { font-size: 12px; color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .btn { font: inherit; font-size: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 9px; padding: 6px 14px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }

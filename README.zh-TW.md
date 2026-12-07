@@ -4,7 +4,7 @@
 
 **線上唯讀版：https://naive000.github.io/ai-free-map/** ——每天抓完資料後自動更新；在上面的收下／略過只存在你的瀏覽器。
 
-每天自動彙整「**可以白拿的 AI 資源**」：免費 LLM API 額度、黑客松、新創雲端方案、AI 工具折扣、補助與就業、中國平台簽到積分——從 11 個上游來源合併去重，在本機的小型儀表板瀏覽與人工覆核。
+每天自動彙整「**可以白拿的 AI 資源**」：免費 LLM API 額度、黑客松、新創雲端方案、AI 工具折扣、補助與就業、中國平台簽到積分——從 19 個上游來源合併去重，在本機的小型儀表板瀏覽與人工覆核。
 
 - 6 個分類、**約 1,700 筆有效項目**，GitHub Actions 每天台灣時間 07:30 更新
 - **自上次造訪以來的變化**：新出現、從來源消失、7 天內截止
@@ -17,12 +17,12 @@
 
 | 分類 | 內容 | 有效筆數 |
 |---|---|---|
-| `credit` 額度 | 免費 LLM API 額度、免費方案 | 441 |
-| `startup` 新創雲端 | 新創雲端／AI 額度方案 | 742 |
-| `hackathon` 比賽 | 黑客松與 AI 賞金（線上、限地區、線下） | 275 |
-| `deal` 折扣 | 付費 AI 工具折扣 | 152 |
-| `checkin` 中國平台積分 | 中國 AI 平台每日簽到額度 | 75 |
-| `grant` 補助與就業 | AI 相關政府補助（Grants.gov、NSF） | 9 |
+| `credit` 額度 | 免費 LLM API 額度、免費方案 | 502 |
+| `startup` 新創雲端 | 新創雲端／AI 額度方案 | 743 |
+| `hackathon` 比賽 | 黑客松與 AI 賞金（線上、限地區、線下） | 148 |
+| `deal` 折扣 | 付費 AI 工具折扣 | 25 |
+| `checkin` 中國平台積分 | 中國 AI 平台每日簽到額度 | 87 |
+| `grant` 補助與就業 | 補助、政府培訓課程與 AI 職缺（美國 Grants.gov、NSF；台灣 SBIR、數位產業署、TTMS、台灣就業通、Yourator） | 102 |
 
 只限學生的方案有收錄但預設隱藏（在 ⚙ 偏好打開）；只限教師、K-12 的方案不收。
 
@@ -78,23 +78,32 @@ Windows：把 `tools/start-ai-intel.vbs` 複製到桌面，雙擊即可（會先
 
 ## 資料來源與授權
 
-| 來源 | 內容 |
-|---|---|
-| [luongnv89/freetokens](https://github.com/luongnv89/freetokens) | 免費額度、新創方案、折扣 |
-| [aifree.dev](https://aifree.dev)（CC BY 4.0） | 免費額度、新創方案 |
-| [sourcey/startup-credits](https://github.com/sourcey/startup-credits) | 新創方案 |
-| [nejib1/Free-LLM](https://github.com/nejib1/Free-LLM) | 免費 LLM API |
-| [mnfst/awesome-free-llm-apis](https://github.com/mnfst/awesome-free-llm-apis) | 永久免費 LLM API |
-| [precis1onz/tokenation](https://github.com/precis1onz/tokenation) | AA 評分 |
-| [SEPURI-SAI-KRISHNA/Hackathon-Radar](https://github.com/SEPURI-SAI-KRISHNA/Hackathon-Radar) | 黑客松（備援：Devpost API） |
-| [haiying-ai/ai-freebie-radar](https://github.com/haiying-ai/ai-freebie-radar) | 中國平台簽到積分 |
-| [Superteam Earn](https://superteam.fun/earn) | AI 賞金 |
-| [Grants.gov](https://www.grants.gov) | 美國聯邦補助（只收 AI 相關） |
-| [NSF](https://www.nsf.gov/funding) | NSF 計畫公告 |
+| 來源 | 內容 | 授權 | 我們放的內容 |
+|---|---|---|---|
+| [luongnv89/freetokens](https://github.com/luongnv89/freetokens) | 免費額度、新創方案、折扣 | MIT | 可放摘要 |
+| [aifree.dev](https://aifree.dev) | 免費額度、新創方案 | CC BY 4.0 | 可放摘要 |
+| [sourcey/startup-credits](https://github.com/sourcey/startup-credits) | 新創方案 | MIT | 可放摘要 |
+| [nejib1/Free-LLM](https://github.com/nejib1/Free-LLM) | 免費 LLM API | MIT | 可放摘要 |
+| [mnfst/awesome-free-llm-apis](https://github.com/mnfst/awesome-free-llm-apis) | 永久免費 LLM API | CC0 | 可放摘要 |
+| [precis1onz/tokenation](https://github.com/precis1onz/tokenation) | AA 評分 | MIT | 可放摘要 |
+| [Devpost](https://devpost.com/hackathons) | 國際黑客松 | 未載明 | 自寫摘要 |
+| [haiying-ai/ai-freebie-radar](https://github.com/haiying-ai/ai-freebie-radar) | 中國平台簽到積分 | MIT | 可放摘要 |
+| [Superteam Earn](https://superteam.fun/earn) | AI 賞金 | 未載明 | 自寫摘要 |
+| [Grants.gov](https://www.grants.gov) | 美國聯邦補助（只收 AI 相關） | 美國政府公開資料 | 可放摘要 |
+| [NSF](https://www.nsf.gov/funding) | NSF 計畫公告 | 美國政府公開資料 | 可放摘要 |
+| [獎金獵人 Bhuntr](https://bhuntr.com) | 台灣 AI 比賽 | 未載明 | 自寫摘要 |
+| [KKTIX](https://kktix.com) | 台灣 AI 活動與比賽 | 未載明 | 自寫摘要 |
+| [SBIR](https://www.sbir.org.tw) | 台灣小型企業創新研發補助 | 未載明 | 自寫摘要 |
+| [數位產業署 ADI](https://moda.gov.tw/ADI/) | 台灣數位產業補助 | CC0 | 可放摘要 |
+| [國科會 NSTC](https://www.nstc.gov.tw) | 台灣國科會補助 | 非商業用途 | 只放名稱、日期、連結 |
+| [產業發展署 IDA](https://www.ida.gov.tw) | 台灣產業發展署補助 | 非商業用途 | 只放名稱、日期、連結 |
+| [青年職訓資源網 TTMS](https://ttms.etraining.gov.tw) | 勞動部 AI 培訓課程 | 政府網站資料開放宣告 | 可放摘要 |
+| [台灣就業通](https://www.taiwanjobs.gov.tw) | 台灣公立就業職缺，以台北市為主（AI 相關） | 政府資料開放授權條款-第1版 | 可放摘要 |
+| [Yourator](https://www.yourator.co) | 台灣新創職缺（AI 相關） | 著作權屬平台 | 只放名稱、日期、連結 |
 
 AI 動態：[OpenRouter](https://openrouter.ai) 模型 API、Anthropic 與 OpenAI 官方公告、[Olshansk/rss-feeds](https://github.com/Olshansk/rss-feeds)、Hugging Face 熱門、Hacker News。
 
 ## 授權
 
 程式碼以 [MIT License](LICENSE) 釋出。
-`data/` 裡彙整的資料來自上列各來源，仍依各來源自己的授權與條款（例如 aifree.dev 的資料為 CC BY 4.0）。
+`data/` 裡彙整的資料來自上列各來源，仍依各來源自己的授權與條款（例如 aifree.dev 的資料為 CC BY 4.0）。授權只允許連結的來源只顯示名稱、日期與連結；沒載明授權的來源只放我們自己寫的簡短摘要。

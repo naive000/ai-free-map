@@ -8,6 +8,14 @@ const CATS = [
   { key: "checkin", label: "中國平台積分" },
 ];
 const REGION_LABEL = { global: "全球／線上", taiwan: "台灣", india: "印度", china: "中國", us: "美國", canada: "加拿大", uk: "英國", multi: "多國（限部分國家）", other: "其他地區", unknown: "未標示" };
+const KIND_LABEL = { training: "培訓", job: "職缺" };   // grant 分類下的子類型（extra.kind）
+function twdText(n) { return n >= 1e4 ? `NT$${+(n / 1e4).toFixed(1)} 萬` : `NT$${n.toLocaleString()}`; }
+/* 金額文字：來源有 value 就用它；沒有時改用 extra.prize_twd／grant_twd 的台幣數字 */
+function valText(it) {
+  if (it.value) return it.value;
+  const n = it.extra?.prize_twd || it.extra?.grant_twd;
+  return n ? twdText(n) : "";
+}
 const REVIEW_LABEL = { verified: "有效", pending: "待確認", stale: "資訊過時", broken: "失效" };
 const SORTS = {
   deadline: "截止日（近→遠）",
@@ -170,6 +178,7 @@ function deadlinePill(it) {
 function card(it) {
   const rs = it.review?.status || "pending";
   const meta = [deadlinePill(it)];
+  if (KIND_LABEL[it.extra?.kind]) meta.unshift(`<span class="pill kind">${KIND_LABEL[it.extra.kind]}</span>`);
   if (it.score != null) meta.push(`<span class="pill score">AA ${Math.round(it.score)}</span>`);
   if (it.mode) meta.push(`<span class="pill">${it.mode === "online" ? "線上" : it.mode === "offline" ? "線下" : "混合"}</span>`);
   if (it.requires_card === false) meta.push(`<span class="pill">免信用卡</span>`);
@@ -181,7 +190,7 @@ function card(it) {
   return `<article class="card ${it.status !== "active" ? "dim" : ""}" tabindex="0" data-id="${esc(it.id)}">
     <div class="c-top"><span class="dot ${rs}" title="覆核：${REVIEW_LABEL[rs]}"></span><span class="c-prov">${esc(it.provider)}</span>${badge}</div>
     <h3 class="c-title">${esc(it.title)}</h3>
-    <div class="c-value ${it.value ? "" : "none"}">${esc(it.value || (it.category === "hackathon" ? "獎金未公布" : "詳見官方頁面"))}</div>
+    <div class="c-value ${valText(it) ? "" : "none"}">${esc(valText(it) || (it.category === "hackathon" ? "獎金未公布" : "詳見官方頁面"))}</div>
     <div class="c-meta">${meta.join("")}</div>
     <div class="c-foot"><span class="c-tags">${esc((it.tags || []).slice(0, 4).join(" · "))}</span>
       <a class="btn go" href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener" data-go>前往 ↗</a></div>
@@ -297,9 +306,9 @@ function openDetail(id) {
   const it = ITEMS.find((x) => x.id === id);
   if (!it) return;
   current = it;
-  $("dProv").textContent = `${it.provider} · ${CATS.find((c) => c.key === it.category)?.label || ""}`;
+  $("dProv").textContent = `${it.provider} · ${CATS.find((c) => c.key === it.category)?.label || ""}${KIND_LABEL[it.extra?.kind] ? " · " + KIND_LABEL[it.extra.kind] : ""}`;
   $("dTitle").textContent = it.title;
-  $("dValue").textContent = it.value || "";
+  $("dValue").textContent = valText(it);
   const f = [];
   const add = (k, v) => { if (v != null && v !== "" && !(Array.isArray(v) && !v.length)) f.push(`<dt>${k}</dt><dd>${esc(v)}</dd>`); };
   add(it.category === "hackathon" ? "報名截止" : "領取截止", it.claim_deadline ? `${it.claim_deadline}（${((n) => n > 0 ? "剩 " + n + " 天" : n === 0 ? "今天截止" : "已截止")(daysBetween(TODAY, it.claim_deadline))}）` : (it.category === "hackathon" ? null : "無截止日"));

@@ -68,7 +68,7 @@ def validate(data):
     dup = {x for x in ids if ids.count(x) > 1} if len(ids) < 5000 else set()
     if dup:
         errs.append(f"重複 id：{sorted(dup)[:5]}")
-    errs += hard_assertions(data.get("items", []))
+    errs += hard_assertions(data.get("items", []), (data.get("meta") or {}).get("attribution"))
     return errs
 
 
@@ -76,8 +76,9 @@ NO_CARD_TEXT = re.compile(r"no credit card", re.I)
 CJK_STUDENT_ELIG = re.compile(r"(?<!不)限學生")
 
 
-def hard_assertions(items):
-    """資料品質硬斷言（任一筆違反就讓 validate / fetch 失敗）。"""
+def hard_assertions(items, attribution=None):
+    """資料品質硬斷言（任一筆違反就讓 validate / fetch 失敗）。
+    attribution = meta.attribution（含各來源 usage）；沒給就略過斷言4。"""
     errs = []
     # 1. 文字寫「no credit card」卻標需要信用卡
     bad = [i["id"] for i in items if i.get("requires_card") is True
@@ -96,6 +97,14 @@ def hard_assertions(items):
            and (audience_of(i) == "student" or CJK_STUDENT_ELIG.search(i.get("eligibility") or ""))]
     if bad:
         errs.append(f"斷言3b 只限學生卻沒標 student_only {len(bad)} 筆：{bad[:5]}")
+    # 4. link-only 來源（授權只允許放名稱、日期、連結）的單一來源項目不可有 description、eligibility
+    if attribution is not None:
+        link_only = {a.get("source") for a in attribution if a.get("usage") == "link-only"}
+        bad = [i["id"] for i in items
+               if len(i.get("sources") or []) == 1 and i["sources"][0]["name"] in link_only
+               and (i.get("description") or i.get("eligibility"))]
+        if bad:
+            errs.append(f"斷言4 link-only 來源卻有 description／eligibility {len(bad)} 筆：{bad[:5]}")
     return errs
 
 
@@ -108,8 +117,9 @@ MIN_SOURCE_BASE = 20        # 上次筆數少於這個的小來源不比（少 1
 MIN_CAT_SIZE = 30           # 筆數少於這個的分類不比覆蓋率（一筆就差 10 個百分點以上）
 CAT_NAME = {"credit": "額度", "hackathon": "比賽", "startup": "新創雲端", "deal": "折扣", "checkin": "中國平台積分", "grant": "補助與就業"}
 # 這些網域是聚合平台，同網域不代表同一件事（每個黑客松各有自己的頁面）
-HOST_PLATFORMS = ("unstop.com", "devpost.com", "devfolio.co", "github.com", "mlh.io", "kaggle.com", "lu.ma", "hackerearth.com",
-                  "superteam.fun", "grants.gov")
+HOST_PLATFORMS = ("devpost.com", "github.com", "mlh.io", "kaggle.com", "lu.ma", "hackerearth.com",
+                  "superteam.fun", "grants.gov", "bhuntr.com", "kktix.com", "kktix.cc", "yourator.co", "taiwanjobs.gov.tw",
+                  "ttms.etraining.gov.tw")
 
 
 def _tokens(title, provider):
@@ -119,7 +129,7 @@ def _tokens(title, provider):
 
 def duplicate_pairs(items):
     """同分類、同主網域、標題 token Jaccard ≥ 0.5、而且來源沒有交集的項目對（只看有效項目）。
-    也就是「去重本來該併卻沒併」的疑似重複。聚合平台上的頁面（unstop、devpost…）不算。"""
+    也就是「去重本來該併卻沒併」的疑似重複。聚合平台上的頁面（devpost、bhuntr、yourator…）不算。"""
     by_dom = {}
     for i in items:
         if i.get("status") == "gone" or not i.get("url"):

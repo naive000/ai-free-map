@@ -4,7 +4,7 @@
 
 **Live (read-only): https://naive000.github.io/ai-free-map/** — rebuilt after every daily fetch. Your triage choices there stay in your browser only.
 
-A daily-updated map of **free AI resources you can actually claim**: free LLM API credits, hackathons, startup cloud programs, AI tool deals, grants, and check-in credits on Chinese AI platforms — merged from 11 upstream sources, de-duplicated, and browsable on a small local dashboard with manual review.
+A daily-updated map of **free AI resources you can actually claim**: free LLM API credits, hackathons, startup cloud programs, AI tool deals, grants, and check-in credits on Chinese AI platforms — merged from 19 upstream sources, de-duplicated, and browsable on a small local dashboard with manual review.
 
 - **~1,700 live items** across 6 categories, refreshed every day by GitHub Actions (23:30 UTC)
 - **What changed since your last visit**: new items, items that disappeared, deadlines within 7 days
@@ -19,12 +19,12 @@ A daily-updated map of **free AI resources you can actually claim**: free LLM AP
 
 | Category | What's inside | Live items |
 |---|---|---|
-| `credit` | Free LLM API credits and free tiers | 441 |
-| `startup` | Startup cloud / AI credit programs | 742 |
-| `hackathon` | Hackathons and AI bounties (online, regional, in-person) | 275 |
-| `deal` | Paid AI tool discounts | 152 |
-| `checkin` | Daily check-in credits on Chinese AI platforms | 75 |
-| `grant` | AI-related government grants (Grants.gov, NSF) | 9 |
+| `credit` | Free LLM API credits and free tiers | 502 |
+| `startup` | Startup cloud / AI credit programs | 743 |
+| `hackathon` | Hackathons and AI bounties (online, regional, in-person) | 148 |
+| `deal` | Paid AI tool discounts | 25 |
+| `checkin` | Daily check-in credits on Chinese AI platforms | 87 |
+| `grant` | Grants, government training courses and AI jobs (US Grants.gov and NSF; Taiwan SBIR, MODA, TTMS, Taiwan Jobs, Yourator) | 102 |
 
 Student-only programs are included but hidden by default (turn them on in ⚙ Preferences); teacher-only and K-12 programs are excluded.
 
@@ -80,23 +80,32 @@ Key item fields: `category`, `provider`, `title`, `value`, `claim_deadline` (las
 
 ## Sources & attribution
 
-| Source | Content |
-|---|---|
-| [luongnv89/freetokens](https://github.com/luongnv89/freetokens) | Free credits, startup programs, deals |
-| [aifree.dev](https://aifree.dev) (CC BY 4.0) | Free credits, startup programs |
-| [sourcey/startup-credits](https://github.com/sourcey/startup-credits) | Startup programs |
-| [nejib1/Free-LLM](https://github.com/nejib1/Free-LLM) | Free LLM APIs |
-| [mnfst/awesome-free-llm-apis](https://github.com/mnfst/awesome-free-llm-apis) | Permanently free LLM APIs |
-| [precis1onz/tokenation](https://github.com/precis1onz/tokenation) | Artificial Analysis scores |
-| [SEPURI-SAI-KRISHNA/Hackathon-Radar](https://github.com/SEPURI-SAI-KRISHNA/Hackathon-Radar) | Hackathons (fallback: Devpost API) |
-| [haiying-ai/ai-freebie-radar](https://github.com/haiying-ai/ai-freebie-radar) | Chinese platform check-in credits |
-| [Superteam Earn](https://superteam.fun/earn) | AI bounties |
-| [Grants.gov](https://www.grants.gov) | US federal grants (AI-related only) |
-| [NSF](https://www.nsf.gov/funding) | NSF program announcements |
+| Source | Content | License | What we show |
+|---|---|---|---|
+| [luongnv89/freetokens](https://github.com/luongnv89/freetokens) | Free credits, startup programs, deals | MIT | summary |
+| [aifree.dev](https://aifree.dev) | Free credits, startup programs | CC BY 4.0 | summary |
+| [sourcey/startup-credits](https://github.com/sourcey/startup-credits) | Startup programs | MIT | summary |
+| [nejib1/Free-LLM](https://github.com/nejib1/Free-LLM) | Free LLM APIs | MIT | summary |
+| [mnfst/awesome-free-llm-apis](https://github.com/mnfst/awesome-free-llm-apis) | Permanently free LLM APIs | CC0 | summary |
+| [precis1onz/tokenation](https://github.com/precis1onz/tokenation) | Artificial Analysis scores | MIT | summary |
+| [Devpost](https://devpost.com/hackathons) | International hackathons | not stated | own summary |
+| [haiying-ai/ai-freebie-radar](https://github.com/haiying-ai/ai-freebie-radar) | Chinese platform check-in credits | MIT | summary |
+| [Superteam Earn](https://superteam.fun/earn) | AI bounties | not stated | own summary |
+| [Grants.gov](https://www.grants.gov) | US federal grants (AI-related only) | US government public data | summary |
+| [NSF](https://www.nsf.gov/funding) | NSF program announcements | US government public data | summary |
+| [Bhuntr](https://bhuntr.com) | Taiwan AI contests | not stated | own summary |
+| [KKTIX](https://kktix.com) | Taiwan AI events and contests | not stated | own summary |
+| [SBIR](https://www.sbir.org.tw) | Taiwan small-business R&D grants | not stated | own summary |
+| [MODA ADI](https://moda.gov.tw/ADI/) | Taiwan digital-industry grants | CC0 | summary |
+| [NSTC](https://www.nstc.gov.tw) | Taiwan National Science and Technology Council grants | non-commercial use | link only |
+| [IDA](https://www.ida.gov.tw) | Taiwan Industrial Development Administration grants | non-commercial use | link only |
+| [TTMS](https://ttms.etraining.gov.tw) | Taiwan Ministry of Labor AI training courses | government open-data notice | summary |
+| [Taiwan Jobs](https://www.taiwanjobs.gov.tw) | Taiwan public job listings, mostly Taipei (AI-related) | Government Open Data License v1 | summary |
+| [Yourator](https://www.yourator.co) | Taiwan startup jobs (AI-related) | copyright held by the platform | link only |
 
 AI signals: [OpenRouter](https://openrouter.ai) models API, Anthropic and OpenAI news, [Olshansk/rss-feeds](https://github.com/Olshansk/rss-feeds), Hugging Face trending, Hacker News.
 
 ## License
 
 The code is released under the [MIT License](LICENSE).
-The aggregated data in `data/` comes from the sources listed above and remains subject to each source's own license and terms (e.g. aifree.dev data is CC BY 4.0).
+The aggregated data in `data/` comes from the sources listed above and remains subject to each source's own license and terms (e.g. aifree.dev data is CC BY 4.0). Sources whose terms only allow linking are shown as name, date and link only; sources without a stated license get a self-written short summary.

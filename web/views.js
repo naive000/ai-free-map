@@ -227,7 +227,7 @@ function tdRow(it) {
     <span class="cdot c-${it.category}" title="${CAT_LABEL[it.category]}"></span>
     <span class="tt">${esc(it.title)}</span>
     <span class="dd ${dlCls(it)}">${dlShort(it)}</span>
-    <span class="sub">${esc(it.provider)}${it.value ? " · " + esc(it.value) : ""}${d ? ` · <b>${DEC_LABEL[d]}</b>` : ""}</span>
+    <span class="sub">${esc(it.provider)}${valText(it) ? " · " + esc(valText(it)) : ""}${d ? ` · <b>${DEC_LABEL[d]}</b>` : ""}</span>
   </button>`;
 }
 
@@ -337,7 +337,7 @@ function inboxHTML() {
               <span class="cdot c-${it.category}" title="${CAT_LABEL[it.category]}"></span>
               <span class="tt">${esc(it.title)}</span>
               <span class="dd ${dlCls(it)}">${dlShort(it)}</span>
-              <span class="sub">${esc(it.provider)}${it.value ? " · " + esc(it.value) : ""}</span>
+              <span class="sub">${esc(it.provider)}${valText(it) ? " · " + esc(valText(it)) : ""}</span>
               ${d ? `<span class="tag">${DEC_LABEL[d]}</span>` : ""}
             </button>`;
           }).join("") || `<div class="empty">這個資料夾清空了 🎉</div>`}
@@ -371,7 +371,7 @@ function readPane(it) {
     ${d ? `<button type="button" class="linkbtn" data-act="tr-dec" data-v="">撤銷決定（${DEC_LABEL[d]}）</button>` : ""}
     <p class="rp-prov">${esc(it.provider)} · ${CAT_LABEL[it.category]}</p>
     <h2 class="rp-title">${esc(it.title)}</h2>
-    ${it.value ? `<p class="rp-value">${esc(it.value)}</p>` : ""}
+    ${valText(it) ? `<p class="rp-value">${esc(valText(it))}</p>` : ""}
     <dl class="facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
     ${it.description ? `<p class="desc">${esc(it.description)}</p>` : ""}
     <div class="rp-go"><a class="btn primary" href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener">前往官方頁面 ↗</a>
@@ -533,7 +533,7 @@ function provPanel(P) {
     ${groups.map(([c, a]) => `<h4>${c.label}<em>${a.length}</em></h4><div class="offs">${a.map((it) => `
       <button type="button" class="off" data-act="detail" data-id="${esc(it.id)}">
         <span class="tt">${esc(it.title)}</span><span class="dd ${dlCls(it)}">${dlShort(it)}</span>
-        <small>${esc(it.value || "詳見官方頁面")}${it.sources.length > 1 ? ` · ${it.sources.length} 個來源` : ""}</small>
+        <small>${esc(valText(it) || "詳見官方頁面")}${it.sources.length > 1 ? ` · ${it.sources.length} 個來源` : ""}</small>
         ${decOf(it) ? `<span class="tag">${DEC_LABEL[decOf(it)]}</span>` : ""}
       </button>`).join("")}</div>`).join("")}`;
 }

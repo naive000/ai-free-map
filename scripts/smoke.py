@@ -138,6 +138,53 @@ def main():
                         n = pg.locator(".card").count()
                         ok(f"分頁 {tab} 有卡片", n > 0, f"{n} 張")
                         pg.screenshot(path=str(SHOTS / f"tab-{tab}.png"))
+                    # ===== 台灣在地資料（bhuntr、sbir、ttms、taiwanjobs、yourator…）與 Devpost 黑客松 =====
+                    n_err0 = len(errors)
+
+                    def load_all():
+                        while pg.locator("#more").is_visible():
+                            pg.click("#more")
+                            pg.wait_for_timeout(100)
+
+                    def result_total():
+                        return int(pg.locator("#resultline").inner_text().rsplit("/", 1)[1].split()[0])
+
+                    pg.click('[data-tab="grant"]')
+                    pg.wait_for_timeout(250)
+                    ok("補助與就業：地區下拉有「台灣」", pg.locator('#region option[value="taiwan"]').count() == 1)
+                    pg.select_option("#region", "taiwan")
+                    pg.wait_for_timeout(300)
+                    n_tw = result_total()
+                    ok("補助與就業：地區選台灣後有 ≥10 筆", n_tw >= 10, f"{n_tw} 筆")
+                    load_all()
+                    kinds = set(pg.locator(".card .pill.kind").all_inner_texts())
+                    ok("補助與就業：看得到「培訓」「職缺」標籤", {"培訓", "職缺"} <= kinds, str(sorted(kinds)))
+                    pg.locator('.card:has(.pill.kind:text-is("職缺"))').first.click()
+                    pg.wait_for_selector("dialog[open]")
+                    ok("職缺詳情：標出類型「職缺」且有前往連結", "職缺" in pg.locator("#dProv").inner_text()
+                       and (pg.locator("#dGo").get_attribute("href") or "").startswith("http"))
+                    pg.keyboard.press("Escape")
+                    ok("金額顯示：value 為空時用 extra 的台幣數字（NT$ 150 萬）",
+                       pg.evaluate("valText({value: null, extra: {grant_twd: 1500000}})") == "NT$150 萬"
+                       and pg.evaluate("valText({value: '', extra: {prize_twd: 9500}})") == "NT$9,500"
+                       and pg.evaluate("valText({value: '最高 100 萬', extra: {grant_twd: 1}})") == "最高 100 萬")
+                    pg.click('[data-tab="hackathon"]')
+                    pg.wait_for_timeout(250)
+                    load_all()
+                    n_dp = pg.locator('.card[data-id^="hackathon:devpost:"]').count()
+                    ok("黑客松分頁有 Devpost 項目", n_dp > 0, f"{n_dp} 張")
+                    opts = pg.locator("#region option").evaluate_all("a => a.map(o => [o.value, o.textContent.trim()])")
+                    empty_opt = []
+                    for val, label in opts:
+                        if not val:
+                            continue
+                        pg.select_option("#region", val)
+                        pg.wait_for_timeout(120)
+                        if result_total() == 0 or not label:
+                            empty_opt.append(val)
+                    pg.select_option("#region", "")
+                    ok("黑客松分頁：地區下拉沒有空的選項", opts and not empty_opt, f"{[v for v, _ in opts]}；空：{empty_opt}")
+                    ok("黑客松／補助與就業分頁沒有 JS 錯誤", len(errors) == n_err0, "; ".join(errors[n_err0:][:2]))
                     # 搜尋
                     pg.click('[data-tab="credit"]')
                     total = pg.locator("#resultline").inner_text()

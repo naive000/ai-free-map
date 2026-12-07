@@ -13,7 +13,20 @@
         "today": {"type": "string"},
         "counts": {"type": "object"},
         "sources": {"type": "array"},
-        "attribution": {"type": "array"},
+        "attribution": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "url", "license", "usage"],
+            "properties": {
+              "name": {"type": "string"},
+              "source": {"type": "string"},
+              "url": {"type": "string"},
+              "license": {"type": "string", "minLength": 1},
+              "usage": {"enum": ["full", "own-summary", "link-only"]}
+            }
+          }
+        },
         "warnings": {"type": "array", "items": {"type": "string"}}
       }
     },
