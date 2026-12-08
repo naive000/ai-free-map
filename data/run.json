@@ -1,89 +1,89 @@
 {
- "generated_at": "2026-12-08T08:27:10Z",
+ "generated_at": "2026-12-08T23:34:39Z",
  "sources": [
   {
    "name": "freetokens",
    "status": "ok",
    "count": 307,
-   "ms": 376,
-   "at": "2026-12-08T08:27:10Z"
+   "ms": 199,
+   "at": "2026-12-08T23:34:39Z"
   },
   {
    "name": "aifree",
    "status": "ok",
-   "count": 399,
-   "ms": 5131,
-   "at": "2026-12-08T08:27:10Z"
+   "count": 402,
+   "ms": 4821,
+   "at": "2026-12-08T23:34:39Z"
   },
   {
    "name": "sourcey",
    "status": "ok",
-   "count": 684,
-   "ms": 2651,
-   "at": "2026-12-08T08:27:10Z"
+   "count": 685,
+   "ms": 2277,
+   "at": "2026-12-08T23:34:39Z"
   },
   {
    "name": "free_llm",
    "status": "ok",
    "count": 88,
-   "ms": 121,
-   "at": "2026-12-08T08:27:10Z"
+   "ms": 151,
+   "at": "2026-12-08T23:34:39Z"
   },
   {
    "name": "mnfst",
    "status": "ok",
    "count": 17,
-   "ms": 105,
-   "at": "2026-12-08T08:27:10Z"
+   "ms": 131,
+   "at": "2026-12-08T23:34:39Z"
   },
   {
    "name": "tokenation",
    "status": "ok",
    "count": 11,
-   "ms": 285,
-   "at": "2026-12-08T08:27:10Z"
+   "ms": 317,
+   "at": "2026-12-08T23:34:39Z"
   },
   {
    "name": "hackathons",
    "status": "ok",
    "count": 449,
-   "ms": 306,
-   "at": "2026-12-08T08:27:10Z"
+   "ms": 296,
+   "at": "2026-12-08T23:34:39Z"
   },
   {
    "name": "freebie_radar",
    "status": "ok",
    "count": 88,
-   "ms": 189,
-   "at": "2026-12-08T08:27:10Z"
+   "ms": 191,
+   "at": "2026-12-08T23:34:39Z"
   },
   {
    "name": "superteam",
    "status": "ok",
    "count": 2,
-   "ms": 1529,
-   "at": "2026-12-08T08:27:10Z"
+   "ms": 1456,
+   "at": "2026-12-08T23:34:39Z"
   },
   {
    "name": "grants_gov",
    "status": "ok",
    "count": 7,
-   "ms": 1517,
-   "at": "2026-12-08T08:27:10Z"
+   "ms": 2428,
+   "at": "2026-12-08T23:34:39Z"
   },
   {
    "name": "nsf",
    "status": "ok",
    "count": 2,
-   "ms": 162,
-   "at": "2026-12-08T08:27:10Z"
+   "ms": 160,
+   "at": "2026-12-08T23:34:39Z"
   }
  ],
  "warnings": [],
  "coverage": {
   "checkin": {
    "value": 100,
-   "claim_deadline": 19
+   "claim_deadline": 18
   },
   "credit": {
    "value": 100,
@@ -99,7 +99,7 @@
   },
   "hackathon": {
    "value": 49,
-   "claim_deadline": 66
+   "claim_deadline": 65
   },
   "startup": {
    "value": 100,

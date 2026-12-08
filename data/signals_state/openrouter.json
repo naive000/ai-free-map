@@ -1,12 +1,19 @@
 {
- "fetched_at": "2026-12-08T08:27:23Z",
+ "fetched_at": "2026-12-08T23:34:52Z",
  "models": {
-  "stealth/tinsel-alpha": {
-   "name": "Tinsel Alpha",
+  "google/gemini-nano-banana-3": {
+   "name": "Google: Nano Banana 3",
+   "prompt": "0.0000015",
+   "completion": "0.0000075",
+   "created": 1796749366,
+   "expiration_date": null
+  },
+  "meta/muse-ember-1.1:free": {
+   "name": "Meta: Muse Ember 1.1 (free)",
    "prompt": "0",
    "completion": "0",
-   "created": 1796352012,
-   "expiration_date": "2026-12-08"
+   "created": 1796741635,
+   "expiration_date": null
   },
   "qwen/qwen4-35b-a3b": {
    "name": "Qwen: Qwen4 35B A3B",
@@ -54,6 +61,13 @@
    "name": "Amazon Ergo",
    "prompt": "0.000001",
    "completion": "0.000003",
+   "created": 1796147413,
+   "expiration_date": null
+  },
+  "amazon/ergo-1.0:tee": {
+   "name": "Amazon Ergo (TEE)",
+   "prompt": "0.000000765",
+   "completion": "0.000002385",
    "created": 1796147413,
    "expiration_date": null
   },
@@ -136,15 +150,15 @@
   },
   "thinkingmachines/inkling-2-mini": {
    "name": "Thinking Machines: Inkling 2 Mini",
-   "prompt": "0.00000002475",
-   "completion": "0.000000099",
+   "prompt": "0.00000006",
+   "completion": "0.00000024",
    "created": 1795227585,
    "expiration_date": null
   },
   "thinkingmachines/inkling-2-mini:tee": {
    "name": "Thinking Machines: Inkling 2 Mini (TEE)",
-   "prompt": "0.000000025",
-   "completion": "0.0000001",
+   "prompt": "0.0000000241",
+   "completion": "0.0000000965",
    "created": 1795227585,
    "expiration_date": null
   },
@@ -472,8 +486,8 @@
   },
   "minimax/minimax-m3.1-flash": {
    "name": "MiniMax: MiniMax M3.1 Flash",
-   "prompt": "0.00000015",
-   "completion": "0.0000006",
+   "prompt": "0.000000075",
+   "completion": "0.0000003",
    "created": 1792379569,
    "expiration_date": null
   },
@@ -850,7 +864,7 @@
   },
   "~deepseek/deepseek-pro-latest": {
    "name": "DeepSeek: DeepSeek Pro Latest",
-   "prompt": "0.0000003",
+   "prompt": "0.0000001259",
    "completion": "0.0000044",
    "created": 1789399174,
    "expiration_date": null
@@ -934,7 +948,7 @@
   },
   "deepseek/deepseek-v4.1-flash": {
    "name": "DeepSeek: DeepSeek V4.1 Flash",
-   "prompt": "0.0000000503",
+   "prompt": "0.00000005",
    "completion": "0.00000048",
    "created": 1789021285,
    "expiration_date": null
@@ -1060,15 +1074,15 @@
   },
   "qwen/qwen3.8-flash": {
    "name": "Qwen: Qwen3.8 Flash",
-   "prompt": "0.00000015",
-   "completion": "0.00000047",
+   "prompt": "0.000000113",
+   "completion": "0.000000382",
    "created": 1787773060,
    "expiration_date": null
   },
   "z-ai/glm-5.3-flash": {
    "name": "Z.ai: GLM 5.3 Flash",
-   "prompt": "0.0000000399",
-   "completion": "0.0000000784",
+   "prompt": "0.000000105",
+   "completion": "0.00000034",
    "created": 1787752741,
    "expiration_date": null
   },
@@ -1156,6 +1170,13 @@
    "created": 1786722910,
    "expiration_date": null
   },
+  "qwen/qwen3.8-27b:tee": {
+   "name": "Qwen: Qwen3.8 27B (TEE)",
+   "prompt": "0.000000034",
+   "completion": "0.00000125",
+   "created": 1786722910,
+   "expiration_date": null
+  },
   "google/gemini-3.7-flash": {
    "name": "Google: Gemini 3.7 Flash",
    "prompt": "0.00000075",
@@ -1186,7 +1207,7 @@
   },
   "deepseek/deepseek-v4-pro-0813": {
    "name": "DeepSeek: DeepSeek V4 Pro 0813",
-   "prompt": "0.0000003",
+   "prompt": "0.0000001259",
    "completion": "0.0000044",
    "created": 1786549364,
    "expiration_date": null
@@ -1263,8 +1284,8 @@
   },
   "deepseek/deepseek-v4-flash-0731": {
    "name": "DeepSeek: DeepSeek V4 Flash 0731",
-   "prompt": "0.00000006",
-   "completion": "0.00000018",
+   "prompt": "0.0000000458",
+   "completion": "0.00000027",
    "created": 1785478908,
    "expiration_date": null
   },
@@ -1487,8 +1508,8 @@
   },
   "tencent/hy3": {
    "name": "Tencent: Hy3",
-   "prompt": "0.000000132",
-   "completion": "0.000000528",
+   "prompt": "0.0000000825",
+   "completion": "0.00000033",
    "created": 1783344048,
    "expiration_date": null
   },
@@ -1548,13 +1569,6 @@
    "created": 1781631930,
    "expiration_date": null
   },
-  "z-ai/glm-5.2:tee": {
-   "name": "Z.ai: GLM 5.2 (TEE)",
-   "prompt": "0.00000055",
-   "completion": "0.00000175",
-   "created": 1781631930,
-   "expiration_date": null
-  },
   "moonshotai/kimi-k2.7-code": {
    "name": "MoonshotAI: Kimi K2.7 Code",
    "prompt": "0.00000063",
@@ -1599,8 +1613,8 @@
   },
   "qwen/qwen3.7-plus": {
    "name": "Qwen: Qwen3.7 Plus",
-   "prompt": "0.00000032",
-   "completion": "0.00000128",
+   "prompt": "0.0000002208",
+   "completion": "0.0000008808",
    "created": 1780491783,
    "expiration_date": null
   },
@@ -1788,14 +1802,21 @@
   },
   "qwen/qwen3.6-35b-a3b": {
    "name": "Qwen: Qwen3.6 35B A3B",
-   "prompt": "0.000000117",
-   "completion": "0.000000878",
+   "prompt": "0.000000116",
+   "completion": "0.000000867",
    "created": 1777260255,
    "expiration_date": null
   },
   "qwen/qwen3.6-27b": {
    "name": "Qwen: Qwen3.6 27B",
-   "prompt": "0.00000025",
+   "prompt": "0.000000249",
+   "completion": "0.00000243",
+   "created": 1777255064,
+   "expiration_date": null
+  },
+  "qwen/qwen3.6-27b:tee": {
+   "name": "Qwen: Qwen3.6 27B (TEE)",
+   "prompt": "0.000000249",
    "completion": "0.00000243",
    "created": 1777255064,
    "expiration_date": null
@@ -1830,8 +1851,8 @@
   },
   "deepseek/deepseek-v4-pro": {
    "name": "DeepSeek: DeepSeek V4 Pro 0423",
-   "prompt": "0.00000089",
-   "completion": "0.0000015069",
+   "prompt": "0.00000060178",
+   "completion": "0.0000015169",
    "created": 1777000679,
    "expiration_date": null
   },
@@ -1886,15 +1907,15 @@
   },
   "z-ai/glm-5.1:tee": {
    "name": "Z.ai: GLM 5.1 (TEE)",
-   "prompt": "0.00000085",
-   "completion": "0.00000275",
+   "prompt": "0.000000765",
+   "completion": "0.000002475",
    "created": 1775578025,
    "expiration_date": null
   },
   "google/gemma-4-26b-a4b-it": {
    "name": "Google: Gemma 4 26B A4B",
-   "prompt": "0.00000004455",
-   "completion": "0.00000016335",
+   "prompt": "0.0000000765",
+   "completion": "0.0000002295",
    "created": 1775227989,
    "expiration_date": null
   },
@@ -1907,8 +1928,8 @@
   },
   "google/gemma-4-26b-a4b-it:tee": {
    "name": "Google: Gemma 4 26B A4B (TEE)",
-   "prompt": "0.000000045",
-   "completion": "0.000000165",
+   "prompt": "0.0000000433",
+   "completion": "0.000000159",
    "created": 1775227989,
    "expiration_date": null
   },
@@ -1923,6 +1944,13 @@
    "name": "Google: Gemma 4 31B (free)",
    "prompt": "0",
    "completion": "0",
+   "created": 1775148486,
+   "expiration_date": null
+  },
+  "google/gemma-4-31b-it:tee": {
+   "name": "Google: Gemma 4 31B (TEE)",
+   "prompt": "0.000000096",
+   "completion": "0.000000296",
    "created": 1775148486,
    "expiration_date": null
   },
@@ -2112,6 +2140,13 @@
    "name": "Qwen: Qwen3.5-27B",
    "prompt": "0.00000026",
    "completion": "0.0000026",
+   "created": 1772053810,
+   "expiration_date": null
+  },
+  "qwen/qwen3.5-27b:tee": {
+   "name": "Qwen: Qwen3.5-27B (TEE)",
+   "prompt": "0.00000018",
+   "completion": "0.0000015",
    "created": 1772053810,
    "expiration_date": null
   },
@@ -2950,8 +2985,8 @@
   },
   "google/gemma-3-4b-it": {
    "name": "Google: Gemma 3 4B",
-   "prompt": "0.00000005",
-   "completion": "0.0000001",
+   "prompt": "0.00000004",
+   "completion": "0.00000005",
    "created": 1741905510,
    "expiration_date": null
   },

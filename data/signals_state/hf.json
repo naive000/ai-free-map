@@ -1,13 +1,13 @@
 {
- "fetched_at": "2026-12-08T08:27:23Z",
+ "fetched_at": "2026-12-08T23:34:52Z",
  "board": [
   "Qwen/Qwen4-35B-A3B",
   "Amazon-FMR/Ergo",
   "baidu/Unlimited-SVG",
-  "google/cellgemma-e4b",
+  "thinkingmachines/Inkling-2-Mini",
   "CohereLabs/cohere-transcribe-2.0",
   "openbmb/MiniCPM5-15B-A2.5B",
-  "thinkingmachines/Inkling-2-Mini",
+  "black-forest-labs/flung-8b",
   "google/medgemma-2-E4B-it",
   "sliderforthewin/Looped-Qwen4-35B-A3B",
   "Qwen/Qwen4-35B-A3B-FP8"

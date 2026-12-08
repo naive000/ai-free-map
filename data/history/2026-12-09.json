@@ -1,0 +1,17 @@
+{
+ "date": "2026-12-09",
+ "bootstrap": false,
+ "added": [
+  "credit:askgsc:askgsc-free-plan",
+  "credit:salfars:salfars-free-plan",
+  "credit:tokenharbor:token-harbor-free-allowance-2",
+  "credit:tunely:tunely-free-plan",
+  "startup:callin:callin-io-startup-grant",
+  "startup:specgit:specgit-for-startups"
+ ],
+ "gone": [
+  "credit:bynara:nararouter-free-tier",
+  "credit:dailywordtoon:dailywordtoon-free-toefl-practice-tests",
+  "credit:thundercompute:thunder-compute-student-credit"
+ ]
+}
