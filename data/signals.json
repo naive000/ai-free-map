@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-07T04:26:15Z",
- "today": "2026-12-07",
+ "generated_at": "2026-12-08T08:27:23Z",
+ "today": "2026-12-08",
  "sources": [
   {
    "name": "openrouter",
    "status": "ok",
-   "count": 57,
+   "count": 63,
    "error": null,
    "last_item_at": "2026-12-04"
   },
@@ -28,7 +28,7 @@
    "status": "ok",
    "count": 1,
    "error": null,
-   "last_item_at": "2026-12-03"
+   "last_item_at": "2026-12-07"
   },
   {
    "name": "olshansk:mistral",
@@ -54,9 +54,9 @@
   {
    "name": "olshansk:cohere",
    "status": "ok",
-   "count": 0,
+   "count": 1,
    "error": null,
-   "last_item_at": "2026-12-04"
+   "last_item_at": "2026-12-07"
   },
   {
    "name": "olshansk:ollama",
@@ -75,26 +75,253 @@
   {
    "name": "hf",
    "status": "ok",
-   "count": 16,
+   "count": 18,
    "error": null,
    "last_item_at": "2026-12-05"
   },
   {
    "name": "hn",
    "status": "ok",
-   "count": 29,
+   "count": 34,
    "error": null,
-   "last_item_at": "2026-12-07"
+   "last_item_at": "2026-12-08"
   },
   {
    "name": "pages",
    "status": "ok",
-   "count": 5,
+   "count": 6,
    "error": null,
-   "last_item_at": "2026-12-05"
+   "last_item_at": "2026-12-08"
   }
  ],
  "items": [
+  {
+   "id": "openrouter:price_drop:thinkingmachines/inkling-2-mini:prompt=0.00000002475,completion=0.000000099",
+   "date": "2026-12-08",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "Thinking Machines: Inkling 2 Mini 輸入價 $0.06 → $0.02（-59%）、輸出價 $0.24 → $0.10（-59%） /M tokens",
+   "summary": "thinkingmachines/inkling-2-mini 降價：輸入價 $0.06 → $0.02（-59%）；輸出價 $0.24 → $0.10（-59%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/thinkingmachines/inkling-2-mini",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:nvidia/nemotron-3-ultra-550b-a55b:prompt=0.00000025",
+   "date": "2026-12-08",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "NVIDIA: Nemotron 3 Ultra 輸入價 $0.50 → $0.25（-50%） /M tokens",
+   "summary": "nvidia/nemotron-3-ultra-550b-a55b 降價：輸入價 $0.50 → $0.25（-50%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:google/gemma-4-26b-a4b-it:prompt=0.00000004455,completion=0.00000016335",
+   "date": "2026-12-08",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "Google: Gemma 4 26B A4B 輸入價 $0.07 → $0.04（-34%）、輸出價 $0.22 → $0.16（-27%） /M tokens",
+   "summary": "google/gemma-4-26b-a4b-it 降價：輸入價 $0.07 → $0.04（-34%）；輸出價 $0.22 → $0.16（-27%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/google/gemma-4-26b-a4b-it",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:expiring:tencent/hy4-preview:2026-12-09",
+   "date": "2026-12-08",
+   "published_at": null,
+   "kind": "expiring",
+   "source": "openrouter",
+   "title": "OpenRouter 模型 Tencent: Hy4 preview 將於 2026-12-09 下架（剩 1 天）",
+   "summary": "tencent/hy4-preview 的 expiration_date 為 2026-12-09，請改用替代模型。",
+   "url": "https://openrouter.ai/tencent/hy4-preview",
+   "score": 75,
+   "tags": [
+    "model",
+    "expiring"
+   ]
+  },
+  {
+   "id": "openrouter:expiring:stealth/tinsel-alpha:2026-12-08",
+   "date": "2026-12-08",
+   "published_at": null,
+   "kind": "expiring",
+   "source": "openrouter",
+   "title": "OpenRouter 模型 Tinsel Alpha 將於 2026-12-08 下架（剩 0 天）",
+   "summary": "stealth/tinsel-alpha 的 expiration_date 為 2026-12-08，請改用替代模型。",
+   "url": "https://openrouter.ai/stealth/tinsel-alpha",
+   "score": 75,
+   "tags": [
+    "model",
+    "expiring"
+   ]
+  },
+  {
+   "id": "openrouter:expiring:inclusionai/ling-3.0-flash-vl:2026-12-15",
+   "date": "2026-12-08",
+   "published_at": null,
+   "kind": "expiring",
+   "source": "openrouter",
+   "title": "OpenRouter 模型 inclusionAI: Ling 3.0 Flash VL 將於 2026-12-15 下架（剩 7 天）",
+   "summary": "inclusionai/ling-3.0-flash-vl 的 expiration_date 為 2026-12-15，請改用替代模型。",
+   "url": "https://openrouter.ai/inclusionai/ling-3.0-flash-vl",
+   "score": 75,
+   "tags": [
+    "model",
+    "expiring"
+   ]
+  },
+  {
+   "id": "hn:community:50788769",
+   "date": "2026-12-08",
+   "published_at": "2026-12-07",
+   "kind": "community",
+   "source": "hn",
+   "title": "HN 熱議：Claude now burns your own tokens preparing bug reports for Anthropic（586 分，163 則留言）",
+   "summary": "Hacker News 586 分、163 則留言；討論串 https://news.ycombinator.com/item?id=50788769",
+   "url": "https://twitter.com/game00dev/status/2129709935953076495",
+   "score": 75,
+   "tags": [
+    "hn",
+    "community"
+   ]
+  },
+  {
+   "id": "hn:community:50787397",
+   "date": "2026-12-08",
+   "published_at": "2026-12-07",
+   "kind": "community",
+   "source": "hn",
+   "title": "HN 熱議：NSA weighing restrictions on AI-powered cryptography work（475 分，497 則留言）",
+   "summary": "Hacker News 475 分、497 則留言；討論串 https://news.ycombinator.com/item?id=50787397",
+   "url": "https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/",
+   "score": 75,
+   "tags": [
+    "hn",
+    "community"
+   ]
+  },
+  {
+   "id": "olshansk:cohere:https://cohere.com/blog/transcribe-2",
+   "date": "2026-12-08",
+   "published_at": "2026-12-07",
+   "kind": "official",
+   "source": "olshansk:cohere",
+   "title": "Cohere 公告：Introducing Transcribe 2 — the new frontier for open-weight speech recognition",
+   "summary": "More accurate, nuanced audio transcription that runs wherever you need it. Now available in Nano for greater speed and flexibility.",
+   "url": "https://cohere.com/blog/transcribe-2",
+   "score": 72,
+   "tags": [
+    "official",
+    "cohere"
+   ]
+  },
+  {
+   "id": "hf:trending:CohereLabs/cohere-transcribe-2.0",
+   "date": "2026-12-08",
+   "published_at": "2026-12-05",
+   "kind": "trending",
+   "source": "hf",
+   "title": "Hugging Face 熱門模型 CohereLabs/cohere-transcribe-2.0（趨勢第 5，312 讚）",
+   "summary": "近 14 天新模型；automatic-speech-recognition、transformers；下載 10，趨勢分 275。",
+   "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+   "score": 70,
+   "tags": [
+    "hf",
+    "model",
+    "trending"
+   ]
+  },
+  {
+   "id": "hf:trending:google/medgemma-2-E4B-it",
+   "date": "2026-12-08",
+   "published_at": "2026-12-01",
+   "kind": "trending",
+   "source": "hf",
+   "title": "Hugging Face 熱門模型 google/medgemma-2-E4B-it（趨勢第 8，442 讚）",
+   "summary": "近 14 天新模型；any-to-any、transformers；下載 5849，趨勢分 239。",
+   "url": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "score": 67,
+   "tags": [
+    "hf",
+    "model",
+    "trending"
+   ]
+  },
+  {
+   "id": "hn:community:50796504",
+   "date": "2026-12-08",
+   "published_at": "2026-12-07",
+   "kind": "community",
+   "source": "hn",
+   "title": "HN 熱議：Ask HN: Is AI \"Skill\" Irrelevant?（321 分，284 則留言）",
+   "summary": "Hacker News 321 分、284 則留言；討論串 https://news.ycombinator.com/item?id=50796504",
+   "url": "https://news.ycombinator.com/item?id=50796504",
+   "score": 62,
+   "tags": [
+    "hn",
+    "community"
+   ]
+  },
+  {
+   "id": "hn:community:50792109",
+   "date": "2026-12-08",
+   "published_at": "2026-12-07",
+   "kind": "community",
+   "source": "hn",
+   "title": "HN 熱議：What AI math is like: a look into the sub-n-log-n multiplication algorithm（245 分，99 則留言）",
+   "summary": "Hacker News 245 分、99 則留言；討論串 https://news.ycombinator.com/item?id=50792109",
+   "url": "https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html",
+   "score": 54,
+   "tags": [
+    "hn",
+    "community"
+   ]
+  },
+  {
+   "id": "pages:aws_activate:3b6430e7",
+   "date": "2026-12-08",
+   "published_at": null,
+   "kind": "page_change",
+   "source": "pages",
+   "title": "AWS Activate 方案頁內容更新",
+   "summary": "$200,000+ in AWS Credits AWS Credits for AI Startups Invite only for startups ready to scale post Activate Portfolio",
+   "url": "https://aws.amazon.com/startups/credits",
+   "score": 50,
+   "tags": [
+    "page",
+    "startup"
+   ]
+  },
+  {
+   "id": "hn:community:50790538",
+   "date": "2026-12-08",
+   "published_at": "2026-12-07",
+   "kind": "community",
+   "source": "hn",
+   "title": "HN 熱議：Sovereign Agents: The Pathway to Irreversible Loss of Control（152 分，126 則留言）",
+   "summary": "Hacker News 152 分、126 則留言；討論串 https://news.ycombinator.com/item?id=50790538",
+   "url": "https://www.cnas.org/publications/reports/sovereign-agents",
+   "score": 45,
+   "tags": [
+    "hn",
+    "community"
+   ]
+  },
   {
    "id": "openrouter:free_removed:baidu/ernie-5.5-flash-preview:free",
    "date": "2026-12-07",

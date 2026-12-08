@@ -1,15 +1,15 @@
 {
- "fetched_at": "2026-12-07T04:26:15Z",
+ "fetched_at": "2026-12-08T08:27:23Z",
  "board": [
   "Qwen/Qwen4-35B-A3B",
   "Amazon-FMR/Ergo",
   "baidu/Unlimited-SVG",
-  "thinkingmachines/Inkling-2-Mini",
   "google/cellgemma-e4b",
-  "Qwen/Qwen4-35B-A3B-FP8",
-  "google/medgemma-2-26B-A4B-it",
+  "CohereLabs/cohere-transcribe-2.0",
   "openbmb/MiniCPM5-15B-A2.5B",
-  "ibm-granite/granite-docling-v2-2b",
-  "sliderforthewin/Looped-Qwen4-35B-A3B"
+  "thinkingmachines/Inkling-2-Mini",
+  "google/medgemma-2-E4B-it",
+  "sliderforthewin/Looped-Qwen4-35B-A3B",
+  "Qwen/Qwen4-35B-A3B-FP8"
  ]
 }

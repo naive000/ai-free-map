@@ -48,7 +48,7 @@
     "value": "Gemini 4 Hydrogen and 3.8 Flash…",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-07T04:26:03Z"
+    "fetched_at": "2026-12-08T08:27:10Z"
    }
   ],
   "student_only": false
@@ -108,7 +108,7 @@
     "value": "18 hosted models; daily point cap…",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-07T04:26:03Z"
+    "fetched_at": "2026-12-08T08:27:10Z"
    }
   ],
   "student_only": false
@@ -161,7 +161,7 @@
     "value": "Ternary Bonsai 27B free in/out",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-07T04:26:03Z"
+    "fetched_at": "2026-12-08T08:27:10Z"
    }
   ],
   "student_only": false
@@ -218,7 +218,7 @@
     "value": "Several Flash models free in/out; rate …",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-07T04:26:03Z"
+    "fetched_at": "2026-12-08T08:27:10Z"
    }
   ],
   "student_only": false
@@ -285,7 +285,7 @@
     "value": "81 models at $0; 100 req/day, 1M tokens…",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-07T04:26:03Z"
+    "fetched_at": "2026-12-08T08:27:10Z"
    }
   ],
   "student_only": false
@@ -343,7 +343,7 @@
     "value": ":free models $0, 20 RPM, 50 RPD",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-07T04:26:03Z"
+    "fetched_at": "2026-12-08T08:27:10Z"
    }
   ],
   "student_only": false
@@ -396,7 +396,60 @@
     "value": "30 RPM, 1,000 RPD, 200K TPD",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-07T04:26:03Z"
+    "fetched_at": "2026-12-08T08:27:10Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "credit",
+  "title": "Qoder 限時免費",
+  "provider": "Qoder",
+  "description": "最高分模型 minimax-m4：MiniMax's flagship multimodal model for complex coding and professional work 可用模型：minimax-m4",
+  "value": "MiniMax M4 free within an unpublished…",
+  "url": "https://docs.qoder.com/events/minimax-m4-discount.md",
+  "claim_deadline": "2026-12-12",
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "unknown"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "limited-time",
+   "llm"
+  ],
+  "score": 91.13,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "models": [
+    "minimax-m4"
+   ]
+  },
+  "refs": [
+   "tokenation:limited-time:Qoder"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": true,
+  "_source": "tokenation",
+  "sources": [
+   {
+    "name": "tokenation",
+    "url": "https://github.com/precis1onz/tokenation/blob/main/LIMIT-TIME.md",
+    "ref": "limited-time:Qoder",
+    "value": "MiniMax M4 free within an unpublished…",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-08T08:27:10Z"
    }
   ],
   "student_only": false
@@ -454,7 +507,7 @@
     "value": "13 limited-time free models; OpenCode…",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-07T04:26:03Z"
+    "fetched_at": "2026-12-08T08:27:10Z"
    }
   ],
   "student_only": false
@@ -508,7 +561,7 @@
     "value": "3 free models; outside the Go allowance",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-07T04:26:03Z"
+    "fetched_at": "2026-12-08T08:27:10Z"
    }
   ],
   "student_only": false
@@ -518,7 +571,7 @@
   "title": "Vercel AI Gateway 限時免費",
   "provider": "Vercel AI Gateway",
   "description": "最高分模型 reflection/beam-contributor：Beam open-weight model, 501B total, trains on prompts 可用模型：reflection/beam-contributor, recursive/flint-v1.1, stealth/glyph-cluster",
-  "value": "5 free models rendered",
+  "value": "6 free models rendered",
   "url": "https://vercel.com/ai-gateway",
   "claim_deadline": null,
   "validity": null,
@@ -560,63 +613,10 @@
     "name": "tokenation",
     "url": "https://github.com/precis1onz/tokenation/blob/main/LIMIT-TIME.md",
     "ref": "limited-time:Vercel AI Gateway",
-    "value": "5 free models rendered (24 promo slots …",
+    "value": "6 free models rendered (25 promo slots …",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-07T04:26:03Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "credit",
-  "title": "Qoder 限時免費",
-  "provider": "Qoder",
-  "description": "最高分模型 efficient：Efficient standard-reasoning tier, not a model 可用模型：efficient",
-  "value": "Efficient tier free of Credits",
-  "url": "https://docs.qoder.com/events/efficientunlimited.md",
-  "claim_deadline": null,
-  "validity": null,
-  "starts_at": null,
-  "ends_at": null,
-  "region": [
-   "unknown"
-  ],
-  "mode": null,
-  "location": null,
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "limited-time",
-   "llm"
-  ],
-  "score": 67.6,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {
-   "models": [
-    "efficient"
-   ]
-  },
-  "refs": [
-   "tokenation:limited-time:Qoder"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": true,
-  "_source": "tokenation",
-  "sources": [
-   {
-    "name": "tokenation",
-    "url": "https://github.com/precis1onz/tokenation/blob/main/LIMIT-TIME.md",
-    "ref": "limited-time:Qoder",
-    "value": "Efficient tier free of Credits",
-    "verified_at": null,
-    "status": null,
-    "fetched_at": "2026-12-07T04:26:03Z"
+    "fetched_at": "2026-12-08T08:27:10Z"
    }
   ],
   "student_only": false

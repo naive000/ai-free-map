@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-07T04:26:15Z",
+ "fetched_at": "2026-12-08T08:27:23Z",
  "pages": {
   "aws_activate": {
    "amounts": [
@@ -7,16 +7,15 @@
     5000,
     200000
    ],
-   "text_hash": "656e744fff97a64472a48e572abb40597f17a388",
+   "text_hash": "3b6430e722338273db6711eee442e8060bbb929a",
    "sentences": [
-    "$200,000+ USD in AWS Credits",
+    "$200,000+ in AWS Credits",
     "(Available to eligible startups without current Activate Credits)",
     "*All AWS Activate Credits are in USD and subject to the AWS Promotional Credit Terms & Conditions.",
-    "*Our investment scales with the size of the startup's workload.",
     "*Start with $1,000 USD in Activate Credits.",
     "AI for Startups",
     "AWS Activate Credits",
-    "AWS Credits for AI Startups Invite only, after Activate Portfolio",
+    "AWS Credits for AI Startups Invite only for startups ready to scale post Activate Portfolio",
     "AWS offers promotional credits based on your startup's funding stage.",
     "Apply directly if you’re bootstrapped or self-funded",
     "Apply directly with your Activate Provider’s Org ID",
@@ -24,6 +23,7 @@
     "Apply for Kiro Startup Credits",
     "Apply for the tier that matches your stage.",
     "Apply for up to $200,000 in AWS Activate Credits, with additional credits available for AI startups ready to scale.",
+    "Apply using your AI agent",
     "Applying for AWS Activate Credits: A step-by-step guide",
     "Build AI, move your infrastructure, and ship faster with promotional credits",
     "Built for startups from pre-seed to scale",
@@ -44,12 +44,11 @@
     "Up to $200,000 USD in Activate Credits",
     "Up to $5,000 USD in Activate Credits",
     "Use credits to cover the tools you need to go from idea to production.",
-    "We have deployed credit offers to startups ranging from thousands into the millions.",
     "We'll ask a few details about your product, funding stage, and company profile to confirm eligibility.",
     "Whether you're building an AI-native product with Amazon Bedrock or using Kiro to accelerate development, promotional credits help you get from idea to launch."
    ],
    "url": "https://aws.amazon.com/startups/credits",
-   "checked_at": "2026-12-07T04:26:15Z"
+   "checked_at": "2026-12-08T08:27:23Z"
   },
   "ms_founders": {
    "amounts": [
@@ -157,7 +156,7 @@
     "“By leveraging Azure … and the expert technical guidance from Microsoft for Startups, we accelerated the development of our product platform.”"
    ],
    "url": "https://www.microsoft.com/en-us/startups",
-   "checked_at": "2026-12-07T04:26:15Z"
+   "checked_at": "2026-12-08T08:27:23Z"
   },
   "cloudflare_startups": {
    "amounts": [
@@ -238,7 +237,7 @@
     "Your startup has a public social media presence"
    ],
    "url": "https://www.cloudflare.com/forstartups/",
-   "checked_at": "2026-12-07T04:26:15Z"
+   "checked_at": "2026-12-08T08:27:23Z"
   },
   "nvidia_inception": {
    "amounts": [],
@@ -288,7 +287,7 @@
     "Your company needs to be incorporated, and you'll need to provide the incorporation date when you apply."
    ],
    "url": "https://www.nvidia.com/en-us/startups/",
-   "checked_at": "2026-12-07T04:26:15Z"
+   "checked_at": "2026-12-08T08:27:23Z"
   },
   "openai_startups": {
    "amounts": [],
@@ -324,7 +323,7 @@
     "You’ll also be invited to exclusive events and get a direct line to the Startup team."
    ],
    "url": "https://openai.com/startups/",
-   "checked_at": "2026-12-07T04:26:15Z"
+   "checked_at": "2026-12-08T08:27:23Z"
   },
   "anthropic_startups": {
    "amounts": [
@@ -362,7 +361,7 @@
     "Your membership includes offers on AI-native tools through the Claude Startup Stack, access to group sessions with Anthropic’s Applied AI team every other week, and invites to Claude Startup events, hackathons, and community meetups."
    ],
    "url": "https://claude.com/programs/startups",
-   "checked_at": "2026-12-07T04:26:15Z"
+   "checked_at": "2026-12-08T08:27:23Z"
   },
   "google_startups": {
    "amounts": [
@@ -454,7 +453,7 @@
     "Your GCP Account and Billing ID must also be owned and Administrated by a user with a @coolstartup.com domain, to ensure the account receiving credits is the same as the company applying."
    ],
    "url": "https://cloud.google.com/startup",
-   "checked_at": "2026-12-07T04:26:15Z"
+   "checked_at": "2026-12-08T08:27:23Z"
   },
   "hf_zerogpu": {
    "amounts": [],
@@ -470,7 +469,7 @@
     "You can add credits from your billing settings."
    ],
    "url": "https://huggingface.co/docs/hub/spaces-zerogpu",
-   "checked_at": "2026-12-07T04:26:15Z"
+   "checked_at": "2026-12-08T08:27:23Z"
   }
  }
 }
