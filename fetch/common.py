@@ -8,13 +8,14 @@ import re
 import threading
 import time
 import unicodedata
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / ".cache"
-UA = "ai-intel-dashboard/2.0 (+https://github.com)"
+UA = "ai-intel-dashboard/2.0 (+https://github.com/naive000/ai-free-map)"
 OFFLINE = os.environ.get("AIINTEL_OFFLINE") == "1"   # 1 = 只讀 .cache，不連網（開發用）
 TZ = dt.timezone(dt.timedelta(hours=8))               # 「今天」以台灣時間計
 DEFAULT_TIMEOUT = 30       # http_get／post_json／post_form 單次請求逾時秒數（要更久的轉接器自己帶 timeout=）
@@ -58,8 +59,25 @@ def cache_write(path, raw):
             tmp.unlink()
 
 
-def http_get(url, timeout=DEFAULT_TIMEOUT, retries=2, binary=False, headers=None):
-    """GET 並寫入 .cache；AIINTEL_OFFLINE=1 時直接讀快取。headers 可覆寫預設（例如 {"User-Agent": BROWSER_UA}）。"""
+class Redirected(RuntimeError):
+    """http_get(follow_redirects=False) 收到 3xx：由呼叫端決定要不要跟（fetch/restricted.py 用）。"""
+
+    def __init__(self, url, code, location):
+        super().__init__(f"GET {url} 回 {code}，轉址到 {location}")
+        self.url, self.code, self.location = url, code, location
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None
+
+
+_NO_REDIRECT_OPENER = urllib.request.build_opener(_NoRedirect)
+
+
+def http_get(url, timeout=DEFAULT_TIMEOUT, retries=2, binary=False, headers=None, follow_redirects=True):
+    """GET 並寫入 .cache；AIINTEL_OFFLINE=1 時直接讀快取。headers 可覆寫預設（例如 {"User-Agent": BROWSER_UA}）。
+    follow_redirects=False：不自動跟隨轉址，收到 3xx 就丟 Redirected（不重試）。"""
     CACHE.mkdir(exist_ok=True)
     key = CACHE / hashlib.sha1(url.encode()).hexdigest()
     if OFFLINE:
@@ -73,12 +91,20 @@ def http_get(url, timeout=DEFAULT_TIMEOUT, retries=2, binary=False, headers=None
             hdr = {"User-Agent": UA, "Accept-Encoding": "gzip"}
             hdr.update(headers or {})
             req = urllib.request.Request(url, headers=hdr)
-            with urllib.request.urlopen(req, timeout=timeout) as r:
+            opener = urllib.request.urlopen if follow_redirects else _NO_REDIRECT_OPENER.open
+            with opener(req, timeout=timeout) as r:
                 raw = r.read()
                 if r.headers.get("Content-Encoding") == "gzip":
                     raw = gzip.decompress(raw)
             cache_write(key, raw)
             return raw if binary else raw.decode("utf-8")
+        except urllib.error.HTTPError as e:
+            if not follow_redirects and 300 <= e.code < 400:
+                loc = e.headers.get("Location") if e.headers else None
+                e.close()
+                raise Redirected(url, e.code, loc or "") from None
+            last = e
+            time.sleep(2 * (i + 1))
         except Exception as e:  # noqa: BLE001
             last = e
             time.sleep(2 * (i + 1))
@@ -114,14 +140,17 @@ CARRY_DAYS = 14             # 滑動視窗來源：上一份快照有、這次�
 CARRY_MAX_TOTAL = 120       # 沿用後的輸出總數上限（超過丟最舊的）
 
 
-def carry_window(name, fresh, max_days=CARRY_DAYS, max_total=CARRY_MAX_TOTAL):
+def carry_window(name, fresh, max_days=CARRY_DAYS, max_total=CARRY_MAX_TOTAL, exclude_refs=()):
     """滑動視窗來源（只取排序前 N 筆，例如 yourator、taiwanjobs）：職缺只是排序掉出視窗，不該被當成「消失」。
     上一份快照有、這次沒抓到、而且掉出視窗還沒超過 max_days 天的項目沿用進輸出；輸出總數不超過 max_total
     （超過時先丟掉出視窗最久的、同天再丟較舊的沿用項）。
     天數從「第一次掉出視窗的那天」起算：被沿用的項目在 extra.dropped_on 記下第一次沒抓到的日期（之後沿用時保持原值，
     所以是穩定值，不會每天變）；重新回到視窗（這次又抓到）就把 dropped_on 拿掉。快照裡沒有 dropped_on 的補今天。
-    extra.first_fetched 是首次進快照的日期：新項目寫入今天，已在快照裡的沿用舊值，快照裡沒有這個欄位的補今天。"""
+    extra.first_fetched 是首次進快照的日期：新項目寫入今天，已在快照裡的沿用舊值，快照裡沒有這個欄位的補今天。
+    exclude_refs：這次在回應裡真的看到、但被轉接器篩掉（過期、不夠新鮮、非 AI、略過的平台…）的 ref：
+    那不是「掉出視窗」而是「被篩掉」，不沿用（讓它照常消失）。"""
     day = today()
+    exclude = {str(r) for r in exclude_refs}
     prev = {item_ref(i): i for i in previous_items(name)}
     for it in fresh:
         old = prev.get(item_ref(it)) or {}
@@ -132,7 +161,7 @@ def carry_window(name, fresh, max_days=CARRY_DAYS, max_total=CARRY_MAX_TOTAL):
     t0 = dt.date.fromisoformat(day)
     kept = []
     for ref, old in prev.items():
-        if ref in seen:
+        if ref in seen or ref in exclude:
             continue
         ex = old.setdefault("extra", {})
         first = to_date(ex.get("first_fetched")) or day

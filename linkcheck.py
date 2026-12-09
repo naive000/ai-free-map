@@ -18,6 +18,11 @@
   AIINTEL_OFFLINE=1   不連網，只把狀態檔的結果附上去
   AIINTEL_TODAY       假裝今天（fetch.common.today）
   LINKCHECK_BUDGET    整體執行秒數上限（預設 300）
+條款限制來源（ATTRIBUTION 標 tos_restricted）一律不檢查（禮貌規則見 fetch/restricted.py：我們對這類站只用誠實 UA、
+>= 3 秒間隔、先看 robots，而這支用瀏覽器 UA、1 秒間隔、不看 robots，所以不碰）：
+  - 項目的所有來源都是 tos_restricted（和 featured.tos_restricted_item 同一個判斷），或
+  - 網址主機屬於這些來源的站（fetch.restricted.TOS_HOSTS：competehub.dev、yangmao.ai 及子網域）
+  這些網址不排進檢查，item.link.state 一律 unchecked；啟動時把狀態檔裡這些網址的既有紀錄清掉（離線也清）。
 整支腳本一定 exit 0，除非 data.json 讀不到。
 """
 import argparse
@@ -35,6 +40,7 @@ import urllib.request
 from pathlib import Path
 
 from fetch.common import BROWSER_UA, now_iso, run_lock, today
+from fetch.restricted import is_tos_host, restricted_sources, tos_restricted_item
 
 ROOT = Path(__file__).resolve().parent
 TIMEOUT = 12
@@ -271,14 +277,34 @@ def apply_result(rec, code, state, today_s):
     return rec
 
 
-def attach(items, urls_state):
-    """替 active item 附 link；非 active 移除舊 link。回傳 dead 的 item 清單。"""
+def restricted_urls(items, tos):
+    """不檢查的網址集合：網址主機是條款限制來源的站，或「用這個網址的項目全都只有 tos_restricted 來源」。
+    tos：tos_restricted 來源名稱集合（featured 的 restricted_sources(data)）。"""
+    by_url = collections.defaultdict(list)
+    for it in items:
+        if is_http(it.get("url")):
+            by_url[it["url"]].append(it)
+    return {u for u, its in by_url.items() if is_tos_host(u) or all(tos_restricted_item(i, tos) for i in its)}
+
+
+def purge_restricted(state, skip_urls):
+    """清掉狀態檔裡不該有的紀錄：條款限制來源主機的網址，與目前不檢查的網址。回傳清掉幾筆。"""
+    n = 0
+    for key in ("urls", "gone"):
+        for u in [u for u in state.get(key, {}) if is_tos_host(u) or u in skip_urls]:
+            del state[key][u]
+            n += 1
+    return n
+
+
+def attach(items, urls_state, skip_urls=()):
+    """替 active item 附 link；非 active 移除舊 link；skip_urls（不檢查的網址）一律 unchecked。回傳 dead 的 item 清單。"""
     dead = []
     for it in items:
         if it.get("status") != "active":
             it.pop("link", None)
             continue
-        rec = urls_state.get(it.get("url")) if is_http(it.get("url")) else None
+        rec = urls_state.get(it.get("url")) if is_http(it.get("url")) and it["url"] not in skip_urls else None
         if rec:
             d = int(rec.get("fails") or 0) >= DEAD_FAILS
             it["link"] = {"state": rec.get("state") or "unknown", "checked_at": rec.get("checked_at"), "dead": d}
@@ -342,11 +368,17 @@ def _main(args):
         state = {"version": 1, "urls": {}}
     state.setdefault("gone", {})
 
+    tos = restricted_sources(data)
+    skip = restricted_urls(items, tos)
+    purged = purge_restricted(state, skip)
+    if purged and not args.dry_run:
+        print("連結檢查：清掉條款限制來源的 %d 筆舊檢查紀錄" % purged)
+
     only = {x for x in args.only_ids.split(",") if x}
     seen, active_urls = set(), []
     for it in items:
         if it.get("status") == "active" and is_http(it.get("url")) and (not only or it.get("id") in only):
-            if it["url"] not in seen:
+            if it["url"] not in seen and it["url"] not in skip:
                 seen.add(it["url"])
                 active_urls.append(it["url"])
     queue = pick_urls(active_urls, state["urls"], today_s, args.max, force=bool(only))
@@ -387,15 +419,18 @@ def _main(args):
         items = data["items"]
     except Exception:  # noqa: BLE001
         pass
+    tos = restricted_sources(data)
+    skip = restricted_urls(items, tos)
+    purged += purge_restricted(state, skip)
     prune_state(state, {it.get("url") for it in items}, today_s)
-    dead = attach(items, state["urls"])
+    dead = attach(items, state["urls"], skip)
 
     act = {it["url"] for it in items if it.get("status") == "active" and is_http(it.get("url"))}
     snap = collections.Counter(state["urls"][u].get("state") for u in act if u in state["urls"])
     data.setdefault("meta", {})["linkcheck"] = {
         "checked": sum(run.values()), "ok": snap["ok"], "broken": snap["broken"], "unknown": snap["unknown"],
         "dead": len(dead), "unchecked": sum(1 for u in act if u not in state["urls"]), "at": now_iso()}
-    if not offline:
+    if not offline or purged:               # 離線不寫檢查結果，但清掉條款限制來源的舊紀錄要存
         atomic_write(state_path, state)
     atomic_write(data_path, data)
 

@@ -56,10 +56,10 @@ def main():
         if single and srcs[0] in link_only and (it.get("description") or it.get("eligibility")):
             n_text += 1
             detail.append(("link-only 有說明文字", where, it.get("id") or it["refs"][0]))
-        if len(srcs) == 1 and srcs[0] in tos and (it.get("value") or any(s.get("value") for s in it.get("sources") or [])):
+        if srcs and set(srcs) <= tos and (it.get("value") or any(s.get("value") for s in it.get("sources") or [])):
             n_tos += 1
             detail.append(("tos_restricted 項目帶了 value", where, it.get("id") or it["refs"][0]))
-        if len(srcs) == 1 and srcs[0] in tos and long_extra_text(it.get("extra")):
+        if srcs and set(srcs) <= tos and long_extra_text(it.get("extra")):
             n_tos += 1
             detail.append(("tos_restricted extra 長字串", where, it.get("id") or it["refs"][0]))
         if single and long_extra_text(it.get("extra")):

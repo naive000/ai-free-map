@@ -19,6 +19,7 @@ import sys
 from pathlib import Path
 
 from fetch.common import today
+from fetch.restricted import restricted_sources, tos_restricted_item  # noqa: F401  （共用判斷，linkcheck.py 也用）
 
 ROOT = Path(__file__).resolve().parent
 
@@ -65,17 +66,6 @@ def parse_date(s):
         return dt.date.fromisoformat(str(s)[:10])
     except (TypeError, ValueError):
         return None
-
-
-def tos_restricted_item(it, restricted):
-    """項目的來源全都是 tos_restricted（同一筆還有別的正常來源就不算）。restricted：來源名稱集合。"""
-    names = {s.get("name") for s in it.get("sources") or [] if isinstance(s, dict)}
-    return bool(restricted) and bool(names) and names <= set(restricted)
-
-
-def restricted_sources(data):
-    """data.meta.attribution 裡標 tos_restricted 的來源名稱集合。"""
-    return {a.get("source") for a in (data.get("meta") or {}).get("attribution") or [] if a.get("tos_restricted")}
 
 
 def excluded(it, restricted=()):

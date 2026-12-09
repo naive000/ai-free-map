@@ -97,8 +97,325 @@ def section_robots_unit():
     check("空 Disallow 不限制", restricted.robots_allows("User-agent: *\nDisallow:\n", "/x"))
     check("$ 結尾", not restricted.robots_allows("User-agent: *\nDisallow: /*.pdf$\n", "/a/b.pdf")
           and restricted.robots_allows("User-agent: *\nDisallow: /*.pdf$\n", "/a/b.pdf?x=1"))
-    check("挑戰頁判斷：短文字含 Just a moment 算被擋、長頁面不算",
-          restricted.looks_blocked("<title>Just a moment...</title>") and not restricted.looks_blocked("請登入 " + "x" * 40000))
+    check("挑戰頁判斷：短 HTML 含 Just a moment 算被擋、長 HTML 頁面不算",
+          restricted.looks_blocked("<html><title>Just a moment...</title></html>")
+          and not restricted.looks_blocked("<html><title>請登入</title>" + "x" * 40000 + "</html>"))
+
+
+# ---------------------------------------------------------------------------------------------
+# 以下單元斷言全部用假的 http_get／Site／快照，不連網、不碰 data/、不碰 .cache（除了本機 127.0.0.1 的轉址測試）
+# ---------------------------------------------------------------------------------------------
+import contextlib  # noqa: E402
+import datetime as dt  # noqa: E402
+import http.server  # noqa: E402
+import threading  # noqa: E402
+
+from fetch import common  # noqa: E402
+
+
+@contextlib.contextmanager
+def fake_http(pages):
+    """restricted.http_get 換成假的：pages {url: 文字 | Exception}；記下每次呼叫的 (url, kw)，睡覺改成只記錄。"""
+    calls, sleeps = [], []
+    real_get, real_sleep = restricted.http_get, time.sleep
+
+    def get(url, **kw):
+        calls.append((url, kw))
+        r = pages.get(url)
+        if r is None:
+            raise RuntimeError(f"GET {url} 失敗：HTTP Error 404: Not Found")
+        if isinstance(r, Exception):
+            raise r
+        return r
+
+    restricted.http_get, time.sleep = get, lambda x: sleeps.append(x)
+    try:
+        yield calls, sleeps
+    finally:
+        restricted.http_get, time.sleep = real_get, real_sleep
+
+
+def robots_site(robots_text, **kw):
+    """用假 http_get 建一個 Site 並跑 check_robots，回傳 (site, error 或 None)。"""
+    site = restricted.Site("https://www.example.test", min_gap=kw.pop("min_gap", 3.0), **kw)
+    with fake_http({"https://www.example.test/robots.txt": robots_text}):
+        try:
+            site.check_robots("/zh/list")
+        except restricted.Blocked as e:
+            return site, e
+    return site, None
+
+
+def section_robots_hardening():
+    print("[robots／擋頁／轉址 加固（假 http_get，不連網）]")
+    ua = common.UA
+    check("UA 聯絡網址是公開 repo", "+https://github.com/naive000/ai-free-map" in ua and ua.startswith("ai-intel-dashboard/"), ua)
+    # (a) BOM
+    bom = "\ufeffUser-agent: *\nDisallow: /zh/list\n"
+    check("BOM 開頭的 robots.txt 第一行仍生效", not restricted.robots_allows(bom, "/zh/list"))
+    site, err = robots_site(bom)
+    check("check_robots 讀到帶 BOM 的 Disallow → Blocked", isinstance(err, restricted.Blocked), err)
+    # (b) User-agent 比對
+    deny = lambda tok: not restricted.robots_allows(f"User-agent: {tok}\nDisallow: /\n", "/x")  # noqa: E731
+    check("記號相等（含大小寫、空白）：AI-Intel-Dashboard", deny("AI-Intel-Dashboard") and deny("  ai-intel-dashboard  "))
+    check("記號帶 /版本：ai-intel-dashboard/2.0 取到 / 為止", deny("ai-intel-dashboard/2.0"))
+    check("記號是產品記號的前綴（>= 3）：ai-intel、ai-", deny("ai-intel") and deny("ai-"))
+    check("前綴太短（ai）不算", not deny("ai"))
+    check("記號比產品記號長（ai-intel-dashboard-pro）不算、別人的 bot 不算", not deny("ai-intel-dashboard-pro") and not deny("GPTBot"))
+    check("空字串記號（User-agent: ／User-agent: /）不算", not deny("") and not deny("/"))
+    check("* 本身不算點名，但 * 組仍適用", not restricted.robots_allows("User-agent: *\nDisallow: /\n", "/x"))
+    # (c) Crawl-delay
+    check("robots_crawl_delay：* 組 10 秒", restricted.robots_crawl_delay("User-agent: *\nCrawl-delay: 10\nAllow: /\n") == 10)
+    check("robots_crawl_delay：點名我們的組優先、別的 bot 的不算",
+          restricted.robots_crawl_delay("User-agent: bingbot\nCrawl-delay: 99\n\nUser-agent: ai-intel-dashboard\nCrawl-delay: 7\n") == 7
+          and restricted.robots_crawl_delay("User-agent: bingbot\nCrawl-delay: 99\n\nUser-agent: *\nDisallow:\n") == 0)
+    check("Crawl-delay 寫壞了（abc）忽略", restricted.robots_crawl_delay("User-agent: *\nCrawl-delay: abc\n") == 0)
+    s10, e10 = robots_site("User-agent: *\nCrawl-delay: 10\n")
+    check("Crawl-delay 10 → 請求間隔 max(3,10)=10", e10 is None and s10.min_gap == 10, (e10, s10.min_gap))
+    s1, e1 = robots_site("User-agent: *\nCrawl-delay: 1\n")
+    check("Crawl-delay 1 → 間隔仍是 3", e1 is None and s1.min_gap == 3, (e1, s1.min_gap))
+    s30, e30 = robots_site("User-agent: *\nCrawl-delay: 30\n")
+    check("Crawl-delay 30 剛好可接", e30 is None and s30.min_gap == 30)
+    _, e31 = robots_site("User-agent: *\nCrawl-delay: 31\n")
+    check("Crawl-delay 31 超過 30 秒 → Blocked", isinstance(e31, restricted.Blocked), e31)
+    if not OFFLINE:
+        site = restricted.Site("https://www.example.test", max_requests=5)
+        with fake_http({"https://www.example.test/robots.txt": "User-agent: *\nCrawl-delay: 10\n",
+                        "https://www.example.test/a": "<html>ok</html>"}) as (_, sleeps):
+            site.check_robots("/a")
+            site.get("https://www.example.test/a")
+        check("連網模式：下一個請求前真的等到 Crawl-delay 的間隔", sleeps and max(sleeps) > 9, sleeps)
+    # (d) looks_blocked 只對 HTML、只看 title 與前 3KB
+    lb = restricted.looks_blocked
+    check("robots.txt 文字（含 captcha／access denied 字樣）不判", not lb("User-agent: *\nDisallow: /captcha\n# access denied\n"))
+    check("JSON 不判", not lb('{"title":"Just a moment","captcha":true}') and not lb('[{"a":"請登入"}]'))
+    check("HTML <title>Just a moment...</title> 判被擋", lb("<!DOCTYPE html><html><head><title>Just a moment...</title></head></html>"))
+    check("HTML 前 3KB 內有 cf-chl 判被擋", lb("<html><head>" + "<script src='/cdn-cgi/challenge-platform/cf-chl-x.js'></script>" + "</head></html>"))
+    check("HTML 正常 title、挑戰字樣只在 3KB 之後 → 不判",
+          not lb("<html><head><title>賽事列表</title></head><body>" + "x" * 4000 + "請登入 captcha</body></html>"))
+    check("HTML title 是 Attention Required（即使 title 在 3KB 之後）→ 判被擋",
+          lb("<html><head>" + "<meta name='a' content='b'>" * 200 + "<title>Attention Required! | Cloudflare</title></head></html>"))
+    # (e) 轉址
+    base = "https://www.example.test"
+    robots_ok = "User-agent: *\nDisallow: /private\n"
+    red = lambda loc: restricted.Redirected(base + "/a", 302, loc)  # noqa: E731
+
+    def run_get(pages, url="/a", **kw):
+        site = restricted.Site(base, min_gap=0, **kw)
+        with fake_http(pages) as (calls, _):
+            try:
+                site.check_robots("/a")
+                out = site.get(base + url)
+                err = None
+            except (restricted.Blocked, RuntimeError) as e:
+                out, err = None, e
+        return site, out, err, calls
+
+    site, out, err, calls = run_get({base + "/robots.txt": robots_ok, base + "/a": red("/b"), base + "/b": "<html>b</html>"}, max_requests=4)
+    check("同主機轉址：跟隨、轉址算一次請求（robots＋/a＋/b = 3）", out == "<html>b</html>" and site.requests == 3, (out, err, site.requests))
+    check("每個請求都 retries=0、follow_redirects=False", all(k.get("retries") == 0 and k.get("follow_redirects") is False for _, k in calls), calls)
+    chain = {base + "/robots.txt": robots_ok, base + "/a": red("/b"), base + "/b": restricted.Redirected(base + "/b", 301, "/c"),
+             base + "/c": "<html>c</html>"}
+    site, out, err, calls = run_get(chain)
+    check("轉址吃預算：預設上限 3 個請求，robots＋/a＋/b 用完後不再打 /c（RuntimeError）",
+          out is None and isinstance(err, RuntimeError) and not isinstance(err, restricted.Blocked)
+          and not any(u.endswith("/c") for u, _ in calls) and site.requests == 3, (out, err, [u for u, _ in calls]))
+    site, out, err, calls = run_get({base + "/robots.txt": robots_ok, base + "/a": red("/private/x")}, max_requests=6)
+    check("轉址到 robots Disallow 的路徑 → Blocked，且沒去抓", isinstance(err, restricted.Blocked)
+          and not any(u.endswith("/private/x") for u, _ in calls), err)
+    site, out, err, calls = run_get({base + "/robots.txt": robots_ok, base + "/a": red("https://evil.test/x"),
+                                     "https://evil.test/x": "<html>x</html>"}, max_requests=6)
+    check("轉址到別的主機 → Blocked，且沒對那個主機發請求", isinstance(err, restricted.Blocked)
+          and not any("evil.test" in u for u, _ in calls), err)
+    bare = "https://example.test"
+    site, out, err, calls = run_get({base + "/robots.txt": robots_ok, base + "/a": red(bare + "/b"),
+                                     bare + "/robots.txt": "User-agent: *\nDisallow: /b\n", bare + "/b": "<html>b</html>"}, max_requests=6)
+    check("www → 裸網域：同站允許，但要重新抓目的地主機的 robots（被擋就 Blocked）", isinstance(err, restricted.Blocked)
+          and any(u == bare + "/robots.txt" for u, _ in calls), (err, [u for u, _ in calls]))
+    site, out, err, calls = run_get({base + "/robots.txt": robots_ok, base + "/a": red(bare + "/b"),
+                                     bare + "/robots.txt": "User-agent: *\nDisallow:\n", bare + "/b": "<html>b</html>"}, max_requests=6)
+    check("www → 裸網域且目的地 robots 允許 → 取得內容（共 4 個請求）", out == "<html>b</html>" and site.requests == 4, (out, err, site.requests))
+    site, out, err, calls = run_get({base + "/robots.txt": robots_ok, base + "/a": red("")}, max_requests=6)
+    check("3xx 沒有 Location → Blocked", isinstance(err, restricted.Blocked), err)
+    check("same_site：www／裸網域互通、子網域與他站不算",
+          restricted.same_site("https://www.a.test/x", "https://a.test/y") and restricted.same_site("https://a.test", "http://www.a.test")
+          and not restricted.same_site("https://a.test", "https://b.a.test") and not restricted.same_site("https://a.test", "https://b.test")
+          and not restricted.same_site("https://a.test", "ftp://a.test"))
+    # 真的 http_get(follow_redirects=False)：本機 server 回 302 → Redirected，不會跟去目的地
+    hits = []
+
+    class H(http.server.BaseHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+        def do_GET(self):
+            hits.append(self.path)
+            if self.path == "/r":
+                self.send_response(302)
+                self.send_header("Location", "/dest")
+                self.end_headers()
+            else:
+                self.send_response(404)
+                self.end_headers()
+
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    real_off = common.OFFLINE
+    common.OFFLINE = False
+    try:
+        try:
+            common.http_get(f"http://127.0.0.1:{srv.server_address[1]}/r", retries=0, follow_redirects=False)
+            got = None
+        except common.Redirected as e:
+            got = e
+    finally:
+        common.OFFLINE = real_off
+        srv.shutdown()
+    check("http_get(follow_redirects=False) 遇到 302 丟 Redirected、沒去打目的地",
+          got is not None and got.code == 302 and got.location == "/dest" and hits == ["/r"], (got, hits))
+
+
+def prev_item(ref, deadline=None, approx=True, dropped_on=None, title="AI x"):
+    ex = {"kind": "contest", "first_fetched": today()}
+    if deadline and approx:
+        ex["deadline_kind"] = "approx"
+    if dropped_on:
+        ex["dropped_on"] = dropped_on
+    return common.make_item(source="competehub", ref=ref, category="hackathon", title=title, provider="Luma",
+                            url=f"https://www.competehub.dev/zh/competitions/{ref}", fetched_at=now_iso(),
+                            claim_deadline=deadline, region=["unknown"], tags=["contest"], extra=ex)
+
+
+def comp(i, title="AI 黑客松", left="3 天后截止", **kw):
+    return dict({"id": i, "title": title, "timeLeft": left, "source": "LUMA", "displayCity": "线上"}, **kw)
+
+
+def flight_html(comps):
+    text = '{"x":[' + ",".join('{"competition":' + json.dumps(c, ensure_ascii=False) + "}" for c in comps) + "]}"
+    return "<html><script>self.__next_f.push([1," + json.dumps(text) + "])</script></html>"
+
+
+@contextlib.contextmanager
+def fake_snapshot(items):
+    """previous_items 換成回傳 items（common 與各轉接器模組裡的名稱都換）。"""
+    mods = [common, competehub, yangmao]
+    real = [getattr(m, "previous_items", None) for m in mods]
+    fn = lambda name, pred=None: [dict(i, extra=dict(i.get("extra") or {})) for i in items]  # noqa: E731
+    for m in mods:
+        if hasattr(m, "previous_items"):
+            m.previous_items = fn
+    try:
+        yield
+    finally:
+        for m, r in zip(mods, real):
+            if r is not None:
+                m.previous_items = r
+
+
+class FakeSite:
+    pages = {}
+
+    def __init__(self, base, **kw):
+        self.log = []
+
+    def check_robots(self, *paths):
+        pass
+
+    def get(self, url, **kw):
+        FakeSite.log.append(url)
+        return FakeSite.pages[url]
+
+
+def run_fetch(mod, pages, snapshot):
+    FakeSite.pages, FakeSite.log = pages, []
+    real = mod.Site
+    mod.Site = FakeSite
+    try:
+        with fake_snapshot(snapshot):
+            return mod.fetch(now_iso()), None
+    except RuntimeError as e:
+        return None, e
+    finally:
+        mod.Site = real
+
+
+def section_competehub_unit():
+    print("[competehub 單元斷言（假頁面／假快照，不連網）]")
+    t0 = dt.date.fromisoformat(today())
+    d = lambda n: (t0 + dt.timedelta(days=n)).isoformat()  # noqa: E731
+    f = now_iso()
+    check("已结束／已結束／已截止 → 不收", all(competehub.to_item(comp("a", left=x), f) is None for x in ("已结束", "已結束", " 已结束 ", "已截止")))
+    check("N 小时后截止：未滿 24 小時 → 明天（保守取較晚）、30 小時 → 後天",
+          competehub.deadline_of("5 小时后截止") == d(1) and competehub.deadline_of("23 小時後截止") == d(1)
+          and competehub.deadline_of("30 小时后截止") == d(2))
+    it = competehub.to_item(comp("a", left="5 小时后截止"), f)
+    check("小時型：item 有截止日、approx", it and it["claim_deadline"] == d(1) and it["extra"].get("deadline_kind") == "approx", it)
+    check("天數型仍正確（3 天后／明天／今天）", competehub.deadline_of("3 天后截止") == d(3)
+          and competehub.deadline_of("明天截止") == d(1) and competehub.deadline_of("今天截止") == d(0))
+    odd = comp("a", left="剩余时间 3 天")
+    it = competehub.to_item(odd, f)
+    check("解析不了且沒有快照 → 截止日 None、沒有 deadline_kind", it and it["claim_deadline"] is None and "deadline_kind" not in it["extra"], it)
+    it = competehub.to_item(odd, f, prev={"a": prev_item("a", d(6))})
+    check("解析不了、快照有 approx 截止日 → 沿用", it and it["claim_deadline"] == d(6) and it["extra"].get("deadline_kind") == "approx", it)
+    it = competehub.to_item(comp("a", left="2 个月后截止"), f, prev={"a": prev_item("a", d(40))})
+    check("N 個月後（精度不夠）也沿用快照的截止日", it and it["claim_deadline"] == d(40), it)
+    check("沒有的 ref 不會拿到別人的截止日", competehub.to_item(odd, f, prev={"zz": prev_item("zz", d(6))})["claim_deadline"] is None)
+    pv = {"a": prev_item("a", d(4))}
+    check("approx 穩定：新算 d(5) 與舊 d(4) 差 1 天 → 沿用舊值 d(4)", competehub.to_item(comp("a", left="5 天后截止"), f, pv)["claim_deadline"] == d(4))
+    check("approx 穩定：新算 d(3) 與舊 d(4) 差 1 天 → 沿用舊值 d(4)", competehub.to_item(comp("a", left="3 天后截止"), f, pv)["claim_deadline"] == d(4))
+    check("approx 穩定：新算 d(6) 與舊 d(4) 差 2 天 → 用新值", competehub.to_item(comp("a", left="6 天后截止"), f, pv)["claim_deadline"] == d(6))
+    check("舊的不是 approx（沒有 deadline_kind）→ 不套用穩定、用新值",
+          competehub.to_item(comp("a", left="5 天后截止"), f, {"a": prev_item("a", d(4), approx=False)})["claim_deadline"] == d(5))
+    check("只用標題判斷 AI：標題無 AI、標籤／分類有 AI → 不收",
+          competehub.to_item(comp("a", title="创意黑客松", displayCategory="AI Agent 挑战赛", tags=["机器学习/AI"]), f) is None)
+    check("標題有 AI → 收", competehub.to_item(comp("a", title="创意 AI 黑客松"), f) is not None)
+    # 分頁
+    P1, P2 = competehub.LIST, competehub.LIST + "?page=2"
+    out, err = run_fetch(competehub, {P1: flight_html([comp("a"), comp("b")]), P2: "<html>空白</html>"}, [])
+    check("第 2 頁 0 筆：不報錯，回第 1 頁的結果", err is None and [i["sources"][0]["ref"] for i in out] == ["a", "b"], (err, out))
+    out, err = run_fetch(competehub, {P1: "<html>空白</html>", P2: flight_html([comp("a")])}, [])
+    check("第 1 頁 0 筆：格式變了 → RuntimeError", isinstance(err, RuntimeError), (err, out))
+    out, err = run_fetch(competehub, {P1: flight_html([comp("a")]), P2: flight_html([comp("b")])}, [])
+    check("兩頁都有資料：合併", err is None and [i["sources"][0]["ref"] for i in out] == ["a", "b"], (err, out))
+    # carry_window：被篩掉的不沿用、真的掉出視窗的沿用
+    snap = [prev_item("ended", d(2)), prev_item("nonai", d(2)), prev_item("native", d(2)), prev_item("gone", d(2)), prev_item("kept", d(2))]
+    pages = {P1: flight_html([comp("kept"), comp("ended", left="已结束"), comp("nonai", title="创意黑客松"),
+                              comp("native", source="DEVPOST")]), P2: "<html></html>"}
+    out, err = run_fetch(competehub, pages, snap)
+    refs = sorted(i["sources"][0]["ref"] for i in out)
+    check("看到但被篩掉（已結束、非 AI、原生來源略過）的 ref 不沿用；沒看到的 gone 沿用；kept 照常", refs == ["gone", "kept"], (err, refs))
+    gone = next((i for i in out or [] if i["sources"][0]["ref"] == "gone"), {})
+    check("沿用項帶 dropped_on", (gone.get("extra") or {}).get("dropped_on") == today(), gone.get("extra"))
+
+
+def section_yangmao_unit():
+    print("[yangmao 單元斷言（假 feed／假快照，不連網）]")
+    t0 = dt.date.fromisoformat(today())
+    d = lambda n: (t0 + dt.timedelta(days=n)).isoformat()  # noqa: E731
+    f = now_iso()
+
+    def entry(slug, age=1, signup=None, ends=None):
+        y = {k: v for k, v in {"signup_url": signup, "ends_at": ends}.items() if v}
+        return {"url": f"https://yangmao.ai/zh/deals/{slug}", "title": f"Deal {slug}", "date_published": d(-age),
+                "date_modified": d(-age), "_yangmao": y}
+
+    it = yangmao.to_item(entry("a", signup="https://openai.com/x?utm_source=yangmao&ref=ym&plan=pro&utm_medium=feed#top"), f)
+    check("signup_url 去掉 utm_*、ref，其餘查詢參數與錨點保留", it["url"] == "https://openai.com/x?plan=pro#top", it["url"])
+    it = yangmao.to_item(entry("a", signup="https://openai.com/x?utm_source=yangmao&ref=ym"), f)
+    check("全被去掉時不留 ?", it["url"] == "https://openai.com/x", it["url"])
+    it = yangmao.to_item(entry("a"), f)
+    check("沒有官方連結：用站方頁面、也沒有追蹤參數", it["url"] == "https://yangmao.ai/zh/deals/a" and "utm_" not in it["url"], it["url"])
+    check("sources[].url 沒有 utm／ref", all("utm_" not in s["url"] and "ref=" not in s["url"]
+                                          for s in yangmao.to_item(entry("a", signup="https://x.test/?utm_a=1"), f)["sources"]))
+    # feed → carry
+    old = common.make_item(source="yangmao", ref="stale", category="credit", title="Deal stale", provider="X",
+                           url="https://yangmao.ai/zh/deals/stale", fetched_at=f, region=["unknown"], tags=["free-tier"],
+                           extra={"published": d(-60), "first_fetched": today()})
+    old2 = dict(old, sources=[dict(old["sources"][0], ref="away")], refs=["yangmao:away"])
+    feed = json.dumps({"items": [entry("fresh", age=1), entry("stale", age=60)]})
+    out, err = run_fetch(yangmao, {yangmao.FEED: feed}, [old, old2])
+    refs = sorted(i["sources"][0]["ref"] for i in out or [])
+    check("feed 裡看到但過了 FRESH_DAYS 被篩掉的 ref（stale）不沿用；沒出現在 feed 的（away）沿用", refs == ["away", "fresh"], (err, refs))
 
 
 def report_gap(label, status, challenge):
@@ -231,6 +548,9 @@ def main():
         print("不認得：", unknown)
         return 2
     section_robots_unit()
+    section_robots_hardening()
+    section_competehub_unit()
+    section_yangmao_unit()
     for w in wanted:
         SECTIONS[w]()
     print(f"\n{'全部通過' if not FAILS else '失敗 ' + str(len(FAILS)) + ' 項：' + '；'.join(FAILS)}")

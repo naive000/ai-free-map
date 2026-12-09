@@ -5,15 +5,19 @@ robots.txt 1 個請求＋列表頁最多 PAGES 頁，合計 <= 3、間隔 >= 3 �
 資料來源是列表頁 SSR 內嵌的 Next.js 資料（self.__next_f.push）裡的 "competition" 物件，只讀 id、title、timeLeft、
 displayCategory、source、displayCity、tags；description／prize／participants 一律不讀不存。
 截止日：站方只給相對字串。「N 天後截止」「明天截止」「今天截止」換成日期（extra.deadline_kind="approx"，日誌精度）；
-「N 個月／週後」精度不夠，不填截止日。
-篩選：標題＋分類標籤（common.is_ai_related）；DEVPOST、ZINDI 來源的賽事我們已有原生轉接器，這裡略過避免重複。
-排序：預設排序（不帶 sort 參數）順序不固定，所以用 common.carry_window 讓掉出前 N 頁的賽事沿用最多 14 天，不標成消失。
+「N 小時後截止」算今天或明天（保守取較晚者：未滿 24 小時算明天）；「已結束」的賽事不收；
+其他解析不了的字串（N 個月／週後、「剩余时间…」等）沿用上一份快照同 ref 的截止日，沒有就不填。
+approx 截止日穩定性：上一份快照同 ref 已有 approx 截止日、新算出的值與它相差 <= 1 天就沿用舊值（避免每天抖動出假差異）。
+篩選：只用標題（common.is_ai_related(title)，不看站方分類與標籤）；DEVPOST、ZINDI 來源的賽事我們已有原生轉接器，這裡略過避免重複。
+排序：預設排序（不帶 sort 參數）順序不固定，所以用 common.carry_window 讓掉出前 N 頁的賽事沿用最多 14 天，不標成消失；
+但這次在頁面看到、被篩掉（已結束、非 AI、略過的平台）的 ref 不沿用（exclude_refs）。
+分頁：只有第 1 頁 0 筆算格式變了（RuntimeError）；第 2 頁起 0 筆就停止翻頁。
 抓不到、格式不對 raise RuntimeError；robots／401／403／429／挑戰頁 raise Blocked（fetch.py 沿用上一份）。"""
 import datetime as dt
 import json
 import re
 
-from ..common import carry_window, clean, is_ai_related, make_item, today
+from ..common import carry_window, clean, is_ai_related, item_ref, make_item, previous_items, today
 from ..restricted import MAX_ITEMS, Blocked, Site  # noqa: F401  （Blocked 讓呼叫端能 except）
 
 NAME = "competehub"
@@ -33,8 +37,8 @@ def flight_text(html):
     return "".join(json.loads('"' + m + '"') for m in _PUSH.findall(html))
 
 
-def parse_page(html):
-    """列表頁 HTML → [competition dict]（依出現順序、id 去重）。找不到任何一筆 raise RuntimeError。"""
+def parse_page(html, allow_empty=False):
+    """列表頁 HTML → [competition dict]（依出現順序、id 去重）。找不到任何一筆 raise RuntimeError（allow_empty 時回 []）。"""
     text = flight_text(html)
     dec, out, seen = json.JSONDecoder(), [], set()
     for m in _COMP.finditer(text):
@@ -47,22 +51,32 @@ def parse_page(html):
         if obj["id"] not in seen:
             seen.add(obj["id"])
             out.append(obj)
-    if not out:
+    if not out and not allow_empty:
         raise RuntimeError("CompeteHub 列表頁找不到任何賽事：頁面格式變了")
     return out
 
 
 _DAYS = re.compile(r"^\s*(\d+)\s*天[后後]截止")
+_HOURS = re.compile(r"^\s*(\d+)\s*小[时時][后後]截止")
+_ENDED = re.compile(r"^\s*已[结結]束|^\s*已截止")
+
+
+def is_ended(time_left):
+    """「已結束」「已结束」「已截止」。"""
+    return bool(_ENDED.match(time_left or ""))
 
 
 def deadline_of(time_left, day=None):
-    """「N 天后截止」「明天截止」「今天截止」→ YYYY-MM-DD；其他（個月、週、已截止、空）回 None。"""
+    """「N 天后截止」「明天截止」「今天截止」→ YYYY-MM-DD；「N 小時後截止」→ 今天或明天（保守取較晚者）；
+    其他（個月、週、已結束、剩余时间…、空）回 None。"""
     s = (time_left or "").strip()
     base = dt.date.fromisoformat(day or today())
     if s.startswith("今天截止") or s.startswith("今日截止"):
         n = 0
     elif s.startswith("明天截止"):
         n = 1
+    elif _HOURS.match(s):
+        n = int(_HOURS.match(s).group(1)) // 24 + 1       # 未滿 24 小時 → 明天；日誌精度下取較晚的
     else:
         m = _DAYS.match(s)
         if not m:
@@ -71,20 +85,36 @@ def deadline_of(time_left, day=None):
     return (base + dt.timedelta(days=n)).isoformat()
 
 
-def to_item(c, fetched_at):
-    """competition dict → item；不要的來源或非 AI 回 None。只用 id、title、timeLeft、displayCategory、source、displayCity、tags。"""
+def resolve_deadline(time_left, old=None, day=None):
+    """新算出的截止日與上一份快照（old：同 ref 的舊 item）合併，回傳 (截止日或 None, 是否 approx)。
+    解析不了 → 沿用舊的（沒有就 None）；舊的是 approx 且與新算出的相差 <= 1 天 → 沿用舊值（穩定）。"""
+    new = deadline_of(time_left, day)
+    old_dl = (old or {}).get("claim_deadline")
+    old_approx = bool(old_dl) and ((old or {}).get("extra") or {}).get("deadline_kind") == "approx"
+    if new is None:
+        return (old_dl, True) if old_approx else (None, False)
+    if old_approx:
+        try:
+            if abs((dt.date.fromisoformat(new) - dt.date.fromisoformat(old_dl)).days) <= 1:
+                return old_dl, True
+        except ValueError:
+            pass
+    return new, True
+
+
+def to_item(c, fetched_at, prev=None, day=None):
+    """competition dict → item；不要的來源、已結束、非 AI 回 None。只用 id、title、timeLeft、source、displayCity。
+    prev：上一份快照 {ref: item}，截止日穩定與沿用用。"""
     origin = str(c.get("source") or "").strip().upper()
-    if origin in SKIP_ORIGINS:
+    if origin in SKIP_ORIGINS or is_ended(c.get("timeLeft")):
         return None
     title = clean(c["title"])
-    tags = [clean(t) for t in (c.get("tags") or []) if isinstance(t, str)]
-    cat = clean(c.get("displayCategory"))
-    if not is_ai_related(title, cat, *tags):
+    if not is_ai_related(title):
         return None
     city = clean(c.get("displayCity"))
     online = bool(city and city in ("线上", "線上", "Online", "online"))
-    deadline = deadline_of(c.get("timeLeft"))
-    extra = {"kind": "contest", "platform": origin.lower() or None, "deadline_kind": "approx" if deadline else None}
+    deadline, approx = resolve_deadline(c.get("timeLeft"), (prev or {}).get(str(c["id"])), day)
+    extra = {"kind": "contest", "platform": origin.lower() or None, "deadline_kind": "approx" if deadline and approx else None}
     return make_item(
         source=NAME, ref=c["id"], category="hackathon", title=title,
         provider=ORIGIN_NAME.get(origin) or origin.title() or "CompeteHub",
@@ -97,12 +127,16 @@ def to_item(c, fetched_at):
 def fetch(fetched_at):
     site = Site(BASE)
     site.check_robots("/zh/competitions", f"/zh/competitions?page={PAGES}")
-    out, seen = [], set()
+    prev = {item_ref(i): i for i in previous_items(NAME)}
+    out, seen, seen_refs = [], set(), set()
     for n in range(1, PAGES + 1):
-        comps = parse_page(site.get(LIST if n == 1 else f"{LIST}?page={n}"))
+        comps = parse_page(site.get(LIST if n == 1 else f"{LIST}?page={n}"), allow_empty=n > 1)
+        if not comps:
+            break                     # 第 2 頁起 0 筆：沒有更多了
         for c in comps:
-            it = to_item(c, fetched_at)
+            seen_refs.add(str(c["id"]))
+            it = to_item(c, fetched_at, prev)
             if it and c["id"] not in seen:
                 seen.add(c["id"])
                 out.append(it)
-    return carry_window(NAME, out[:MAX_ITEMS], max_total=MAX_ITEMS)
+    return carry_window(NAME, out[:MAX_ITEMS], max_total=MAX_ITEMS, exclude_refs=seen_refs)
