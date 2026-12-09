@@ -56,3 +56,5 @@ design/shots*/
 .linkcheck.lock
 docs/F1-SELF-EVAL.md
 docs/F2-REVIEW.md
+.env
+.env.*
