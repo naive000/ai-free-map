@@ -8,10 +8,14 @@
   4. kstartup／zindi／nedo：請求額度用完不 raise，剩下的不讀詳情（沿用上一份或只用列表資訊）並記 ERRORS
   5. fetch.py 牆鐘上限：某來源睡 5 秒、預算 1 秒 → 該來源 failed（逾時）並沿用上一份、其他來源正常、整體不卡；
      整體上限用完 → 還沒跑的來源當失敗沿用上一份；http_get／post_json／post_form 預設 timeout 30 秒、modelscope 仍 180 秒
+  5b. http_get／post_json／post_form／eu_ft 寫 .cache 原子寫入（暫存檔＋os.replace）
   6. apply_usage：own-summary 公開的 description／eligibility 清空（curated 例外）、extra 只留白名單鍵或短值、
      原文進私有檔、student_only／ai_specific 旗標保留、重讀快照冪等；link-only 照舊
-  7. scrub_contact：電話、email、聯絡人字句清掉（含 moda_adi 那筆：電話(02) 2701-9808 #113(趙小姐)）
-  8. 滑動視窗（yourator、taiwanjobs）：掉出視窗但未滿 14 天的職缺沿用、first_fetched 穩定、輸出總數 <= 120
+  7. scrub_contact：電話、email、聯絡人字句清掉（含 moda_adi 那筆：電話(02) 2701-9808 #113(趙小姐)）；不誤傷金額（+10 000 000 CNY）
+     與一般說明（詳情請洽詢官網。）；scrub_items 也清 sources[].value／value 裡的 email
+  6b. strip_extra 與 validate 斷言 4c 共用判斷：list／dict 裡超過 80 字的字串也濾掉
+  8. 滑動視窗（yourator、taiwanjobs）：掉出視窗後未滿 14 天的職缺沿用（14 天從 extra.dropped_on＝第一次沒抓到的日期起算，
+     不是 first_fetched／published）、dropped_on 穩定（同日重跑位元相同）、回到視窗就拿掉、輸出總數 <= 120
   9. 來源已被移除（不在 SOURCES）的項目：整筆清掉、不算消失、歷史 gone 清單也不含
 """
 import contextlib
@@ -452,7 +456,7 @@ def t_budget():
                           "m=u.module_from_spec(s);s.loader.exec_module(m);print(m.SOURCE_BUDGET_SEC,m.FETCH_BUDGET_SEC,m.SOURCE_BUDGETS)"],
                          capture_output=True, text=True, cwd=str(ROOT), env={k: v for k, v in os.environ.items()
                                                                               if k not in ("SOURCE_BUDGET_SEC", "FETCH_BUDGET_SEC")})
-    check("預設 150／780 秒、modelscope 與 bhuntr 放寬到 240", out.stdout.startswith("150.0 780.0") and "'modelscope': 240" in out.stdout
+    check("預設 150／600 秒、modelscope 與 bhuntr 放寬到 240", out.stdout.startswith("150.0 600.0") and "'modelscope': 240" in out.stdout
           and "'bhuntr': 240" in out.stdout, out.stdout + out.stderr)
     out = subprocess.run([sys.executable, "-c", "import importlib.util as u;s=u.spec_from_file_location('f','fetch.py');"
                           "m=u.module_from_spec(s);s.loader.exec_module(m);print(m.SOURCE_BUDGET_SEC,m.FETCH_BUDGET_SEC)"],
@@ -464,6 +468,67 @@ def t_budget():
               (sig["timeout"].default, sig["retries"].default))
     from fetch.sources import modelscope
     check("modelscope 明確帶 timeout=180（不受預設影響）", "timeout=180" in inspect.getsource(modelscope))
+
+
+# ---------------------------------------------------------------- 5b. .cache 原子寫入
+def t_cache():
+    print("[5b] .cache 原子寫入：先寫暫存檔再 os.replace，寫到一半失敗不會留下半截快取")
+    old_cache, old_urlopen = common.CACHE, common.urllib.request.urlopen
+    tmp = Path(tempfile.mkdtemp(prefix="chkcache-"))
+    common.CACHE = tmp
+
+    class Resp:
+        headers = {}
+
+        def __init__(self, raw):
+            self.raw = raw
+
+        def read(self):
+            return self.raw
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+    try:
+        common.urllib.request.urlopen = lambda req, timeout=None: Resp(b'{"ok": 1}')
+        common.http_get("https://example.invalid/a", retries=0)
+        common.post_json("https://example.invalid/b", {"q": 1}, retries=0)
+        common.post_form("https://example.invalid/c", {"q": 1}, retries=0)
+        names = sorted(p.name for p in tmp.iterdir())
+        check("http_get／post_json／post_form 都寫入快取、沒留 .tmp", len(names) == 3 and not any(n.endswith(".tmp") for n in names), names)
+        check("快取內容完整", all((tmp / n).read_bytes() == b'{"ok": 1}' for n in names))
+        key = tmp / names[0]
+        key.write_bytes(b"OLD")
+        real_replace = common.os.replace
+
+        def boom(src, dst):
+            raise OSError("模擬寫到一半失敗")
+        common.os.replace = boom
+        try:
+            try:
+                common.cache_write(key, b"NEW-HALF")
+            except OSError:
+                pass
+        finally:
+            common.os.replace = real_replace
+        check("os.replace 之前失敗：舊快取原封不動、暫存檔清掉", key.read_bytes() == b"OLD"
+              and not any(p.name.endswith(".tmp") for p in tmp.iterdir()), sorted(p.name for p in tmp.iterdir()))
+        seen = []
+        orig_replace = common.os.replace
+        common.os.replace = lambda src, dst: (seen.append(Path(src).name), orig_replace(src, dst))[1]
+        try:
+            common.cache_write(key, b"NEW")
+        finally:
+            common.os.replace = orig_replace
+        check("寫入走暫存檔＋os.replace（暫存檔名帶 pid、執行緒 id，不同執行緒不互踩）",
+              key.read_bytes() == b"NEW" and len(seen) == 1 and seen[0].endswith(".tmp") and str(os.getpid()) in seen[0], seen)
+        from fetch.sources import eu_ft
+        check("eu_ft 自備的請求函式也用 cache_write", "cache_write(key, raw)" in inspect.getsource(eu_ft) and "write_bytes" not in inspect.getsource(eu_ft))
+    finally:
+        common.CACHE, common.urllib.request.urlopen = old_cache, old_urlopen
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
 # ---------------------------------------------------------------- 6. apply_usage
@@ -542,6 +607,34 @@ def t_usage():
     check("validate：非 active 不警告", not any("電話或 email" in x for x in w), w)
 
 
+# ---------------------------------------------------------------- 6b. strip_extra 與 validate 共用判斷
+def t_strip():
+    print("[6b] strip_extra：list／dict 裡超過 80 字的字串也處理，結果一定過 validate 斷言 4c")
+    from scripts import validate as V
+    LONG = "這是一段很長的主辦單位介紹文字，" * 10
+    url = "https://example.invalid/" + "p" * 100
+    ex = {"kind": "contest", "organizers": ["短", LONG], "tags": ["a", {"x": LONG, "y": "ok"}], "nested": {"only": LONG},
+          "urls": [url, "短"], "empty_after": [LONG], "num": [1, 2], "plain": "x" * 81, "image": url}
+    it = common.make_item(source="zindi", ref="z9", category="hackathon", title="t", provider="p", url="https://zindi.example.invalid/9",
+                          fetched_at="2026-12-08T00:00:00Z", extra=dict(ex))
+    out = F.prepare("zindi", [it], {})[0]
+    e = out["extra"]
+    check("organizers 只剩短的那個", e.get("organizers") == ["短"], e.get("organizers"))
+    check("list 內的 dict：長字串的鍵被濾掉、短的留著", e.get("tags") == ["a", {"y": "ok"}], e.get("tags"))
+    check("dict 值只有長字串 → 整個鍵拿掉；濾完變空的 list 也整個拿掉；整個值是長字串也拿掉",
+          "nested" not in e and "empty_after" not in e and "plain" not in e, sorted(e))
+    check("網址例外（list 內的長網址、image 的長網址）保留；數字 list 不動",
+          e.get("urls") == [url, "短"] and e.get("image") == url and e.get("num") == [1, 2], e)
+    att = [{"source": "zindi", "usage": "own-summary"}]
+    row = {"id": "z", "sources": [{"name": "zindi"}], "description": None, "eligibility": None, "extra": e}
+    check("strip 後通過 validate 硬斷言（含 4c）", not V.hard_assertions([row], att), V.hard_assertions([row], att))
+    bad = dict(row, extra=ex)
+    check("沒 strip 的同一份 extra 會被 4c 擋下（兩邊判斷一致）", any("斷言4c" in x for x in V.hard_assertions([bad], att)))
+    check("long_extra_text 與 strip_extra 判斷一致：strip 後清單為空", V.long_extra_text(e) == [] and V.long_extra_text(ex) != [])
+    check("兩邊用同一個函式（fetch.common.has_long_text）", F.has_long_text is common.has_long_text and V.has_long_text is common.has_long_text)
+    check("重讀快照冪等", F.strip_extra(e) == e)
+
+
 # ---------------------------------------------------------------- 7. 聯絡資訊
 def t_scrub():
     print("[7] scrub_contact：電話、email、聯絡人字句")
@@ -561,6 +654,42 @@ def t_scrub():
     for t in ("Prize pool $1 000 000 USD, deadline 2026-12-08 12:00", "報名 2027/01/31 截止，獎金 100 萬元", "npm i @deveco/deveco-code@stable",
               "Hack@Brown 2027 @ UVA", "model 5 000 000 tokens per month", "第 116 年度 計畫編號 1160108-0003"):
         check("不誤傷：" + t, s(t) == t and not common.has_contact(t), s(t))
+    # 誤傷修正
+    for t in ("Prize pool +10 000 000 CNY", "獎金 +10 000 000 元", "Pool: +1 000 000 000 USD", "Credits +10 000 000 tokens",
+              "詳情請洽詢官網。", "請洽詢各校承辦單位的公告頁面。", "洽詢方式請見報名頁。", "報名截止後請洽詢主辦單位網站。"):
+        check("不誤傷：" + t, s(t) == t and not common.has_contact(t), s(t))
+    for t, want in (("詳情請洽詢官網。聯絡人：王先生 0912-345-678", "詳情請洽詢官網。"),
+                    ("詳情請洽詢官網。其他 0912-345-678", "詳情請洽詢官網。其他")):
+        check("同一段裡：一般說明留、聯絡資訊清 → " + want, s(t) == want, s(t))
+    for t in ("洽詢 02-2345-6789", "請洽詢王小姐", "歡迎洽詢 hello@example.org", "洽詢專線：+886-2-2701-9808",
+              "洽詢 (02) 2701-9808 #113(趙小姐)"):
+        r = s(t)
+        check("洽詢後 30 字內有電話／email／稱謂 → 刪：" + t, r is None or not (common.has_contact(r) or any(x in r for x in ("小姐", "洽詢"))), r)
+    far = "請洽詢" + "官網說明" * 10 + "。電話 02-2345-6789"
+    check("洽詢後超過 30 字才出現電話：洽詢句留著、電話仍清掉", s(far) == "請洽詢" + "官網說明" * 10 + "。", s(far))
+    for t in ("+886-2-2701-9808", "+1 415 555 1234", "+44 20 7946 0958", "Tel +86 10 8888 6666"):
+        check("國際電話要清：" + t, s(t) is None and common.has_contact(t), s(t))
+    for t in ("+12 345", "+123456789012345 total"):
+        check("國際格式位數不符不當電話：" + t, s(t) == t, s(t))
+    check("scrub_email：只拿掉 email、不動數字與金額",
+          common.scrub_email("10 requests/minute per user (increase on request: sealion@aisingapore.org)")
+          == "10 requests/minute per user (increase on request)"
+          and common.scrub_email("+10 000 000 CNY") == "+10 000 000 CNY" and common.scrub_email("a@b.co") is None
+          and common.scrub_email("$5/month") == "$5/month")
+    its = [common.make_item(source="free_llm", ref="v1", category="credit", title="SEA-LION", provider="AI Singapore",
+                            url="https://example.invalid/sealion", fetched_at="2026-12-08T00:00:00Z",
+                            value="10 requests/minute per user (increase on request: sealion@aisingapore.org)"),
+           common.make_item(source="free_llm", ref="v2", category="credit", title="T2", provider="P2",
+                            url="https://example.invalid/t2", fetched_at="2026-12-08T00:00:00Z", value="mail me: x@y.org")]
+    its[0]["value"] = "10 requests/minute per user (increase on request: sealion@aisingapore.org)"   # make_item 會截短 value，這裡直接指定
+    its[1]["value"] = its[1]["sources"][0]["value"] = "mail me: x@y.org"
+    out = F.scrub_items(its)
+    check("scrub_items：item value 與 sources[].value 的 email 清掉",
+          "@" not in json.dumps(out, ensure_ascii=False) and out[0]["value"] == "10 requests/minute per user (increase on request)"
+          and out[0]["sources"][0]["value"] == out[0]["value"] and out[1]["value"] == "mail me" == out[1]["sources"][0]["value"],
+          [(i["value"], i["sources"][0].get("value")) for i in out])
+    check("scrub_items：value 沒有 email 的原樣、金額不動", F.scrub_items([{"value": "$1 000 000 USD", "sources": [{"value": "+10 000 000 CNY"}]}])
+          == [{"value": "$1 000 000 USD", "sources": [{"value": "+10 000 000 CNY"}]}])
     check("沒有聯絡資訊的文字原樣回傳", s("  兩個  空白 ") == "  兩個  空白 ")
     check("None／空字串原樣", s(None) is None and s("") == "")
 
@@ -597,25 +726,18 @@ def t_carry():
         state["ids"] = [1, 4]                          # 1 還在、4 是新的；2、3、9 掉出視窗
         out = yourator.fetch("2026-12-08T00:00:00Z")
         r = {common.item_ref(i): i for i in out}
-        check("掉出視窗但未滿 14 天的 3、9 沿用；滿 14 天（19 天）的 2 不沿用", set(r) == {"1", "4", "3", "9"}, sorted(r))
+        check("掉出視窗的 2、3、9 都沿用（天數從掉出那天起算，first_fetched 多舊都不影響）", set(r) == {"1", "4", "3", "9", "2"}, sorted(r))
         check("first_fetched：舊項目沿用舊值、新項目＝今天、快照沒有這欄位的補今天",
               r["1"]["extra"]["first_fetched"] == "2026-12-01" and r["4"]["extra"]["first_fetched"] == DAY
               and r["9"]["extra"]["first_fetched"] == DAY, {k: v["extra"].get("first_fetched") for k, v in r.items()})
-        # 冪等：寫成快照後再跑一次，輸出完全相同（first_fetched 不會每天變）
+        check("dropped_on：沒抓到的 2、3、9 ＝今天；抓到的 1、4 沒有",
+              all(r[k]["extra"].get("dropped_on") == DAY for k in "239") and not any("dropped_on" in r[k]["extra"] for k in "14"),
+              {k: v["extra"].get("dropped_on") for k, v in r.items()})
+        # 冪等：寫成快照後再跑一次，輸出完全相同（first_fetched、dropped_on 不會每天變）
         snap.write("yourator", out)
         out2 = yourator.fetch("2026-12-08T00:00:00Z")
         check("同樣輸入再跑一次：輸出完全相同（穩定、不產生假差異）",
               json.dumps(out2, sort_keys=True) == json.dumps(out, sort_keys=True))
-        # 過了 15 天：沒抓到的 1（12-01 首次）過期被丟、其餘照算
-        os.environ["AIINTEL_TODAY"] = "2026-12-16"
-        try:
-            snap.write("yourator", out)
-            state["ids"] = [4]
-            out3 = yourator.fetch("2026-12-16T00:00:00Z")
-            check("到 12-16：first_fetched 12-01（15 天）的 1 丟掉；12-05、12-08 的 3、9 還在",
-                  {common.item_ref(i) for i in out3} == {"4", "3", "9"}, sorted(common.item_ref(i) for i in out3))
-        finally:
-            os.environ["AIINTEL_TODAY"] = DAY
         # 上限 120：新抓 60 筆＋快照 100 筆（first_fetched 12-01…12-08 輪流）→ 只留 120，丟最舊的
         prev = [job("yourator", 1000 + n, f"2026-12-0{1 + n % 8}") for n in range(100)]
         snap.write("yourator", prev)
@@ -632,18 +754,83 @@ def t_carry():
         state["ids"] = [4]
         out5 = yourator.fetch("2026-12-08T00:00:00Z")
         check("已過截止日的不沿用", {common.item_ref(i) for i in out5} == {"4"})
-        # taiwanjobs：以 extra.published 與 first_fetched 較晚者起算
+        # taiwanjobs：從 dropped_on 起算，extra.published 不影響
         fresh_ = [job("taiwanjobs", 1, None)]
-        snap.write("taiwanjobs", [job("taiwanjobs", 2, "2026-11-01", published="2026-12-03"),     # 起算 12-03：沿用
-                                  job("taiwanjobs", 3, "2026-11-01", published="2026-11-10"),     # 起算 11-10：過期
-                                  job("taiwanjobs", 4, None, published="2026-11-10")])            # 沒 first_fetched → 今天：沿用
+        snap.write("taiwanjobs", [job("taiwanjobs", 2, "2026-11-01", published="2026-11-10"),     # 沒 dropped_on → 今天起算：沿用
+                                  job("taiwanjobs", 3, "2026-11-01"),
+                                  job("taiwanjobs", 4, None, published="2026-11-10")])
+        snap_items = json.loads((snap.tmp / "taiwanjobs.json").read_text())
+        snap_items[1]["extra"]["dropped_on"] = "2026-11-20"                                        # 18 天前掉出：過期
+        snap_items[2]["extra"]["dropped_on"] = "2026-12-03"                                        # 5 天前掉出：沿用
+        snap.write("taiwanjobs", snap_items)
         out6 = common.carry_window("taiwanjobs", fresh_)
-        check("carry_window：published／first_fetched 取較晚者起算", {common.item_ref(i) for i in out6} == {"1", "2", "4"},
-              sorted(common.item_ref(i) for i in out6))
+        check("carry_window：從 dropped_on 起算（18 天前的 3 丟、5 天前的 4 與沒記錄的 2 沿用，published 不影響）",
+              {common.item_ref(i) for i in out6} == {"1", "2", "4"}, sorted(common.item_ref(i) for i in out6))
         check("兩個轉接器都有呼叫 carry_window", "carry_window(NAME" in inspect.getsource(yourator)
               and "carry_window(NAME" in inspect.getsource(taiwanjobs))
     finally:
         yourator.get_json, yourator._pause = saved
+        snap.close()
+
+
+def t_carry_dropped_on():
+    print("[8b] dropped_on：14 天從第一次掉出視窗的那天起算（職缺在前 60 名待超過 14 天後掉出，不能當天就消失）")
+    snap = Snap()
+    old_today = os.environ.get("AIINTEL_TODAY")
+
+    def at(day):
+        os.environ["AIINTEL_TODAY"] = day
+
+    def dump(x):
+        return json.dumps(x, sort_keys=True, ensure_ascii=False)
+    try:
+        # 快照 a、b 的 first_fetched 都是 12-08（已經待了 17 天）
+        snap.write("taiwanjobs", [job("taiwanjobs", "a", "2026-12-08"), job("taiwanjobs", "b", "2026-12-08")])
+        at("2026-12-25")
+        o1 = common.carry_window("taiwanjobs", [job("taiwanjobs", "b", None)])
+        r1 = {common.item_ref(i): i for i in o1}
+        check("12-25 只抓到 b：a 仍被沿用（不是當天就標消失），dropped_on＝12-25；b 沒有 dropped_on",
+              set(r1) == {"a", "b"} and r1["a"]["extra"].get("dropped_on") == "2026-12-25" and "dropped_on" not in r1["b"]["extra"],
+              {k: v["extra"] for k, v in r1.items()})
+        check("a 的 first_fetched 沒被動（12-08）", r1["a"]["extra"]["first_fetched"] == "2026-12-08")
+        snap.write("taiwanjobs", o1)
+        o2 = common.carry_window("taiwanjobs", [job("taiwanjobs", "b", None)])
+        check("同一天再跑一次：輸出位元相同（dropped_on 是穩定值）", dump(o2) == dump(o1))
+        # 往後每天：dropped_on 保持 12-25，到第 14 天（01-08）還在、第 15 天（01-09）不沿用
+        at("2027-01-08")
+        o3 = common.carry_window("taiwanjobs", [job("taiwanjobs", "b", None)])
+        r3 = {common.item_ref(i): i for i in o3}
+        check("第 14 天（2027-01-08）：a 還沿用、dropped_on 仍是 12-25（沿用時保持原值）",
+              "a" in r3 and r3["a"]["extra"]["dropped_on"] == "2026-12-25", {k: v["extra"] for k, v in r3.items()})
+        at("2027-01-09")
+        o4 = common.carry_window("taiwanjobs", [job("taiwanjobs", "b", None)])
+        check("第 15 天（2027-01-09）：a 不再沿用", {common.item_ref(i) for i in o4} == {"b"}, sorted(common.item_ref(i) for i in o4))
+        # a 回到視窗：dropped_on 拿掉；之後再掉出視窗重新從那天起算
+        at("2026-12-30")
+        o5 = common.carry_window("taiwanjobs", [job("taiwanjobs", "a", None, ), job("taiwanjobs", "b", None)])
+        r5 = {common.item_ref(i): i for i in o5}
+        # 模擬抓回來的 a 帶著舊的 dropped_on（轉接器不會帶，但 carry_window 要保證不留）
+        check("a 回到視窗：dropped_on 消失、first_fetched 沿用舊值",
+              not any("dropped_on" in r5[k]["extra"] for k in r5) and r5["a"]["extra"]["first_fetched"] == "2026-12-08",
+              {k: v["extra"] for k, v in r5.items()})
+        stale = job("taiwanjobs", "a", None)
+        stale["extra"]["dropped_on"] = "2026-12-01"
+        o5b = common.carry_window("taiwanjobs", [stale])
+        check("抓到的項目就算自帶 dropped_on 也會被拿掉", "dropped_on" not in o5b[0]["extra"], o5b[0]["extra"])
+        snap.write("taiwanjobs", o5)
+        at("2027-01-20")
+        o6 = common.carry_window("taiwanjobs", [job("taiwanjobs", "b", None)])
+        r6 = {common.item_ref(i): i for i in o6}
+        check("回到視窗後再次掉出：從新的那天重新起算（a 沿用、dropped_on＝2027-01-20）",
+              "a" in r6 and r6["a"]["extra"].get("dropped_on") == "2027-01-20", {k: v["extra"] for k, v in r6.items()})
+        # dropped_on 在 fetch.py 的 extra 白名單裡（own-summary／link-only 不會把它洗掉）
+        check("dropped_on 在 fetch.EXTRA_KEEP；yourator（link-only）prepare 後還留著",
+              "dropped_on" in F.EXTRA_KEEP and F.prepare("yourator", [json.loads(json.dumps(r1["a"]))])[0]["extra"].get("dropped_on") == "2026-12-25")
+    finally:
+        if old_today is None:
+            os.environ.pop("AIINTEL_TODAY", None)
+        else:
+            os.environ["AIINTEL_TODAY"] = old_today
         snap.close()
 
 
@@ -695,7 +882,7 @@ def t_removed():
 
 
 def main():
-    for t in (t_ai_rx, t_cn_grants, t_bhuntr, t_kstartup, t_zindi, t_nedo, t_budget, t_usage, t_scrub, t_carry, t_removed):
+    for t in (t_ai_rx, t_cn_grants, t_bhuntr, t_kstartup, t_zindi, t_nedo, t_budget, t_cache, t_usage, t_strip, t_scrub, t_carry, t_carry_dropped_on, t_removed):
         t()
     print("\n%s" % ("全部通過" if not FAILS else "失敗 %d 項：%s" % (len(FAILS), FAILS)))
     return 1 if FAILS else 0

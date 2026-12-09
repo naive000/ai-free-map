@@ -4,7 +4,7 @@
 用法：python3 scripts/check_public.py
   1. own-summary 來源的 description／eligibility 非空筆數（extra.curated 的人工清單除外）
   2. own-summary／link-only 來源 extra 裡超過 80 字的字串（網址不算）
-  3. description／eligibility／title／value／location／validity 命中電話或 email 樣式的筆數
+  3. description／eligibility／title／value／location／validity 命中電話或 email 樣式、或 sources[].value 含 email 的筆數
   4. sources（或 refs）還含已移除來源（不在 fetch.SOURCES 裡，例如 hackathons）的項目
 """
 import importlib.util
@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from fetch.common import has_contact  # noqa: E402
+from fetch.common import EMAIL_RX, has_contact  # noqa: E402
 from scripts.validate import long_extra_text  # noqa: E402
 
 spec = importlib.util.spec_from_file_location("_fetch_entry", ROOT / "fetch.py")
@@ -45,7 +45,8 @@ def main():
         if single and long_extra_text(it.get("extra")):
             n_extra += 1
             detail.append(("extra 長字串", where, it.get("id") or it["refs"][0], long_extra_text(it["extra"])))
-        if any(has_contact(it.get(k)) for k in TEXT_KEYS):
+        if any(has_contact(it.get(k)) for k in TEXT_KEYS) or any(
+                EMAIL_RX.search(s.get("value") or "") for s in it.get("sources") or []):
             n_contact += 1
             detail.append(("電話／email", where, it.get("id") or it["refs"][0]))
         if any(s not in known for s in srcs) or any(r.split(":", 1)[0] not in known for r in it.get("refs") or []):

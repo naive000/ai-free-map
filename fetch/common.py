@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import re
+import threading
 import time
 import unicodedata
 import urllib.parse
@@ -46,6 +47,17 @@ def save_private_text(d):
     os.replace(tmp, PRIVATE_TEXT)
 
 
+def cache_write(path, raw):
+    """原子寫入 .cache：先寫唯一名稱的暫存檔再 os.replace，逾時後還留在背景的執行緒不會留下寫到一半的快取。"""
+    tmp = path.with_name(f"{path.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+    try:
+        tmp.write_bytes(raw)
+        os.replace(tmp, path)
+    finally:
+        if tmp.exists():
+            tmp.unlink()
+
+
 def http_get(url, timeout=DEFAULT_TIMEOUT, retries=2, binary=False, headers=None):
     """GET 並寫入 .cache；AIINTEL_OFFLINE=1 時直接讀快取。headers 可覆寫預設（例如 {"User-Agent": BROWSER_UA}）。"""
     CACHE.mkdir(exist_ok=True)
@@ -65,7 +77,7 @@ def http_get(url, timeout=DEFAULT_TIMEOUT, retries=2, binary=False, headers=None
                 raw = r.read()
                 if r.headers.get("Content-Encoding") == "gzip":
                     raw = gzip.decompress(raw)
-            key.write_bytes(raw)
+            cache_write(key, raw)
             return raw if binary else raw.decode("utf-8")
         except Exception as e:  # noqa: BLE001
             last = e
@@ -104,14 +116,18 @@ CARRY_MAX_TOTAL = 120       # 沿用後的輸出總數上限（超過丟最舊�
 
 def carry_window(name, fresh, max_days=CARRY_DAYS, max_total=CARRY_MAX_TOTAL):
     """滑動視窗來源（只取排序前 N 筆，例如 yourator、taiwanjobs）：職缺只是排序掉出視窗，不該被當成「消失」。
-    上一份快照有、這次沒抓到、而且還沒過 max_days 天的項目沿用進輸出；輸出總數不超過 max_total（超過時丟最舊的沿用項）。
-    天數起點＝extra.published 與 extra.first_fetched 中較晚者。first_fetched 是首次進快照的日期（穩定值，不會每天變）：
-    新項目寫入今天，已在快照裡的沿用舊值，快照裡沒有這個欄位的補今天。"""
+    上一份快照有、這次沒抓到、而且掉出視窗還沒超過 max_days 天的項目沿用進輸出；輸出總數不超過 max_total
+    （超過時先丟掉出視窗最久的、同天再丟較舊的沿用項）。
+    天數從「第一次掉出視窗的那天」起算：被沿用的項目在 extra.dropped_on 記下第一次沒抓到的日期（之後沿用時保持原值，
+    所以是穩定值，不會每天變）；重新回到視窗（這次又抓到）就把 dropped_on 拿掉。快照裡沒有 dropped_on 的補今天。
+    extra.first_fetched 是首次進快照的日期：新項目寫入今天，已在快照裡的沿用舊值，快照裡沒有這個欄位的補今天。"""
     day = today()
     prev = {item_ref(i): i for i in previous_items(name)}
     for it in fresh:
         old = prev.get(item_ref(it)) or {}
-        it.setdefault("extra", {})["first_fetched"] = (old.get("extra") or {}).get("first_fetched") or day
+        ex = it.setdefault("extra", {})
+        ex["first_fetched"] = (old.get("extra") or {}).get("first_fetched") or day
+        ex.pop("dropped_on", None)                                    # 回到視窗：重新計算
     seen = {item_ref(i) for i in fresh}
     t0 = dt.date.fromisoformat(day)
     kept = []
@@ -121,12 +137,13 @@ def carry_window(name, fresh, max_days=CARRY_DAYS, max_total=CARRY_MAX_TOTAL):
         ex = old.setdefault("extra", {})
         first = to_date(ex.get("first_fetched")) or day
         ex["first_fetched"] = first
-        basis = max(first, to_date(ex.get("published")) or first)
-        if (t0 - dt.date.fromisoformat(basis)).days > max_days:
+        dropped = to_date(ex.get("dropped_on")) or day
+        ex["dropped_on"] = dropped
+        if (t0 - dt.date.fromisoformat(dropped)).days > max_days:
             continue
-        kept.append((basis, ref, old))
-    kept.sort(key=lambda x: (x[0], x[1]), reverse=True)           # 新的在前，超過上限時丟最舊的
-    return fresh + [o for _, _, o in kept[:max(0, max_total - len(fresh))]]
+        kept.append((dropped, first, ref, old))
+    kept.sort(key=lambda x: x[:3], reverse=True)                  # 掉出視窗較晚、較新的在前，超過上限時丟最舊的
+    return fresh + [o[3] for o in kept[:max(0, max_total - len(fresh))]]
 
 
 def get_json(url, **kw):
@@ -158,7 +175,7 @@ def post_json(url, body, headers=None, timeout=DEFAULT_TIMEOUT, retries=2):
                 if r.headers.get("Content-Encoding") == "gzip":
                     raw = gzip.decompress(raw)
             obj = json.loads(raw.decode("utf-8"))      # 不是 JSON 會在這裡丟例外
-            key.write_bytes(raw)
+            cache_write(key, raw)
             return obj
         except Exception as e:  # noqa: BLE001
             last = e
@@ -185,7 +202,7 @@ def post_form(url, fields, headers=None, timeout=DEFAULT_TIMEOUT, retries=2):
                 raw = r.read()
                 if r.headers.get("Content-Encoding") == "gzip":
                     raw = gzip.decompress(raw)
-            key.write_bytes(raw)
+            cache_write(key, raw)
             return raw.decode("utf-8")
         except Exception as e:  # noqa: BLE001
             last = e
@@ -284,28 +301,83 @@ def clean(s, maxlen=None):
     return s or None
 
 
+# ---- extra 裡的自由文字原文（own-summary／link-only 來源不公開）：fetch.strip_extra 與 validate 斷言 4c 共用 ----
+EXTRA_TEXT_MAX = 80
+
+
+def _is_url_text(v):
+    return v.startswith(("http://", "https://")) and not any(c.isspace() for c in v)
+
+
+def has_long_text(v):
+    """值裡有沒有超過 EXTRA_TEXT_MAX 字的字串（網址不算）；list、dict 裡的字串也看（遞迴）。"""
+    if isinstance(v, str):
+        return len(v) > EXTRA_TEXT_MAX and not _is_url_text(v)
+    if isinstance(v, (list, tuple)):
+        return any(has_long_text(x) for x in v)
+    if isinstance(v, dict):
+        return any(has_long_text(x) for x in v.values())
+    return False
+
+
+def strip_long_text(v):
+    """把值裡超過 EXTRA_TEXT_MAX 字的字串拿掉（網址例外），回傳新的值，保證 has_long_text(結果) 為 False。
+    整個值就是長字串回 None；list 濾掉那些元素；dict 濾掉那些鍵；容器濾完什麼都不剩（原本有東西）時，
+    上一層把它整個拿掉（list 少一個元素、dict 少一個鍵）。"""
+    def gone(x, y):
+        return bool(x) and (y is None or y == [] or y == {})
+
+    if isinstance(v, str):
+        return None if has_long_text(v) else v
+    if isinstance(v, (list, tuple)):
+        pairs = [(x, strip_long_text(x)) for x in v]
+        return [y for x, y in pairs if not gone(x, y)]
+    if isinstance(v, dict):
+        pairs = [(k, x, strip_long_text(x)) for k, x in v.items()]
+        return {k: y for k, x, y in pairs if not gone(x, y)}
+    return v
+
+
 # ---- 公開文字裡的聯絡資訊（電話、email、聯絡人字句）----
 EMAIL_RX = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+")
 _PHONE_ALT = "|".join([
     r"\+886[\s-]*\(?0?\d{1,2}\)?[\s-]*\d{3,4}[\s-]*\d{3,4}",                    # +886-2-2701-9808、+886 912 345 678
     r"[(（]0\d{1,2}[)）][\s-]*\d{3,4}[\s-]*\d{3,4}",                              # (02) 2701-9808
     r"(?<![\d\-.])0\d{1,2}[\s-]\d{3,4}[\s-]\d{3,4}(?!\d)",                       # 02-2701-9808、0912-345-678
+    r"(?<!\d)09\d{2}[\s-]\d{3}[\s-]\d{3}(?!\d)",                                  # 0912-345-678
     r"(?<!\d)09\d{8}(?!\d)",                                                    # 0912345678
     r"(?<!\d)0[2-8]\d{7,8}(?!\d)",                                              # 0227019808
-    r"\+\d{1,3}[\s-]*\(?\d{1,4}\)?(?:[\s-]*\d{2,4}){2,3}",                      # 國際格式
+    r"(?<![\w+])\+\d{1,3}[\s-]*\(?\d{1,4}\)?(?:[\s-]*\d{2,4}){2,3}(?!\d)",       # 國際格式：+ 國碼 1–3 位再接分組（總位數 8–13 在 _is_phone 檢查）
     r"(?<!\d)\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}(?!\d)",                          # (415) 555-1234
 ])
 _EXT = r"(?:#|＃|分機|分机|ext\.?|Ext\.?|轉)\s*\d{1,6}(?:\s*[（(][^）)]{1,6}[）)])?"
 _PHONE_LABEL = r"(?:(?:聯絡|連絡|聯繫|公司|辦公室)?電話|電　話|傳真|手機|Tel\.?|TEL|Phone|Fax|FAX|Mobile)\s*[:：]?\s*"
-PHONE_RX = re.compile(rf"(?:{_PHONE_LABEL})?(?:{_PHONE_ALT})(?:\s*{_EXT}(?:\s*[、,，/]\s*{_EXT})*)?")
-_CONTACT_KW = "聯絡人|聯絡電話|聯絡資訊|聯絡方式|聯絡窗口|連絡人|連絡電話|聯繫電話|聯繫窗口|洽詢|承辦人員|承辦人|諮詢專線"
-CONTACT_RX = re.compile(rf"(?:[一二三四五六七八九十]+[、.]\s*)?(?:歡迎|請)?(?:{_CONTACT_KW})[^。！？!?]*(?:[。！？!?]|$)")
+PHONE_RX = re.compile(rf"(?:{_PHONE_LABEL})?(?P<core>{_PHONE_ALT})(?:\s*{_EXT}(?:\s*[、,，/]\s*{_EXT})*)?")
+# 號碼後面緊接貨幣／金額單位（「+10 000 000 CNY」「1 000 000 萬元」）或前面是貨幣符號：是金額，不是電話
+_AMOUNT_AFTER = re.compile(
+    r"\s*(?:CNY|RMB|USD|EUR|GBP|JPY|KRW|TWD|NTD|NT\$|HKD|SGD|AUD|CAD|INR|THB|VND|元|圓|圆|塊|萬|万|億|亿|千|美元|美金|"
+    r"人民幣|人民币|新台幣|新臺幣|日圓|日元|韓元|歐元|英鎊|dollars?|yuan|euros?|pounds?|tokens?|credits?|points?|"
+    r"requests?|calls?|million|billion|[kKmMbB](?![A-Za-z]))", re.I)
+_AMOUNT_BEFORE = re.compile(r"[$¥￥€£₩]\s*$")
+_CONTACT_STRONG = "聯絡人|聯絡電話|聯絡資訊|聯絡方式|聯絡窗口|連絡人|連絡電話|聯繫電話|聯繫窗口|承辦人員|承辦人|諮詢專線"
+_CONTACT_WEAK = "洽詢"          # 「詳情請洽詢官網」是一般說明：後面 30 字內真的有電話、email、稱謂才當聯絡句
+_CONTACT_WINDOW = 30
+CONTACT_RX = re.compile(rf"(?:[一二三四五六七八九十]+[、.]\s*)?(?:歡迎|請)?(?:(?P<strong>{_CONTACT_STRONG})|(?P<weak>{_CONTACT_WEAK}))"
+                        rf"[^。！？!?]*(?:[。！？!?]|$)")
 _HONORIFIC_RX = re.compile(r"\s*[（(][^()（）]{1,4}(?:小姐|先生|女士)[)）]")
+_HONORIFIC_WORD = re.compile(r"小姐|先生|女士")
 _EMAIL_LABELED = re.compile(r"(?:(?:e-?mail|電子郵件|信箱)\s*[:：]?\s*)?" + EMAIL_RX.pattern, re.I)
 
 
 def _is_phone(m):
-    return len(re.sub(r"\D", "", m.group(0))) >= 8
+    """PHONE_RX 命中是不是真的電話：數字 >= 8 位；國際格式（+ 開頭）要 8–13 位；後面緊接貨幣／金額單位、前面是貨幣符號的是金額。"""
+    core = m.group("core")
+    n = len(re.sub(r"\D", "", core))
+    if n < 8 or (core.startswith("+") and n > 13):
+        return False
+    if _AMOUNT_AFTER.match(m.string, m.end("core")) or _AMOUNT_BEFORE.search(m.string[:m.start("core")]):
+        return False
+    return True
 
 
 def has_contact(text):
@@ -314,20 +386,51 @@ def has_contact(text):
     return bool(EMAIL_RX.search(t)) or any(_is_phone(m) for m in PHONE_RX.finditer(t))
 
 
-def scrub_contact(text):
-    """公開文字拿掉聯絡資訊：「聯絡人／洽詢／承辦人／聯絡資訊／聯絡電話」起頭到該句結尾、電話樣式（市話、手機、分機、+886、
-    (02) xxxx-xxxx #123 與括號稱謂）、email。清完沒字了回 None；沒有聯絡資訊的文字原樣回傳（不改動空白）。"""
-    if not text:
-        return text
-    t = CONTACT_RX.sub(" ", text)
-    t = PHONE_RX.sub(lambda m: " " if _is_phone(m) else m.group(0), t)
-    t = _HONORIFIC_RX.sub("", t)
-    t = _EMAIL_LABELED.sub(" ", t)
+def _contact_clause(m):
+    """CONTACT_RX 命中 → 要不要整句刪：強關鍵字（聯絡人、承辦人…）一律刪；「洽詢」要後面 30 字內有電話、email 或稱謂。"""
+    if m.group("strong"):
+        return " "
+    window = m.string[m.end("weak"): min(m.end(), m.end("weak") + _CONTACT_WINDOW)]      # 只看同一句、關鍵字後 30 字
+    return " " if has_contact(window) or _HONORIFIC_WORD.search(window) else m.group(0)
+
+
+def _drop_email(text):
+    """拿掉 email（連同前面的 email／信箱標籤），順手收掉留下的空括號冒號：「(on request: a@b.org)」→「(on request)」。"""
+    t = _EMAIL_LABELED.sub(" ", text)
     if t == text:
         return text
+    t = re.sub(r"\s*[:：]\s*(?=[)）]|$)", "", t)
+    return re.sub(r"\s+([)）])", r"\1", t)
+
+
+def _tidy(t):
     t = re.sub(r"\s+", " ", t).strip()
-    t = re.sub(r"[，、；;,\s]+$", "", t)
-    return t or None
+    return re.sub(r"[，、；;,\s]+$", "", t)
+
+
+def scrub_email(text):
+    """只拿掉 email（給 value 這類短欄位用，不動電話樣式的金額數字）；清完沒字了回 None；沒有 email 原樣回傳。"""
+    if not text:
+        return text
+    t = _drop_email(text)
+    if t == text:
+        return text
+    return _tidy(t) or None
+
+
+def scrub_contact(text):
+    """公開文字拿掉聯絡資訊：「聯絡人／承辦人／聯絡資訊／聯絡電話」起頭到該句結尾（「洽詢」只有後面 30 字內有電話、email、
+    小姐／先生／女士才算）、電話樣式（市話、手機、分機、+886、(02) xxxx-xxxx #123 與括號稱謂；金額不算）、email。
+    清完沒字了回 None；沒有聯絡資訊的文字原樣回傳（不改動空白）。"""
+    if not text:
+        return text
+    t = CONTACT_RX.sub(_contact_clause, text)
+    t = PHONE_RX.sub(lambda m: " " if _is_phone(m) else m.group(0), t)
+    t = _HONORIFIC_RX.sub("", t)
+    t = _drop_email(t)
+    if t == text:
+        return text
+    return _tidy(t) or None
 
 
 # ---- 受眾排除：學生、教師、K-12 ----

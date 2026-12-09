@@ -80,8 +80,8 @@ scripts/build_site.py → _site/（web/ ＋ data/data.json 套好覆核 ＋ data
 
 所有來源的 `description`／`eligibility` 在 `prepare` 階段統一拿掉電話、email 與「聯絡人／洽詢／承辦人／聯絡資訊／聯絡電話」字句（`fetch.common.scrub_contact`）；`validate.py` 對 active 項目文字欄位命中電話或 email 樣式發品質警告。
 
-每日抓取有牆鐘上限：每個來源最多 `SOURCE_BUDGET_SEC`（預設 150 秒；慢的來源在 `SOURCE_BUDGETS` 個別放寬）、整體 `FETCH_BUDGET_SEC`（預設 780 秒）；逾時視同該來源失敗，沿用上一份快照。來源從 `SOURCES` 移除後（例如授權有問題而拿掉的來源），只屬於它的項目直接清掉，不保留「消失」狀態、不計入當日消失數。
-滑動視窗來源（`yourator` 取前 60 筆、`taiwanjobs`）：上一份快照有、這次掉出視窗但不滿 14 天的職缺沿用（`extra.first_fetched` 記首次進快照的日期；輸出總數上限 120），避免職缺只因排序變動就被標成消失。
+每日抓取有牆鐘上限：每個來源最多 `SOURCE_BUDGET_SEC`（預設 150 秒；慢的來源在 `SOURCE_BUDGETS` 個別放寬）、整體 `FETCH_BUDGET_SEC`（預設 600 秒）；逾時視同該來源失敗，沿用上一份快照。來源從 `SOURCES` 移除後（例如授權有問題而拿掉的來源），只屬於它的項目直接清掉，不保留「消失」狀態、不計入當日消失數。
+滑動視窗來源（`yourator` 取前 60 筆、`taiwanjobs`）：上一份快照有、這次掉出視窗但掉出後不滿 14 天的職缺沿用（`extra.dropped_on` 記第一次沒抓到的日期、回到視窗就拿掉，14 天從這天起算；`extra.first_fetched` 記首次進快照的日期；輸出總數上限 120），避免職缺只因排序變動就被標成消失。
 
 地區詞彙：`global／china／india／us／canada／uk／europe／asia／taiwan／multi／other／unknown`。轉接器把真正的地區放在 `extra.region_raw`（`eu`／`europe`→europe；`japan`／`korea`／`singapore`／`asia`→asia；`uk`→uk；`africa`→other；`global`→global），`fetch.py` 的 `prepare` 統一對回 `region`。前端地區篩選有群組：歐洲含 uk、亞洲含 india（台灣、中國各自獨立），見 `web/app.js` 的 `REGION_GROUP`。
 

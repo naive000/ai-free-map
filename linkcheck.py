@@ -179,12 +179,14 @@ def classify(code):
 
 
 # ---------- 排程 ----------
-def run_checks(urls, deadline):
-    """urls 依優先序。同主機排同一條佇列、同時只有一個請求；到 deadline 就不再開新的。回傳 {url: (code, state)}。"""
+def run_checks(urls, deadline, results=None):
+    """urls 依優先序。同主機排同一條佇列、同時只有一個請求；到 deadline 就不再開新的。回傳 {url: (code, state)}。
+    results 由呼叫端建立並傳入（dict）：每個 url 檢查完就寫進去，所以中途丟例外時呼叫端手上的 results 仍是已完成的部分。"""
     queues = collections.OrderedDict()
     for u in urls:
         queues.setdefault(host_of(u), collections.deque()).append(u)
-    busy, ready_at, results = set(), {}, {}
+    busy, ready_at = set(), {}
+    results = {} if results is None else results
     cond = threading.Condition()
 
     def take():
@@ -366,11 +368,12 @@ def _main(args):
         print("連結檢查：AIINTEL_OFFLINE=1，只附上狀態檔結果（不連網）")
     elif queue:
         t0 = time.monotonic()
+        results = {}                     # 由這裡建立並傳進去：run_checks 中途出錯時，已完成的部分還在這個 dict 裡
         try:
-            results = run_checks(queue, t0 + BUDGET)
+            run_checks(queue, t0 + BUDGET, results)
         except Exception as e:  # noqa: BLE001
             print("警告：檢查過程出錯（%s: %s），已完成的部分照存" % (type(e).__name__, e), file=sys.stderr)
-            results = {}
+        results = dict(results)          # 例外時背景執行緒可能還在寫：先拷貝一份再處理
         for u, (code, st) in results.items():
             state["urls"][u] = apply_result(state["urls"].get(u), code, st, today_s)
             run[st] += 1

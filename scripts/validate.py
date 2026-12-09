@@ -13,7 +13,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from fetch.common import (audience_of, is_domain_provider, has_tracking,  # noqa: E402
-                          registrable_domain, has_contact, TITLE_BLACKLIST)
+                          registrable_domain, has_contact, has_long_text, TITLE_BLACKLIST,
+                          EXTRA_TEXT_MAX)
 
 TYPES = {
     "object": dict, "array": list, "string": str, "integer": int,
@@ -85,18 +86,10 @@ NO_CARD_TEXT = re.compile(r"no credit card", re.I)
 CJK_STUDENT_ELIG = re.compile(r"(?<!不)限學生")
 
 
-EXTRA_TEXT_MAX = 80
-
-
 def long_extra_text(extra):
-    """extra 裡超過 EXTRA_TEXT_MAX 字的字串值（網址不算）的鍵名清單；list 內的字串也看。"""
-    def long(v):
-        if isinstance(v, str):
-            return len(v) > EXTRA_TEXT_MAX and not (v.startswith(("http://", "https://")) and not any(c.isspace() for c in v))
-        if isinstance(v, list):
-            return any(long(x) for x in v)
-        return False
-    return [k for k, v in (extra or {}).items() if long(v)]
+    """extra 裡有超過 EXTRA_TEXT_MAX 字的字串值（網址不算；list、dict 裡的字串也看）的鍵名清單。
+    判斷與 fetch.py 的 strip_extra 共用 fetch.common.has_long_text。"""
+    return [k for k, v in (extra or {}).items() if has_long_text(v)]
 
 
 def hard_assertions(items, attribution=None, featured=None):

@@ -13,7 +13,7 @@ import re
 import time
 import urllib.request
 
-from ..common import AI_RX, CACHE, OFFLINE, UA, clean, is_ai_related, make_item, today
+from ..common import AI_RX, CACHE, OFFLINE, UA, cache_write, clean, is_ai_related, make_item, today
 
 NAME = "eu_ft"
 API = "https://api.tech.ec.europa.eu/search-api/prod/rest/search?apiKey=SEDIA&text={text}&pageSize=100&pageNumber={page}"
@@ -79,7 +79,7 @@ def _search_raw(text, page):
                 if r.headers.get("Content-Encoding") == "gzip":
                     raw = gzip.decompress(raw)
             obj = json.loads(raw.decode("utf-8"))
-            key.write_bytes(raw)
+            cache_write(key, raw)
             return obj
         except Exception as e:  # noqa: BLE001
             last = e

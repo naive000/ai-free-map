@@ -235,6 +235,48 @@ def main():
     r = run(tmp / "nope", "2026-01-01")
     check("exit 1", r.returncode == 1)
 
+    print("[中途出錯] run_checks 完成幾筆後丟例外 -> 已完成的真的存進 linkcheck.json、其餘留到下次")
+    import contextlib
+    import importlib
+    import io
+    sys.path.insert(0, str(ROOT))
+    LC = importlib.import_module("linkcheck")
+    tmp5 = Path(tempfile.mkdtemp(prefix="lc-"))
+    five = [item("e%d" % i, base + "/ok%d" % i) for i in range(5)]
+    (tmp5 / "data.json").write_text(json.dumps({"meta": {}, "items": five}))
+    real = LC.run_checks
+    seen_results = []
+
+    def boom(urls, deadline, results=None):
+        seen_results.append(results)
+        for u in urls[:2]:                         # 假裝只做完前 2 個就出錯
+            results[u] = (200, "ok")
+        raise RuntimeError("模擬 run_checks 中途出錯")
+
+    old_today = os.environ.get("AIINTEL_TODAY")
+    os.environ["AIINTEL_TODAY"] = "2026-05-01"
+    os.environ.pop("AIINTEL_OFFLINE", None)
+    LC.run_checks = boom
+    err = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+            code = LC.main(["--data-dir", str(tmp5)])
+    finally:
+        LC.run_checks = real
+        if old_today is None:
+            os.environ.pop("AIINTEL_TODAY", None)
+        else:
+            os.environ["AIINTEL_TODAY"] = old_today
+    saved = json.loads((tmp5 / "linkcheck.json").read_text())["urls"]
+    check("呼叫端有建立 results dict 傳進 run_checks", len(seen_results) == 1 and isinstance(seen_results[0], dict), seen_results)
+    check("例外時 exit 0、印警告", code == 0 and "已完成的部分照存" in err.getvalue(), (code, err.getvalue()))
+    check("已完成的 2 筆真的存進 linkcheck.json（沒被丟掉），其餘 3 筆沒存",
+          sorted(saved) == sorted(base + "/ok%d" % i for i in range(2)) and all(v["state"] == "ok" for v in saved.values()), sorted(saved))
+    done = {i["id"]: i["link"]["state"] for i in json.loads((tmp5 / "data.json").read_text())["items"]}
+    check("data.json 的 link：完成的 ok、沒完成的 unchecked", [done["e0"], done["e1"], done["e2"]] == ["ok", "ok", "unchecked"], done)
+    got = real([base + "/ok7"], time.monotonic() + 30, results := {})
+    check("run_checks 真的寫進傳入的 dict（也回傳同一個）", got is results and base + "/ok7" in results, results)
+
     print("\n%s" % ("全部通過" if not FAILS else "失敗 %d 項：%s" % (len(FAILS), FAILS)))
     return 1 if FAILS else 0
 

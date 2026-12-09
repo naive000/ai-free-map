@@ -16,7 +16,8 @@ import time
 from pathlib import Path
 
 import merge
-from fetch.common import (now_iso, today, audience_of, scrub_contact, load_private_text, save_private_text)
+from fetch.common import (now_iso, today, audience_of, scrub_contact, scrub_email, load_private_text, save_private_text,
+                          has_long_text, strip_long_text)
 from scripts.validate import validate, quality_warnings, coverage
 
 ROOT = Path(__file__).resolve().parent
@@ -35,7 +36,7 @@ ALLOW_EMPTY = {"kaggle", "superteam", "nsf", "kktix", "nstc", "ida", "moda_adi",
 # 慢來源個別放寬（SOURCE_BUDGETS）；其餘用 SOURCE_BUDGET_SEC。FETCH_BUDGET_SEC 是整體上限：
 # 用完後還沒跑的來源直接當失敗、沿用上一份。三者都可用環境變數覆寫（SOURCE_BUDGET_SEC、FETCH_BUDGET_SEC）。
 SOURCE_BUDGET_SEC = float(os.environ.get("SOURCE_BUDGET_SEC") or 150)
-FETCH_BUDGET_SEC = float(os.environ.get("FETCH_BUDGET_SEC") or 780)
+FETCH_BUDGET_SEC = float(os.environ.get("FETCH_BUDGET_SEC") or 600)
 SOURCE_BUDGETS = {"modelscope": 240, "bhuntr": 240, "sourcey": 240, "eu_ft": 240}
 # 授權列表（網站頁尾與 README 會顯示）。每筆必填：
 #   source  對應的轉接器名稱（SOURCES 裡的名字）
@@ -113,7 +114,6 @@ VOLATILE_EXTRA = {"yourator": ("last_active",), "devpost": ("time_left",),
                   "modelscope": ("participants",), "aistudio": ("participants",), "zindi": ("participants",),
                   "tianchi": ("teams",)}
 # own-summary／link-only 來源的 extra 只留結構化欄位：白名單鍵（網址類允許超過 80 字）＋其餘的短值（非字串，或 ≤ 80 字）。
-EXTRA_TEXT_MAX = 80
 EXTRA_KEEP = {
     "kind", "platform", "region_raw", "license", "license_limited", "ai_specific", "published", "posted",
     "deadline_kind", "deadline_local", "deadline_tz", "platform_end", "data_date", "first_fetched",
@@ -123,22 +123,21 @@ EXTRA_KEEP = {
     "participants", "submissions", "member_limit", "registration_type", "match_type", "is_series", "visual_tab",
     "period", "image", "official_url", "apply_url", "signup_url", "ifs_competition_id", "opportunity_type",
     "class_starts", "hours", "fee", "price", "branch", "list_only", "token", "support_field", "business_class",
-    "nedo_field", "category", "attribution", "editions"}
+    "nedo_field", "category", "attribution", "editions", "dropped_on"}
 EXTRA_ALWAYS_DROP = {"award_text", "note", "ai_note"}      # 原文自由文字：就算很短也不公開
 
 
-def _is_url(v):
-    return isinstance(v, str) and v.startswith(("http://", "https://")) and not any(c.isspace() for c in v)
-
-
 def strip_extra(extra):
-    """extra 只留白名單鍵或短值；自由文字原文拿掉。回傳新 dict。"""
+    """extra 只留白名單鍵或短值；自由文字原文拿掉（list／dict 裡超過 80 字的字串也濾掉，網址例外）。回傳新 dict。
+    判斷與 scripts/validate.py 的 long_extra_text（斷言 4c）共用 fetch.common.has_long_text／strip_long_text。"""
     out = {}
     for k, v in (extra or {}).items():
         if k in EXTRA_ALWAYS_DROP:
             continue
-        if isinstance(v, str) and len(v) > EXTRA_TEXT_MAX and not (k in EXTRA_KEEP and _is_url(v)):
-            continue
+        if has_long_text(v):
+            v = strip_long_text(v)
+            if v is None or (v == [] or v == {}):
+                continue
         out[k] = v
     return out
 
@@ -221,11 +220,17 @@ def apply_region_raw(items):
 
 
 def scrub_items(items):
-    """所有來源的公開文字拿掉聯絡資訊（電話、email、聯絡人字句），見 fetch.common.scrub_contact。"""
+    """所有來源的公開文字拿掉聯絡資訊（電話、email、聯絡人字句），見 fetch.common.scrub_contact。
+    value（item 與 sources[]）是額度、金額這類短文字：只清 email（scrub_email），不動數字。"""
     for it in items:
         for k in ("description", "eligibility"):
             if it.get(k):
                 it[k] = scrub_contact(it[k])
+        if it.get("value"):
+            it["value"] = scrub_email(it["value"])
+        for src in it.get("sources") or []:
+            if isinstance(src, dict) and src.get("value"):
+                src["value"] = scrub_email(src["value"])
     return items
 
 
