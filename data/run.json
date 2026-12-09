@@ -1,215 +1,220 @@
 {
- "generated_at": "2026-12-09T03:56:06Z",
+ "generated_at": "2026-12-09T03:56:59Z",
  "sources": [
   {
    "name": "freetokens",
    "status": "ok",
    "count": 306,
-   "ms": 72,
-   "at": "2026-12-09T03:56:06Z"
+   "ms": 216,
+   "at": "2026-12-09T03:56:59Z"
   },
   {
    "name": "aifree",
    "status": "ok",
    "count": 402,
-   "ms": 246,
-   "at": "2026-12-09T03:56:06Z"
+   "ms": 4884,
+   "at": "2026-12-09T03:56:59Z"
   },
   {
    "name": "sourcey",
    "status": "ok",
    "count": 685,
-   "ms": 4294,
-   "at": "2026-12-09T03:56:06Z"
+   "ms": 2659,
+   "at": "2026-12-09T03:56:59Z"
   },
   {
    "name": "free_llm",
    "status": "ok",
    "count": 88,
-   "ms": 23,
-   "at": "2026-12-09T03:56:06Z"
+   "ms": 159,
+   "at": "2026-12-09T03:56:59Z"
   },
   {
    "name": "mnfst",
    "status": "ok",
    "count": 17,
-   "ms": 5,
-   "at": "2026-12-09T03:56:06Z"
+   "ms": 137,
+   "at": "2026-12-09T03:56:59Z"
   },
   {
    "name": "tokenation",
    "status": "ok",
    "count": 11,
-   "ms": 4,
-   "at": "2026-12-09T03:56:06Z"
+   "ms": 358,
+   "at": "2026-12-09T03:56:59Z"
   },
   {
    "name": "devpost",
    "status": "ok",
    "count": 141,
-   "ms": 21,
-   "at": "2026-12-09T03:56:06Z"
+   "ms": 3235,
+   "at": "2026-12-09T03:56:59Z"
   },
   {
    "name": "freebie_radar",
    "status": "ok",
    "count": 87,
-   "ms": 22,
-   "at": "2026-12-09T03:56:06Z"
+   "ms": 279,
+   "at": "2026-12-09T03:56:59Z"
   },
   {
    "name": "superteam",
    "status": "ok",
    "count": 2,
-   "ms": 1,
-   "at": "2026-12-09T03:56:06Z"
+   "ms": 1362,
+   "at": "2026-12-09T03:56:59Z"
   },
   {
    "name": "grants_gov",
    "status": "ok",
    "count": 7,
-   "ms": 5,
-   "at": "2026-12-09T03:56:06Z"
+   "ms": 2057,
+   "at": "2026-12-09T03:56:59Z"
   },
   {
    "name": "nsf",
    "status": "ok",
    "count": 2,
-   "ms": 3,
-   "at": "2026-12-09T03:56:06Z"
+   "ms": 196,
+   "at": "2026-12-09T03:56:59Z"
   },
   {
    "name": "bhuntr",
    "status": "ok",
    "count": 11,
-   "ms": 150,
-   "at": "2026-12-09T03:56:06Z"
+   "ms": 53107,
+   "at": "2026-12-09T03:56:59Z"
   },
   {
    "name": "kktix",
-   "status": "ok",
+   "status": "failed",
+   "error": "GET https://kktix.com/events.atom 失敗：HTTP Error 403: Forbidden",
    "count": 0,
-   "ms": 6,
-   "at": "2026-12-09T03:56:06Z"
+   "ms": 12175,
+   "at": "2026-12-09T03:56:59Z",
+   "last_ok": "2026-12-09T03:56:06Z"
   },
   {
    "name": "sbir",
    "status": "ok",
    "count": 1,
-   "ms": 5,
-   "at": "2026-12-09T03:56:06Z"
+   "ms": 6780,
+   "at": "2026-12-09T03:56:59Z"
   },
   {
    "name": "moda_adi",
    "status": "ok",
    "count": 1,
-   "ms": 6,
-   "at": "2026-12-09T03:56:06Z"
+   "ms": 4026,
+   "at": "2026-12-09T03:56:59Z"
   },
   {
    "name": "nstc",
    "status": "ok",
    "count": 2,
-   "ms": 4,
-   "at": "2026-12-09T03:56:06Z"
+   "ms": 5205,
+   "at": "2026-12-09T03:56:59Z"
   },
   {
    "name": "ida",
    "status": "ok",
    "count": 1,
-   "ms": 3,
-   "at": "2026-12-09T03:56:06Z"
+   "ms": 726,
+   "at": "2026-12-09T03:56:59Z"
   },
   {
    "name": "ttms",
    "status": "ok",
    "count": 24,
-   "ms": 14,
-   "at": "2026-12-09T03:56:06Z"
+   "ms": 73548,
+   "at": "2026-12-09T03:56:59Z"
   },
   {
    "name": "taiwanjobs",
    "status": "ok",
    "count": 6,
-   "ms": 29,
-   "at": "2026-12-09T03:56:06Z"
+   "ms": 28182,
+   "at": "2026-12-09T03:56:59Z"
   },
   {
    "name": "yourator",
    "status": "ok",
    "count": 62,
-   "ms": 10,
-   "at": "2026-12-09T03:56:06Z"
+   "ms": 6268,
+   "at": "2026-12-09T03:56:59Z"
   },
   {
    "name": "modelscope",
    "status": "ok",
    "count": 4,
-   "ms": 107,
-   "at": "2026-12-09T03:56:06Z"
+   "ms": 21768,
+   "at": "2026-12-09T03:56:59Z"
   },
   {
    "name": "tianchi",
    "status": "ok",
    "count": 7,
-   "ms": 5,
-   "at": "2026-12-09T03:56:06Z"
+   "ms": 3063,
+   "at": "2026-12-09T03:56:59Z"
   },
   {
    "name": "aistudio",
    "status": "ok",
    "count": 2,
-   "ms": 2,
-   "at": "2026-12-09T03:56:06Z"
+   "ms": 1386,
+   "at": "2026-12-09T03:56:59Z"
   },
   {
    "name": "cn_grants",
    "status": "ok",
    "count": 2,
-   "ms": 19,
-   "at": "2026-12-09T03:56:06Z"
+   "ms": 98721,
+   "at": "2026-12-09T03:56:59Z",
+   "partial": [
+    "cqjxw：GET https://jjxxw.cq.gov.cn/zwgk_213/zcwj/qtwj/ 失敗：<urlopen error [Errno 101] Network is unreachable>（沿用上一份 0 筆）"
+   ]
   },
   {
    "name": "eu_ft",
    "status": "ok",
    "count": 51,
-   "ms": 414,
-   "at": "2026-12-09T03:56:06Z"
+   "ms": 17025,
+   "at": "2026-12-09T03:56:59Z"
   },
   {
    "name": "innovate_uk",
    "status": "ok",
    "count": 7,
-   "ms": 93,
-   "at": "2026-12-09T03:56:06Z"
+   "ms": 29412,
+   "at": "2026-12-09T03:56:59Z"
   },
   {
    "name": "nlnet",
    "status": "ok",
    "count": 3,
-   "ms": 10,
-   "at": "2026-12-09T03:56:06Z"
+   "ms": 4701,
+   "at": "2026-12-09T03:56:59Z"
   },
   {
    "name": "nedo",
    "status": "ok",
    "count": 3,
-   "ms": 7,
-   "at": "2026-12-09T03:56:06Z"
+   "ms": 11382,
+   "at": "2026-12-09T03:56:59Z"
   },
   {
    "name": "kstartup",
    "status": "ok",
    "count": 3,
-   "ms": 14,
-   "at": "2026-12-09T03:56:06Z"
+   "ms": 13629,
+   "at": "2026-12-09T03:56:59Z"
   },
   {
    "name": "zindi",
    "status": "ok",
    "count": 10,
-   "ms": 14,
-   "at": "2026-12-09T03:56:06Z"
+   "ms": 13290,
+   "at": "2026-12-09T03:56:59Z"
   }
  ],
  "warnings": [],

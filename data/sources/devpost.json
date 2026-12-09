@@ -50,7 +50,7 @@
     "value": "獎金 $120,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -83,7 +83,7 @@
   "prize_usd": 10000,
   "eligibility": null,
   "extra": {
-   "participants": 4696,
+   "participants": 4698,
    "period": "Nov 11, 2026 - Jan 11, 2027",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/839/029/datas/medium_square.png",
    "organizer": "Cognizant"
@@ -106,7 +106,7 @@
     "value": "獎金 $10,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -139,7 +139,7 @@
   "prize_usd": 50000,
   "eligibility": null,
   "extra": {
-   "participants": 4233,
+   "participants": 4234,
    "period": "Nov 02 - Dec 15, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/522/477/datas/medium_square.jpg",
    "organizer": "QNX"
@@ -162,7 +162,7 @@
     "value": "獎金 $50,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -218,7 +218,7 @@
     "value": "獎金 $25,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -274,7 +274,7 @@
     "value": "獎金 $30,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -330,7 +330,7 @@
     "value": "獎金 $46,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -386,7 +386,7 @@
     "value": "獎金 $7,800",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -419,7 +419,7 @@
   "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 1675,
+   "participants": 1676,
    "period": "Nov 11 - Dec 11, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/838/437/datas/medium_square.png",
    "organizer": "Neo4j"
@@ -442,7 +442,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -498,7 +498,7 @@
     "value": "獎金 $51,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -531,7 +531,7 @@
   "prize_usd": 4500,
   "eligibility": null,
   "extra": {
-   "participants": 1283,
+   "participants": 1284,
    "period": "Nov 07 - Dec 25, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/785/867/datas/medium_square.png",
    "organizer": "cite & slayy"
@@ -554,7 +554,7 @@
     "value": "獎金 $4,500",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -611,7 +611,7 @@
     "value": "獎金 CAD 1,050",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -667,7 +667,7 @@
     "value": "獎金 $64,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -723,7 +723,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -779,7 +779,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -836,7 +836,7 @@
     "value": "獎金 EUR 1,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -892,7 +892,7 @@
     "value": "獎金 $280",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -925,7 +925,7 @@
   "prize_usd": 15000,
   "eligibility": null,
   "extra": {
-   "participants": 661,
+   "participants": 662,
    "period": "Dec 01 - 31, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/996/562/datas/medium_square.png",
    "organizer": "Zyrelyx"
@@ -948,7 +948,7 @@
     "value": "獎金 $15,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -1004,7 +1004,7 @@
     "value": "獎金 $150",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -1060,7 +1060,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -1116,7 +1116,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -1172,7 +1172,7 @@
     "value": "獎金 $500",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -1228,7 +1228,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -1284,7 +1284,7 @@
     "value": "獎金 $225",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -1339,7 +1339,7 @@
     "value": "獎金 $125",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -1395,7 +1395,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -1451,7 +1451,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -1507,7 +1507,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -1562,7 +1562,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -1618,7 +1618,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -1674,7 +1674,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -1730,7 +1730,7 @@
     "value": "獎金 $3,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -1786,7 +1786,7 @@
     "value": "獎金 $100",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -1842,7 +1842,7 @@
     "value": "獎金 $5,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -1898,7 +1898,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -1954,7 +1954,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -2010,7 +2010,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -2066,7 +2066,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -2121,7 +2121,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -2177,7 +2177,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -2233,7 +2233,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -2288,7 +2288,7 @@
     "value": "獎金 $2,930",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -2344,7 +2344,61 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "TechArenaX Vibe Coding Challenge — Season 01",
+  "provider": "Devpost",
+  "description": null,
+  "value": "獎金 $50",
+  "url": "https://techarenax-vcc-s01.devpost.com/",
+  "claim_deadline": "2026-12-09",
+  "validity": null,
+  "starts_at": "2026-12-06",
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": "online",
+  "location": "Online",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "devpost",
+   "beginner friendly"
+  ],
+  "score": null,
+  "prize_usd": 50,
+  "eligibility": null,
+  "extra": {
+   "participants": 82,
+   "period": "Dec 06 - 09, 2026",
+   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/007/225/datas/medium_square.png",
+   "organizer": "TecharenaX"
+  },
+  "refs": [
+   "devpost:32251"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "devpost",
+  "sources": [
+   {
+    "name": "devpost",
+    "url": "https://techarenax-vcc-s01.devpost.com/",
+    "ref": "32251",
+    "value": "獎金 $50",
+    "verified_at": null,
+    "status": "open",
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -2399,21 +2453,21 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
  },
  {
   "category": "hackathon",
-  "title": "TechArenaX Vibe Coding Challenge — Season 01",
+  "title": "305 CodeFest Edition December 2026 — 305Hackathons.vercel.app",
   "provider": "Devpost",
   "description": null,
-  "value": "獎金 $50",
-  "url": "https://techarenax-vcc-s01.devpost.com/",
-  "claim_deadline": "2026-12-09",
+  "value": null,
+  "url": "https://305codefestdec2026.devpost.com/",
+  "claim_deadline": "2026-12-31",
   "validity": null,
-  "starts_at": "2026-12-06",
+  "starts_at": "2026-12-01",
   "ends_at": null,
   "region": [
    "global"
@@ -2424,19 +2478,21 @@
   "signup": null,
   "tags": [
    "devpost",
-   "beginner friendly"
+   "beginner friendly",
+   "cybersecurity",
+   "education"
   ],
   "score": null,
-  "prize_usd": 50,
+  "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 79,
-   "period": "Dec 06 - 09, 2026",
-   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/007/225/datas/medium_square.png",
-   "organizer": "TecharenaX"
+   "participants": 74,
+   "period": "Dec 01 - 31, 2026",
+   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/578/109/datas/medium_square.png",
+   "organizer": "COLORSTACKatFIU"
   },
   "refs": [
-   "devpost:32251"
+   "devpost:31734"
   ],
   "review": {
    "status": "pending",
@@ -2448,12 +2504,12 @@
   "sources": [
    {
     "name": "devpost",
-    "url": "https://techarenax-vcc-s01.devpost.com/",
-    "ref": "32251",
-    "value": "獎金 $50",
+    "url": "https://305codefestdec2026.devpost.com/",
+    "ref": "31734",
+    "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -2510,63 +2566,7 @@
     "value": "獎金 INR 1,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "hackathon",
-  "title": "305 CodeFest Edition December 2026 — 305Hackathons.vercel.app",
-  "provider": "Devpost",
-  "description": null,
-  "value": null,
-  "url": "https://305codefestdec2026.devpost.com/",
-  "claim_deadline": "2026-12-31",
-  "validity": null,
-  "starts_at": "2026-12-01",
-  "ends_at": null,
-  "region": [
-   "global"
-  ],
-  "mode": "online",
-  "location": "Online",
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "devpost",
-   "beginner friendly",
-   "cybersecurity",
-   "education"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {
-   "participants": 73,
-   "period": "Dec 01 - 31, 2026",
-   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/578/109/datas/medium_square.png",
-   "organizer": "COLORSTACKatFIU"
-  },
-  "refs": [
-   "devpost:31734"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "devpost",
-  "sources": [
-   {
-    "name": "devpost",
-    "url": "https://305codefestdec2026.devpost.com/",
-    "ref": "31734",
-    "value": null,
-    "verified_at": null,
-    "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -2622,7 +2622,7 @@
     "value": "獎金 $50",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -2678,7 +2678,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -2734,7 +2734,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -2790,7 +2790,7 @@
     "value": "獎金 $35",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -2846,7 +2846,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -2902,7 +2902,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -2959,7 +2959,7 @@
     "value": "獎金 INR 35,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -3015,7 +3015,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -3048,7 +3048,7 @@
   "prize_usd": 500,
   "eligibility": null,
   "extra": {
-   "participants": 6,
+   "participants": 7,
    "period": "Dec 08 - 29, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/116/897/datas/medium_square.png",
    "organizer": "LeapOn"
@@ -3071,7 +3071,7 @@
     "value": "獎金 $500",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -3125,7 +3125,7 @@
     "value": "獎金 $1,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -3181,7 +3181,7 @@
     "value": "獎金 $147,105",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -3237,7 +3237,7 @@
     "value": "獎金 $11,000",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -3293,7 +3293,7 @@
     "value": "獎金 $3,260",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -3349,7 +3349,7 @@
     "value": "獎金 $10,000",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -3403,7 +3403,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -3459,7 +3459,7 @@
     "value": "獎金 $15,560",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -3515,7 +3515,7 @@
     "value": "獎金 $29,961",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -3572,7 +3572,7 @@
     "value": "獎金 INR 30,000",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -3627,7 +3627,7 @@
     "value": "獎金 $150",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -3683,7 +3683,7 @@
     "value": "獎金 $5,000",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -3739,7 +3739,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -3793,7 +3793,7 @@
     "value": "獎金 $10,000",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -3849,7 +3849,7 @@
     "value": "獎金 $700",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -3906,7 +3906,7 @@
     "value": "獎金 INR 100,000",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -3962,7 +3962,7 @@
     "value": "獎金 $10,200",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -4018,7 +4018,7 @@
     "value": "獎金 $450",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -4074,7 +4074,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -4130,7 +4130,7 @@
     "value": "獎金 $5,200",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -4186,7 +4186,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -4243,7 +4243,7 @@
     "value": "獎金 EUR 500",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -4299,7 +4299,7 @@
     "value": "獎金 $12,500",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -4356,7 +4356,7 @@
     "value": "獎金 CAD 10,000",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -4412,7 +4412,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -4468,7 +4468,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -4524,7 +4524,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -4580,7 +4580,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -4636,7 +4636,7 @@
     "value": "獎金 $300",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -4692,7 +4692,7 @@
     "value": "獎金 $1,500",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -4748,7 +4748,7 @@
     "value": "獎金 $100",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -4804,7 +4804,7 @@
     "value": "獎金 $2,090",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -4859,7 +4859,7 @@
     "value": "獎金 $10,000",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -4915,7 +4915,7 @@
     "value": "獎金 $12,500",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -4971,7 +4971,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -5027,7 +5027,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -5083,7 +5083,7 @@
     "value": "獎金 $335",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -5140,7 +5140,7 @@
     "value": "獎金 CAD 100",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -5196,7 +5196,7 @@
     "value": "獎金 $100",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -5250,7 +5250,7 @@
     "value": "獎金 $1,000",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -5306,7 +5306,7 @@
     "value": "獎金 $100",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -5362,7 +5362,7 @@
     "value": "獎金 $59,793",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -5418,7 +5418,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -5474,7 +5474,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -5530,7 +5530,63 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "Forgehacks",
+  "provider": "Devpost",
+  "description": null,
+  "value": "獎金 $6,000",
+  "url": "https://forgehacks-biztech.devpost.com/",
+  "claim_deadline": "2027-02-28",
+  "validity": null,
+  "starts_at": "2027-02-27",
+  "ends_at": null,
+  "region": [
+   "other"
+  ],
+  "mode": "offline",
+  "location": "Pharmacutical Sciences Building",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "devpost",
+   "iot",
+   "open ended",
+   "robotic process automation"
+  ],
+  "score": null,
+  "prize_usd": 6000,
+  "eligibility": null,
+  "extra": {
+   "participants": 13,
+   "period": "Feb 27 - 28, 2027",
+   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/756/685/datas/medium_square.png",
+   "organizer": "UBC BizTech"
+  },
+  "refs": [
+   "devpost:31945"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "devpost",
+  "sources": [
+   {
+    "name": "devpost",
+    "url": "https://forgehacks-biztech.devpost.com/",
+    "ref": "31945",
+    "value": "獎金 $6,000",
+    "verified_at": null,
+    "status": "upcoming",
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -5586,7 +5642,7 @@
     "value": "獎金 $300",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -5642,63 +5698,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "hackathon",
-  "title": "Forgehacks",
-  "provider": "Devpost",
-  "description": null,
-  "value": "獎金 $6,000",
-  "url": "https://forgehacks-biztech.devpost.com/",
-  "claim_deadline": "2027-02-28",
-  "validity": null,
-  "starts_at": "2027-02-27",
-  "ends_at": null,
-  "region": [
-   "other"
-  ],
-  "mode": "offline",
-  "location": "Pharmacutical Sciences Building",
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "devpost",
-   "iot",
-   "open ended",
-   "robotic process automation"
-  ],
-  "score": null,
-  "prize_usd": 6000,
-  "eligibility": null,
-  "extra": {
-   "participants": 12,
-   "period": "Feb 27 - 28, 2027",
-   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/756/685/datas/medium_square.png",
-   "organizer": "UBC BizTech"
-  },
-  "refs": [
-   "devpost:31945"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "devpost",
-  "sources": [
-   {
-    "name": "devpost",
-    "url": "https://forgehacks-biztech.devpost.com/",
-    "ref": "31945",
-    "value": "獎金 $6,000",
-    "verified_at": null,
-    "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -5753,7 +5753,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -5810,7 +5810,7 @@
     "value": "獎金 INR 65,000",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -5866,7 +5866,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -5922,7 +5922,7 @@
     "value": "獎金 $2,500",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -5979,7 +5979,7 @@
     "value": "獎金 CAD 2,223",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -6035,7 +6035,7 @@
     "value": "獎金 $3,600",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -6091,7 +6091,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -6146,7 +6146,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -6202,7 +6202,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -6259,7 +6259,7 @@
     "value": "獎金 CAD 1,000",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -6315,7 +6315,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -6370,7 +6370,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -6426,7 +6426,7 @@
     "value": "獎金 $250",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -6482,7 +6482,7 @@
     "value": "獎金 $9,112",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -6538,7 +6538,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -6594,7 +6594,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -6650,7 +6650,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -6705,7 +6705,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -6761,7 +6761,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -6816,7 +6816,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -6871,7 +6871,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -6927,7 +6927,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -6981,7 +6981,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -7037,7 +7037,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -7092,7 +7092,7 @@
     "value": "獎金 $500",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -7148,7 +7148,7 @@
     "value": "獎金 $250",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -7204,7 +7204,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -7260,7 +7260,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -7315,7 +7315,7 @@
     "value": "獎金 $250",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -7371,7 +7371,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -7427,7 +7427,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -7484,7 +7484,7 @@
     "value": "獎金 INR 100,000",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -7541,7 +7541,7 @@
     "value": "獎金 INR 100,000",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -7596,7 +7596,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -7651,7 +7651,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -7707,7 +7707,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -7762,7 +7762,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -7817,7 +7817,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false
@@ -7872,7 +7872,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T03:56:06Z"
+    "fetched_at": "2026-12-09T03:56:59Z"
    }
   ],
   "student_only": false

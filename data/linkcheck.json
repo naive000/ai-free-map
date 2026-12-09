@@ -404,7 +404,7 @@
   "https://opencode.ai/v2/docs/console/models": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -412,7 +412,7 @@
   "https://modelscope.cn": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -420,7 +420,7 @@
   "https://build.nvidia.com/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -860,7 +860,7 @@
   "https://openrouter.ai/api/v1/models/inclusionai/ling-3.2-flash:free/endpoints": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -972,7 +972,7 @@
   "https://openrouter.ai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -1100,7 +1100,7 @@
   "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -1196,7 +1196,7 @@
   "https://openrouter.ai/api/v1/models/nvidia/nemotron-3.5-embed-8b:free/endpoints": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -1284,7 +1284,7 @@
   "https://openrouter.ai/nvidia/nemotron-3.5-lightning:free": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -1308,7 +1308,7 @@
   "https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-and-team-plans": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -1396,7 +1396,7 @@
   "https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -1916,7 +1916,7 @@
   "https://www.microsoft.com/en-us/education/products/office": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -2044,7 +2044,7 @@
   "https://x.com/cline/status/2112220504258224605": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -2068,7 +2068,7 @@
   "https://www.microsoft.com/en-us/nonprofits/offers-for-nonprofits": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -2108,7 +2108,7 @@
   "https://x.com/MistralAI/status/2124905610386780451": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -2652,7 +2652,7 @@
   "https://lmstudio.ai/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -2660,7 +2660,7 @@
   "https://langfuse.com/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -2692,7 +2692,7 @@
   "https://lambda.ai/research": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -2708,7 +2708,7 @@
   "https://www.llamaindex.ai/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -2716,7 +2716,7 @@
   "https://www.lemonfox.ai/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -2724,7 +2724,7 @@
   "https://liner.com/developers": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -2732,7 +2732,7 @@
   "https://lovable.dev/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -2740,7 +2740,7 @@
   "https://lissin.com/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -2748,7 +2748,7 @@
   "https://manus.im/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -2764,7 +2764,7 @@
   "https://www.mangatranslate.com/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -2772,7 +2772,7 @@
   "https://www.loudly.com/music/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -2780,7 +2780,7 @@
   "https://www.merge.dev/pricing/gateway": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -2796,7 +2796,7 @@
   "https://designer.microsoft.com/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -2804,7 +2804,7 @@
   "https://docs.meganova.ai/tiers": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -2812,7 +2812,7 @@
   "https://www.mio.xyz/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -2820,7 +2820,7 @@
   "https://mindshub.ai/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -2828,7 +2828,7 @@
   "https://www.merkium.nl/docs/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -2844,7 +2844,7 @@
   "https://www.mixedbread.com/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -2852,7 +2852,7 @@
   "https://www.meshy.ai/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -2860,7 +2860,7 @@
   "https://copilot.com/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -2868,7 +2868,7 @@
   "https://www.mireye.com/signup": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -2884,7 +2884,7 @@
   "https://mockinterviewpractice.org/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -2892,7 +2892,7 @@
   "https://docs.mixlayer.com/credits-and-limits": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -2900,7 +2900,7 @@
   "https://modal.com/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -2908,7 +2908,7 @@
   "https://mistral.ai/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -2916,7 +2916,7 @@
   "https://modelrunner.ai/oss-program": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -2924,7 +2924,7 @@
   "https://nlpcloud.com/pricing.html": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -2932,7 +2932,7 @@
   "https://platform.monobot.ai/sign-up": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -2940,7 +2940,7 @@
   "https://noviaro.fluffychair13.chatgpt.site/en/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -2948,7 +2948,7 @@
   "https://developer.nvidia.com/nim": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -2956,7 +2956,7 @@
   "https://moark.com/docs/FAQ": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -2972,7 +2972,7 @@
   "https://www.mongodb.com/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -2980,7 +2980,7 @@
   "https://neon.com/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -2988,7 +2988,7 @@
   "https://nebius.com/nebius-research-grants": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -2996,7 +2996,7 @@
   "https://docs.tokenfactory.nebius.com/other-capabilities/billing-new": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3004,7 +3004,7 @@
   "https://www.netlify.com/pricing/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3012,7 +3012,7 @@
   "https://mubert.com/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3020,7 +3020,7 @@
   "https://notebook.google/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3028,7 +3028,7 @@
   "https://newrelic.com/students": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3036,7 +3036,7 @@
   "https://portal.nousresearch.com/models": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3052,7 +3052,7 @@
   "https://neuralspeak.ai/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3060,7 +3060,7 @@
   "https://omophub.com/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3068,7 +3068,7 @@
   "https://nc.me/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3076,7 +3076,7 @@
   "https://neume.io/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3084,7 +3084,7 @@
   "https://docs.novita.ai/guides/sandbox-pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3092,7 +3092,7 @@
   "https://www.notion.com/help/complimentary-ai-responses": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3100,7 +3100,7 @@
   "https://ocr.space/ocrapi": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3108,7 +3108,7 @@
   "https://www.anthropic.com/research/launching-opt-in-vuln-finding-service-for-open-source": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3116,7 +3116,7 @@
   "https://oncompute.ai/blog/ocean-network-inference-is-on-your-first-6-hours-are-on-us": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3124,7 +3124,7 @@
   "https://portal.nousresearch.com": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3132,7 +3132,7 @@
   "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3140,7 +3140,7 @@
   "https://www.notion.com/help/notion-for-education": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3148,7 +3148,7 @@
   "https://endpoints.ai.cloud.ovh.net/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3156,7 +3156,7 @@
   "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3204,7 +3204,7 @@
   "https://developers.openai.com/api/docs/changelog": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3212,7 +3212,7 @@
   "https://learn.chatgpt.com/docs/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3220,7 +3220,7 @@
   "https://opentyphoon.ai": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3228,7 +3228,7 @@
   "https://www.openhands.dev/blog/openhands-cloud-oss-credit-program-supporting-open-source-maintainers": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3236,7 +3236,7 @@
   "https://ona.com/open-source": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3244,7 +3244,7 @@
   "https://www.orcarouter.ai/offers": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3252,7 +3252,7 @@
   "https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3260,7 +3260,7 @@
   "https://ollama.com/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3268,7 +3268,7 @@
   "https://otter.ai/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3276,7 +3276,7 @@
   "https://openseo.gg/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3284,7 +3284,7 @@
   "https://opencode.ai/docs/zen/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3292,7 +3292,7 @@
   "https://piclala.com/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3300,7 +3300,7 @@
   "https://pika.art/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3308,7 +3308,7 @@
   "https://docs.pinecone.io/admin/billing/standard-trial": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3324,7 +3324,7 @@
   "https://www.pinecone.io/pricing/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3340,7 +3340,7 @@
   "https://pitch.com/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3348,7 +3348,7 @@
   "https://openrouter.ai/docs/api-reference/limits": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3364,7 +3364,7 @@
   "https://pixelsniff.com/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3372,7 +3372,7 @@
   "https://playablenotes.com/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3388,7 +3388,7 @@
   "https://priorlabs.ai/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3396,7 +3396,7 @@
   "https://enter.pollinations.ai/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3420,7 +3420,7 @@
   "https://plugsky.com/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3428,7 +3428,7 @@
   "https://www.recraft.ai/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3436,7 +3436,7 @@
   "https://cloud.qdrant.io/signup": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3444,7 +3444,7 @@
   "https://quadrillion.ai": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3452,7 +3452,7 @@
   "https://render.com/docs/free": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3460,7 +3460,7 @@
   "https://www.retellai.com/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3468,7 +3468,7 @@
   "https://www.requesty.ai/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3476,7 +3476,7 @@
   "https://openrouter.ai/openrouter/free": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3484,7 +3484,7 @@
   "https://rezi.ai/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3492,7 +3492,7 @@
   "https://docs.routeway.ai/getting-started/faq": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3500,7 +3500,7 @@
   "https://docs.sea-lion.ai/guides/inferencing/api": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3508,7 +3508,7 @@
   "https://www.runcrate.ai/inference/free": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3516,7 +3516,7 @@
   "https://runwayml.com/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3524,7 +3524,7 @@
   "https://retouchia.com/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3532,7 +3532,7 @@
   "https://playground.com/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3540,7 +3540,7 @@
   "https://remixthetrend.com/free-background-remover": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3548,7 +3548,7 @@
   "https://app.sailresearch.com": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3556,7 +3556,7 @@
   "https://docs.sambanova.ai/docs/en/models/rate-limits": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3564,7 +3564,7 @@
   "https://openrouter.ai/api/v1/models/particle-ai/particle-1:free/endpoints": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3572,7 +3572,7 @@
   "https://randomtopicgenerator.net/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3580,7 +3580,7 @@
   "https://www.scraperapi.com/pricing/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3588,7 +3588,7 @@
   "https://scoutcode.dev/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3596,7 +3596,7 @@
   "https://scrapfly.io/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3604,7 +3604,7 @@
   "https://console.scaleway.com/generative-api/models": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3612,7 +3612,7 @@
   "https://saymorph.com/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3620,7 +3620,7 @@
   "https://www.scrapingbee.com/pricing/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3628,7 +3628,7 @@
   "https://openrouter.ai/api/v1/models/recursive/flint-v1.0:free/endpoints": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3636,7 +3636,7 @@
   "https://seaimagine.com/free-image-to-video/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3644,7 +3644,7 @@
   "https://www.semanticscholar.org/product/api": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3652,7 +3652,7 @@
   "https://serper.dev/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3660,7 +3660,7 @@
   "https://www.scaleway.com/en/signup-trial/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3668,7 +3668,7 @@
   "https://www.searchapi.io/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3676,7 +3676,7 @@
   "https://www.serv00.com/register-account/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3684,7 +3684,7 @@
   "https://www.siliconflow.com/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3700,7 +3700,7 @@
   "https://www.sensenova.cn/token-plan": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3708,7 +3708,7 @@
   "https://dashboard.sarvam.ai/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3716,7 +3716,7 @@
   "https://www.socialecho.net/free-tools/ai-auto-rewrite/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3724,7 +3724,7 @@
   "https://openrouter.ai/respan/span-01-lite:free": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3732,7 +3732,7 @@
   "https://www.slidesai.io/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3740,7 +3740,7 @@
   "https://sharkfoto.com/pricing/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3748,7 +3748,7 @@
   "https://simplellm.eu/docs/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3756,7 +3756,7 @@
   "https://huggingface.co/stabilityai/stable-audio-open-1.0": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3764,7 +3764,7 @@
   "https://www.speechmatics.com/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3772,7 +3772,7 @@
   "https://sparkpix.ai/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3780,7 +3780,7 @@
   "https://supabase.com/dashboard/sign-up": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3788,7 +3788,7 @@
   "https://suno.com/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3796,7 +3796,7 @@
   "https://siliconflow.cn/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3804,7 +3804,7 @@
   "https://surgepix.ai/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3812,7 +3812,7 @@
   "https://www.synthesia.io/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3820,7 +3820,7 @@
   "https://docs.stability.ai/getting-started": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3828,7 +3828,7 @@
   "https://www.tavily.com/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3836,7 +3836,7 @@
   "https://thesmartoken.com/campaign/free-credit": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3844,7 +3844,7 @@
   "https://termius.com/education": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3852,7 +3852,7 @@
   "https://support.telnyx.com/en/articles/14327893-telnyx-pretrial-accounts": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3860,7 +3860,7 @@
   "https://help.tavily.com/articles/6606514713-student-account": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3868,7 +3868,7 @@
   "https://www.tencentcloud.com/act/pro/tokenhub": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3876,7 +3876,7 @@
   "https://www.scaleway.com/en/pricing/model-as-a-service/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3884,7 +3884,7 @@
   "https://www.together.ai/models/prism-ml-ternary-bonsai-27b": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3892,7 +3892,7 @@
   "https://github.com/oobabooga/textgen": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3900,7 +3900,7 @@
   "https://www.testmuai.com/github-students/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3908,7 +3908,7 @@
   "https://thegrid.ai/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3916,7 +3916,7 @@
   "https://tokenharbor.ai/login": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3932,7 +3932,7 @@
   "https://transcribo.es/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3940,7 +3940,7 @@
   "https://transtotext.com/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3948,7 +3948,7 @@
   "https://tokscript.org/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3956,7 +3956,7 @@
   "https://docs.tripo3d.ai/get-started/pricing.html": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3964,7 +3964,7 @@
   "https://www.udio.com/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3972,7 +3972,7 @@
   "https://apps.apple.com/app/id6770080775": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3980,7 +3980,7 @@
   "https://github.com/upscayl/upscayl": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3988,7 +3988,7 @@
   "https://www.upstage.ai/blog/en/guide-1-upstage-console-api": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -3996,7 +3996,7 @@
   "https://uncensoredlabs.dev/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4004,7 +4004,7 @@
   "https://console.upstash.com/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4012,7 +4012,7 @@
   "https://replicate.com/collections/try-for-free": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4020,7 +4020,7 @@
   "https://docs.vlm.run/gateway/rate-limits": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4028,7 +4028,7 @@
   "https://unblurfy.com/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4036,7 +4036,7 @@
   "https://app.turso.tech/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4044,7 +4044,7 @@
   "https://vmodel.ai/docs/api/pricing.html": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4052,7 +4052,7 @@
   "https://docs.valyu.ai/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4060,7 +4060,7 @@
   "https://vapi.ai/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4068,7 +4068,7 @@
   "https://venice.ai/sign-up": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4076,7 +4076,7 @@
   "https://vectoree.ai": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4084,7 +4084,7 @@
   "https://vercel.com/docs/ai-gateway/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4092,7 +4092,7 @@
   "https://maas.unisound.com/model-hub/u2-decision": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4100,7 +4100,7 @@
   "https://www.vidu.com/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4108,7 +4108,7 @@
   "https://videotextremover.ai/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4116,7 +4116,7 @@
   "https://www.upstage.ai/pricing/studio": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4124,7 +4124,7 @@
   "https://vertov.app/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4132,7 +4132,7 @@
   "https://github.com/ggml-org/llama.cpp": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4140,7 +4140,7 @@
   "https://www.volcengine.com/product/ark": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4148,7 +4148,7 @@
   "https://viktor.com/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4156,7 +4156,7 @@
   "https://docs.voyageai.com/docs/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4164,7 +4164,7 @@
   "https://visualstudio.microsoft.com/dev-essentials/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4172,7 +4172,7 @@
   "https://www.mongodb.com/cloud/atlas/register?onboardingScenario=voyage": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4180,7 +4180,7 @@
   "https://vercel.com/ai-gateway": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4188,7 +4188,7 @@
   "https://voxcribe.net/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4196,7 +4196,7 @@
   "https://platform.tripo3d.ai/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4212,7 +4212,7 @@
   "https://voysum.com/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4220,7 +4220,7 @@
   "https://vocalseparator.com/#tool": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4228,7 +4228,7 @@
   "https://wiro.ai/student": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4236,7 +4236,7 @@
   "https://www.workbuddy.ai/pricing/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4244,7 +4244,7 @@
   "https://github.com/mozilla-ai/llamafile": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4252,7 +4252,7 @@
   "https://websitesummarizer.org/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4260,7 +4260,7 @@
   "https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4268,7 +4268,7 @@
   "https://coreweave.com/forge-pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4276,7 +4276,7 @@
   "https://console.weaviate.cloud/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4284,7 +4284,7 @@
   "https://airesumechecker.net/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4292,7 +4292,7 @@
   "https://www.xcrawl.ai/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4300,7 +4300,7 @@
   "https://vercel.com/docs/plans/hobby": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4308,7 +4308,7 @@
   "https://y-api.bestvirtualgoods.com/daily-key": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4316,7 +4316,7 @@
   "https://deals.ycombinator.com/students": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4324,7 +4324,7 @@
   "https://zeabur.com/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4332,7 +4332,7 @@
   "https://docs.z.ai/guides/overview/pricing.md": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4340,7 +4340,7 @@
   "https://you.com/startup-grant": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4348,7 +4348,7 @@
   "https://zapier.com/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4356,7 +4356,7 @@
   "https://www.yepapi.com/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4364,7 +4364,7 @@
   "https://docs.bigmodel.cn/cn/guide/start/model-overview": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4372,7 +4372,7 @@
   "https://zcode.z.ai/en/docs/configuration": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4380,7 +4380,7 @@
   "https://cloud.zilliz.com/signup": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4388,7 +4388,7 @@
   "https://www.zenrows.com/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4396,7 +4396,7 @@
   "https://fal.ai/minimax-h3-max": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4404,7 +4404,7 @@
   "https://zro.moonmath.ai": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4412,7 +4412,7 @@
   "https://yvd.io/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4420,7 +4420,7 @@
   "https://v0.app/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4428,7 +4428,7 @@
   "https://cto.new/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4436,7 +4436,7 @@
   "https://devworkspacepro.com/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4444,7 +4444,7 @@
   "https://deapi.ai/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4452,7 +4452,7 @@
   "https://www.xfyun.cn/doc/spark/HTTP调用文档.html": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4460,7 +4460,7 @@
   "https://zed.dev/education": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4468,7 +4468,7 @@
   "https://www.decktopus.com/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4492,7 +4492,7 @@
   "https://menso.io/black-friday": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4500,7 +4500,7 @@
   "https://n8n.io/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4508,7 +4508,7 @@
   "https://getyoutubetranscript.com/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4516,7 +4516,7 @@
   "https://duotyping.com/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4524,7 +4524,7 @@
   "https://v0.app/students": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4532,7 +4532,7 @@
   "https://www.hostinger.com/black-friday": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4540,7 +4540,7 @@
   "https://mindpal.space/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4548,7 +4548,7 @@
   "https://logicballs.com/blog/black-friday-deals": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4556,7 +4556,7 @@
   "https://kveeky.com/pricing/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4564,7 +4564,7 @@
   "https://atatapp.com/black-friday": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4572,7 +4572,7 @@
   "https://convika.com/black-friday/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4580,7 +4580,7 @@
   "https://wovo.one/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4588,7 +4588,7 @@
   "https://superresolution.online/black-friday/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4596,7 +4596,7 @@
   "https://halopen.com/pricing/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4604,7 +4604,7 @@
   "https://aiteleprompterapp.com/holiday-sale/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4612,7 +4612,7 @@
   "https://supacv.com/pricing": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4620,7 +4620,7 @@
   "https://kindclerk.com/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4628,7 +4628,7 @@
   "https://voxwrite.app/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4636,7 +4636,7 @@
   "https://www.hostinger.com/black-friday-vps-deals": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4644,7 +4644,7 @@
   "https://www.nedo.go.jp/koubo/CD2_100456.html": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4660,7 +4660,7 @@
   "https://fluentmac.app/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4668,7 +4668,7 @@
   "https://news.qq.com/rain/a/20260105A04PRF00": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4676,7 +4676,7 @@
   "https://www.grants.gov/search-results-detail/361526": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4684,7 +4684,7 @@
   "https://www.nstc.gov.tw/folksonomy/detail/b8f94bde-1903-4785-be3c-deac1d9d8523?l=CH": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4692,7 +4692,7 @@
   "https://moda.gov.tw/ADI/news/events/21748": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4700,7 +4700,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/competitive-calls-cs/46214053": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4708,7 +4708,7 @@
   "https://nlnet.nl/codesupply/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4716,7 +4716,7 @@
   "https://www.yourator.co/companies/GliaCloud/jobs/47335": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4724,7 +4724,7 @@
   "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2492471&HIRE_ID=14818765": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4732,7 +4732,7 @@
   "https://sbir.sme.gov.tw/sbir/info": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4740,7 +4740,7 @@
   "https://www.hostinger.com/managed-openclaw": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4748,7 +4748,7 @@
   "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179875": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4756,7 +4756,7 @@
   "https://www.nsf.gov/funding/opportunities/efri-wbc-emerging-frontiers-research-innovation-efri-wave-based/nsf26-524/solicitation": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4764,7 +4764,7 @@
   "https://www.huaweicloud.com/startup/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4772,7 +4772,7 @@
   "https://www.nedo.go.jp/koubo/CD1_100460.html": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4780,7 +4780,7 @@
   "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=59E920B5F8AB48F2A48FCD7396CF7D52": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4796,7 +4796,7 @@
   "https://www.ida.gov.tw/ctlr?PRO=news.NewsView&id=43466&lang=0": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4852,7 +4852,7 @@
   "https://www.grants.gov/search-results-detail/361318": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4860,7 +4860,7 @@
   "https://www.yourator.co/companies/GliaCloud/jobs/47333": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4868,7 +4868,7 @@
   "https://nlnet.nl/restack/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4876,7 +4876,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/DIGITAL-ECCC-2027-DEPLOY-CYBER-11-CYBERAI": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4892,7 +4892,7 @@
   "https://www.nedo.go.jp/koubo/CD1_100463.html": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4900,7 +4900,7 @@
   "https://www.nsf.gov/funding/opportunities/expeditions-expeditions-computing/nsf26-525/solicitation": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4908,7 +4908,7 @@
   "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2728579&HIRE_ID=14832887": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4916,7 +4916,7 @@
   "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179267": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4924,7 +4924,7 @@
   "https://docs.github.com/copilot/concepts/models/copilot-fusion": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4932,7 +4932,7 @@
   "https://www.nstc.gov.tw/folksonomy/detail/6c0f90aa-1879-4fdb-aa96-4f83fbe5582f?l=CH": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4940,7 +4940,7 @@
   "https://www.grants.gov/search-results-detail/364165": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4956,7 +4956,7 @@
   "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=3D58CE1A95B344EF8BDCFAD5FA5904E1": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4964,7 +4964,7 @@
   "https://iuk-business-connect.org.uk/opportunities/epsrc-ai-icure-engage-january-2027/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4972,7 +4972,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/DIGITAL-ECCC-2027-DEPLOY-CYBER-11-DUALUSE": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4988,7 +4988,7 @@
   "https://www.yourator.co/companies/GliaCloud/jobs/47285": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -4996,7 +4996,7 @@
   "https://nlnet.nl/propose/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5068,7 +5068,7 @@
   "https://iuk-business-connect.org.uk/opportunities/eit-health-innovation-validation-call-2027/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5084,7 +5084,7 @@
   "https://www.grants.gov/search-results-detail/363268": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5100,7 +5100,7 @@
   "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2728579&HIRE_ID=14835337": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5108,7 +5108,7 @@
   "https://www.yourator.co/companies/skstaiwan/jobs/46037": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5116,7 +5116,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/CREA-MEDIA-2027-INNOVBUSMOD": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5156,7 +5156,7 @@
   "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176563": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5180,7 +5180,7 @@
   "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=1AC6B976B0A840B7A5D85B3EB08D8735": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5204,7 +5204,7 @@
   "https://www.grants.gov/search-results-detail/363107": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5220,7 +5220,7 @@
   "https://www.yourator.co/companies/skstaiwan/jobs/46038": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5236,7 +5236,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/DIGITAL-ECCC-2027-DEPLOY-CYBER-11-AI4SME": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5284,7 +5284,7 @@
   "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2697537&HIRE_ID=14841779": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5308,7 +5308,7 @@
   "https://iuk-business-connect.org.uk/opportunities/eit-ai-robotics-community-factory-x/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5332,7 +5332,7 @@
   "https://www.grants.gov/search-results-detail/358687": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5340,7 +5340,7 @@
   "https://www.yourator.co/companies/imcore/jobs/48091": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5372,7 +5372,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/competitive-calls-cs/45704318": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5388,7 +5388,7 @@
   "https://iuk-business-connect.org.uk/opportunities/epsrc-ai-icure-discover-sprint-february-2027/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5396,7 +5396,7 @@
   "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=FD0C7D8C25A14ABCB275E00CD3A8A70B": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5404,7 +5404,7 @@
   "https://www.yourator.co/companies/pic-net/jobs/48897": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5420,7 +5420,7 @@
   "https://www.grants.gov/search-results-detail/363678": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5428,7 +5428,7 @@
   "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=415956&HIRE_ID=14860531": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5444,7 +5444,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-JU-EUROHPC-2026-QML-07-01": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5452,7 +5452,7 @@
   "https://www.yourator.co/companies/pic-net/jobs/48876": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5460,7 +5460,7 @@
   "https://iuk-business-connect.org.uk/opportunities/increasing-energy-efficiency-of-ai-systems-strand-1-emerging-technologies/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5468,7 +5468,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/competitive-calls-cs/46813062": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5484,7 +5484,7 @@
   "https://www.yourator.co/companies/pic-net/jobs/48874": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5492,7 +5492,7 @@
   "https://iuk-business-connect.org.uk/opportunities/increasing-energy-efficiency-of-ai-systems-strand-2/": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5500,7 +5500,7 @@
   "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=2D28A5A7C3FF450DA67DC63BDDA41D0B": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5508,7 +5508,7 @@
   "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2732075&HIRE_ID=14844609": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5516,7 +5516,7 @@
   "https://www.yourator.co/companies/flexii/jobs/48371": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5524,7 +5524,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-RAISE-2027-01-01": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5532,7 +5532,7 @@
   "https://www.yourator.co/companies/skstaiwan/jobs/38221": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5540,7 +5540,7 @@
   "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=81AD4288C5094B9A99CC243AC4C5104A": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5548,7 +5548,7 @@
   "https://www.yourator.co/companies/aift/jobs/48268": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5556,7 +5556,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-RAISE-2027-01-02": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5564,7 +5564,7 @@
   "https://www.yourator.co/companies/ACCUCRAZY/jobs/49449": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5572,7 +5572,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-RAISE-2027-01-04": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5580,7 +5580,7 @@
   "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=8F45062A6C424CDA8AA2F22117DAFC47": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5588,7 +5588,7 @@
   "https://www.yourator.co/companies/linkst/jobs/46716": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5596,7 +5596,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL4-2027-02-DIGITAL-EMERGING-52-two-stage": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5604,7 +5604,7 @@
   "https://www.yourator.co/companies/ACCUCRAZY/jobs/31178": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5612,7 +5612,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/competitive-calls-cs/45114064": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5620,7 +5620,7 @@
   "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=494F76964191403FA13C9ABB06EB947D": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5628,7 +5628,7 @@
   "https://www.yourator.co/companies/anrotec/jobs/48764": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5636,7 +5636,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/competitive-calls-cs/48401116": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5644,7 +5644,7 @@
   "https://www.yourator.co/companies/pegatroncorp/jobs/50108": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5652,7 +5652,7 @@
   "https://www.yourator.co/companies/GliaCloud/jobs/48911": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5660,7 +5660,7 @@
   "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=8E017AC3811943F2BC1DF3537EF2677C": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5668,7 +5668,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-BRIDGING-2027-01-10": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5676,7 +5676,7 @@
   "https://www.yourator.co/companies/profetai/jobs/47576": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5684,7 +5684,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-BRIDGING-2027-01-09": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5692,7 +5692,7 @@
   "https://www.yourator.co/companies/cyberon/jobs/47637": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5700,7 +5700,7 @@
   "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=4491CDB440ED4A19BD29BD25D8087C82": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5708,7 +5708,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-BRIDGING-2027-01-13": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5716,7 +5716,7 @@
   "https://www.yourator.co/companies/pegatroncorp/jobs/50016": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5724,7 +5724,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-BRIDGING-2027-01-12": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5732,7 +5732,7 @@
   "https://www.yourator.co/companies/aift/jobs/49672": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5740,7 +5740,7 @@
   "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=FFA5543D8FB742658206E65BD0025927": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5748,7 +5748,7 @@
   "https://www.yourator.co/companies/aift/jobs/48751": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5756,7 +5756,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-HLTH-2027-02-DISEASE-14-two-stage": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5764,7 +5764,7 @@
   "https://www.yourator.co/companies/25sprout/jobs/49267": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5772,7 +5772,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-HLTH-2027-01-IND-01": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5780,7 +5780,7 @@
   "https://www.yourator.co/companies/25sprout/jobs/49266": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5788,7 +5788,7 @@
   "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=A027053AD460459A8530AB5CEAA65203": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5796,7 +5796,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-HLTH-2027-02-TOOL-01-two-stage": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5804,7 +5804,7 @@
   "https://www.yourator.co/companies/shinfangglobal/jobs/48045": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5812,7 +5812,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/EU4H-2027-SANTE-01-PJ-08": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5820,7 +5820,7 @@
   "https://www.yourator.co/companies/profetai/jobs/39185": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5828,7 +5828,7 @@
   "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=A8C8147882AD49B2800962FDC605B353": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5836,7 +5836,7 @@
   "https://www.yourator.co/companies/profetai/jobs/46746": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5844,7 +5844,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/EU4H-2027-SANTE-01-PJ-09": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5852,7 +5852,7 @@
   "https://www.yourator.co/companies/imcore/jobs/48139": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5860,7 +5860,7 @@
   "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=8A6D893F2E594ED7A7DC6329F9A36689": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5868,7 +5868,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/EU4H-2027-SANTE-01-PJ-10": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5876,7 +5876,7 @@
   "https://www.yourator.co/companies/auragenesis/jobs/48906": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5884,7 +5884,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/EU4H-2027-SANTE-01-PJ-06": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5892,7 +5892,7 @@
   "https://www.yourator.co/companies/ACCUCRAZY/jobs/33211": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5900,7 +5900,7 @@
   "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=C5AA5663CF314E928359C7A9E4B9AD9C": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5908,7 +5908,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/DIGITAL-ECCC-2027-DEPLOY-CYBER-12-NATCH": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5916,7 +5916,7 @@
   "https://www.yourator.co/companies/oecgroup/jobs/49448": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5924,7 +5924,7 @@
   "https://www.yourator.co/companies/GliaCloud/jobs/46691": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5932,7 +5932,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL4-2027-04-DIGITAL-EMERGING-05": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5940,7 +5940,7 @@
   "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=A9CDC886D11E4219A2B7CFE31FF93D6C": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5948,7 +5948,7 @@
   "https://www.yourator.co/companies/GliaCloud/jobs/46692": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5956,7 +5956,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL4-2027-04-DIGITAL-EMERGING-04": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5964,7 +5964,7 @@
   "https://www.yourator.co/companies/skstaiwan/jobs/46036": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5972,7 +5972,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL4-2027-04-DATA-08": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5980,7 +5980,7 @@
   "https://www.yourator.co/companies/cyberon/jobs/47742": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5988,7 +5988,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL4-2027-04-DIGITAL-EMERGING-11": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -5996,7 +5996,7 @@
   "https://www.yourator.co/companies/Dcard/jobs/48786": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -6004,7 +6004,7 @@
   "https://www.yourator.co/companies/Dcard/jobs/48140": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -6012,7 +6012,7 @@
   "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=D4CDCA6114234AE4A7ECC0100DA1D5FA": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -6020,7 +6020,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL4-2027-04-DATA-09": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -6028,7 +6028,7 @@
   "https://www.yourator.co/companies/pic-net/jobs/48893": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -6036,7 +6036,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL4-2027-04-DIGITAL-EMERGING-06": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -6044,7 +6044,7 @@
   "https://www.yourator.co/companies/profetai/jobs/39037": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -6052,7 +6052,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL4-2027-04-DATA-03": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -6060,7 +6060,7 @@
   "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=F9765464BFA548C1A6EAF919CD86FFAA": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -6068,7 +6068,7 @@
   "https://www.yourator.co/companies/shinfangglobal/jobs/34043": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -6076,7 +6076,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL5-2027-02-D3-24": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -6084,7 +6084,7 @@
   "https://www.yourator.co/companies/profetai/jobs/47578": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -6092,7 +6092,7 @@
   "https://www.yourator.co/companies/may4s/jobs/38139": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -6100,7 +6100,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-JU-EUROHPC-2026-AIFSW-15": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -6108,7 +6108,7 @@
   "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=D4D99DC3310A46A8BEB76BB6B46F1084": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -6116,7 +6116,7 @@
   "https://www.yourator.co/companies/may4s/jobs/38072": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -6124,7 +6124,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/CREA-CROSS-2027-INNOVLAB": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -6132,7 +6132,7 @@
   "https://www.yourator.co/companies/anrotec/jobs/48765": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -6140,7 +6140,7 @@
   "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=9229BF41BBFA4153B281D2BECB615CEF": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -6148,7 +6148,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL6-2027-03-GOVERNANCE-04": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -6156,7 +6156,7 @@
   "https://www.yourator.co/companies/pegatroncorp/jobs/50141": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -6164,7 +6164,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-INFRA-2027-TECH-01-02": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -6172,7 +6172,7 @@
   "https://www.yourator.co/companies/iKala/jobs/33540": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -6180,7 +6180,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/competitive-calls-cs/43977648": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -6188,7 +6188,7 @@
   "https://www.yourator.co/companies/PressPlay/jobs/46913": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -6196,7 +6196,7 @@
   "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=F8BCD62199EA47349595E07DAD71107F": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -6204,7 +6204,7 @@
   "https://www.yourator.co/companies/chailease/jobs/48592": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -6212,7 +6212,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL3-2027-02-CS-ECCC-01": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -6220,7 +6220,7 @@
   "https://www.yourator.co/companies/profetai/jobs/49452": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -6236,7 +6236,7 @@
   "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=99A71A739CC9431CBE1A9D6F51349830": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -6244,7 +6244,7 @@
   "https://www.yourator.co/companies/profetai/jobs/47711": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -6252,7 +6252,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-HLTH-2027-03-TOOL-08": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -6268,7 +6268,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-HLTH-2027-03-TOOL-04": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -6292,7 +6292,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-MISS-2027-01-CLIMA-02": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -6308,7 +6308,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL6-2027-02-FARM2FORK-08": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -6324,7 +6324,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL2-2027-01-HERITAGE-02": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -6340,7 +6340,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL2-2027-01-DEMOCRACY-04": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -6364,7 +6364,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL2-2027-01-HERITAGE-06": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -6380,7 +6380,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL6-2027-02-FARM2FORK-01": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -6388,7 +6388,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL2-2027-01-TRANSFO-05": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
@@ -6396,7 +6396,7 @@
   "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL3-2027-01-DRS-03": {
    "code": 200,
    "state": "ok",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-09",
    "fails": 0,
    "first_fail": null,
    "last_fail": null
