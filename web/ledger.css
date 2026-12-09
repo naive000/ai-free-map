@@ -82,7 +82,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* 版面 */
 .board{display:grid;grid-template-columns:minmax(0,1fr) var(--rail-w);gap:0 1.75rem;align-items:start;padding-bottom:2rem}
 .ledger{min-width:0}
-.cols,.line{display:grid;grid-template-columns:2.75rem 4.25rem 5.5rem minmax(0,1fr) 10rem 3.25rem 6.75rem 5.5rem 1.75rem;column-gap:.5rem;align-items:center}
+.cols,.line{display:grid;grid-template-columns:2.75rem 4.25rem 5.5rem minmax(0,1fr) 11.5rem 3.25rem 6.75rem 5.5rem 1.75rem;column-gap:.5rem;align-items:center}
 .cols{position:sticky;top:var(--top-h);z-index:5;background:var(--canvas);height:1.75rem;font-size:.6875rem;color:var(--dim);border-bottom:1px solid var(--line-2);letter-spacing:.02em}
 .cols span:nth-child(2){text-align:center}
 
@@ -94,7 +94,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* 時間軸虛線：穿過色磚欄，色磚就是軸上的節點 */
 .rows::before{content:"";position:absolute;top:0;bottom:0;left:calc(2.75rem + .5rem + 2.125rem - 1px);border-left:2px dashed var(--line-2);pointer-events:none}
 .row{position:relative;border-bottom:1px solid var(--line)}
-.line{min-height:var(--rowh);cursor:pointer;transition:background-color .12s var(--ease)}
+.line{min-height:var(--rowh);padding-block:.15rem;cursor:pointer;transition:background-color .12s var(--ease)}
 .row:hover>.line{background:var(--hover)}
 .row.open{background:var(--panel)}
 .row.open>.line{background:var(--panel)}
@@ -112,7 +112,7 @@ abbr.ai{display:inline-block;text-decoration:none;font-family:var(--font-mono);f
 .ttl a{flex:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .2s var(--ease)}
 .ttl a:hover{background-size:100% 1px}
 .sum{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:.78125rem;font-weight:400;color:var(--dim)}
-.val{font-family:var(--font-sans);font-size:.78125rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.val{font-family:var(--font-sans);font-size:.78125rem;font-weight:700;line-height:1.3;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow-wrap:anywhere}   /* 桌機列內最多兩行（完整在 title 與展開裡） */
 .rg{font-size:.75rem;color:var(--dim);white-space:nowrap}
 .due{display:inline-flex;align-items:center;gap:.3rem;justify-self:start;font-size:.75rem;white-space:nowrap;color:var(--dim)}
 .due.urgent{color:var(--canvas);background:var(--text);font-weight:700;padding:.18rem .45rem;border-radius:4px}
@@ -137,7 +137,7 @@ abbr.ai{display:inline-block;text-decoration:none;font-family:var(--font-mono);f
 .row.lead .ttl{flex-direction:column;align-items:flex-start;gap:.1rem;white-space:normal}
 .row.lead .ttl a{font-size:1.0625rem;font-weight:900;white-space:nowrap}
 .row.lead .sum{white-space:nowrap;max-width:100%;color:rgb(19 19 19 / .88)}
-.row.lead .val{font-size:.875rem;white-space:normal;line-height:1.25}
+.row.lead .val{font-size:.875rem;white-space:normal;line-height:1.25;-webkit-line-clamp:3;line-clamp:3}
 .row.lead .xp:hover{background:var(--ink);color:var(--bg)}
 .row.lead.open{background:transparent}
 .row.lead .detail{border-radius:0 0 10px 10px}
@@ -208,7 +208,7 @@ abbr.ai{display:inline-block;text-decoration:none;font-family:var(--font-mono);f
 
 @media (max-width:1280px){
   :root{--rail-w:18rem}
-  .cols,.line{grid-template-columns:2.25rem 4.25rem 5.25rem minmax(0,1fr) 8.5rem 6.5rem 5.25rem 1.75rem}
+  .cols,.line{grid-template-columns:2.25rem 4.25rem 5.25rem minmax(0,1fr) 10rem 6.5rem 5.25rem 1.75rem}
   .rg,.cols .c-rg{display:none}
   .rows::before{left:calc(2.25rem + .5rem + 2.125rem - 1px)}
   .detail{padding-left:calc(2.25rem + .5rem + 4.25rem + .5rem)}
@@ -266,7 +266,7 @@ abbr.ai{display:inline-block;text-decoration:none;font-family:var(--font-mono);f
   .ttl a,.row.lead .ttl a{white-space:normal;flex:none}
   .sum{display:block;white-space:normal;overflow:visible;text-overflow:clip;font-size:.875rem;line-height:1.5}
   .ttl{overflow:visible}
-  .meta .val{white-space:normal;overflow:visible;text-overflow:clip}
+  .meta .val,.row.lead .val{display:block;-webkit-line-clamp:none;line-clamp:none;white-space:normal;overflow:visible;text-overflow:clip}
   .xp{grid-area:xp;width:2.75rem;height:2.75rem;align-self:center;margin-right:-.5rem}
   .meta{grid-area:meta;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .8rem;min-width:0}
   .meta .tw{order:-3;font-size:.8125rem}.meta .due{order:-2}.meta .req{order:-1}.meta .val{order:0;flex-basis:100%;font-size:.8125rem}
@@ -350,4 +350,64 @@ abbr.ai{display:inline-block;text-decoration:none;font-family:var(--font-mono);f
   .filter-row::after{content:"";position:absolute;top:0;right:0;bottom:.5rem;width:2.5rem;background:linear-gradient(to right,transparent,var(--canvas));pointer-events:none;transition:opacity .15s}
   .filter-row.at-end::after{opacity:0}
   .types{overscroll-behavior-x:contain}
+}
+
+/* 快速切換 pill（台灣可以／7 天內截止／免綁卡／免公司）：一點即套用，按下去是反白＋勾號（不只靠顏色） */
+.quick{display:flex;gap:.25rem;min-width:0}
+.qbtn{display:inline-flex;align-items:center;gap:.3rem;min-height:2rem;padding:.1rem .7rem;border:1px solid var(--line-2);border-radius:8px;background:transparent;color:var(--text);font:inherit;font-size:.8125rem;font-weight:700;white-space:nowrap;cursor:pointer;transition:background-color .15s var(--ease),color .15s var(--ease),border-color .15s var(--ease)}
+.qbtn:hover{border-color:var(--text)}
+.qbtn[aria-pressed=true]{background:var(--text);color:var(--canvas);border-color:var(--text)}
+.qbtn[aria-pressed=true]::before{content:"✓";font-weight:900}
+.qbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ledger.pending .rows{opacity:.55;transition:opacity .15s}
+@media (max-width:860px){
+  .filter-row{flex-wrap:wrap;row-gap:.25rem}
+  .types{flex:1 1 100%}
+  .quick{flex:1 1 100%;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--gut) * -1);padding-inline:var(--gut);overscroll-behavior-x:contain}
+  .quick::-webkit-scrollbar{display:none}
+  .quick{gap:.2rem}
+  .qbtn{min-height:2.75rem;padding:0 .6rem;font-size:.8125rem}
+}
+
+/* ===== F2 修正 ===== */
+.pills{display:contents}
+.tbtn .lbl-l{display:inline}
+.stu{flex:none;font-size:.6875rem;font-weight:700;line-height:1;padding:.18rem .32rem;border:1px solid currentColor;border-radius:3px;color:var(--text);white-space:nowrap}
+.facts .stu{margin-right:.25rem}
+.simwrap{padding:.2rem 0 .3rem calc(2.75rem + .5rem + 4.25rem + .5rem);border-bottom:1px solid var(--line)}
+.simbtn{display:inline-flex;align-items:center;min-height:1.75rem;padding:.1rem .8rem;border:1px dashed var(--line-2);border-radius:999px;background:transparent;color:var(--text);font-size:.75rem;font-weight:700;cursor:pointer}
+.simbtn:hover{background:var(--text);color:var(--canvas);border-color:var(--text)}
+.simbtn::after{content:"";width:.4rem;height:.4rem;margin-left:.45rem;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-.1rem) rotate(45deg)}
+.simbtn[aria-expanded=true]::after{transform:translateY(.05rem) rotate(-135deg)}
+.legend .lg-req .rq{margin-right:.2rem}
+@media (max-width:1280px){.simwrap{padding-left:calc(2.25rem + .5rem + 4.25rem + .5rem)}}
+@media (max-width:860px){
+  .simwrap{padding:.25rem 0 .4rem}
+  .simbtn{min-height:2.75rem;padding-inline:1rem;font-size:.8125rem}
+  /* 頁首壓低：第 1 列品牌＋深淺色、第 2 列搜尋＋篩選鈕、第 3 列快速 pill（在前）與類型 pill 合成一條水平捲動（右緣淡出提示可滑） */
+  .top-row{gap:.25rem .5rem;padding-block:.25rem}
+  .brand{flex:1 1 calc(100% - 3.25rem);margin-right:0;min-width:0}
+  .theme{order:1}
+  .search{order:2;flex:1 1 12rem;min-width:0;margin-left:0}
+  .fopen{order:3}
+  .filter-row{display:block;position:relative;padding-block:0 .25rem}
+  .pills{display:flex;align-items:center;gap:.2rem;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;margin-inline:calc(var(--gut) * -1);padding-inline:var(--gut) 3rem}
+  .pills::-webkit-scrollbar{display:none}
+  .types,.quick{flex:none;overflow:visible;margin:0;padding:0;gap:.2rem}
+  .quick{order:-1;padding-right:.45rem;margin-right:.15rem;border-right:1px solid var(--line-2)}   /* 快速 pill 排在類型 pill 前面：首屏就看得到，同一列一起水平捲動 */
+  .tbtn{padding:0 .5rem;gap:.25rem;font-size:.8125rem}
+  .tbtn i{width:.5rem;height:.5rem}
+  .tbtn .lbl-l{display:none}
+  .qbtn{padding:0 .55rem}
+  .filter-row::after{content:"";position:absolute;top:0;right:0;bottom:.25rem;width:2.5rem;background:linear-gradient(to right,transparent,var(--canvas));pointer-events:none;transition:opacity .15s}
+  .filter-row.at-end::after{opacity:0}
+  .intro{padding-block:.1rem .15rem}
+  .intro-row{display:flex;align-items:center;justify-content:space-between;gap:.4rem}
+  .intro-row p{margin:0;font-size:.78125rem;line-height:1.35}
+  .lg-long{display:none}.lg-short{display:inline}
+  .howbtn{display:inline-flex;align-items:center;flex:none;min-height:2.75rem;min-width:2.75rem;padding:0 .65rem;border:1px solid var(--line-2);border-radius:999px;background:transparent;color:var(--text);font:inherit;font-size:.8125rem;font-weight:700;cursor:pointer}
+  .howbtn[aria-expanded=true]{background:var(--panel)}
+  .legend{display:none;margin-top:0;padding-bottom:.4rem}
+  .intro.show-legend .legend{display:flex}
+  .status{padding-block:.25rem}
 }

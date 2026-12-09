@@ -20,6 +20,7 @@ import datetime as dt
 import hashlib
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -258,7 +259,7 @@ def priority_queue(items, today_s):
 
 
 # ---------- 驗證模型回傳 ----------
-STATS = {"truncated": 0, "guarded": 0, "converted": 0, "rejected": 0}
+STATS = {"truncated": 0, "guarded": 0, "converted": 0, "rejected": 0, "trunc_damaged": 0, "trunc_kept": 0}
 
 
 def no_basis(it):
@@ -282,16 +283,50 @@ def guard_ai(ai, it, cached=False):
     return True
 
 
+def _is_num_sep(s, i):
+    """s[i] 是數字中的千分位逗號／小數點（前後都是數字），不能在這裡斷句。"""
+    return s[i] in ",." and 0 < i < len(s) - 1 and s[i - 1].isdigit() and s[i + 1].isdigit()
+
+
 def _trunc(s, n):
-    """超長時優先在子句標點（，、；）處斷開，沒有合適的才硬切加「…」。"""
+    """超長時優先在子句標點（，、；）處斷開，沒有合適的才硬切加「…」。
+    半形逗號、分號只在不是數字內部（千分位 5,000）時才算斷點。"""
     s = " ".join(str(s).split())
     if len(s) <= n:
         return s
     STATS["truncated"] += 1
-    cut = max(s.rfind(c, 0, n) for c in "，、；,;")
+    cut = -1
+    for i in range(min(n, len(s)) - 1, -1, -1):
+        if s[i] in "，、；" or (s[i] in ",;" and not _is_num_sep(s, i)):
+            cut = i
+            break
     if cut >= n * 0.5:
         return s[:cut].rstrip()
-    return s[:n - 1].rstrip() + "…"
+    end = n - 1
+    # 硬切不留半個數字：切點落在數字內（5|,000、1|.5、5,|000），或切完以「數字加 , 或 .」結尾（5,…、1.…）→ 整個數字一起退掉
+    nxt = s[end:end + 2]
+    tail_sep = end >= 2 and s[end - 1] in ",." and s[end - 2].isdigit()
+    in_num = end >= 1 and s[end - 1].isdigit() and (nxt[:1].isdigit() or (nxt[:1] in (",", ".") and nxt[1:2].isdigit()))
+    if tail_sep or in_num:
+        while end > 0 and (s[end - 1].isdigit() or s[end - 1] in ",."):
+            end -= 1
+    return s[:end].rstrip() + "…"
+
+
+_NUM_TAIL = re.compile(r"(\d{1,3}(?:,\d{3})*)([,.]?)$")
+
+
+def trunc_damaged(ai, it):
+    """快取裡的 ai 是不是被 _trunc 切壞的：文字欄位以數字（或「數字加 , 或 .」，含後面的「…」）結尾，
+    而原文在同一個數字後面緊接 ,ddd 或 .d（「可獲 5,000 美元」被切成「可獲 5」「5,…」、「1.5 倍」被切成「1.…」）。
+    原始模型輸出沒有存，只能整筆重問（重問次數上限見 attach 的 trunc_retry）。"""
+    p = item_payload(it)
+    src = " ".join(str(p.get(k) or "") for k in ("title", "value", "description", "eligibility"))
+    for f in ("title_zh", "summary_zh", "tw_reason"):
+        m = _NUM_TAIL.search(str(ai.get(f) or "").rstrip("… \t\n").rstrip())
+        if m and re.search(r"(?<![\d,.])" + re.escape(m.group(1)) + r"(?:,\d{3}|\.\d)", src):
+            return True
+    return False
 
 
 def _tri(v):
@@ -423,7 +458,17 @@ def attach(items, cache, today_s):
         old = it.pop("ai", None)
         h = item_hash(it)
         c = cache["items"].get(it["id"])
-        if not (c and c.get("hash") == h) and isinstance(old, dict) and old.get("hash") == h:
+        retried = (cache.get("trunc_retry") or {}).get(it["id"])
+        retried = bool(retried and retried.get("hash") == h)        # 同一份內容已經因為切壞重問過一次
+        if c and c.get("hash") == h and not c.get("rejected") and trunc_damaged(c, it):
+            if retried:
+                STATS["trunc_kept"] += 1                   # 重問後仍符合：保留結果，不再無限重問
+            else:
+                del cache["items"][it["id"]]               # 被切壞數字的結果：丟掉、記下重問標記，這筆變成待處理，下次連網重問一次
+                cache.setdefault("trunc_retry", {})[it["id"]] = {"hash": h, "at": today_s, "n": 1}
+                c, cache_changed = None, True
+                STATS["trunc_damaged"] += 1
+        if not (c and c.get("hash") == h) and isinstance(old, dict) and old.get("hash") == h and (retried or not trunc_damaged(old, it)):
             cache["items"][it["id"]] = c = dict(old)
             cache_changed = True
         if c and c.get("hash") == h and not c.get("rejected"):
@@ -445,6 +490,13 @@ def prune_cache(cache, ids, today_s):
     """清掉已不存在於 data.json 的 id（保留 30 天內消失的）。回傳是否有變動。"""
     gone = cache.setdefault("gone", {})
     changed = False
+    tr = cache.get("trunc_retry")
+    for i in [i for i in (tr or {}) if i not in ids]:       # 切壞重問標記：項目不在 data.json 就清掉
+        del tr[i]
+        changed = True
+    if tr == {}:
+        del cache["trunc_retry"]
+        changed = True
     t0 = dt.date.fromisoformat(today_s)
     for i in list(cache["items"]):
         if i in ids:
@@ -469,6 +521,10 @@ def prune_cache(cache, ids, today_s):
 
 def summarize(done, new, pending, run_usd, month_usd):
     print("加值：已完成 %d、這次新增 %d、待處理 %d｜這次約 $%.4f、本月累計 $%.3f" % (done, new, pending, run_usd, month_usd))
+    if STATS["trunc_damaged"]:
+        print("提醒：%d 筆快取結果在數字（千分位逗號）處被舊版截斷切壞，已丟棄、改為待處理（連網時重問）" % STATS["trunc_damaged"])
+    if STATS["trunc_kept"]:
+        print("提醒：%d 筆快取結果仍像被截斷切壞，但已重問過一次，保留現有結果（不再重問）" % STATS["trunc_kept"])
     if STATS["guarded"]:
         print("提醒：%d 筆沒有資格文字卻判「台灣可」，已改成資格未寫明" % STATS["guarded"])
 

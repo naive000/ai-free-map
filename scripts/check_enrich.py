@@ -15,6 +15,7 @@ import io
 import json
 import os
 import random
+import re
 import shutil
 import subprocess
 import sys
@@ -634,6 +635,91 @@ def main():
         enrich.load_private_text = real_priv_load
         enrich.PRIVATE.clear()
         enrich.PRIVATE.update(saved_priv)
+
+    # p. 截斷不能切在數字的千分位逗號（「5,000」被切成「5」），也要能辨認舊快取裡被切壞的結果
+    print("步驟 5p：截斷與千分位")
+    enrich.STATS["truncated"] = 0
+    t = "在 Microsoft for Startups 的新創成員用全新帳號可獲 5,000 美元額度，之後還有更多"
+    r = enrich._trunc(t, 36)
+    check("截斷：不在千分位逗號斷（沒有以 5 結尾）", not r.endswith("5") and "5," not in r.replace("5,000", "") and len(r) <= 36, r)
+    check("截斷：沒有其他斷點時硬切加「…」而不是留半個數字", enrich._trunc("獎金共 1,000,000 美元" + "，" * 0 + "加上一長串說明文字說明", 8).endswith("…"))
+    r2 = enrich._trunc("可獲 5,000 美元的額度, 另加三個月免費，其他不列", 18)
+    check("截斷：半形逗號在數字外仍可斷句", r2 == "可獲 5,000 美元的額度", r2)
+    r3 = enrich._trunc("Microsoft Startups 的新創成員用全新帳號可獲 5,000 美元額度之後還有更多真的好多", 36)
+    check("截斷：硬切時不留半個數字", r3.endswith("可獲…") and "5" not in r3, r3)
+    check("截斷：短文字原樣", enrich._trunc("可獲 5,000 美元", 40) == "可獲 5,000 美元")
+    ob = {"id": "x:1", "category": "startup", "title": "$5,000 in Foo credits", "provider": "Foo", "value": "$5,000",
+          "region": ["global"], "status": "active", "description": "Get up to $5,000 in credits.", "eligibility": None,
+          "requires_card": None, "extra": {}, "sources": [{"name": "sourcey", "ref": "foo/1"}]}
+    h = enrich.item_hash(ob)
+    bad = {"title_zh": "Foo 額度", "summary_zh": "新創可獲 5", "tw": "unknown", "tw_reason": "未寫", "hash": h}
+    good = {"title_zh": "Foo 額度", "summary_zh": "新創可獲 5,000 美元", "tw": "unknown", "tw_reason": "未寫", "hash": h}
+    fine = {"title_zh": "Foo 2026", "summary_zh": "新創可獲額度 5", "tw": "unknown", "tw_reason": "未寫", "hash": h}
+    check("trunc_damaged：以 5 結尾、原文為 5,000 → 判定切壞", enrich.trunc_damaged(bad, ob))
+    check("trunc_damaged：完整的 5,000 不誤判", not enrich.trunc_damaged(good, ob))
+    ob2 = dict(ob, title="Foo 2026 credits", value="$5", description="Get 5 credits.")
+    check("trunc_damaged：原文沒有千分位就不誤判", not enrich.trunc_damaged(fine, ob2))
+    for label, ai in (("切壞", bad), ("完整", good)):
+        o1 = json.loads(json.dumps(ob))
+        cache = {"version": 1, "items": {"x:1": dict(ai)}, "gone": {}}
+        ch, cch = enrich.attach([o1], cache, "2026-12-10")
+        if label == "切壞":
+            check("attach：切壞的快取不附 ai、從快取移除、變成待處理", "ai" not in o1 and "x:1" not in cache["items"] and cch)
+        else:
+            check("attach：完整的快取照常附上", o1.get("ai", {}).get("summary_zh") == "新創可獲 5,000 美元" and "x:1" in cache["items"])
+    o3 = json.loads(json.dumps(ob))
+    o3["ai"] = dict(bad)                              # data.json 上殘留的切壞 ai 也不回補進快取
+    cache = {"version": 1, "items": {}, "gone": {}}
+    enrich.attach([o3], cache, "2026-12-10")
+    check("attach：data.json 殘留的切壞 ai 不回補、不保留", "ai" not in o3 and not cache["items"])
+
+    # p2. 硬切點在數字內（5,|000、1|.5、5,|…）不留「5,…」「1.…」；舊／新切壞的結果可辨認；同一筆最多重問 1 次
+    def num_cut(text, r):
+        """r 是 _trunc(text) 的結果：切點落在數字內，或結果以「數字,」「數字.」結尾。"""
+        if not r.endswith("…"):
+            return False
+        body = r[:-1]
+        if re.search(r"\d[,.]$", body):
+            return True
+        nxt = text[len(body):len(body) + 2]
+        return bool(body and body[-1].isdigit() and (nxt[:1].isdigit() or (nxt[:1] in ",." and nxt[1:2].isdigit())))
+    for label, text in (("千分位逗號", "Foo 新創方案提供高達約 5,000 美元的額度與其他權益說明文字文字"),
+                        ("小數點", "新創方案優惠折扣高達 1.5 倍的額度與其他權益說明文字文字文字"),
+                        ("數字中間", "新創方案優惠折扣高達 15000 美元的額度與其他權益說明文字文字文字")):
+        bad_cuts = [k for k in range(4, len(text)) if num_cut(text, enrich._trunc(text, k))]
+        check("截斷：%s附近任何長度都不留數字殘片" % label, not bad_cuts, [(k, enrich._trunc(text, k)) for k in bad_cuts])
+    check("截斷：5,… 退到數字之前", enrich._trunc("可獲得 5,000 美元的額度加上更多更多其他權益說明", 7) == "可獲得…", enrich._trunc("可獲得 5,000 美元的額度加上更多更多其他權益說明", 7))
+    check("截斷：1.… 退到數字之前", enrich._trunc("可獲得 1.5 倍的額度加上更多更多其他權益說明", 7) == "可獲得…", enrich._trunc("可獲得 1.5 倍的額度加上更多更多其他權益說明", 7))
+    ob3 = {"id": "x:3", "category": "startup", "title": "Foo credits", "provider": "Foo", "value": "1.5x credits and $5,000",
+           "region": ["global"], "status": "active", "description": "Get up to $5,000.", "eligibility": None,
+           "requires_card": None, "extra": {}, "sources": [{"name": "sourcey", "ref": "foo/3"}]}
+    h3 = enrich.item_hash(ob3)
+    mk = lambda txt: {"title_zh": "Foo 額度", "summary_zh": txt, "tw": "unknown", "tw_reason": "未寫", "hash": h3}  # noqa: E731
+    check("trunc_damaged：以「5,…」結尾、原文 5,000 → 判定切壞", enrich.trunc_damaged(mk("新創可獲 5,…"), ob3))
+    check("trunc_damaged：以「1.…」結尾、原文 1.5 → 判定切壞", enrich.trunc_damaged(mk("可享 1.…"), ob3))
+    check("trunc_damaged：以「5,」結尾（無省略號）也判定", enrich.trunc_damaged(mk("新創可獲 5,"), ob3))
+    check("trunc_damaged：正常結尾不誤判", not enrich.trunc_damaged(mk("新創可獲 5,000 美元…"), ob3))
+    o4 = json.loads(json.dumps(ob3))
+    cache = {"version": 1, "items": {"x:3": mk("新創可獲 5,…")}, "gone": {}}
+    enrich.STATS["trunc_damaged"] = enrich.STATS["trunc_kept"] = 0
+    enrich.attach([o4], cache, "2026-12-10")
+    check("重問上限：第一次判壞 → 丟快取、記 trunc_retry（hash、日期、次數 1）",
+          "x:3" not in cache["items"] and "ai" not in o4 and cache.get("trunc_retry", {}).get("x:3") == {"hash": h3, "at": "2026-12-10", "n": 1}, cache)
+    cache["items"]["x:3"] = mk("新創可獲 5,…")                 # 重問後模型的輸出又被切壞
+    o5 = json.loads(json.dumps(ob3))
+    enrich.attach([o5], cache, "2026-12-11")
+    check("重問上限：重問過一次後仍符合 → 保留結果、不再丟、trunc_retry 次數不變",
+          "x:3" in cache["items"] and o5.get("ai", {}).get("summary_zh") == "新創可獲 5,…" and cache["trunc_retry"]["x:3"]["n"] == 1
+          and enrich.STATS["trunc_kept"] == 1, (cache, enrich.STATS))
+    o6 = json.loads(json.dumps(ob3, ensure_ascii=False))
+    o6["title"] = "Foo credits v2"                          # 內容變了（hash 不同）：舊標記不算，重新判
+    cache2 = {"version": 1, "items": {"x:3": dict(mk("新創可獲 5,…"), hash=enrich.item_hash(o6))}, "gone": {},
+              "trunc_retry": {"x:3": {"hash": h3, "at": "2026-12-10", "n": 1}}}
+    enrich.attach([o6], cache2, "2026-12-12")
+    check("重問上限：內容變了（hash 不同）標記失效、可再判一次", "x:3" not in cache2["items"] and cache2["trunc_retry"]["x:3"]["hash"] == enrich.item_hash(o6))
+    cache3 = {"version": 1, "items": {}, "gone": {}, "trunc_retry": {"x:3": {"hash": h3, "at": "2026-12-10", "n": 1}, "x:9": {"hash": "z", "at": "2026-12-10", "n": 1}}}
+    enrich.prune_cache(cache3, {"x:3"}, "2026-12-12")
+    check("prune_cache：不在 data.json 的 id 清掉 trunc_retry 標記", list(cache3["trunc_retry"]) == ["x:3"], cache3)
 
     # j. 執行鎖：活著的 pid 持鎖 → 略過；死鎖自動清掉；結束後鎖檔消失
     d = fresh(work, snapshot)

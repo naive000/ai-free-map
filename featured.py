@@ -15,10 +15,11 @@ import collections
 import datetime as dt
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
-from fetch.common import today
+from fetch.common import STUDENT_ONLY_TITLE_MARKERS, title_student_only, today  # noqa: F401
 from fetch.restricted import restricted_sources, tos_restricted_item  # noqa: F401  （共用判斷，linkcheck.py 也用）
 
 ROOT = Path(__file__).resolve().parent
@@ -27,9 +28,11 @@ ROOT = Path(__file__).resolve().parent
 FEATURED_N = 12              # 精選筆數
 MAX_PER_PROVIDER = 1         # 同一 provider_key 最多幾筆
 MAX_PER_CATEGORY = 4         # 同一分類最多幾筆
+MAX_PER_SOURCE_KIND = 1      # 職訓班類：同一來源（第一個來源）＋同一 extra.kind 最多幾筆（TTMS 職訓班掛在不同學校名下，provider 限制擋不住）
+LIMITED_KINDS = {"training", "course"}   # 只有這些 extra.kind 受 MAX_PER_SOURCE_KIND 限制；其他來源（黑客松、補助…）照原本規則
 TW_MIN = 3                   # 有台灣項目時至少放幾筆（台灣項目 = region 含 taiwan）
 
-# 排除（分數 None、不進精選）：student_only、link.dead、ai.tw == "no"、extra.kind in EXCLUDE_KINDS、
+# 排除（分數 None、不進精選）：student_only（含標題明確限學生，見 STUDENT_ONLY_TITLE_MARKERS）、link.dead、ai.tw == "no"、extra.kind in EXCLUDE_KINDS、
 # 單一來源項目的來源是 tos_restricted（meta.attribution 標的：服務條款禁止自動抓取、使用者知情後決定只列名稱日期連結；不主動推薦）、
 # extra.status in EXCLUDE_EXTRA_STATUS、分類在 NEED_DEADLINE_CATEGORIES 而沒有截止日
 EXCLUDE_KINDS = {"job"}                  # 職缺不進精選
@@ -37,10 +40,13 @@ EXCLUDE_EXTRA_STATUS = {"予告"}           # NEDO 預告：還不能申請
 NEED_DEADLINE_CATEGORIES = {"deal"}      # 折扣沒有截止日＝不知道還有沒有效
 # 分數照算（featured_score 仍會寫），但不入選 meta.featured：付費折扣不是「白拿」的資源
 NOT_FEATURED_CATEGORIES = {"deal"}
+# 同樣分數照算、但不入選：截止日 < 明天（今天截止或已過）——使用者看到時多半已來不及
+MIN_DAYS_LEFT = 1
+# 標題限學生的字樣清單 STUDENT_ONLY_TITLE_MARKERS 放在 fetch/common.py（fetch.py 的 audience_filter 也用它標 student_only）。
 
 # 新（最多 25）：(first_seen_at 距今天數 <= N 天, 分數)，由小到大取第一個符合的
 NEW_TIERS = [(2, 25), (7, 12)]
-BULK_DAY_MIN = 150           # 同一天首次出現的項目超過這個數＝整批匯入／首次建立，那一天的項目不算新
+BULK_DAY_MIN = 150           # 同一天首次出現的項目達到這個數（>=，與 build_site.py、ledger.js 一致）＝整批匯入／首次建立，那一天的項目不算新
 
 # 快截止（最多 25）：(距截止日 <= N 天, 分數)；已過期或沒有截止日 0
 DEADLINE_TIERS = [(3, 25), (7, 20), (14, 12), (30, 6)]
@@ -51,8 +57,13 @@ AMOUNT_TOP = 25
 # 沒有金額、但有 `score`（0–100 的綜合分，credit 類只有這個）：(score >= N, 分數)
 SCORE_TIERS = [(80, 17), (60, 10), (40, 5)]
 # 匯率是寫死的約略值，只用來排序，不顯示：extra 的金額欄位 → (欄位, 換成美元的乘數)
-FX = {"USD": 1.0, "EUR": 1.08, "GBP": 1.27, "JPY": 1 / 150, "KRW": 1 / 1400}
-FIXED_FX_FIELDS = [("prize_twd", 1 / 32), ("grant_twd", 1 / 32), ("prize_cny", 1 / 7.2), ("amount_cny", 1 / 7.2)]
+# 與前端 web/ledger.js 的 FX 常數必須一致（scripts/check_featured.py 會解析 ledger.js 比對）：兩邊改匯率要一起改
+FX = {"USD": 1, "TWD": 0.031, "EUR": 1.17, "GBP": 1.34, "CNY": 0.14, "KRW": 0.00068, "JPY": 0.0064, "INR": 0.011}
+FIXED_FX_FIELDS = [("prize_twd", "TWD"), ("grant_twd", "TWD"), ("prize_cny", "CNY"), ("amount_cny", "CNY")]
+# 「總預算」類金額（eu_ft 的 budget：整個 call 的總經費，不是給申請人的）不給金額分，與前端 amountOf 一致：
+# value 含總預算／total budget、而且沒有「每案」這類單案金額字樣時，不用 extra 裡的金額換算（prize_usd 照用）
+TOTAL_BUDGET_RE = re.compile(r"總預算|总预算|總經費|总经费|total budget", re.I)
+PER_PROJECT_RE = re.compile(r"每案|每件|每個計畫|每个计划|per (?:project|grant|proposal|award|applicant)|each (?:project|grant|proposal)", re.I)
 
 # 台灣能拿（最多 25）
 TW_YES = 25                  # ai.tw == "yes"
@@ -68,10 +79,17 @@ def parse_date(s):
         return None
 
 
+def student_only_title(it):
+    """標題含 STUDENT_ONLY_TITLE_MARKERS 任一字樣（title 或 ai.title_zh）。"""
+    return title_student_only(it.get("title"), (it.get("ai") or {}).get("title_zh"))
+
+
 def excluded(it, restricted=()):
     """回傳排除原因（字串）或 None。restricted：tos_restricted 來源名稱集合（run() 從 meta.attribution 帶進來）。"""
     if it.get("student_only"):
         return "student_only"
+    if student_only_title(it):
+        return "student_only_title"
     if tos_restricted_item(it, restricted):
         return "tos_restricted"
     if (it.get("link") or {}).get("dead"):
@@ -89,9 +107,15 @@ def excluded(it, restricted=()):
 
 
 def bulk_days(items):
-    """first_seen_at 同一天的項目超過 BULK_DAY_MIN 筆的日期集合（全部項目都算，含過期與消失）。"""
+    """first_seen_at 同一天的項目達到 BULK_DAY_MIN 筆（含）的日期集合（全部項目都算，含過期與消失）。"""
     c = collections.Counter(str(it.get("first_seen_at") or "")[:10] for it in items)
-    return {d for d, n in c.items() if d and n > BULK_DAY_MIN}
+    return {d for d, n in c.items() if d and n >= BULK_DAY_MIN}
+
+
+def total_budget_only(it):
+    """value 說的是總預算（沒有單案金額）：extra.amount 就是總預算，不是申請人拿得到的金額。"""
+    v = str(it.get("value") or "")
+    return bool(TOTAL_BUDGET_RE.search(v)) and not PER_PROJECT_RE.search(v)
 
 
 def usd_equivalent(it):
@@ -100,10 +124,12 @@ def usd_equivalent(it):
     v = it.get("prize_usd")
     if isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0:
         return float(v)
-    for field, mult in FIXED_FX_FIELDS:
+    if total_budget_only(it):
+        return None
+    for field, cur in FIXED_FX_FIELDS:
         x = ex.get(field)
         if isinstance(x, (int, float)) and not isinstance(x, bool) and x > 0:
-            return float(x) * mult
+            return float(x) * FX[cur]
     x, cur = ex.get("amount"), str(ex.get("currency") or "").upper()
     if isinstance(x, (int, float)) and not isinstance(x, bool) and x > 0 and cur in FX:
         return float(x) * FX[cur]
@@ -123,6 +149,12 @@ def amount_points(it):
             if sc >= lo:
                 return pts
     return 0
+
+
+def due_too_soon(it, t0):
+    """截止日早於 t0 + MIN_DAYS_LEFT 天（今天截止或已過）。沒有截止日不算。"""
+    d = parse_date(it.get("claim_deadline"))
+    return d is not None and (d - t0).days < MIN_DAYS_LEFT
 
 
 def new_points(it, t0, bulk):
@@ -180,17 +212,31 @@ def is_taiwan(it):
     return "taiwan" in (it.get("region") or [])
 
 
+def source_kind(it):
+    """(第一個來源名稱, extra.kind)；不是職訓班類（extra.kind 不在 LIMITED_KINDS）的回 None（不受 MAX_PER_SOURCE_KIND 限制）。"""
+    kind = (it.get("extra") or {}).get("kind")
+    if kind not in LIMITED_KINDS:
+        return None
+    srcs = it.get("sources") or [{}]
+    return (srcs[0].get("name"), kind)
+
+
 def _greedy(cands, reserved):
-    """cands 已排序。先放 reserved，再依序補到 FEATURED_N；同 provider／同分類上限照算。"""
-    picked, prov, cat = [], collections.Counter(), collections.Counter()
+    """cands 已排序。先放 reserved，再依序補到 FEATURED_N；同 provider／同分類／同來源同類型上限照算。"""
+    picked, prov, cat, sk = [], collections.Counter(), collections.Counter(), collections.Counter()
 
     def ok(it):
-        return prov[it.get("provider_key")] < MAX_PER_PROVIDER and cat[it["category"]] < MAX_PER_CATEGORY
+        k = source_kind(it)
+        return (prov[it.get("provider_key")] < MAX_PER_PROVIDER and cat[it["category"]] < MAX_PER_CATEGORY
+                and (k is None or sk[k] < MAX_PER_SOURCE_KIND))
 
     def add(it):
         picked.append(it)
         prov[it.get("provider_key")] += 1
         cat[it["category"]] += 1
+        k = source_kind(it)
+        if k is not None:
+            sk[k] += 1
 
     for it in reserved:
         if ok(it):
@@ -230,7 +276,7 @@ def run(data, t0):
             continue
         parts[it["id"]] = p
         it["featured_score"] = sum(p.values())
-        if it.get("category") not in NOT_FEATURED_CATEGORIES:
+        if it.get("category") not in NOT_FEATURED_CATEGORIES and not due_too_soon(it, t0):
             cands.append(it)
     chosen = select(cands)
     data.setdefault("meta", {})["featured"] = [it["id"] for it in chosen]

@@ -17,7 +17,7 @@ from pathlib import Path
 
 import merge
 from fetch.common import (now_iso, today, audience_of, scrub_contact, scrub_email, load_private_text, save_private_text,
-                          has_long_text, strip_long_text)
+                          has_long_text, strip_long_text, title_student_only, is_cjk_student_eligibility)
 from scripts.validate import validate, quality_warnings, coverage
 
 ROOT = Path(__file__).resolve().parent
@@ -213,7 +213,9 @@ def audience_filter(items):
         aud = audience_of(i)
         if aud == "exclude":
             continue
-        i["student_only"] = bool(i.get("student_only")) or aud == "student"   # 重讀快照時（描述已被 usage 規則清掉）保留舊標記
+        # 重讀快照時（描述已被 usage 規則清掉）保留舊標記；標題明確限學生、中文資格說明限定學生的也標（只會 False → True）
+        i["student_only"] = (bool(i.get("student_only")) or aud == "student" or title_student_only(i.get("title"))
+                             or is_cjk_student_eligibility(i.get("eligibility")))
         out.append(i)
     return out
 

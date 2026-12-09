@@ -332,7 +332,7 @@ CONTRAST_SELS = [
     ".row.open .sum", ".row.open .detail .lede", ".row.open .detail dt", ".row.open .detail dd",
     ".row.open .btn.primary", ".row.open .btn:not(.primary):not(.ghost)", ".row.open .btn.ghost",   # 按鈕字
     ".cols span:nth-child(4)", ".grp h2 .gt", ".grp h2 .gn", ".grp h2 .gnote",
-    ".status .res", "#st-upd", ".status kbd", ".intro p", ".legend", ".tbtn.all", ".tbtn.c-mint", ".fld", ".fld select",
+    ".status .res", "#st-upd", ".status kbd", ".intro p", ".legend", ".tbtn.all", ".tbtn.c-mint", ".qbtn", ".fld", ".fld select",
     "#q", ".clear", ".rail h2", ".rail h2 small", ".dstamp b", ".dstamp span:last-child", ".dt", ".cat .cn", ".cat .cc",
     ".sig .sd", ".sig .sk", ".sig a", ".cat-note", ".foot p", ".foot a", ".foot .upd",
 ]
@@ -348,6 +348,14 @@ def contrast_report(pg, ok, label):
        len(got) >= 40 and all(r["ratio"] >= 4.5 for r in got),
        f"最低 {worst['ratio']}（{worst['sel']}，{worst.get('fg')} on {worst.get('bg')}）；未量到：{missing}")
     return worst["ratio"], [r for r in got if r["ratio"] < 4.5]
+
+
+def pressed_pill_contrast(pg, ok, label):
+    """快速切換 pill 按下去（反白）的字色對比：臨時把第一顆設成 aria-pressed=true 量完還原。"""
+    pg.evaluate("() => document.querySelector('.qbtn').setAttribute('aria-pressed', 'true')")
+    rep = pg.evaluate(CONTRAST_JS, [".qbtn[aria-pressed=true]"])
+    pg.evaluate("() => document.querySelector('.qbtn').setAttribute('aria-pressed', 'false')")
+    ok(f"對比度（{label}）：快速切換 pill 按下去的字 ≥ 4.5:1", rep and not rep[0].get("missing") and rep[0]["ratio"] >= 4.5, str(rep))
 
 
 def ledger_checks(b, url, ok):
@@ -396,7 +404,9 @@ def ledger_checks(b, url, ok):
     pg.screenshot(path=str(SHOTS / "ledger-desktop.png"))
 
     # ---- 列的內容 ----
-    r2 = pg.locator("#featured .row").nth(1)
+    # 挑第一筆有 AI 判讀的精選（離線時少數項目可能暫缺 ai，那種列沒有 AI 記號與一句話）
+    ai_idx = pg.evaluate(f"""() => [...document.querySelectorAll('#featured .row')].findIndex((r) => {L}.byId.get(r.dataset.id)?.ai?.summary_zh)""")
+    r2 = pg.locator("#featured .row").nth(max(ai_idx, 0))
     ok("每列：類型小標（寫字）、中文標題、一句話重點、台灣可否（形狀＋文字＋AI 記號）、截止、價值、公司／卡",
        all(r2.locator(c).count() >= 1 for c in (".tile", ".ttl a", ".sum", ".tw svg", ".tw .twl", ".tw abbr.ai", ".due", ".val", ".req .rq"))
        and r2.locator(".tile").inner_text().strip() != "")
@@ -497,6 +507,32 @@ def ledger_checks(b, url, ok):
     pg.click('#cats .cat[data-type="credit"]')
     ok("分類入口：再點一次取消", total() == n0)
 
+    # ---- 快速切換 pill（台灣可以／7 天內截止／免綁卡／免公司）----
+    pressed = lambda q: pg.get_attribute(f'.qbtn[data-q="{q}"]', "aria-pressed") == "true"  # noqa: E731
+    ok("快速 pill：四顆都在、預設都沒按下", pg.locator(".qbtn").count() == 4 and not any(pressed(q) for q in ("tw", "due7", "nocard", "nocomp")))
+    pg.click('.qbtn[data-q="tw"]')
+    ok("快速 pill「台灣可以」：套用 tw=yes（下拉同步、全部是可以、寫進網址）、再點取消",
+       pressed("tw") and pg.input_value("#f-tw") == "yes" and "tw=yes" in pg.url and 0 < total() < n0 and rows_ok("it._tw === 'yes'"))
+    pg.click('.qbtn[data-q="tw"]')
+    ok("快速 pill「台灣可以」：再點一次取消", not pressed("tw") and pg.input_value("#f-tw") == "" and "tw=" not in pg.url and total() == n0)
+    pg.click('.qbtn[data-q="due7"]')
+    ok("快速 pill「7 天內截止」：套用 due=7（下拉同步、全部 ≤7 天）", pressed("due7") and pg.input_value("#f-due") == "7" and "due=7" in pg.url and 0 < total() < n0
+       and rows_ok("it._days !== null && it._days <= 7"))
+    pg.click('.qbtn[data-q="due7"]')
+    pg.click('.qbtn[data-q="nocard"]')
+    n_nc = total()
+    NOCARD_JS = "(it.requires_card === false || (it.requires_card !== true && it.ai?.needs_card === false))"   # 只算「確定不用」；官方沒寫（未知）的不算
+    ok("快速 pill「免綁卡」：只留確定不用卡的（requires_card===false 或 ai.needs_card===false）、未知不算、寫進網址 nocard=1", pressed("nocard") and "nocard=1" in pg.url and 0 < n_nc < n0
+       and rows_ok(NOCARD_JS) and "只列確定" in pg.get_attribute('.qbtn[data-q="nocard"]', "title"))
+    pg.click('.qbtn[data-q="nocomp"]')
+    ok("快速 pill「免公司」與「免綁卡」可疊加：ai.needs_company===false（未知不算）、筆數變少", pressed("nocomp") and "nocomp=1" in pg.url and 0 < total() < n_nc
+       and rows_ok(NOCARD_JS + " && it.ai?.needs_company === false") and "只列確定" in pg.get_attribute('.qbtn[data-q="nocomp"]', "title"))
+    pg.reload()
+    pg.wait_for_selector("body[data-ready]")
+    ok("快速 pill：網址參數重新整理還在（nocard、nocomp 都按下）", pressed("nocard") and pressed("nocomp") and "?nocard=1&nocomp=1" in pg.url and pg.locator("#fcount").inner_text() == "2")
+    pg.click(".adv .clear")
+    ok("清除條件：快速 pill 也一併取消", not any(pressed(q) for q in ("tw", "due7", "nocard", "nocomp")) and total() == n0 and "?" not in pg.url)
+
     # ---- 搜尋 ----
     kw = pg.evaluate(f"""() => {{ const it = {L}.base().find((x) => x.ai?.title_zh && x.provider && /[一-鿿]/.test(x.ai.title_zh) && x.ai.title_zh.replace(/[^一-鿿]/g, '').length >= 4);
         return [it.ai.title_zh.replace(/[^一-鿿]/g, '').slice(0, 2), it.provider.split(/\\s+/)[0]]; }}""")
@@ -509,6 +545,20 @@ def ledger_checks(b, url, ok):
     pg.wait_for_timeout(400)
     ok("中文搜尋：兩個關鍵字（空白分隔＝AND）＋不分大小寫", total() == expect_n([kw[0].lower(), kw[1].lower()]) and 0 < total(), f"{kw[0]} {kw[1].upper()} → {total()} 筆")
     ok("搜尋寫進網址", "q=" in pg.url, pg.url[-60:])
+    # 多關鍵字：全部命中的排前面；另有「部分符合」區塊，全部命中為 0 時退而顯示命中最多關鍵字的（含說明字樣）
+    pg.fill("#q", f"{kw[0]} zzqq不存在")
+    pg.wait_for_timeout(400)
+    ok("搜尋部分符合：關鍵字之一不存在 → 完全符合 0 筆、改列部分符合並說明", total() == 0 and pg.locator("#partial").is_visible() and pg.locator("#partial .row").count() > 0
+       and "找不到完全符合的，以下是部分符合" in pg.locator("#partial").inner_text() and not pg.locator("#empty-all").is_visible(), pg.locator("#res").inner_text())
+    ok("搜尋部分符合：每一筆至少命中一個關鍵字", pg.evaluate(f"""() => [...document.querySelectorAll('#partial .row')].every((r) => {L}.byId.get(r.dataset.id)._hay.includes({json.dumps(kw[0].lower())}))"""))
+    pg.fill("#q", f"{kw[0]} {kw[1]} zzqq")
+    pg.wait_for_timeout(400)
+    h3 = pg.evaluate("""() => [...document.querySelectorAll('#partial .row')].slice(0, 8).map((r) => window.__ledger.byId.get(r.dataset.id)._qh)""")
+    ok("搜尋部分符合：命中關鍵字多的排前面（依命中數由多到少）", len(h3) > 0 and h3 == sorted(h3, reverse=True) and h3[0] >= 2, str(h3))
+    pg.fill("#q", "gemini 免費額度")
+    pg.wait_for_timeout(400)
+    ttl = pg.evaluate("() => [...document.querySelectorAll('#ledger .row .ttl a')].map((a) => a.textContent)")
+    ok("搜尋「gemini 免費額度」：Google Gemini API 免費方案找得到（部分符合也列出）", any("Gemini API" in t for t in ttl), str(ttl[:5]))
     pg.fill("#q", "免费")
     pg.wait_for_timeout(400)
     n_s, = [total()]
@@ -651,6 +701,7 @@ def ledger_checks(b, url, ok):
     # ---- 深淺色 ----
     ok("深淺色：跟隨系統（dark 情境預設是深色）", pg.evaluate("document.documentElement.hasAttribute('data-dark')") and pg.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(19, 19, 19)")
     low_dark, bad_dark = contrast_report(pg, ok, "深色")
+    pressed_pill_contrast(pg, ok, "深色")
     pg.locator("#featured .row").nth(2).locator(".line").click(position={"x": 400, "y": 10})
     for cls in ("mint", "yellow", "pink", "bone", "coral", "sky"):   # 頭條磚可能是任何一色
         pg.evaluate("c => { const r = document.querySelector('#featured .row.lead'); r.className = r.className.replace(/c-\\w+/, 'c-' + c); }", cls)
@@ -665,6 +716,7 @@ def ledger_checks(b, url, ok):
     pg.locator("#featured .row").nth(2).locator(".line").click(position={"x": 400, "y": 10}) if not pg.locator("#featured .row").nth(2).locator(".detail").is_visible() else None
     pg.screenshot(path=str(SHOTS / "ledger-desktop-light.png"))
     low_light, bad_light = contrast_report(pg, ok, "淺色")
+    pressed_pill_contrast(pg, ok, "淺色")
     for cls in ("mint", "yellow", "pink", "bone", "coral", "sky"):
         pg.evaluate("c => { const r = document.querySelector('#featured .row.lead'); r.className = r.className.replace(/c-\\w+/, 'c-' + c); }", cls)
         rep = pg.evaluate(CONTRAST_JS, [".row.lead .ttl a", ".row.lead .sum", ".row.lead .tile", ".row.lead .twl", ".row.lead .due", ".row.lead .val", ".row.lead .stamp", ".row.lead .rq"])
@@ -703,8 +755,8 @@ def ledger_checks(b, url, ok):
             hb = m.locator("#howbtn").bounding_box()
             ok("手機 390：圖例預設收起、「怎麼看？」鈕 ≥ 44px，點開才看到圖例", hb["height"] >= 44 and hb["width"] >= 44 and not m.locator(".legend").is_visible()
                and m.locator("#howbtn").get_attribute("aria-expanded") == "false")
-            ty = m.evaluate("() => { const t = document.querySelector('.types'); return { ov: getComputedStyle(t).overflowX, sc: t.scrollWidth > t.clientWidth, fade: getComputedStyle(t.closest('.filter-row'), '::after').content }; }")
-            ok("手機 390：類型 pill 列是水平捲動容器（overflow-x:auto、右緣淡出提示）且不造成整頁橫向捲動", ty["ov"] == "auto" and ty["sc"] and ty["fade"] != "none" and m.evaluate("document.documentElement.scrollWidth") <= 390, str(ty))
+            ty = m.evaluate("() => { const t = document.querySelector('.pills'); return { ov: getComputedStyle(t).overflowX, sc: t.scrollWidth > t.clientWidth, fade: getComputedStyle(t.closest('.filter-row'), '::after').content }; }")
+            ok("手機 390：類型 pill＋快速 pill 合成一列水平捲動容器（overflow-x:auto、右緣淡出提示）且不造成整頁橫向捲動", ty["ov"] == "auto" and ty["sc"] and ty["fade"] != "none" and m.evaluate("document.documentElement.scrollWidth") <= 390, str(ty))
         m.screenshot(path=str(SHOTS / ("ledger-mobile.png" if scheme == "light" else "ledger-mobile-dark.png")))
         if scheme == "light":
             m.click("#howbtn")
@@ -716,10 +768,10 @@ def ledger_checks(b, url, ok):
         n_sum = m.locator("#ledger .row .sum").count()
         ok(f"手機 390（{scheme}）：一句話重點與價值完整可讀（不截斷、沒有省略號／line-clamp）", n_sum > 20 and not [c for c in cut if c["bad"]], f"{n_sum} 則重點，被截斷：{[c['t'] for c in cut if c['bad']][:3]}")
         if scheme == "dark":
-            tt = m.evaluate("""() => { const sel = ['.xp', '.tbtn', '.cat', '.fopen', '.theme', '.dg a', '.sig a', '#q', '.more-wrap .btn', '#ledger .row .line', '.foot .toolink'];
+            tt = m.evaluate("""() => { const sel = ['.xp', '.tbtn', '.cat', '.qbtn', '.fopen', '.theme', '.dg a', '.sig a', '#q', '.more-wrap .btn', '#ledger .row .line', '.foot .toolink'];
                 const bad = []; let n = 0;
                 for (const s of sel) for (const e of document.querySelectorAll(s)) { if (!e.offsetParent) continue; const r = e.getBoundingClientRect(); n++;
-                    if (r.height < 43.5 || (['.xp', '.fopen', '.theme', '.cat', '.tbtn'].includes(s) && r.width < 43.5)) bad.push(s + ' ' + Math.round(r.width) + 'x' + Math.round(r.height)); }
+                    if (r.height < 43.5 || (['.xp', '.fopen', '.theme', '.cat', '.tbtn', '.qbtn'].includes(s) && r.width < 43.5)) bad.push(s + ' ' + Math.round(r.width) + 'x' + Math.round(r.height)); }
                 return { n, bad: bad.slice(0, 5), nbad: bad.length }; }""")
             ok("手機 390：觸控目標（展開鈕、類型鈕、分類、側欄連結、搜尋、整列）≥ 44px", tt["n"] > 40 and tt["nbad"] == 0, str(tt))
             m.locator("#featured .row").nth(1).locator(".line").click(position={"x": 100, "y": 10})
@@ -771,6 +823,256 @@ def ledger_checks(b, url, ok):
     sc.close()
 
 
+# 金額解析單元測試：(item, 期望)；期望 None＝不算金額，或 (幣別, 外幣金額)，換成美元用頁面上的 __ledger.FX
+AMOUNT_CASES = [
+    ({"value": "$594 monthly"}, None),                                   # monthly 不是獎金；不能把 m 當百萬
+    ({"value": "$100 more"}, ("USD", 100)),                              # more 的 m 不是單位
+    ({"value": "under $10M raised"}, None),                              # 資格門檻
+    ({"value": "NT$ 45,000 (月薪)"}, None),
+    ({"value": "NT$ 45,000 - 55,000 (月薪)"}, None),
+    ({"value": "NT$ 220 - 220 (時薪)"}, None),
+    ({"value": "NT$10 萬"}, ("TWD", 100000)),                            # 「萬」要認，且是新台幣不是美元
+    ({"value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬"}, ("TWD", 100000)),
+    ({"value": "總獎金 NT$32.7 萬"}, ("TWD", 327000)),
+    ({"value": "$1,000 credits"}, ("USD", 1000)),
+    ({"value": "$10K upon acceptance"}, ("USD", 10000)),
+    ({"value": "最高 US$ 2,500"}, ("USD", 2500)),
+    ({"value": "每案 €1.5M，總預算 €3M"}, ("EUR", 1.5e6)),                # 總預算不算
+    ({"value": "每案 £100,000–£500,000"}, ("GBP", 500000)),
+    ({"value": "RMB 15 API voucher for new users"}, ("CNY", 15)),
+    ({"value": "10元体验金"}, ("CNY", 10)),
+    ({"value": "₹100 in free credits"}, ("INR", 100)),
+    ({"value": "₩1,000,000 지원"}, ("KRW", 1000000)),
+    ({"value": "¥50,000 (JPY) grant"}, ("JPY", 50000)),
+    ({"value": "$5 million in credits"}, ("USD", 5e6)),
+    ({"value": "Full Team plan at $12 per seat per month for up to 20 seats"}, None),
+    ({"value": "Students get $20/month of v0 credits for 1 year"}, None),
+    ({"value": "Discounted rate of $0.25 per hour"}, None),
+    ({"value": "Max yearly $124.80 for the first year, then $178.80 a year"}, None),
+    ({"value": "waived for three years, up to €1 million in revenue"}, None),
+    ({"value": "Payment fees waived on the first USD 25,000,000 processed"}, None),
+    # ---- F2 第二輪複審（B-4／B-11）：真實資料裡誤判過的「規模、門檻、總獎池」不是可領金額 ----
+    ({"value": "Payment or FX fees waived on the first USD 25,000,000 processed or the first USD 10,000,000 in foreign exchange."}, None),   # Airwallex
+    ({"value": "First USD 3 million in billed revenue is free"}, None),                                  # Solvimon
+    ({"value": "Chargebee Billing completely free until $1 million in cumulative billing"}, None),
+    ({"value": "Factory credits for open-source maintainers, from a total pool of up to $1 million"}, None),   # 總獎池：單一參加者領不到
+    ({"value": "50,000 point sign up bonus after depositing $100,000 into a Brex business account"}, None),
+    ({"value": "First year free with full subscription-management access for up to $100,000 in processed transactions"}, None),   # Myfundbox
+    ({"value": "50% off Dash0 list price in year one, applied to a maximum of $100,000 in first-year spend."}, None),
+    ({"value": "Payment processing fees waived on the next EUR 75,000 in payment volume."}, None),        # Mollie
+    ({"value": "Free for startups with $5M+ revenue"}, None),
+    ({"value": "$1M prize pool"}, None),
+    ({"value": "營收 NT$500 萬以上的公司"}, None),
+    ({"value": "NT$500 萬營收以下"}, None),
+    ({"value": "年營收達 US$5M"}, None),
+    ({"value": "交易額 NT$300 萬"}, None),
+    ({"value": "儲值滿 NT$1,000 送 NT$300"}, ("TWD", 300)),                                              # 門檻不算、贈送的才算
+    ({"value": "消費滿 $50 現折 $5"}, ("USD", 5)),
+    ({"value": "募資 US$2M 以下的新創"}, None),
+    ({"value": "Referrer and new user each get a random $5-$500 RunPod credit after $10 spend."}, ("USD", 500)),
+    # 不能誤殺：金額是可領的東西，後面雖然有 revenue／spend／funding 字眼，但中間隔著 credits／for／with／when 這類分界
+    ({"value": "Up to $100,000 in credits for startups with revenue under $1M"}, ("USD", 100000)),
+    ({"value": "$200 credit when you spend $500"}, ("USD", 200)),
+    ({"value": "Up to $150,000 in credits for VC-funded startups"}, ("USD", 150000)),
+    ({"value": "Up to $350K in credits for 1 year"}, ("USD", 350000)),
+    ({"value": "每案 €1M，總獎金 €5M"}, ("EUR", 5e6)),
+    # B-11：簡體與人民幣
+    ({"value": "最高 100万元人民币", "region": ["taiwan"]}, ("CNY", 1e6)),                              # 元人民币：不因 region=taiwan 當新台幣
+    ({"value": "5000 元人民幣", "region": ["taiwan"]}, ("CNY", 5000)),
+    ({"value": "人民币 200 元代金券"}, ("CNY", 200)),
+    ({"value": "新台币 3 万元"}, ("TWD", 30000)),
+    ({"value": "总奖金 10亿人民币"}, ("CNY", 1e9)),
+    ({"value": "奖金 5万美元"}, ("USD", 50000)),
+    ({"value": "最高 100万元", "region": ["taiwan"]}, ("TWD", 1e6)),                                     # 單寫「元」：台灣項目仍當新台幣
+    ({"value": "500万Tokens"}, None),                                    # 沒有幣別
+    ({"value": "3000 积分"}, None),
+    ({"value": "每月最高補助 NT$ 3,000"}, None),
+    ({"value": "新台幣 3 萬元"}, ("TWD", 30000)),
+    ({"value": "1000元", "region": ["taiwan"]}, ("TWD", 1000)),           # 單寫「元」：台灣項目當新台幣
+    ({"value": "$1", "prize_usd": 5000}, ("USD", 5000)),                 # prize_usd 優先
+    ({"value": ""}, None),
+    ({"value": None}, None),
+]
+
+
+def ledger_f2_checks(b, url, ok):
+    """F2 審查修正的前端驗收：金額解析、免綁卡／免公司語意、長期／未標示、價值欄、簡繁、限學生、手機首屏與頁首、圖例、本週新增合併類似項目。"""
+    import re
+    from urllib.parse import quote
+    L = "window.__ledger"
+    ctx = b.new_context(viewport={"width": 1440, "height": 900}, color_scheme="light")
+    pg = ctx.new_page()
+
+    def fresh(page, tail):   # 先離開再進來，確保是一次全新載入（只換 hash 不會重載頁面）
+        page.goto("about:blank")
+        page.goto(url + tail)
+        page.wait_for_selector("body[data-full]")
+    errs = []
+    pg.on("pageerror", lambda e: errs.append(str(e)))
+    pg.goto(url)
+    pg.wait_for_selector("body[data-ready]", timeout=10000)
+    pg.wait_for_selector("body[data-full]", timeout=10000)
+
+    # ---- 1. 金額解析 ----
+    fx = pg.evaluate(f"{L}.FX")
+    bad = []
+    for it, exp in AMOUNT_CASES:
+        got = pg.evaluate(f"(it) => {L}.amountOf(it)", it)
+        want = None if exp is None else exp[1] * fx[exp[0]]
+        if not ((got is None and want is None) or (got is not None and want is not None and abs(got - want) <= max(1e-6, want * 1e-9))):
+            bad.append((it.get("value"), got, want))
+    ok(f"金額解析：{len(AMOUNT_CASES)} 個案例（monthly／more／under／月薪／萬／六種幣別／總預算／資格門檻／prize_usd 優先）都對", not bad, str(bad[:3]))
+    wage = pg.evaluate(f"""() => {{ const L = {L}; const w = L.items.filter((it) => !(it.prize_usd > 0) && /月薪|時薪/.test(it.value || '')); return [w.length, w.filter((it) => it._amt !== null).length]; }}""")
+    ok("金額解析：資料裡的月薪、時薪項目（value 寫月薪／時薪）_amt 都是 null，不會進「有標金額」", wage[1] == 0, f"月薪／時薪 {wage[0]} 筆、誤算 {wage[1]} 筆")
+    pg.select_option("#f-sort", "amt")
+    am = pg.evaluate(f"() => {L}.compute().more.map((it) => it._amt || 0)")   # 整個「其他」區（不只畫出來的前 50 筆）
+    ok("金額最高排序：由大到小，沒有金額的在最後", am == sorted(am, reverse=True) and am[0] > 0 and am[-1] == 0, str(am[:4]))
+    pg.select_option("#f-sort", "pick")
+
+    # ---- 3. 沒截止日：長期／未標示 ----
+    pg.select_option("#f-due", "none")
+    lab = pg.evaluate(f"""() => [...document.querySelectorAll('#ledger .row')].map((r) => {{ const it = {L}.byId.get(r.dataset.id);
+        return [it.category, r.querySelector('.due').textContent.trim(), {L}.ongoing(it)]; }})""")
+    kinds = {t for _, t, _ in lab}
+    ok("沒截止日：只有「長期」「未標示」兩種字，且「長期」＝資料明確是常態方案（credit／startup／checkin、有 validity、寫永久）",
+       kinds <= {"長期", "未標示"} and all((t == "長期") == o for _, t, o in lab) and "長期" in kinds and "未標示" in kinds
+       and all(c != "hackathon" or t == "未標示" for c, t, _ in lab), str({(c, t) for c, t, _ in lab}))
+    mm = pg.evaluate("""() => { const bad = []; for (const row of [...document.querySelectorAll('#ledger .row')].slice(0, 120)) {
+        const d = row.querySelector('.due').textContent.trim(); if (!row.classList.contains('open')) row.querySelector('.xp').click();
+        const dd = [...row.querySelectorAll('.facts div')].find((x) => x.querySelector('dt').textContent === '截止').textContent;
+        if (d === '長期' ? !dd.includes('長期') : !dd.includes('未標示')) bad.push([d, dd]); } return bad; }""")
+    ok("列表與展開一致：列內寫「長期」展開也寫長期、寫「未標示」展開也寫未標示", not mm, str(mm[:2]))
+    pg.select_option("#f-due", "")
+    og = pg.evaluate(f"""() => {{ const L = {L}; const o = (category, title, value, extra) => L.ongoing(Object.assign({{ category, title, value, ai: null }}, extra || {{}}));
+        return {{
+          std: o('credit', 'Acme Cloud Credits', '$1,000 credits'),
+          limited: [o('credit', 'Acme Limited Time Offer', '$1,000 credits'), o('startup', 'Acme Startups', 'Limited time: $5,000 credits'), o('credit', '某某雲 限時免費額度', ''), o('credit', '某某雲 限免活動', ''),
+                    o('startup', 'Acme', 'applications paused until further notice'), o('credit', '某某 期間限定方案', ''), o('startup', '某某新創方案（暫停受理）', '')],
+          perm: [o('grant', '某補助', '常態受理'), o('deal', '某折扣', '常年受理，隨時申請'), o('grant', 'Acme grant', 'Applications reviewed on a rolling basis'), o('deal', 'Acme', 'Rolling applications')],
+          notPerm: [o('grant', '某補助', ''), o('deal', 'Acme deal', '50% off for 12 months'), o('hackathon', 'Hack', '常態受理'), o('deal', 'Acme', 'Free rolling-week allowance'), o('grant', 'Acme', 'Rolling 12 months of support')],
+        }}; }}""")
+    ok("長期／未標示（B-9）：credit／startup 的標題或 value 寫 Limited Time、限時、限免、期間限定、applications paused、暫停 → 不是長期（顯示「未標示」）；一般 credit 仍是長期",
+       og["std"] is True and not any(og["limited"]), str(og))
+    ok("長期／未標示（B-9）：「常態受理」「常年受理」「隨時申請」「rolling」→ 長期；沒寫的補助／折扣、賽事仍是未標示",
+       all(og["perm"]) and not any(og["notPerm"]), str(og))
+
+    # ---- 4／5. 價值欄：兩行、title 全文、簡→繁 ----
+    pg.goto(url + "?q=" + quote("訓練費"))
+    pg.wait_for_selector("body[data-full]")
+    v = pg.evaluate("""() => { const e = document.querySelector('#ledger .row:not(.lead) .val'); const cs = getComputedStyle(e);
+        return { t: e.textContent, title: e.title, clamp: cs.webkitLineClamp, vis: e.scrollHeight <= e.clientHeight + 1, lines: Math.round(e.getBoundingClientRect().height / parseFloat(cs.lineHeight)) }; }""")
+    ok("價值欄（桌機）：最多兩行、title 有全文；「訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬」在列內完整看得到限制",
+       v["clamp"] == "2" and v["lines"] <= 2 and "學員先自付" in v["title"] and "學員先自付" in v["t"] and v["vis"], str(v))
+    tr = pg.evaluate(f"""() => {{ const L = {L}; const it = L.items.find((x) => x._live && /[积额费级]/.test(x.value || '')); return it ? [it.id, it.value] : null; }}""")
+    if tr:
+        fresh(pg, "#" + quote(tr[0]))
+        pg.wait_for_selector("#ledger .row.open")
+        shown = pg.evaluate("() => [document.querySelector('.row.open .val').textContent, [...document.querySelectorAll('.row.open .facts div')].find((x) => x.querySelector('dt').textContent === '價值').querySelector('dd').textContent]")
+        ok("價值欄：簡體 value 顯示時轉成繁體（列內與展開都是；資料本身不改）", not re.search("[积额费级]", "".join(shown)) and pg.evaluate(f"{L}.byId.get(decodeURIComponent(location.hash.slice(1))).value") == tr[1], f"{tr[1]} → {shown}")
+    else:
+        ok("價值欄：簡體 value 顯示時轉成繁體（資料裡目前沒有簡體 value，略過）", True)
+
+    # ---- 6. 限學生 ----
+    st = pg.evaluate(f"""() => {{ const it = {L}.items.find((x) => x._live && x._tw !== 'no' && x.student_only === true); return it && it.id; }}""")
+    ok("限學生：資料裡有 student_only===true 的項目可驗", bool(st))
+    if st:
+        fresh(pg, "#" + quote(st))
+        pg.wait_for_selector("#ledger .row.open")
+        n = pg.evaluate("() => ({ row: document.querySelectorAll('.row.open .ttl .stu').length, detail: document.querySelectorAll('.row.open .facts .stu').length, txt: document.querySelector('.row.open .ttl .stu').textContent })")
+        notst = pg.evaluate(f"""() => [...document.querySelectorAll('#ledger .row')].filter((r) => !({L}.byId.get(r.dataset.id).student_only === true)).every((r) => !r.querySelector('.stu'))""")
+        ok("限學生：student_only 的列內與展開都有「限學生」小標（寫字），其他列沒有", n["row"] == 1 and n["detail"] == 1 and n["txt"] == "限學生" and notst, str(n))
+        pg.close()
+    ctx.close()
+    for scheme in ("light", "dark"):
+        cx = b.new_context(viewport={"width": 1440, "height": 900}, color_scheme=scheme)
+        p2 = cx.new_page()
+        p2.goto(url + "#" + quote(st or ""))
+        p2.wait_for_selector("body[data-full]")
+        p2.wait_for_selector("#ledger .row.open")
+        rep = p2.evaluate(CONTRAST_JS, [".row .stu", ".row.open .facts .stu", ".legend .lg-req .rq.yes", ".legend .lg-req .rq.unk", ".row .due.none"])
+        ok(f"對比度（{scheme}）：限學生小標、圖例的要公司／公司? 小標、長期／未標示 ≥ 4.5:1", rep and all(not r.get("missing") and r["ratio"] >= 4.5 for r in rep), str(rep))
+        cx.close()
+
+    # ---- 8. 圖例；2. 免綁卡 pill 說明 ----
+    ctx = b.new_context(viewport={"width": 1440, "height": 900})
+    pg = ctx.new_page()
+    pg.goto(url)
+    pg.wait_for_selector("body[data-full]")
+    lg = pg.locator(".legend").inner_text()
+    ok("圖例：「可以」＝AI 判讀台灣人能申請、「未確認」＝原文沒寫清楚或判斷不出（兩者分得開）；說明「公司?」「卡?」是官方沒寫", "AI 判讀台灣人能申請" in lg and "原文沒寫清楚" in lg
+       and "官方沒擋台灣" not in lg and "公司?" in lg and "卡?" in lg and "官方沒寫" in lg and pg.locator(".legend svg").count() == 3, lg.replace("\n", " | "))
+
+    # ---- 10. 本週新增：相似項目合併 ----
+    g = pg.evaluate(f"""() => {{ const L = {L}; const c = L.compute(); const G = L.groupSimilar(c.fresh);
+        const dom = [...document.querySelectorAll('#new > .rows > .row')].map((r) => L.byId.get(r.dataset.id));
+        let cross = 0;   // 畫面上的領頭項目：同提供者兩兩之間不能再有 bigram Jaccard ≥ 0.6
+        for (let i = 0; i < dom.length; i++) for (let j = i + 1; j < dom.length; j++) if (dom[i].provider && dom[i].provider === dom[j].provider && L.titleSim(dom[i], dom[j]) >= 0.6) cross++;
+        let weak = 0;    // 被收起來的，一定要跟同組某一筆同提供者且相似度 ≥ 0.6
+        for (const [lid, arr] of G.sims) {{ const grp = [L.byId.get(lid), ...arr]; for (const x of arr) if (!grp.some((y) => y !== x && y.provider === x.provider && L.titleSim(y, x) >= 0.6)) weak++; }}
+        return {{ fresh: c.fresh.length, leaders: G.leaders.length, nsim: [...G.sims.values()].reduce((a, v) => a + v.length, 0), cross, weak,
+                 btns: [...document.querySelectorAll('#new .simbtn')].map((x) => x.textContent), first: [...G.sims.values()][0]?.[0]?.id }}; }}""")
+    ok("本週新增：只收「同提供者＋標題（去掉提供者名）字元 bigram Jaccard ≥ 0.6」的；畫面上的領頭互相都不相似、被收起的都跟同組某一筆相似", g["leaders"] + g["nsim"] == g["fresh"] and g["cross"] == 0 and g["weak"] == 0, str(g))
+    gs = pg.evaluate(f"""() => {{ const L = {L}; const mk = (id, provider, title, extra) => Object.assign({{ id, provider, title, ai: {{ title_zh: title }}, category: 'hackathon', claim_deadline: '2026-12-13' }}, extra || {{}});
+        const run = (arr) => {{ const G = L.groupSimilar(arr); return [G.leaders.length, [...G.sims.values()].reduce((a, v) => a + v.length, 0)]; }};
+        return {{
+          hostinger: run([mk('a', 'Hostinger', 'Hostinger Agent 黑色星期五'), mk('b', 'Hostinger', 'Hostinger VPS 黑色星期五優惠'), mk('c', 'Hostinger', 'Hostinger 託管 OpenClaw 網路週')]),
+          rogue: run([mk('1', 'Luma', '2026 倫敦惡意 AI 早期預警與歸因黑客松'), mk('2', 'Luma', '惡意 AI：早期預警與歸因黑客松'), mk('3', 'Luma', '流氓AI：早期預警與歸因黑客松'), mk('4', 'Luma', '叛逃AI：早期預警與歸因黑客松'), mk('5', 'Luma', '惡意AI：早期預警與歸因黑客松')]),
+          sameTitleOtherProvider: run([mk('x', 'A 公司', '春季黑客松 2027'), mk('y', 'B 公司', '春季黑客松 2027')]),
+          noProvider: run([mk('p', '', '春季黑客松 2027'), mk('q', '', '春季黑客松 2027')]),
+          sameDayDevpost: run([mk('d1', 'Devpost', 'Green Shift Hacks'), mk('d2', 'Devpost', 'Taskforge'), mk('d3', 'Devpost', 'Peninsula Innovation Hackathon')]),
+          prefix8: run([mk('e1', 'Acme', '台灣開發者大會報名：第一梯次實作營'), mk('e2', 'Acme', '台灣開發者大會報名：企業參訪行程')]),
+        }}; }}""")
+    ok("本週新增 groupSimilar：Hostinger 三檔不同促銷（Agent／VPS／OpenClaw）不被收、Rogue AI 的五種譯名收成一組（1 領頭＋4）",
+       gs["hostinger"] == [3, 0] and gs["rogue"] == [1, 4], str(gs))
+    ok("本週新增 groupSimilar：不同提供者／沒寫提供者的同名項目不收、同提供者同截止日同類型但標題不像的（Devpost）不收、只靠標題前 8 字相同的（同批不同活動）不收",
+       gs["sameTitleOtherProvider"] == [2, 0] and gs["noProvider"] == [2, 0] and gs["sameDayDevpost"] == [3, 0] and gs["prefix8"] == [2, 0], str(gs))
+    if g["first"]:
+        fresh(pg, "#" + quote(g["first"]))
+        pg.wait_for_selector("#new .simbtn")
+        btn = pg.locator("#new .simbtn").first
+        t0, c0 = btn.inner_text(), pg.locator("#new .row").count()
+        ok("本週新增：深連結到被收合的類似項目，會自動展開那一組（按鈕寫「收起 N 筆類似」、aria-expanded=true）", t0.startswith("收起") and btn.get_attribute("aria-expanded") == "true")
+        btn.click()
+        ok("本週新增：按「收起」把類似項目收回去、再按「另有 N 筆類似」展開", pg.locator("#new .simbtn").first.inner_text().startswith("另有") and pg.locator("#new .row").count() < c0
+           and (pg.locator("#new .simbtn").first.click() or True) and pg.locator("#new .row").count() == c0)
+    ok("F2：桌面沒有 JS 錯誤", not errs, "; ".join(errs[:2]))
+    ctx.close()
+
+    # ---- 7／9. 手機 390×844：頁首壓低、首屏至少兩筆完整精選、說明句、pill 列 ----
+    for scheme in ("light", "dark"):
+        mc = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True, color_scheme=scheme)
+        m = mc.new_page()
+        m.goto(url)
+        m.wait_for_selector("body[data-full]")
+        fs = m.evaluate("() => [...document.querySelectorAll('#featured .row')].map((r) => { const b = r.getBoundingClientRect(); return [Math.round(b.top), Math.round(b.bottom)]; })")
+        full = [f for f in fs if f[0] >= 0 and f[1] <= 844]
+        ok(f"手機 390×844（{scheme}）：首屏至少 2 筆完整精選（頭條＋下一筆）", len(full) >= 2, f"完整 {len(full)} 筆 {fs[:4]}")
+        hd = m.evaluate("() => ({ top: Math.round(document.querySelector('.top').getBoundingClientRect().bottom), feat: Math.round(document.querySelector('#featured').getBoundingClientRect().top), intro: document.querySelector('.intro-row p').innerText })")
+        ok(f"手機 390（{scheme}）：頁首＋說明壓低（精選區塊 top ≤ 260px）、看得到產品說明句", hd["feat"] <= 260 and "台灣人能免費拿" in hd["intro"], str(hd))
+        sr = m.evaluate("() => { const s = document.querySelector('#search').getBoundingClientRect(), f = document.querySelector('#fopen').getBoundingClientRect(); return [Math.round(s.top), Math.round(f.top), Math.round(s.height), Math.round(f.height)]; }")
+        ok(f"手機 390（{scheme}）：搜尋框與「篩選」鈕同一列、高度 ≥ 44px", abs(sr[0] - sr[1]) <= 2 and sr[2] >= 43.5 and sr[3] >= 43.5, str(sr))
+        pl = m.evaluate("""() => { const pr = document.querySelector('.pills').getBoundingClientRect();
+            return { rows: new Set([...document.querySelectorAll('.pills button')].map((b) => Math.round(b.getBoundingClientRect().top))).size,
+                     fullQuick: [...document.querySelectorAll('.pills .qbtn')].filter((b) => b.getBoundingClientRect().left >= 0 && b.getBoundingClientRect().right <= 390).length,
+                     quickFirst: Math.max(...[...document.querySelectorAll('.pills .qbtn')].map((b) => b.getBoundingClientRect().right)) <= Math.min(...[...document.querySelectorAll('.pills .tbtn')].map((b) => b.getBoundingClientRect().left)) + 1,
+                     fullTypes: [...document.querySelectorAll('.pills .tbtn')].filter((b) => b.getBoundingClientRect().right <= 390).length,
+                     h: Math.min(...[...document.querySelectorAll('.pills button')].map((b) => b.getBoundingClientRect().height)), label: document.querySelector('.tbtn[data-type=grant]').innerText.trim() }; }""")
+        ok(f"手機 390（{scheme}）：快速 pill 在類型 pill 前面、4 顆快速 pill 首屏完整露出、同一列水平捲動、高 ≥ 44px、「補助就業」字樣不變（B-8）", pl["rows"] == 1 and pl["quickFirst"] and pl["fullQuick"] == 4 and pl["h"] >= 43.5 and pl["label"] == "補助就業", str(pl))
+        sc = m.evaluate("() => { const p = document.querySelector('.pills'); return [p.scrollWidth > p.clientWidth + 8, getComputedStyle(p).overflowX]; }")
+        ok(f"手機 390（{scheme}）：快速＋類型 pill 這一列超出一屏，要靠水平捲動看後面的類型（overflow-x:auto）", sc[0] and sc[1] == "auto", str(sc))
+        if scheme == "light":
+            m.click("#howbtn")
+            lg = m.locator(".legend").inner_text()
+            ok("手機 390：「怎麼看？」圖例有「公司?」「卡?」的說明", "公司?" in lg and "卡?" in lg and "官方沒寫" in lg and "需要公司" in lg)
+            m.screenshot(path=str(SHOTS / "f2-mobile-legend.png"))
+            m.click("#howbtn")
+        m.evaluate("window.scrollTo(0, 0)")
+        m.screenshot(path=str(SHOTS / f"f2-mobile-top-{scheme}.png"))
+        bad = m.evaluate("() => [...document.querySelectorAll('.simbtn')].filter((x) => x.getBoundingClientRect().height < 43.5).length")
+        ok(f"手機 390（{scheme}）：無橫向捲動、「另有 N 筆類似」鈕 ≥ 44px", m.evaluate("document.documentElement.scrollWidth") <= 390 and bad == 0)
+        mc.close()
+
+
 def ledger_static_checks(b, surl, ok):
     """唯讀版（build_site 輸出 + 靜態 server）上的帳本：lite.json、slug 分享網址、首屏效能、不打 /api。"""
     from urllib.parse import quote
@@ -785,7 +1087,38 @@ def ledger_static_checks(b, surl, ok):
         p.wait_for_function("window.__firstRow > 0", timeout=10000)
         times.append(round(p.evaluate("window.__firstRow")))
         c.close()
-    ok("首屏效能（唯讀版、lite.json、本機）：navigation 到第一筆列出現 < 2000ms", max(times) < 2000, f"5 次：{times} ms（本機 loopback、無網路節流）")
+    ok("首屏效能（唯讀版、home.json、本機）：navigation 到第一筆列出現 < 2000ms", max(times) < 2000, f"5 次：{times} ms（本機 loopback、無網路節流）")
+
+    # --- 首屏請求順序：先拿 home.json（首屏只等它），lite.json 等首屏畫完才抓 ---
+    c0 = b.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+    p0 = c0.new_page()
+    seq, held = [], []
+    p0.on("request", lambda r: r.url.endswith(".json") and seq.append(r.url.rsplit("/", 1)[-1]))
+    p0.route("**/data/lite.json", lambda rt: held.append(rt))   # 先擋住 lite.json，確認只靠 home.json 就能畫首屏
+    p0.goto(surl)
+    p0.wait_for_selector("body[data-ready]")
+    p0.wait_for_timeout(300)
+    st = p0.evaluate("""() => ({ partial: window.__ledger.partial, rows: document.querySelectorAll('#featured .row').length, fresh: document.querySelectorAll('#new .row').length,
+        cats: [...document.querySelectorAll('#cats .cc')].map((e) => +e.textContent), due: document.querySelectorAll('#due li li').length, res: document.querySelector('#res').innerText,
+        full: document.body.dataset.full || '' })""")
+    ok("唯讀版首屏請求：第一個資料請求是 data/home.json、且只請求一次（preload 與程式共用）", seq[:1] == ["home.json"] and seq.count("home.json") == 1, str(seq))
+    ok("唯讀版首屏請求：lite.json 在 home.json 之後才請求（不搶頻寬）", "lite.json" in seq and seq.index("lite.json") > seq.index("home.json"), str(seq))
+    ok("唯讀版首屏：lite.json 還沒到時，只靠 home.json 就有精選、本週新增、即將截止、分類入口筆數", st["partial"] is True and st["rows"] >= 3 and st["fresh"] > 0
+       and st["due"] > 0 and sum(st["cats"]) > 100 and "載入中" in st["res"] and not st["full"], str(st))
+    p0.click('.qbtn[data-q="nocard"]')
+    ok("唯讀版首屏：lite.json 未到時按快速 pill 不當掉，先記下條件並顯示載入中", "nocard=1" in p0.url and "載入中" in p0.locator("#res").inner_text()
+       and p0.get_attribute('.qbtn[data-q="nocard"]', "aria-pressed") == "true" and p0.locator("#ledger.pending").count() == 1)
+    for rt in held:
+        rt.continue_()
+    p0.wait_for_selector("body[data-full]", timeout=10000)
+    ok("唯讀版：lite.json 到了之後套用先前點的篩選（免綁卡）並補齊「其他有效項目」", p0.evaluate("""() => { const L = window.__ledger; const rows = [...document.querySelectorAll('#ledger .row')];
+        return !L.partial && rows.length > 40 && rows.every((r) => { const it = L.byId.get(r.dataset.id); return it.requires_card !== true && it.ai?.needs_card !== true; }); }""")
+       and "顯示" in p0.locator("#res").inner_text() and p0.locator("#ledger.pending").count() == 0)
+    p0.unroute("**/data/lite.json")
+    p0.goto(surl + "?q=gemini")
+    p0.wait_for_selector("body[data-ready]")
+    ok("唯讀版：網址帶搜尋參數時直接等 lite.json、不先畫首頁後再變", p0.evaluate("!window.__ledger.partial") and p0.locator("#ledger .row").count() > 0 and p0.input_value("#q") == "gemini" and "?q=gemini" in p0.url)
+    c0.close()
 
     c = b.new_context(viewport={"width": 1440, "height": 900}, permissions=["clipboard-read", "clipboard-write"])
     pg = c.new_page()
@@ -794,9 +1127,9 @@ def ledger_static_checks(b, surl, ok):
     pg.on("request", lambda r: "/api/" in r.url and api.append(r.url))
     pg.on("response", lambda r: urls.append((r.url.rsplit("/", 2)[-1], r.status)))
     pg.goto(surl)
-    pg.wait_for_selector("body[data-ready]")
+    pg.wait_for_selector("body[data-full]")
     pg.wait_for_selector("body[data-sig-ready]")
-    ok("唯讀版帳本：讀 data/lite.json、signals 讀 data/signals.json、不打 /api", ("lite.json", 200) in urls and ("signals.json", 200) in urls and not api and pg.locator("#ledger .row").count() > 20, str(urls[:6]))
+    ok("唯讀版帳本：先讀 data/home.json、再讀 data/lite.json、signals 讀 data/signals.json、不打 /api", ("home.json", 200) in urls and ("lite.json", 200) in urls and ("signals.json", 200) in urls and not api and pg.locator("#ledger .row").count() > 20, str(urls[:6]))
     ok("唯讀版帳本：沒有外部資源請求", not [u for u in pg.evaluate("performance.getEntriesByType('resource').map((e) => e.name)") if not u.startswith(surl)])
     lite_keys = pg.evaluate("Object.keys(window.__ledger.items[0]).filter((k) => !k.startsWith('_'))")
     ok("唯讀版帳本：只用 lite.json 的鍵（沒有 description／eligibility／extra／review）", not ({"description", "eligibility", "extra", "review", "refs"} & set(lite_keys)), str(lite_keys))
@@ -812,6 +1145,14 @@ def ledger_static_checks(b, surl, ok):
     pg.goto(surl + "#" + quote(info[0], safe=""))
     pg.wait_for_selector("#ledger .row.open")
     ok("唯讀版：index.html#<id> 深連結展開", pg.locator("#ledger .row.open").get_attribute("data-id") == info[0])
+    home_ids = {i["id"] for i in json.load(urllib.request.urlopen(surl + "data/home.json", timeout=5))["items"]}
+    lite_items = json.load(urllib.request.urlopen(surl + "data/lite.json", timeout=5))["items"]
+    far = next(i["id"] for i in lite_items if i["id"] not in home_ids and i["status"] == "active" and not i.get("claim_deadline") and (i.get("ai") or {}).get("tw") != "no")
+    pg3 = c.new_page()   # 換新頁：只改 hash 不會重新載入，前一頁展開的列會留著
+    pg3.goto(surl + "#" + quote(far, safe=""))
+    pg3.wait_for_selector("#ledger .row.open", timeout=10000)
+    ok("唯讀版：深連結的項目不在 home.json 裡，等 lite.json 到了仍會展開", pg3.locator("#ledger .row.open").count() == 1 and pg3.locator("#ledger .row.open").get_attribute("data-id") == far)
+    pg3.close()
     ok("唯讀版帳本：沒有 JS 錯誤", not errors, "; ".join(errors[:2]))
     pg.screenshot(path=str(SHOTS / "ledger-static.png"))
     # lite.json 404 → 退回 data.json
@@ -820,7 +1161,7 @@ def ledger_static_checks(b, surl, ok):
     pg2.on("response", lambda r: seen.append((r.url.rsplit("/", 1)[-1], r.status)))
     pg2.route("**/data/lite.json", lambda rt: rt.fulfill(status=404, body="nope"))
     pg2.goto(surl)
-    pg2.wait_for_selector("body[data-ready]")
+    pg2.wait_for_selector("body[data-full]")
     ok("lite.json 404 → 退回 data/data.json 仍能顯示", ("data.json", 200) in seen and pg2.locator("#ledger .row").count() > 20, str(seen[:6]))
     c.close()
 
@@ -1032,6 +1373,9 @@ def main():
                     # ===== 分流收件匣 =====
                     pg.click('[data-view="inbox"]')
                     pg.wait_for_selector(".ib .rw")
+                    # 預設資料夾（新出現／今天截止）筆數依當天資料而定，可能不夠測 y/l/n/d；切到「收件匣」全部
+                    pg.click('[data-act="tr-folder"][data-v="inbox"]')
+                    pg.wait_for_selector(".ib .rw.on")
                     first = pg.locator(".rw.on").get_attribute("data-id")
                     pg.screenshot(path=str(SHOTS / "inbox.png"))
                     pg.locator("body").click(position={"x": 5, "y": 5})
@@ -1282,6 +1626,7 @@ def main():
             m.screenshot(path=str(SHOTS / "mobile-dir.png"))
             ai_checks(b, url + "tool.html", ok)
             ledger_checks(b, url, ok)
+            ledger_f2_checks(b, url, ok)
             static_checks(b, a.port + 1, ok)
             b.close()
     finally:

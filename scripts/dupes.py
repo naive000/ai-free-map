@@ -17,6 +17,12 @@
   - 截止日都是空的不算「截止日相同」；職缺、課程不同供應商時，截止日相同也不算（不同公司的同名職缺）
 
 重複筆數 ＝ 各組（筆數 − 1）的總和，也就是多出來的卡片數；重複率 ＝ 重複筆數 ÷ active 總數。
+
+另有「同網址＋同分類」資訊檢查（不影響 exit code）：(a) 規則排除了來源有交集的對（同一來源裡的分層方案、同頁多方案），
+這裡把它們單獨列出來給人看，分三類：
+  - 同方案（merge 應已併）：同供應商、價值文字或美元金額相同、標題相近 —— merge.same_offer 的條件，剩下的代表規則漏了
+  - 待人工判斷：同供應商、標題相近，但價值文字不同、標題也沒有分層字樣（Tier／Level／Stage／Cohort／金額…）—— 例如 Auth0 for Startups 與 …Plan
+  - 分層／同頁多方案：其餘（Tier 2／Tier 3、同一頁面的多家優惠、OpenCode 模型清單），merge 刻意不併
 """
 import collections
 import json
@@ -131,6 +137,46 @@ def rate(items):
     return groups, n, total, (n / total if total else 0.0)
 
 
+
+
+def same_url_category(items):
+    """只看 active。回傳 (組清單, 多出筆數, active 總數)；組 = {"ids", "kind"}，kind 見模組說明。
+    只收 (a) 規則排除掉的對：同分類、同網址（有路徑）、學生旗標相同、來源有交集。"""
+    import merge
+    act = sorted((i for i in items if i.get("status") == "active"), key=lambda i: i["id"])
+    by = collections.defaultdict(list)
+    for i in act:
+        k, has = norm_url(i.get("url"))
+        if has:
+            by[(i["category"], k, bool(i.get("student_only")))].append(i)
+    out = []
+    for grp in by.values():
+        if len(grp) < 2:
+            continue
+        kind = "分層／同頁多方案"
+        for x in range(len(grp)):
+            for y in range(x + 1, len(grp)):
+                a, b = grp[x], grp[y]
+                if a.get("provider_key") != b.get("provider_key") or not (_sources(a) & _sources(b)):
+                    continue
+                ta, tb = merge._tokens(a["title"], a["provider"]), merge._tokens(b["title"], b["provider"])
+                if not ta or not tb or len(ta & tb) / len(ta | tb) < 0.5:
+                    continue
+                same = merge.same_offer(a, b)
+                if same:
+                    kind = "同方案（merge 應已併）"
+                    break
+                subset, diff = merge.title_diff(a["title"], b["title"])
+                # 一邊的字是另一邊的子集（只多了 Plan、Credits 這類字），而且多的字不是分層字樣或數字
+                if kind == "分層／同頁多方案" and subset and not (diff & merge.TIER_WORDS or any(w.isdigit() for w in diff)):
+                    kind = "待人工判斷"
+            if kind == "同方案（merge 應已併）":
+                break
+        out.append({"ids": [i["id"] for i in grp], "kind": kind})
+    out.sort(key=lambda g: g["ids"][0])
+    return out, sum(len(g["ids"]) - 1 for g in out), len(act)
+
+
 def main():
     p = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "data" / "data.json"
     data = json.loads(p.read_text())
@@ -143,6 +189,18 @@ def main():
         for x in g["ids"]:
             it = byid[x]
             print(f"     {x}｜{it['title'][:40]}｜{','.join(s['name'] for s in it['sources'])}｜{it['url'][:70]}")
+    sg, sn, st = same_url_category(data["items"])
+    print(f"\n[資訊] 同網址＋同分類（含同來源分層方案）：{len(sg)} 組、多出 {sn} 筆 ÷ active {st} 筆 = {sn / st * 100 if st else 0:.2f}%（不影響 exit code）")
+    for kind in ("同方案（merge 應已併）", "待人工判斷", "分層／同頁多方案"):
+        ks = [g for g in sg if g["kind"] == kind]
+        print(f"  {kind}：{len(ks)} 組、多出 {sum(len(g['ids']) - 1 for g in ks)} 筆")
+        if kind == "分層／同頁多方案":
+            continue
+        for g in ks:
+            for x in g["ids"]:
+                it = byid[x]
+                print(f"     {x}｜{it['title'][:40]}｜{','.join(s['name'] for s in it['sources'])}｜{it['url'][:60]}")
+            print("     --")
     if r > LIMIT:
         print("✗ 超過門檻")
         sys.exit(1)

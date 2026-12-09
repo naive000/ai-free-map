@@ -96,14 +96,54 @@ def main():
     check("deal 的 featured_score 仍照算（100）", deal["featured_score"] == 100, deal["featured_score"])
     check("deal 不佔名額：其他項目補滿 12 筆", len(chosen) == 12, len(chosen))
     check("link.dead=false、ai.tw=yes 不排除", parts(mk(link={"dead": False}, ai={"tw": "yes"})) is not None)
+    # 標題明確限學生（資料沒標 student_only）：視同 student_only；單獨「學生」不算
+    for label, kw in [("title 含「高校」", {"title": "2026 Qoder 高校创造力大赛"}),
+                      ("ai.title_zh 含「高校」", {"title": "Qoder contest", "ai": {"title_zh": "2026 Qoder 高校創造力大賽"}}),
+                      ("含「大學生」", {"title": "大學生 AI 黑客松"}), ("含「大学生」", {"title": "大学生 AI 挑战赛"}),
+                      ("含「在校生」", {"title": "在校生創新賽"}), ("含「學生組限定」", {"title": "AI 賽 學生組限定"}),
+                      ("含 University Students Only（不分大小寫）", {"title": "Hack for University Students Only"}),
+                      ("含 students only", {"title": "Open to students only"})]:
+        it = mk(**kw)
+        check("標題限學生：%s → 排除（student_only_title）" % label, featured.excluded(it) == "student_only_title" and parts(it) is None, featured.excluded(it))
+    for label, kw in [("單獨「學生」", {"title": "AI 黑客松（開放學生組與社會組）"}), ("student 學生組別", {"title": "Open to students and professionals"}),
+                      ("學生優惠", {"title": "GitHub 學生方案"})]:
+        check("標題不夠明確、不排除：%s" % label, featured.excluded(mk(**kw)) is None)
+    qoder = mk(title="2026 Qoder 高校创造力大赛", category="hackathon", first_seen_at=day(0), claim_deadline=day(2), prize_usd=1e6, ai={"tw": "yes"})
+    d = {"meta": {}, "items": [qoder] + [mk(provider_key="o%d" % i, category=["credit", "startup", "hackathon", "grant"][i % 4]) for i in range(14)]}
+    featured.run(d, T0)
+    check("student_only=False 的「高校」比賽：featured_score None、不進精選（即使滿分條件）", qoder["featured_score"] is None and qoder["id"] not in d["meta"]["featured"])
 
     print("新（<=2 天 25、<=7 天 12）")
     for age, want in [(0, 25), (2, 25), (3, 12), (7, 12), (8, 0), (-1, 0)]:
         check("first_seen %d 天前 → %d" % (age, want), parts(mk(first_seen_at=day(-age)))["new"] == want)
-    bulk = featured.bulk_days([mk(first_seen_at=day(-1)) for _ in range(151)] + [mk(first_seen_at=day(0)) for _ in range(150)])
-    check("同一天 151 筆 = 整批匯入，不算新；150 筆算", bulk == {day(-1)}, bulk)
+    bulk = featured.bulk_days([mk(first_seen_at=day(-1)) for _ in range(150)] + [mk(first_seen_at=day(0)) for _ in range(149)])
+    check("同一天 150 筆（>= 門檻，與 build_site.py、ledger.js 一致）= 整批匯入，不算新；149 筆算", bulk == {day(-1)}, bulk)
     check("整批匯入那天的項目新 = 0", parts(mk(first_seen_at=day(-1)), bulk)["new"] == 0)
     check("另一天的項目照算", parts(mk(first_seen_at=day(0)), bulk)["new"] == 25)
+
+    print("今天截止不進精選、同來源同類型最多 1 筆")
+    t_today = mk(first_seen_at=day(0), claim_deadline=day(0), prize_usd=1e6, ai={"tw": "yes"})
+    t_tmr = mk(first_seen_at=day(0), claim_deadline=day(1), prize_usd=1e6, ai={"tw": "yes"}, provider_key="tomorrow")
+    d = {"meta": {}, "items": [t_today, t_tmr]}
+    featured.run(d, T0)
+    check("截止日是今天：分數照算但不進精選；明天截止可以", t_today["featured_score"] is not None and t_today["id"] not in d["meta"]["featured"]
+          and t_tmr["id"] in d["meta"]["featured"], d["meta"]["featured"])
+    tt = [mk(provider_key="school%d" % i, category="grant", prize_usd=1e6 - i, extra={"kind": "training"}, sources=[{"name": "ttms"}]) for i in range(4)]
+    tt.append(mk(provider_key="other", category="grant", prize_usd=1, extra={"kind": "contest"}, sources=[{"name": "bhuntr"}]))
+    d = {"meta": {}, "items": tt}
+    featured.run(d, T0)
+    n_tt = sum(1 for i in tt if i["id"] in d["meta"]["featured"] and i["extra"]["kind"] == "training")
+    check("同來源（ttms）同類型（training）掛不同學校，精選最多 1 筆；其他來源照放", n_tt == 1 and len(d["meta"]["featured"]) == 2, d["meta"]["featured"])
+    pool = [mk(provider_key="b%d" % i, category=("hackathon", "grant", "credit", "startup")[i % 4], prize_usd=1e6 - i, extra={"kind": "contest"}, sources=[{"name": "bhuntr"}]) for i in range(8)]
+    d = {"meta": {}, "items": pool}
+    featured.run(d, T0)
+    check("非職訓班類（contest）同來源不受「同來源同類型 1 筆」限制，只受 provider／分類上限", len(d["meta"]["featured"]) == 8, d["meta"]["featured"])
+    cr = [mk(provider_key="c%d" % i, category="course", prize_usd=1e6 - i, extra={"kind": "course"}, sources=[{"name": "xsrc"}]) for i in range(3)]
+    d = {"meta": {}, "items": cr}
+    featured.run(d, T0)
+    check("extra.kind 為 course 也算職訓班類：同來源最多 1 筆", len(d["meta"]["featured"]) == 1, d["meta"]["featured"])
+    check("標題限學生字樣（校園、大專、高中、研究生…）排除", all(featured.excluded(mk(title=t)) == "student_only_title"
+          for t in ("2027 台積電校園黑客松", "全國大專院校 AI 競賽", "高中職 AI 營", "研究生 AI 論文獎")))
 
     print("快截止")
     for left, want in [(0, 25), (3, 25), (4, 20), (7, 20), (8, 12), (14, 12), (15, 6), (30, 6), (31, 0), (-1, 0)]:
@@ -114,17 +154,31 @@ def main():
     amt = lambda **kw: parts(mk(**kw))["amount"]  # noqa: E731
     for usd, want in [(500, 5), (999, 5), (1000, 10), (9999, 10), (10000, 17), (99999, 17), (100000, 25)]:
         check("prize_usd %d → %d" % (usd, want), amt(prize_usd=usd) == want)
-    check("extra.prize_twd 3,200,000 ÷32 = 10 萬美元 → 25", amt(extra={"prize_twd": 3_200_000}) == 25)
-    check("extra.grant_twd 320,000 ÷32 = 1 萬美元 → 17", amt(extra={"grant_twd": 320_000}) == 17)
-    check("extra.prize_cny 72,000 ÷7.2 = 1 萬美元 → 17", amt(extra={"prize_cny": 72_000}) == 17)
-    check("extra.amount_cny 7,000 ÷7.2 < 1000 → 5", amt(extra={"amount_cny": 7_000}) == 5)
-    check("EUR 100,000 ×1.08 → 25", amt(extra={"amount": 100_000, "currency": "EUR"}) == 25)
-    check("GBP 8,000 ×1.27 = 10,160 → 17", amt(extra={"amount": 8_000, "currency": "GBP"}) == 17)
-    check("JPY 15,000,000 ÷150 = 10 萬美元 → 25", amt(extra={"amount": 15_000_000, "currency": "JPY"}) == 25)
-    check("KRW 14,000,000 ÷1400 = 1 萬美元 → 17", amt(extra={"amount": 14_000_000, "currency": "KRW"}) == 17)
+    check("extra.prize_twd 3,300,000 ×0.031 = 10.2 萬美元 → 25", amt(extra={"prize_twd": 3_300_000}) == 25)
+    check("extra.grant_twd 330,000 ×0.031 = 1 萬美元 → 17", amt(extra={"grant_twd": 330_000}) == 17)
+    check("extra.prize_cny 72,000 ×0.14 = 1 萬美元 → 17", amt(extra={"prize_cny": 72_000}) == 17)
+    check("extra.amount_cny 7,000 ×0.14 < 1000 → 5", amt(extra={"amount_cny": 7_000}) == 5)
+    check("EUR 90,000 ×1.17 = 10.5 萬美元 → 25", amt(extra={"amount": 90_000, "currency": "EUR"}) == 25)
+    check("GBP 8,000 ×1.34 = 10,720 → 17", amt(extra={"amount": 8_000, "currency": "GBP"}) == 17)
+    check("JPY 16,000,000 ×0.0064 = 10.2 萬美元 → 25", amt(extra={"amount": 16_000_000, "currency": "JPY"}) == 25)
+    check("KRW 15,000,000 ×0.00068 = 10,200 → 17", amt(extra={"amount": 15_000_000, "currency": "KRW"}) == 17)
+    check("INR 1,000,000 ×0.011 = 11,000 → 17", amt(extra={"amount": 1_000_000, "currency": "INR"}) == 17)
     check("USD 500 → 5", amt(extra={"amount": 500, "currency": "USD"}) == 5)
     check("不認得的幣別、沒有 score → 0", amt(extra={"amount": 500_000, "currency": "XYZ"}) == 0)
-    check("prize_usd 優先於 extra", amt(prize_usd=500, extra={"prize_twd": 3_200_000}) == 5)
+    check("prize_usd 優先於 extra", amt(prize_usd=500, extra={"prize_twd": 3_300_000}) == 5)
+    # 總預算不給金額分（與前端 amountOf 一致）；有「每案」單案金額的照算
+    check("eu_ft 總預算（value 只有「總預算 €14M」）→ 不給金額分", amt(value="總預算 €14M", extra={"amount": 14_000_000, "currency": "EUR"}) == 0)
+    check("value 寫 total budget → 不給金額分", amt(value="Total budget EUR 3M", extra={"amount": 3_000_000, "currency": "EUR"}) == 0)
+    check("「每案 €3M–€5M，總預算 €15M」→ 單案金額照算（25）", amt(value="每案 €3M–€5M，總預算 €15M", extra={"amount": 5_000_000, "currency": "EUR"}) == 25)
+    check("總預算類但有 score → 改走 score 分級", amt(value="總預算 €14M", score=85, extra={"amount": 14_000_000, "currency": "EUR"}) == 17)
+    check("總預算類但有 prize_usd 仍用 prize_usd（前端也是 prize_usd 優先）", amt(value="總預算 €14M", prize_usd=500) == 5)
+    # 匯率表與前端 web/ledger.js 的 FX 常數一致
+    import re as _re
+    js = (ROOT / "web" / "ledger.js").read_text()
+    m = _re.search(r"const FX = \{([^}]*)\}", js)
+    js_fx = {k: float(v) for k, v in _re.findall(r"(\w+):\s*([\d.]+)", m.group(1))} if m else {}
+    check("匯率表與 web/ledger.js 的 FX 常數完全一致（幣別與數字）", bool(js_fx) and js_fx == {k: float(v) for k, v in featured.FX.items()}, (js_fx, featured.FX))
+    check("featured 固定換算欄位（prize_twd／cny）用的就是 FX 表", all(c in featured.FX for _, c in featured.FIXED_FX_FIELDS))
     for sc, want in [(96, 17), (80, 17), (67.6, 10), (41, 5), (30, 0)]:
         check("沒有金額、score %s → %d" % (sc, want), amt(score=sc) == want)
     check("沒有金額也沒有 score → 0", amt() == 0)

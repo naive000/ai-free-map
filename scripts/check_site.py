@@ -57,6 +57,20 @@ def main():
         check("lite 與 data 筆數一致", len(items) == len(full["items"]))
         gz = len(gzip.compress((a / "data/lite.json").read_bytes(), 9))
         check(f"lite.json gzip ≤ LITE_GZIP_LIMIT（{gz / 1024:.0f} / {bs.LITE_GZIP_LIMIT / 1024:.0f} KB）", gz <= bs.LITE_GZIP_LIMIT)
+        home = json.loads((a / "data/home.json").read_text())
+        hm, hitems, hh = home["meta"], home["items"], home["meta"].get("home", {})
+        check("home.json 頂層是 {meta, items}", set(home) == {"meta", "items"})
+        check("home.json meta 只含約定鍵（必要欄位＋bulk_days＋home）", set(hm) <= set(bs.HOME_META_KEYS) | {"bulk_days", "home"} and {"generated_at", "today", "featured", "bulk_days", "home"} <= set(hm), str(sorted(hm)))
+        check("home.json meta.home 有筆數（base、cats、soon7、due14、fresh、fresh_n）", {"base", "cats", "soon7", "due14", "fresh", "fresh_n"} <= set(hh) and sum(hh.get("cats", {}).values()) == hh.get("base"), str(hh))
+        check("home.json 每筆只含 lite 約定鍵、有 id/slug/category/title", all(set(i) <= allowed and {"id", "slug", "category", "title"} <= set(i) for i in hitems))
+        lite_by_id = {i["id"]: i for i in items}
+        check("home.json 的項目都在 lite.json 裡、內容與 lite 相同", all(lite_by_id.get(i["id"]) == i for i in hitems))
+        check("home.json 含全部今日精選（meta.featured）", set(hm["featured"]) <= {i["id"] for i in hitems} and hm["featured"] == full["meta"]["featured"])
+        hg = len(gzip.compress((a / "data/home.json").read_bytes(), 9))
+        check(f"home.json gzip ≤ HOME_GZIP_LIMIT（{hg / 1024:.1f} / {bs.HOME_GZIP_LIMIT / 1024:.0f} KB）", hg <= bs.HOME_GZIP_LIMIT)
+        check("home.json 本週新增前 N 筆、即將截止都在（fresh_n ≤ HOME_FRESH_N；有即將截止就有項目）",
+              hh["fresh_n"] <= bs.HOME_FRESH_N and hh["fresh_n"] <= hh["fresh"] and (hh["due14"] == 0 or any(i.get("claim_deadline") for i in hitems)))
+        check("data.json／lite.json 的 meta 沒被 home 欄位污染", "home" not in lite["meta"] and "home" not in full["meta"])
         active = [i for i in full["items"] if i["status"] == "active"]
         miss = [i["slug"] for i in active if not (a / "i" / f"{i['slug']}.html").exists() or not (a / "i" / f"{i['slug']}.png").exists()]
         check(f"每個 active 項目（{len(active)}）都有 .html 與 .png", not miss, str(miss[:3]))
@@ -83,6 +97,7 @@ def main():
         check("token 為空時沒有 beacon", all("cloudflareinsights" not in p.read_text() for p in list(a.glob("*.html")) + list((a / "i").glob("*.html"))))
         idx = (a / "index.html").read_text()
         check("index.html 有 data-static", idx.count('data-static="1"') == 1)
+        check("index.html 有 preload data/home.json（提早抓首屏資料）", idx.count(bs.HOME_PRELOAD.strip()) == 1 and idx.index(bs.HOME_PRELOAD.strip()) < idx.index('rel="stylesheet"'))
         site_url = json.loads((ROOT / "web/site.json").read_text())["siteUrl"].rstrip("/") + "/"
         im = metas(idx)
         check("index.html 的 og:image／og:url 依 site.json 的 siteUrl 填入", im.get("og:image") == site_url + "share/default.png" and im.get("og:url") == site_url,

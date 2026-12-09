@@ -311,6 +311,29 @@ def _provider(ld, title):
     return org
 
 
+# 地區判斷：JSON-LD 的 location 永遠是 "Taiwan"（平台預設），不能用；改看標題與簡章文字。
+# 先看是不是限台灣（國籍、地區限制）→ 台灣；再看有沒有明確的國際／全球開放字樣 → 全球；都判不出來才當台灣。
+# 簡章只用明確的「全球開放」說法，不用單獨的「全球」（「全球頂尖半導體」「在全球人工智慧崛起」這類不是開放對象）。
+TW_ONLY_RX = re.compile(r"須具備中華民國|具備中華民國|中華民國[（(]臺灣[）)]?國籍|中華民國國籍|(?:臺灣|台灣)國籍|設籍(?:於)?(?:臺灣|台灣)|"
+                        r"僅限(?:臺灣|台灣)|限(?:臺灣|台灣)(?:地區|居民|民眾|人士|公民)|僅(?:開放|限)(?:臺灣|台灣)")
+GLOBAL_TITLE_RX = re.compile(r"國際|全球|international|global|worldwide|world\b", re.I)
+GLOBAL_DESC_RX = re.compile(
+    r"全球開放|全球(?:各地)?(?:的)?(?:創作者|建築師|設計師|參賽者|開發者|工程師|學生|青年|人才|團隊|隊伍|報名)|"
+    r"不限國籍|不限地區|不限國別|世界各地|各國(?:參賽|人士|團隊)|"
+    r"國際[^，。；\s]{0,6}(?:競賽|大賽|徵件|賽事)|open to (?:all|everyone|participants) (?:worldwide|globally)|"
+    r"worldwide|international (?:participants|teams|competition)", re.I)
+
+
+def _region(title, desc):
+    """依資料內容判斷可參加的地區：['taiwan'] 或 ['global']。"""
+    text = desc or ""
+    if TW_ONLY_RX.search(text):
+        return ["taiwan"]
+    if GLOBAL_TITLE_RX.search(title or "") or GLOBAL_DESC_RX.search(text):
+        return ["global"]
+    return ["taiwan"]
+
+
 def _is_placeholder_end(end_date, day):
     """Event.endDate 對收件中的競賽是頁面產生當下的時間（約等於今天）；今天往前 2 天內都不當真。"""
     return end_date >= (dt.date.fromisoformat(day) - dt.timedelta(days=2)).isoformat() and end_date <= day
@@ -359,7 +382,7 @@ def _parse(row, html, day, hack_tier):
     if off:
         extra["official_url"] = off
     return {
-        "title": title, "provider": _provider(ld, title), "deadline": deadline, "value": value,
+        "title": title, "provider": _provider(ld, title), "deadline": deadline, "value": value, "region": _region(title, norm),
         "eligibility": _eligibility(norm), "description": clean(desc[len(title):] if desc.startswith(title) else desc, 500), "extra": extra, "usd": usd,
     }, "ok"
 
@@ -419,7 +442,7 @@ def fetch(fetched_at):
             title=parsed["title"], provider=parsed["provider"], url=PAGE.format(id=r["id"]),
             value=parsed["value"], prize_usd=parsed["usd"], claim_deadline=parsed["deadline"],
             eligibility=parsed["eligibility"], description=parsed["description"],
-            mode=None, region=["taiwan"], tags=["bhuntr", "contest"], extra=parsed["extra"],
+            mode=None, region=parsed["region"], tags=["bhuntr", "contest"], extra=parsed["extra"],
             fetched_at=fetched_at,
         ))
     if pick and bad * 2 > len(pick):

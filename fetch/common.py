@@ -510,6 +510,59 @@ def is_grant_student_only(*texts):
     return any(t and GRANT_STUDENT_ONLY.search(t) for t in texts)
 
 
+# 標題（title 或 ai.title_zh，不分大小寫）含這些明確「只給學生」的字樣，視同 student_only。
+# 共用：fetch.py 的 audience_filter 標旗標（前端「限學生」）、featured.py 排除精選（也看 ai.title_zh）。
+# 不放單獨的「學生」：很多比賽有學生組、同時開放社會人士；「大學組」「學生組限定」這類才是明確限定。
+# 中文字樣不用裸子字串（「高中」會中「提高中小企業」、「校園」會中「智慧校園」、「高校」會中「提高校正」）：
+# 一律要有上下文（高中生、高中職、校園黑客松、大專校院…），見 STUDENT_ONLY_TITLE_PATTERNS。
+STUDENT_ONLY_TITLE_MARKERS = (
+    "大學生", "大学生", "在校生", "在校學生", "在校学生", "大學組", "大学组",
+    "研究生", "學生專屬", "学生专属", "學生組限定", "学生组限定", "僅限學生", "仅限学生",
+    "university students only", "college students only", "students only", "student only",
+)
+STUDENT_ONLY_TITLE_PATTERNS = tuple(re.compile(p) for p in (
+    r"(?<![提升加更最])高校(?![準准正驗验對对])",                                   # 高校（Qoder 高校創造力大賽）；不中「提高校正」
+    r"高[中職职]生|高[中職职]組|高[中職职]组|高中職|高中职|高職|高职(?!缺)",                   # 高中生、高中職、高職；不中「提高中小企業」
+    r"(?<![智數数能])校[園园]\s*(?:ai\s*)?(?:黑客松|賽|赛|競賽|竞赛|盃|杯|挑戰|挑战|徵選|征选|創意|创意|大賽|大赛|營|营)",  # 校園黑客松、校園賽；不中「智慧校園」
+    r"大[專专](?:院校|校院|生|組|组|學生|学生|青年|盃|杯|賽|赛)",                     # 大專院校、大專校院、大專生
+))
+
+
+def title_student_only(*texts):
+    """任一段文字（通常是 title、ai.title_zh）含限學生字樣（STUDENT_ONLY_TITLE_MARKERS 或 STUDENT_ONLY_TITLE_PATTERNS）。"""
+    text = " ".join(str(t) for t in texts if t).lower()
+    return any(m in text for m in STUDENT_ONLY_TITLE_MARKERS) or any(r.search(text) for r in STUDENT_ONLY_TITLE_PATTERNS)
+
+
+# 中文資格說明：開頭（資格段落前 60 字）點名學生為參賽對象，而且整段沒有同時開放社會人士／一般組／專業組。
+# 英文資格句另有 STUDENT_ELIG；這裡補中文簡章（數感盃的「國小在學生」、「全國國中／高中職／大專院校學生」）。
+CJK_STUDENT_ELIG_HEAD = re.compile(r"學生|在學|研究生")
+CJK_ELIG_OPEN_TO_OTHERS = re.compile(
+    r"社會人士|社會組|社會青年|一般(?:民眾|大眾|社會|人士|公眾|參賽組|組)|不限(?:身分|身份|年齡|資格|學歷)|公開組|"
+    r"專業(?:組|人士)|學生組|在職(?:人士|者)|業界|企業組|公司行號")
+# 同一句裡學生與下列對象並列＝開放給其他人（「學生、教師、新創團隊皆可」）。「指導教師」是學生隊伍的帶隊老師，不算；
+# 「學生皆可」「個人賽」「不分組別」也不算。
+CJK_STUDENT_WORD = re.compile(r"學生|在學|研究生|高中|高職|大專|大學|國中|國小")
+CJK_OPEN_SENTENCE = re.compile(
+    r"(?<!指導)(?<!指導之)(?<!帶隊)教師|(?<!指導)(?<!帶隊)老師|新創|創業|上班族|社會(?:人士|大眾)|所有人|任何人|"
+    r"個人(?!賽|組|或|及|與|、|資料|報名|參賽|名義|隊|帳|身分|身份|證)|"
+    r"不分(?!性別|組別|組|國籍|縣市|地區|年級|學制|科系|學院|公私立|學校)|(?<!學生)(?<!在學生)皆可")
+
+
+def is_cjk_student_eligibility(text):
+    """中文資格說明限定學生（只在文字含中文時判斷；混合開放的不算）。
+    整段有社會人士、一般組、專業組等開放字樣，或同一句裡學生與教師、新創、個人、上班族、所有人、不分、皆可並列 → 不判限學生。"""
+    t = text or ""
+    if not re.search(r"[\u4e00-\u9fff]", t):
+        return False
+    if not CJK_STUDENT_ELIG_HEAD.search(t[:60]) or CJK_ELIG_OPEN_TO_OTHERS.search(t):
+        return False
+    for sent in re.split(r"[。；;\n！!？?]", t):
+        if CJK_STUDENT_WORD.search(sent) and CJK_OPEN_SENTENCE.search(sent):
+            return False
+    return True
+
+
 STUDENT_WORD = re.compile(r"\bstudents?\b|學生|学生|\b(undergraduate|graduate|doctoral|ph\.?d\.?)\b", re.I)
 
 

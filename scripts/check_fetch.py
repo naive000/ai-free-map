@@ -17,6 +17,8 @@
   8. 滑動視窗（yourator、taiwanjobs）：掉出視窗後未滿 14 天的職缺沿用（14 天從 extra.dropped_on＝第一次沒抓到的日期起算，
      不是 first_fetched／published）、dropped_on 穩定（同日重跑位元相同）、回到視窗就拿掉、輸出總數 <= 120
   9. 來源已被移除（不在 SOURCES）的項目：整筆清掉、不算消失、歷史 gone 清單也不含
+ 10. 審查修正：sourcey 幣別小數位、bhuntr 地區判斷、限學生標記（標題與中文資格）、CompeteHub 非比賽篩選與同場去重、
+     merge 同來源同方案去重（分層方案與不確定的不併）、精選的同來源同類型上限與今天截止排除、整批匯入門檻 >=
 """
 import contextlib
 import datetime as dt
@@ -34,7 +36,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from fetch import common  # noqa: E402
-from fetch.sources import bhuntr, cn_grants as cg, kstartup, nedo, taiwanjobs, yourator, zindi  # noqa: E402
+from fetch.sources import bhuntr, competehub, cn_grants as cg, kstartup, nedo, taiwanjobs, yourator, zindi  # noqa: E402
 import importlib.util  # noqa: E402
 import inspect  # noqa: E402
 import shutil  # noqa: E402
@@ -881,8 +883,152 @@ def t_removed():
         env.close()
 
 
+# ---------------------------------------------------------------- 10. 審查修正（sourcey 幣別、bhuntr 地區、限學生、CompeteHub、同網址去重）
+def t_review_fixes():
+    print("[10] sourcey 幣別換算、bhuntr 地區、限學生標記、CompeteHub 篩選與去重、同來源同方案去重")
+    from fetch.sources import sourcey
+    krw = sourcey._money({"kind": "up-to", "amount": {"minor_units": 54_000_000, "currency": "KRW"}})
+    check("sourcey：KRW 是零小數幣別，54,000,000 不除以 100，prize_usd 不放韓元", krw[0] == "最高 KRW 54,000,000" and krw[1] is None, krw)
+    ngn = sourcey._money({"kind": "up-to", "amount": {"minor_units": 500_000_000, "currency": "NGN"}})
+    check("sourcey：NGN 兩位小數 → 5,000,000，prize_usd 為 None（精選拿不到金額滿分）", ngn[0] == "最高 NGN 5,000,000" and ngn[1] is None, ngn)
+    usd = sourcey._money({"kind": "up-to", "amount": {"minor_units": 10_000_000, "currency": "USD"}})
+    check("sourcey：USD 照舊 $100,000、prize_usd 100000", usd[0] == "最高 $100,000" and usd[1] == 100_000, usd)
+    jpy = sourcey._money({"amount": {"minor_units": 300_000, "currency": "JPY"}})
+    kwd = sourcey._money({"amount": {"minor_units": 5_000, "currency": "KWD"}})
+    check("sourcey：JPY 零小數、KWD 三位小數", jpy[2] == 300_000 and kwd[2] == 5, (jpy, kwd))
+    import featured
+    it = {"prize_usd": None, "extra": {"amount": 5_000_000.0, "currency": "NGN"}, "score": None}
+    check("featured：NGN 不在匯率表 → 沒有金額分", featured.amount_points(it) == 0)
+    it = {"prize_usd": None, "extra": {"amount": 54_000_000.0, "currency": "KRW"}, "score": None}
+    check("featured：KRW 5,400 萬 ≈ US$36,700 → 17 分", featured.amount_points(it) == 17, featured.amount_points(it))
+
+    cart = "CartesianForms：AI 建築國際競賽"
+    check("bhuntr：標題有「國際」→ 全球", bhuntr._region(cart, "") == ["global"])
+    check("bhuntr：簡章寫「全球開放」→ 全球", bhuntr._region("某某競賽", "三、參賽資格 全球開放，年滿18歲") == ["global"])
+    check("bhuntr：只提到「全球頂尖」「在全球人工智慧崛起」→ 不算開放，台灣",
+          bhuntr._region("某某營", "全球頂尖半導體設備商與台灣頂尖大學聯手；在全球人工智慧迅速崛起") == ["taiwan"])
+    check("bhuntr：限中華民國國籍優先 → 台灣", bhuntr._region("國際 AI 盃", "參賽者須具備中華民國（臺灣）國籍。全球開放") == ["taiwan"])
+    check("bhuntr：判不出來 → 台灣", bhuntr._region("某某 AI 競賽", "一般簡章文字") == ["taiwan"])
+
+    ts = common.title_student_only
+    check("限學生標題：校園黑客松、大專、高中、大學組、研究生、學生專屬",
+          all(ts(t) for t in ("2027 台積電校園黑客松", "大專院校 AI 競賽", "高中職 AI 營", "AI 競賽（大學組）", "研究生專題", "學生專屬方案")))
+    check("限學生標題：單獨「學生」或一般比賽不算；ai.title_zh 也檢查",
+          not ts("學生組與社會組皆可") and not ts("AI 黑客松") and ts("Some Hack", "校園 AI 黑客松"))
+    check("限學生資格：中文簡章只開放在學生 → 是", common.is_cjk_student_eligibility("A組:國小4-5年級在學生 / 同等學力自學生"))
+    check("限學生資格：同時開放專業組／社會組 → 否",
+          not common.is_cjk_student_eligibility("全球開放，分為專業組、學生組") and
+          not common.is_cjk_student_eligibility("高中職組國內公私立高中、高職學生；社會組教師、一般社會人士"))
+    check("限學生標題：不誤中「提高中小企業」「智慧校園」「提高校正」「校園」裸字樣",
+          not any(ts(t) for t in ("提高中小企業 AI 轉型競賽", "智慧校園 AI 應用提案", "提高校正精度競賽", "數位校園導覽平台", "高中小學堂")))
+    check("限學生標題：有上下文的仍判限學生（台積電校園黑客松、Qoder 高校、高中生、大專校院學生、校園賽）",
+          all(ts(t) for t in ("2027 TSMC IT CareerHack 第8屆 台積電校園黑客松", "2026 Qoder 高校创造力大赛", "高中生 AI 營", "大專校院學生 AI 競賽",
+                              "校園 AI 黑客松", "校園賽 AI 挑戰", "高中職 AI 營", "大學生 AI 創作")))
+    check("限學生資格：同句並列教師／新創／個人／上班族／所有人／不分／皆可 → 否",
+          not any(common.is_cjk_student_eligibility(t) for t in ("學生、教師、新創團隊皆可報名", "大專校院學生及一般上班族", "學生及不分身分之所有人", "在學學生與個人創作者均可",
+                                                                "高中職學生與社會大眾皆可參加", "學生或新創團隊")))
+    check("限學生資格：指導教師、個人賽、學生皆可、不分組別不算開放 → 仍判限學生（數感盃、全國創意與智慧科技競賽）",
+          all(common.is_cjk_student_eligibility(t) for t in ("A組:國小4-5年級在學生 / 同等學力自學生", "全國國中、高中職、大專校院學生；每隊可有指導教師1-2名",
+                                                              "高中職、大專校院學生皆可參加，不分組別", "全國大專校院學生；個人賽或團體賽")))
+    rows = F.audience_filter([
+        common.make_item(source="bhuntr", ref="s1", category="hackathon", title="2027 台積電校園黑客松", provider="X", url="https://e.example/1", fetched_at="t"),
+        common.make_item(source="bhuntr", ref="s2", category="hackathon", title="數感盃", provider="X", url="https://e.example/2", fetched_at="t",
+                         eligibility="A組:國小4-5年級在學生"),
+        common.make_item(source="bhuntr", ref="s3", category="hackathon", title="AI 黑客松", provider="X", url="https://e.example/3", fetched_at="t",
+                         eligibility="不限身分，歡迎所有人")])
+    check("audience_filter：標題／中文資格限學生 → student_only True，一般的維持 False",
+          [r["student_only"] for r in rows] == [True, True, False], [r["student_only"] for r in rows])
+
+    check("CompeteHub：聚會、晚餐、之夜不是比賽",
+          all(competehub.is_not_contest(t) for t in ("晚餐与演示之夜——物理AI", "黑AI：氛围编码DJ之夜", "AI Founders Meetup", "Demo Night", "Networking Happy Hour")))
+    check("CompeteHub：有比賽字樣的不誤殺", not competehub.is_not_contest("AI Hackathon Demo Night") and not competehub.is_not_contest("开普敦黑客松"))
+
+    def ch(ref, title, dl="2026-12-13", city=None):
+        return common.make_item(source="competehub", ref=ref, category="hackathon", title=title, provider="Luma", url="https://c.example/" + ref,
+                                fetched_at="t", claim_deadline=dl, mode="offline" if city else "online", location=city,
+                                extra={"kind": "contest", "platform": "luma"})
+    rows = [ch("lumaB", "《恶意AI：早期预警与归因黑客松》"), ch("lumaA", "流氓AI：早期预警与归因黑客松"), ch("lumaC", "叛逃AI：早期预警与归因黑客松"),
+            ch("lumaL", "《2026伦敦——恶意AI：早期预警与归因黑客松》", city="伦敦"), ch("lumaE", "教育AI黑客松", "2026-12-12", "波士顿")]
+    keep, dups = competehub.dedupe_series(rows)
+    check("CompeteHub：同一場的線上多版本只留 ref 最前一筆；倫敦實體場與其他活動不動",
+          sorted(i["refs"][0] for i in keep) == ["competehub:lumaA", "competehub:lumaE", "competehub:lumaL"] and dups == {"lumaB", "lumaC"},
+          ([i["refs"][0] for i in keep], dups))
+    check("CompeteHub：順序不影響結果（穩定）", sorted(i["refs"][0] for i in competehub.dedupe_series(rows[::-1])[0]) == sorted(i["refs"][0] for i in keep))
+
+    carried = [ch("lumaB", "《恶意AI：早期预警与归因黑客松》"), ch("lumaC", "叛逃AI：早期预警与归因黑客松"), ch("lumaL", "《2026伦敦——恶意AI：早期预警与归因黑客松》", city="伦敦")]
+    for c in carried:
+        c["extra"]["dropped_on"] = "2026-12-09"
+    keep2, _ = competehub.dedupe_series(carried + [ch("lumaZ", "流氓AI：早期预警与归因黑客松")])
+    check("CompeteHub：沿用進來的舊項目也去重；同一場優先留這次真的抓到的（ref 較後也留），倫敦場不動",
+          sorted(i["refs"][0] for i in keep2) == ["competehub:lumaL", "competehub:lumaZ"], [i["refs"][0] for i in keep2])
+    keep3, _ = competehub.dedupe_series(carried)
+    check("CompeteHub：沿用項目之間同一場只留 ref 最前一筆", sorted(i["refs"][0] for i in keep3) == ["competehub:lumaB", "competehub:lumaL"], [i["refs"][0] for i in keep3])
+
+    def st(ref, title, value, usd, prov="Redis", url="https://redis.io/startups/"):
+        return common.make_item(source="sourcey", ref=ref, category="startup", title=title, provider=prov, url=url, value=value,
+                                prize_usd=usd, fetched_at="t", region=["global"])
+    al = merge.load_aliases()
+    out = merge.dedupe([st("a", "Free Redis for Qualifying Startups", "Free Redis for 6 months", None),
+                        st("b", "Redis Startup Program", "Free Redis for 6 months", None)], al)
+    check("merge：同來源同網址、價值相同、標題相近 → 併成一筆（Redis）", len(out) == 1 and len(out[0]["refs"]) == 2, [o["refs"] for o in out])
+    out = merge.dedupe([st("a", "Databricks for Startups Program", "最高 $200,000 credits", 200000.0, "Databricks", "https://d.example/s"),
+                        st("b", "Databricks for Startups Program Credits", "Up to $200,000 in credits", None, "Databricks", "https://d.example/s")], al)
+    check("merge：價值文字不同但 $ 金額相同 → 併（Databricks）", len(out) == 1, [o["refs"] for o in out])
+    out = merge.dedupe([st("a", "Cloudflare for Startups", "Up to $250,000", 250000.0, "Cloudflare", "https://cf.example/s"),
+                        st("b", "Cloudflare for Startups - Tier 2", "Up to $250,000", 250000.0, "Cloudflare", "https://cf.example/s")], al)
+    check("merge：分層方案（Tier）金額相同也不併", len(out) == 2, [o["refs"] for o in out])
+    out = merge.dedupe([st("a", "Auth0 for Startups", "One year free", None, "Auth0", "https://a.example/s"),
+                        st("b", "Auth0 for Startups Plan", "One year of B2B Professional", None, "Auth0", "https://a.example/s")], al)
+    check("merge：沒有金額、價值文字不同（Auth0）→ 不確定，不併", len(out) == 2, [o["refs"] for o in out])
+    out = merge.dedupe([st("a", "CleverTap Essentials Mid Year Sale", "90% off CleverTap Essentials for 6 months", None, "CleverTap", "https://clevertap.com/pricing/"),
+                        st("b", "Mid-Year Sale - 90% off Essentials for 6 months", "90% off CleverTap Essentials for 6 months", None, "CleverTap", "https://clevertap.com/pricing/")], al)
+    check("merge：標題差異只有描述贅字（CleverTap）仍併", len(out) == 1, [o["refs"] for o in out])
+
+    def tt(ref, title, uuid, dl, prov="華梵大學"):
+        return common.make_item(source="ttms", ref=ref, category="grant", title=title, provider=prov, fetched_at="t", region=["taiwan"],
+                                url="https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=" + uuid, value="政府補助職訓", claim_deadline=dl)
+    out = merge.dedupe([tt("a", "企業數位轉型AI自動化數據應用人才培訓第01期", "AAA", "2026-12-20"),
+                        tt("b", "企業數位轉型AI自動化數據應用人才培訓第01期", "BBB", "2026-12-26")], al)
+    check("merge：TTMS 同名不同期（UUID 不同、截止日不同）不併", len(out) == 2, [o["refs"] for o in out])
+    out = merge.dedupe([tt("a", "企業數位轉型AI自動化數據應用人才培訓第01期", "AAA", "2026-12-20"),
+                        tt("b", "企業數位轉型AI自動化數據應用人才培訓第01期", "BBB", "2026-12-20")], al)
+    check("merge：TTMS 同截止日但網址 UUID 不同也不併（完整網址比對）", len(out) == 2, [o["refs"] for o in out])
+    out = merge.dedupe([tt("a", "企業數位轉型AI自動化數據應用人才培訓第01期", "AAA", "2026-12-20"),
+                        tt("b", "企業數位轉型AI自動化數據應用人才培訓第01期", "AAA", "2026-12-26")], al)
+    check("merge：完整網址相同但截止日不同也不併", len(out) == 2, [o["refs"] for o in out])
+
+    def ws(ref, title, dl=None, value="Free workshop seat"):
+        return common.make_item(source="sourcey", ref=ref, category="startup", title=title, provider="Acme", url="https://acme.example/workshop",
+                                value=value, fetched_at="t", region=["global"], claim_deadline=dl)
+    out = merge.dedupe([ws("a", "AI Workshop 2026 Spring"), ws("b", "AI Workshop 2026 Fall")], al)
+    check("merge：AI Workshop 2026 Spring vs Fall（同網址同價值）不併", len(out) == 2, [o["refs"] for o in out])
+    out = merge.dedupe([ws("a", "AI Workshop 2026"), ws("b", "AI Workshop 2027")], al)
+    check("merge：只差年份不併", len(out) == 2, [o["refs"] for o in out])
+    out = merge.dedupe([ws("a", "AI Workshop London"), ws("b", "AI Workshop Tokyo")], al)
+    check("merge：只差地名不併", len(out) == 2, [o["refs"] for o in out])
+    out = merge.dedupe([ws("a", "AI Workshop 2026"), ws("b", "AI Workshop")], al)
+    check("merge：只多一個年份也不併", len(out) == 2, [o["refs"] for o in out])
+
+    # 精選：同來源同類型最多 1 筆、今天截止不進精選、整批匯入門檻 >=
+    day0 = dt.date.fromisoformat(DAY)
+    def fi(i, **kw):
+        base = {"id": "x:%d" % i, "category": "grant", "provider_key": "p%d" % i, "title": "t%d" % i, "status": "active", "region": ["taiwan"],
+                "student_only": False, "extra": {"kind": "training"}, "prize_usd": None, "score": None, "claim_deadline": "2026-12-20",
+                "first_seen_at": "2026-01-01", "sources": [{"name": "ttms"}], "featured_score": 50}
+        base.update(kw)
+        return base
+    picked = featured.select([fi(i) for i in range(5)])
+    check("精選：同來源（ttms）同類型（training）最多 1 筆，即使 provider 不同", len(picked) == 1, [p["id"] for p in picked])
+    picked = featured.select([fi(1), fi(2, extra={"kind": "contest"}, sources=[{"name": "bhuntr"}]), fi(3, extra={}, sources=[{"name": "ttms"}])])
+    check("精選：不同來源或沒有 kind 的不受限", len(picked) == 3, [p["id"] for p in picked])
+    check("精選：截止日是今天 → 不進精選（due_too_soon）；明天可以",
+          featured.due_too_soon(fi(1, claim_deadline=DAY), day0) and not featured.due_too_soon(fi(1, claim_deadline="2026-12-09"), day0))
+    bulk = featured.bulk_days([{"first_seen_at": "2026-12-01"}] * featured.BULK_DAY_MIN + [{"first_seen_at": "2026-12-02"}] * (featured.BULK_DAY_MIN - 1))
+    check("精選：整批匯入門檻 >=（剛好 BULK_DAY_MIN 筆算整批）", bulk == {"2026-12-01"}, bulk)
+
+
 def main():
-    for t in (t_ai_rx, t_cn_grants, t_bhuntr, t_kstartup, t_zindi, t_nedo, t_budget, t_cache, t_usage, t_strip, t_scrub, t_carry, t_carry_dropped_on, t_removed):
+    for t in (t_ai_rx, t_cn_grants, t_bhuntr, t_kstartup, t_zindi, t_nedo, t_budget, t_cache, t_usage, t_strip, t_scrub, t_carry, t_carry_dropped_on, t_removed, t_review_fixes):
         t()
     print("\n%s" % ("全部通過" if not FAILS else "失敗 %d 項：%s" % (len(FAILS), FAILS)))
     return 1 if FAILS else 0

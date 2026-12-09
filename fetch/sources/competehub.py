@@ -8,7 +8,8 @@ displayCategory、source、displayCity、tags；description／prize／participan
 「N 小時後截止」算今天或明天（保守取較晚者：未滿 24 小時算明天）；「已結束」的賽事不收；
 其他解析不了的字串（N 個月／週後、「剩余时间…」等）沿用上一份快照同 ref 的截止日，沒有就不填。
 approx 截止日穩定性：上一份快照同 ref 已有 approx 截止日、新算出的值與它相差 <= 1 天就沿用舊值（避免每天抖動出假差異）。
-篩選：只用標題（common.is_ai_related(title)，不看站方分類與標籤）；DEVPOST、ZINDI 來源的賽事我們已有原生轉接器，這裡略過避免重複。
+篩選：只用標題（common.is_ai_related(title)，不看站方分類與標籤）；標題是聚會、晚餐、之夜、meetup 之類（NOT_CONTEST_MARKERS）的不是比賽，略過；
+同一場黑客松的多個 Luma 版本（平台、截止日、線上／城市、標題冒號後主題都相同）在來源內只留一筆（dedupe_series）；DEVPOST、ZINDI 來源的賽事我們已有原生轉接器，這裡略過避免重複。
 排序：預設排序（不帶 sort 參數）順序不固定，所以用 common.carry_window 讓掉出前 N 頁的賽事沿用最多 14 天，不標成消失；
 但這次在頁面看到、被篩掉（已結束、非 AI、略過的平台）的 ref 不沿用（exclude_refs）。
 分頁：只有第 1 頁 0 筆算格式變了（RuntimeError）；第 2 頁起 0 筆就停止翻頁。
@@ -27,6 +28,44 @@ PAGES = 2                         # robots.txt 1 個請求＋2 頁 = 3，不超�
 SKIP_ORIGINS = {"DEVPOST", "ZINDI"}         # 已有原生轉接器的平台
 ORIGIN_NAME = {"LUMA": "Luma", "DEVFOLIO": "Devfolio", "UNSTOP": "Unstop", "KAGGLE": "Kaggle", "DORAHACKS": "DoraHacks",
                "HACKEREARTH": "HackerEarth", "MLH": "MLH", "TAIKAI": "TAIKAI"}
+
+# 明顯不是比賽的活動（Luma 上的聚會、晚餐、交流會）：標題含這些字樣就略過，除非標題同時有比賽字樣（「黑客松」「hackathon」…）
+NOT_CONTEST_MARKERS = (
+    "之夜", "晚餐", "晚宴", "午餐", "早午餐", "聚會", "聚会", "酒會", "酒会", "交流會", "交流会", "見面會", "见面会", "茶會", "茶会",
+    "聯誼", "联谊", "派對", "派对", "demo night", "meetup", "meet-up", "dinner", "lunch", "brunch", "mixer", "happy hour",
+    "networking", "mingle", "cocktail", "social night", "fireside",
+)
+CONTEST_WORDS = ("黑客松", "hackathon", "大賽", "大赛", "比賽", "比赛", "競賽", "竞赛", "挑戰賽", "挑战赛", "competition", "contest",
+                 "challenge", "hack ")
+
+
+def is_not_contest(title):
+    t = (title or "").lower()
+    return any(m in t for m in NOT_CONTEST_MARKERS) and not any(w in t for w in CONTEST_WORDS)
+
+
+_QUOTES = re.compile(r"[《》「」『』“”\"'\s]")
+
+
+def series_key(it):
+    """同一場活動的多個版本（Luma 上同一場黑客松有好幾個網址、標題只差書名號或幾個譯名）：
+    (平台, 截止日, 線上／實體, 城市, 標題冒號後面的主題或整個標題去掉引號)。實體場地不同（例如倫敦場）就不是同一場。"""
+    t = _QUOTES.sub("", it["title"])
+    tail = re.split(r"[：:]", t)[-1]
+    topic = tail if len(tail) >= 6 else t
+    ex = it.get("extra") or {}
+    return (ex.get("platform"), it.get("claim_deadline"), it.get("mode"), it.get("location"), topic.lower())
+
+
+def dedupe_series(items):
+    """series_key 相同的只留一筆（穩定，不受列表頁順序影響）；回傳 (留下的, 被略過的 ref 集合)。
+    優先留這次真的抓到的（沒有 extra.dropped_on），其次才是 carry_window 沿用的舊項目；同類再取 ref 排序最前的。"""
+    best = {}
+    for it in sorted(items, key=lambda i: (bool((i.get("extra") or {}).get("dropped_on")), item_ref(i))):
+        best.setdefault(series_key(it), it)
+    keep = {id(v) for v in best.values()}
+    return [it for it in items if id(it) in keep], {item_ref(it) for it in items if id(it) not in keep}
+
 
 _PUSH = re.compile(r'self\.__next_f\.push\(\[1,"((?:[^"\\]|\\.)*)"\]\)')
 _COMP = re.compile(r'"competition":(?=\{"id":)')
@@ -109,7 +148,7 @@ def to_item(c, fetched_at, prev=None, day=None):
     if origin in SKIP_ORIGINS or is_ended(c.get("timeLeft")):
         return None
     title = clean(c["title"])
-    if not is_ai_related(title):
+    if not is_ai_related(title) or is_not_contest(title):
         return None
     city = clean(c.get("displayCity"))
     online = bool(city and city in ("线上", "線上", "Online", "online"))
@@ -139,4 +178,6 @@ def fetch(fetched_at):
             if it and c["id"] not in seen:
                 seen.add(c["id"])
                 out.append(it)
-    return carry_window(NAME, out[:MAX_ITEMS], max_total=MAX_ITEMS, exclude_refs=seen_refs)
+    out, _dups = dedupe_series(out)          # 同一場的多個版本只留一筆；被略過的 ref 已在 seen_refs，不會被 carry_window 沿用
+    merged = carry_window(NAME, out[:MAX_ITEMS], max_total=MAX_ITEMS, exclude_refs=seen_refs)
+    return dedupe_series(merged)[0]          # 沿用進來的舊項目也要去重（舊快照裡同一場的多個版本）

@@ -54,3 +54,5 @@ design/shots*/
 # 執行鎖（enrich.py、linkcheck.py）
 .enrich.lock
 .linkcheck.lock
+docs/F1-SELF-EVAL.md
+docs/F2-REVIEW.md

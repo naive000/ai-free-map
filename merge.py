@@ -203,6 +203,103 @@ def _find_generic_target(it, bucket):
     return None
 
 
+def _norm_value(v):
+    return re.sub(r"\W+", "", unicodedata.normalize("NFKC", v or "").lower())
+
+
+_USD_AMT = re.compile(r"\$\s?(\d[\d,]*(?:\.\d+)?)\s?([kKmM])?")
+
+
+def _usd_amounts(v):
+    """價值文字裡的美元金額集合（$200,000、$200K → 200000）。"""
+    out = set()
+    for num, suf in _USD_AMT.findall(unicodedata.normalize("NFKC", v or "")):
+        try:
+            out.add(float(num.replace(",", "")) * {"": 1, "k": 1e3, "m": 1e6}[suf.lower()])
+        except ValueError:
+            pass
+    return out
+
+
+# 兩個標題的差異裡出現這些字，代表是分層方案（Tier／Level／Stage／Cohort／Scale…），不當同一方案
+TIER_WORDS = {"tier", "tiers", "level", "levels", "stage", "cohort", "build", "scale", "start", "seed", "grow", "growth", "prototype",
+              "alumni", "batch", "founders", "portfolio", "early", "plus", "pro", "team", "business", "enterprise", "starter",
+              "standard", "premium", "basic", "advanced", "lite", "yc", "student", "students"}
+
+
+def title_diff(a, b):
+    """兩個標題的字（含括號裡的，小寫、字母數字）→ (a 是 b 的子集或相反, 差異字集合)。"""
+    wa, wb = set(re.findall(r"\w+", unicodedata.normalize("NFKC", a or "").lower())), set(re.findall(r"\w+", unicodedata.normalize("NFKC", b or "").lower()))
+    return (wa <= wb or wb <= wa), wa ^ wb
+
+
+# 標題差異裡「只是描述」的贅字：差異只剩這些字（或供應商名、或價值文字裡本來就有的字）才算同一方案的不同寫法。
+FILLER_WORDS = {"program", "programs", "programme", "startup", "startups", "credit", "credits", "plan", "plans", "offer", "offers",
+                "qualifying", "eligible", "official", "for", "the", "a", "an", "of", "and", "to", "with", "in", "on", "free"}
+
+
+def _full_url(u):
+    """含 query 的網址正規化（去協定、www、#、結尾斜線）。同方案比對要用完整網址：
+    TTMS 這類站只靠 ?UUID= 區分不同班，去掉 query 會把不同期的班當同一頁。"""
+    return re.sub(r"^https?://(www\.)?", "", (u or "").strip().lower()).split("#")[0].rstrip("/")
+
+
+def _words(s):
+    return {_stem(w) for w in re.findall(r"\w+", unicodedata.normalize("NFKC", s or "").lower())}
+
+
+def _descriptive_only_diff(b, it, bvals, ivals):
+    """兩個標題的差異字（去掉供應商名、贅字、價值文字裡本來就有的字）必須是空的。
+    Spring／Fall、2026／2027、地名這類「只差一個有區別力的字」就不合併。"""
+    prov = {_stem(t) for t in _norm(b["provider"]).split()} | {_stem(t) for t in _norm(it["provider"]).split()}
+    allowed = prov | {_stem(w) for w in FILLER_WORDS}
+    for v in bvals + ivals:
+        allowed |= _words(v)
+    diff = _words(b["title"]) ^ _words(it["title"])
+    return not (diff - allowed)
+
+
+def same_offer(b, it):
+    """同一來源、同供應商、同分類、同網址（呼叫端已確認）的兩筆，是不是同一個方案被來源列了兩次（Redis Startup Program 與
+    Free Redis for Qualifying Startups、Databricks for Startups Program 與 …Credits）。
+    證據要夠硬才合併：
+      - 完整網址（含 query）相同；開始日、結束日、截止日兩邊都有值時必須相同（TTMS 同名不同期的班不能併）；
+      - 價值文字正規化後相同、或美元金額（prize_usd 或價值文字裡的 $ 金額）相同，而且標題 token Jaccard ≥ 0.5；
+      - 標題差異只有描述性贅字（供應商名、Program／Credits／for…，或價值文字裡本來就有的字）；
+        Spring／Fall、年份、地名這類有區別力的字不算贅字。
+    分層方案（Tier 2／Tier 3、Scale／Start level、不同 cohort）金額或價值文字不同，不會被併。
+    判不準的（Auth0 for Startups 與 …Plan：沒有金額、價值文字不同）刻意不併，由 scripts/dupes.py 列出供人看。"""
+    if b["provider_key"] != it["provider_key"]:
+        return False
+    burls = {_full_url(b.get("url"))} | {_full_url(s.get("url")) for s in b.get("sources") or [] if s.get("url")}
+    if _full_url(it.get("url")) not in burls:
+        return False
+    for k in ("claim_deadline", "starts_at", "ends_at"):
+        if b.get(k) and it.get(k) and b[k] != it[k]:
+            return False
+    tb = b.get("_toks") or _tokens(b["title"], b["provider"])
+    ti = it.get("_toks") or _tokens(it["title"], it["provider"])
+    if not tb or not ti:
+        return False
+    bvals = [b.get("value")] + [s.get("value") for s in b.get("sources") or []]
+    ivals = [it.get("value")] + [s.get("value") for s in it.get("sources") or []]
+    same_val = bool({_norm_value(x) for x in ivals} & {_norm_value(x) for x in bvals} - {""})
+    amt_b = {b["prize_usd"]} if b.get("prize_usd") else set()
+    amt_i = {it["prize_usd"]} if it.get("prize_usd") else set()
+    for x in bvals:
+        amt_b |= _usd_amounts(x)
+    for x in ivals:
+        amt_i |= _usd_amounts(x)
+    same_amt = bool(amt_b) and amt_b == amt_i
+    if not (same_val or same_amt):
+        return False
+    if title_diff(b["title"], it["title"])[1] & TIER_WORDS:
+        return False
+    if not _descriptive_only_diff(b, it, bvals, ivals):
+        return False
+    return len(tb & ti) / len(tb | ti) >= 0.5
+
+
 def dedupe(items, aliases):
     items = sorted(items, key=lambda x: _prio(x["_source"]))
     domains = load_domain_names()
@@ -257,6 +354,9 @@ def dedupe(items, aliases):
         if uk:
             target = next((b for b in by_url[(_fam(cat), uk, so)]
                            if not (b["_origins"] & it["_origins"]) and _related_keys(b["provider_key"], it["provider_key"])), None)
+        # 1b. 同一來源把同一個方案列了兩次：同網址、同供應商、價值相同、標題相近（見 same_offer）
+        if target is None and uk and cat != "hackathon":
+            target = next((b for b in by_url[(_fam(cat), uk, so)] if (b["_origins"] & it["_origins"]) and same_offer(b, it)), None)
         # 2. 黑客松：正規化標題相同，且開始日或結束日相同（devfolio ↔ unstop ↔ devpost）
         if target is None and cat == "hackathon" and len(_htitle(it["title"]).split()) >= 2:
             target = next((b for b in by_title[_htitle(it["title"])]

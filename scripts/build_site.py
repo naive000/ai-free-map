@@ -4,7 +4,9 @@
 - index.html 加上 data-static="1"：前端改讀靜態 JSON、關掉覆核編輯、分流存 localStorage
 - data/data.json：套上 review.json 與每日差異摘要（同本機 /api/data）
 - data/signals.json：AI 動態（沒有就給空的）
-- data/lite.json：首屏用瘦身資料；每筆 item 加 slug（sha1(id)[:12]）
+- data/lite.json：全部項目的瘦身資料；每筆 item 加 slug（sha1(id)[:12]）
+- data/home.json：手機首屏用的極小資料（meta 必要欄位＋今日精選＋本週新增前 20 筆＋即將截止前 15 筆，鍵同 lite；
+  meta.home 放分類入口與狀態列筆數）。前端先載它立刻畫首屏，再背景載 lite.json 補齊；index.html 加 preload 提早抓
 - i/<slug>.html（分享頁，含 og 標籤）：資料裡每一筆都產生（舊連結過期後仍導回首頁並顯示「已下架」）；
   i/<slug>.png（預覽圖）只給 active 項目，非 active 的分享頁 og:image 用 share/default.png
 - 預覽圖快取（.cache/share）建置結束後會刪掉這次沒用到的 .png，大小有上限
@@ -13,6 +15,8 @@
 
 用法：python3 scripts/build_site.py [輸出資料夾]
 """
+import collections
+import datetime as dt
 import gzip
 import hashlib
 import html as htmllib
@@ -35,6 +39,12 @@ LITE_KEYS = ["id", "slug", "category", "title", "provider", "value", "url", "lin
 LITE_SOURCE_KEYS = ["name", "url", "verified_at", "fetched_at"]
 LITE_AI_KEYS = ("title_zh", "summary_zh", "tw", "tw_reason", "needs_company", "needs_card", "at")   # 去掉前端用不到的 model、hash
 LITE_GZIP_LIMIT = 400 * 1024
+HOME_GZIP_LIMIT = 30 * 1024
+HOME_META_KEYS = ["generated_at", "today", "featured", "attribution"]
+HOME_FRESH_N = 20        # 本週新增先給前幾筆（= ledger.js 的 PAGE_NEW）
+HOME_DUE_N = 15          # 即將截止：側欄列 10 筆，多給幾筆當緩衝（看的人日期比建置日晚時）
+BULK_DAY_MIN = 150       # 同 featured.py／ledger.js：同一天首次出現 >= 這個數＝整批匯入，不算「新增」
+HOME_PRELOAD = '<link rel="preload" href="data/home.json" as="fetch" crossorigin>\n'
 TOKEN_RE = re.compile(r"[A-Za-z0-9]+")
 HTML_OPEN = '<html lang="zh-Hant">'
 
@@ -59,6 +69,45 @@ def lite_item(it):
     if "sources" in it:
         o["sources"] = [{k: s[k] for k in LITE_SOURCE_KEYS if k in s} for s in it["sources"]]
     return o
+
+
+def home_payload(data):
+    """手機首屏資料：判斷規則同 ledger.js（_live／_tw／_new／即將截止），只是在建置時先算好。
+    items 只放首屏會畫的項目；meta.home 放整體筆數（分類入口、狀態列），因為前端這時還沒有全部項目。"""
+    meta = data["meta"]
+    today = dt.date.fromisoformat(meta.get("today") or dt.date.today().isoformat())
+    per_day = collections.Counter(str(it.get("first_seen_at") or "")[:10] for it in data["items"])
+    bulk = sorted(d for d, n in per_day.items() if d and n >= BULK_DAY_MIN)
+
+    def days_left(it):
+        dl = it.get("claim_deadline")
+        return (dt.date.fromisoformat(dl[:10]) - today).days if dl else None
+
+    def live(it):
+        d = days_left(it)
+        return it.get("status") == "active" and (it.get("link") or {}).get("dead") is not True and (d is None or d >= 0)
+
+    fs = lambda it: it["featured_score"] if isinstance(it.get("featured_score"), (int, float)) else -1  # noqa: E731
+    base = [it for it in data["items"] if live(it) and (it.get("ai") or {}).get("tw") != "no"]   # 預設可見（不含台灣不可）
+    feat_ids = meta.get("featured") or []
+    feat = set(feat_ids)
+    week_ago = (today - dt.timedelta(days=7)).isoformat()
+    fresh = [it for it in base if it["id"] not in feat and week_ago <= str(it.get("first_seen_at") or "")[:10] <= today.isoformat()
+             and str(it["first_seen_at"])[:10] not in bulk]
+    fresh.sort(key=lambda it: (str(it["first_seen_at"]), fs(it)), reverse=True)
+    due = [it for it in base if days_left(it) is not None and days_left(it) <= 14]
+    due.sort(key=lambda it: (days_left(it), -fs(it)))
+    cats = collections.Counter(it["category"] for it in base)
+    pick, seen = [], set()
+    for it in [x for x in data["items"] if x["id"] in feat] + fresh[:HOME_FRESH_N] + due[:HOME_DUE_N]:
+        if it["id"] not in seen:
+            seen.add(it["id"])
+            pick.append(it)
+    out_meta = {k: meta[k] for k in HOME_META_KEYS if k in meta}
+    out_meta["bulk_days"] = bulk
+    out_meta["home"] = {"base": len(base), "cats": dict(cats), "soon7": sum(1 for it in base if days_left(it) is not None and days_left(it) <= 7),
+                        "due14": len(due), "fresh": len(fresh), "fresh_n": min(len(fresh), HOME_FRESH_N)}
+    return {"meta": out_meta, "items": [lite_item(it) for it in pick]}
 
 
 def load_site():
@@ -176,6 +225,10 @@ def patch_page(path, token, site_url=None):
     html = html.replace(HTML_OPEN, '<html lang="zh-Hant" data-static="1">')
     if site_url:
         html = patch_og(html, site_url, required=path.name == "index.html")
+    if path.name == "index.html":   # 提早抓首屏資料（不等 ledger.js 執行）；ledger.js 的 fetch 會吃到這份 preload
+        anchor = '<link rel="stylesheet" href="ledger.css">\n'
+        assert html.count(anchor) == 1, "index.html 少了 ledger.css 的 <link>，build_site 要跟著改"
+        html = html.replace(anchor, HOME_PRELOAD + anchor)
     path.write_text(add_beacon(html, token))
 
 
@@ -203,6 +256,7 @@ def build(out, token=None, images=True, cache_dir=None, verbose=False, share_ind
     (out / "data" / "data.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     lite = {"meta": data["meta"], "items": [lite_item(it) for it in data["items"]]}
     (out / "data" / "lite.json").write_text(json.dumps(lite, ensure_ascii=False, separators=(",", ":")))
+    (out / "data" / "home.json").write_text(json.dumps(home_payload(data), ensure_ascii=False, separators=(",", ":")))
     try:
         sig = json.loads(server.SIGNALS.read_text())
     except (FileNotFoundError, json.JSONDecodeError):
@@ -227,7 +281,7 @@ def build(out, token=None, images=True, cache_dir=None, verbose=False, share_ind
         make_share.render_default(out / "share" / "default.png", site_name, len(active), data["meta"].get("today", ""))
         pruned = make_share.prune_cache(cache_dir, {make_share.cache_name(it) for it in active})
     if verbose:
-        for n in ("lite.json", "data.json"):
+        for n in ("home.json", "lite.json", "data.json"):
             raw, gz = _size(out / "data" / n)
             print(f"  {n}: {raw / 1024:.0f} KB（gzip {gz / 1024:.0f} KB）")
         if images:

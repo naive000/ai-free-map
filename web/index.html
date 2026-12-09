@@ -39,7 +39,10 @@ var t=r.getAttribute('data-theme');if(t?t==='dark':matchMedia('(prefers-color-sc
     <button class="ibtn theme" id="theme" type="button" aria-label="切換深淺色"><svg class="ic ic-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg><svg class="ic ic-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 10.2A5.6 5.6 0 0 1 5.8 2.8a5.6 5.6 0 1 0 7.4 7.4z"/></svg></button>
   </div>
   <div class="wrap filter-row">
-    <div class="types" role="group" aria-label="類型"><button type="button" class="tbtn all" data-type="" aria-pressed="true">全部</button><button type="button" class="tbtn c-mint" data-type="credit" aria-pressed="false"><i aria-hidden="true"></i>額度</button><button type="button" class="tbtn c-yellow" data-type="startup" aria-pressed="false"><i aria-hidden="true"></i>新創方案</button><button type="button" class="tbtn c-pink" data-type="hackathon" aria-pressed="false"><i aria-hidden="true"></i>比賽</button><button type="button" class="tbtn c-bone" data-type="grant" aria-pressed="false"><i aria-hidden="true"></i>補助與就業</button><button type="button" class="tbtn c-coral" data-type="deal" aria-pressed="false"><i aria-hidden="true"></i>折扣</button><button type="button" class="tbtn c-sky" data-type="checkin" aria-pressed="false"><i aria-hidden="true"></i>簽到積分</button></div>
+    <div class="pills">
+    <div class="types" role="group" aria-label="類型"><button type="button" class="tbtn all" data-type="" aria-pressed="true">全部</button><button type="button" class="tbtn c-mint" data-type="credit" aria-pressed="false"><i aria-hidden="true"></i>額度</button><button type="button" class="tbtn c-yellow" data-type="startup" aria-pressed="false"><i aria-hidden="true"></i>新創方案</button><button type="button" class="tbtn c-pink" data-type="hackathon" aria-pressed="false"><i aria-hidden="true"></i>比賽</button><button type="button" class="tbtn c-bone" data-type="grant" aria-pressed="false"><i aria-hidden="true"></i><span>補助<span class="lbl-l">與</span>就業</span></button><button type="button" class="tbtn c-coral" data-type="deal" aria-pressed="false"><i aria-hidden="true"></i>折扣</button><button type="button" class="tbtn c-sky" data-type="checkin" aria-pressed="false"><i aria-hidden="true"></i>簽到積分</button></div>
+    <div class="quick" role="group" aria-label="快速篩選"><button type="button" class="qbtn" data-q="tw" aria-pressed="false">台灣可以</button><button type="button" class="qbtn" data-q="due7" aria-pressed="false">7 天內截止</button><button type="button" class="qbtn" data-q="nocard" aria-pressed="false" title="只列確定不用信用卡的（官方沒寫的不算）">免綁卡</button><button type="button" class="qbtn" data-q="nocomp" aria-pressed="false" title="只列確定不用公司的（官方沒寫的不算）">免公司</button></div>
+    </div>
     <div class="adv" id="adv" role="group" aria-label="進階篩選">
       <div class="adv-head"><span>篩選</span><button class="ibtn" type="button" data-close aria-label="關閉篩選"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
       <label class="fld">地區<select id="f-rg"><option value="">全部</option><option value="taiwan">台灣</option><option value="china">中國</option><option value="asia">亞洲</option><option value="europe">歐洲</option><option value="na">美國／加拿大</option><option value="global">全球</option><option value="other">其他／未標示</option></select></label>
@@ -55,14 +58,16 @@ var t=r.getAttribute('data-theme');if(t?t==='dark':matchMedia('(prefers-color-sc
 <div class="scrim" data-close></div>
 <section class="wrap intro" aria-label="說明">
   <div class="intro-row">
-    <p><span class="lg-long">每天自動整理可以免費拿的 AI 額度、比賽、補助。點任一列看詳情；AI 判讀僅供參考，以官方為準。</span><span class="lg-short">AI 判讀僅供參考，以官方為準。</span></p>
+    <p><span class="lg-long">每天自動整理可以免費拿的 AI 額度、比賽、補助。點任一列看詳情；AI 判讀僅供參考，以官方為準。</span><span class="lg-short">每天整理台灣人能免費拿的 AI 額度、比賽、補助</span></p>
     <button class="howbtn" id="howbtn" type="button" aria-expanded="false" aria-controls="legend">怎麼看？</button>
   </div>
   <p class="legend" id="legend" aria-label="台灣可否圖例"><span>台灣可否：</span>
-    <span class="lg"><b class="tw yes"><svg class="ic ic-yes" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path class="ck" d="M4.6 8.3l2.2 2.2 4.6-4.8"/></svg>可以</b>官方沒擋台灣</span>
-    <span class="lg"><b class="tw no"><svg class="ic ic-no" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="1.8" width="12.4" height="12.4"/><path d="M5.2 5.2l5.6 5.6M10.8 5.2l-5.6 5.6"/></svg>不可</b>台灣拿不到（預設不列出）</span>
-    <span class="lg"><b class="tw unk"><svg class="ic ic-unk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><circle class="dot" cx="8" cy="8" r="1.1"/></svg>未確認</b>官方沒寫清楚</span>
-    <span class="lg"><abbr class="ai" title="AI 判讀，以官方為準">AI</abbr>由 AI 判讀</span>
+    <span class="lg"><b class="tw yes"><svg class="ic ic-yes" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path class="ck" d="M4.6 8.3l2.2 2.2 4.6-4.8"/></svg>可以</b>AI 判讀台灣人能申請</span>
+    <span class="lg"><b class="tw no"><svg class="ic ic-no" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="1.8" width="12.4" height="12.4"/><path d="M5.2 5.2l5.6 5.6M10.8 5.2l-5.6 5.6"/></svg>不可</b>AI 判讀台灣拿不到（預設不列出）</span>
+    <span class="lg"><b class="tw unk"><svg class="ic ic-unk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><circle class="dot" cx="8" cy="8" r="1.1"/></svg>未確認</b>原文沒寫清楚、或判斷不出</span>
+    <span class="lg"><abbr class="ai" title="AI 判讀，以官方為準">AI</abbr>由 AI 判讀，以官方為準</span>
+    <span class="lg lg-req"><b class="rq yes">要公司</b><b class="rq yes">要卡</b>需要公司、信用卡</span>
+    <span class="lg lg-req"><b class="rq unk">公司?</b><b class="rq unk">卡?</b>官方沒寫，不確定要不要</span>
   </p>
 </section>
 <div class="wrap status">
@@ -83,6 +88,7 @@ var t=r.getAttribute('data-theme');if(t?t==='dark':matchMedia('(prefers-color-sc
     </section>
     <section class="grp" id="new" aria-labelledby="h-new" hidden></section>
     <section class="grp" id="more" aria-labelledby="h-more" hidden></section>
+    <section class="grp" id="partial" aria-labelledby="h-partial" hidden></section>
     <div class="empty-all" id="empty-all" hidden>沒有符合條件的項目。<br><button type="button" class="btn" data-reset>清除篩選</button></div>
   </div>
   <aside class="rail" aria-label="側欄">
