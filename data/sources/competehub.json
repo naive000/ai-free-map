@@ -1,59 +1,6 @@
 [
  {
   "category": "hackathon",
-  "title": "黑客手表：使用Zephyr为开源智能手表开发应用 | 开源工坊",
-  "provider": "Luma",
-  "description": null,
-  "value": null,
-  "url": "https://www.competehub.dev/zh/competitions/luma28b56aae33400df13b9a13c207ff2c4f",
-  "claim_deadline": "2026-12-12",
-  "validity": null,
-  "starts_at": null,
-  "ends_at": null,
-  "region": [
-   "unknown"
-  ],
-  "mode": "offline",
-  "location": "București",
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "contest"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {
-   "kind": "contest",
-   "platform": "luma",
-   "deadline_kind": "approx",
-   "first_fetched": "2026-12-09"
-  },
-  "refs": [
-   "competehub:luma28b56aae33400df13b9a13c207ff2c4f"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "competehub",
-  "sources": [
-   {
-    "name": "competehub",
-    "url": "https://www.competehub.dev/zh/competitions/luma28b56aae33400df13b9a13c207ff2c4f",
-    "ref": "luma28b56aae33400df13b9a13c207ff2c4f",
-    "value": null,
-    "verified_at": null,
-    "status": null,
-    "fetched_at": "2026-12-09T04:20:21Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "hackathon",
   "title": "人工智能资助黑客松 · 创始人学位",
   "provider": "Luma",
   "description": null,
@@ -100,113 +47,7 @@
     "value": null,
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T04:20:21Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "hackathon",
-  "title": "阿基尔假日黑客马拉松",
-  "provider": "Luma",
-  "description": null,
-  "value": null,
-  "url": "https://www.competehub.dev/zh/competitions/luma6192ba8ab8b73d52b5169324799cbd9a",
-  "claim_deadline": "2026-12-14",
-  "validity": null,
-  "starts_at": null,
-  "ends_at": null,
-  "region": [
-   "global"
-  ],
-  "mode": "online",
-  "location": null,
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "contest"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {
-   "kind": "contest",
-   "platform": "luma",
-   "deadline_kind": "approx",
-   "first_fetched": "2026-12-09"
-  },
-  "refs": [
-   "competehub:luma6192ba8ab8b73d52b5169324799cbd9a"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "competehub",
-  "sources": [
-   {
-    "name": "competehub",
-    "url": "https://www.competehub.dev/zh/competitions/luma6192ba8ab8b73d52b5169324799cbd9a",
-    "ref": "luma6192ba8ab8b73d52b5169324799cbd9a",
-    "value": null,
-    "verified_at": null,
-    "status": null,
-    "fetched_at": "2026-12-09T04:20:21Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "hackathon",
-  "title": "交易代理冬季黑客（圣诞版）| 5K+ 奖品",
-  "provider": "Luma",
-  "description": null,
-  "value": null,
-  "url": "https://www.competehub.dev/zh/competitions/luma52b3a42c407802a12c7a1d5d4249ae2a",
-  "claim_deadline": "2026-12-18",
-  "validity": null,
-  "starts_at": null,
-  "ends_at": null,
-  "region": [
-   "unknown"
-  ],
-  "mode": "offline",
-  "location": "旧金山",
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "contest"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {
-   "kind": "contest",
-   "platform": "luma",
-   "deadline_kind": "approx",
-   "first_fetched": "2026-12-09"
-  },
-  "refs": [
-   "competehub:luma52b3a42c407802a12c7a1d5d4249ae2a"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "competehub",
-  "sources": [
-   {
-    "name": "competehub",
-    "url": "https://www.competehub.dev/zh/competitions/luma52b3a42c407802a12c7a1d5d4249ae2a",
-    "ref": "luma52b3a42c407802a12c7a1d5d4249ae2a",
-    "value": null,
-    "verified_at": null,
-    "status": null,
-    "fetched_at": "2026-12-09T04:20:21Z"
+    "fetched_at": "2026-12-09T04:39:41Z"
    }
   ],
   "student_only": false
@@ -259,7 +100,7 @@
     "value": null,
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T04:20:21Z"
+    "fetched_at": "2026-12-09T04:39:41Z"
    }
   ],
   "student_only": false
@@ -312,7 +153,7 @@
     "value": null,
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T04:20:21Z"
+    "fetched_at": "2026-12-09T04:39:41Z"
    }
   ],
   "student_only": false
@@ -365,7 +206,7 @@
     "value": null,
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T04:20:21Z"
+    "fetched_at": "2026-12-09T04:39:41Z"
    }
   ],
   "student_only": false
@@ -418,7 +259,7 @@
     "value": null,
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T04:20:21Z"
+    "fetched_at": "2026-12-09T04:39:41Z"
    }
   ],
   "student_only": false
@@ -471,7 +312,7 @@
     "value": null,
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T04:20:21Z"
+    "fetched_at": "2026-12-09T04:39:41Z"
    }
   ],
   "student_only": false
@@ -524,7 +365,7 @@
     "value": null,
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T04:20:21Z"
+    "fetched_at": "2026-12-09T04:39:41Z"
    }
   ],
   "student_only": false
@@ -576,165 +417,7 @@
     "value": null,
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T04:20:21Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "hackathon",
-  "title": "Xen项目：破解Type-1虚拟机 | 开源研讨会",
-  "provider": "Luma",
-  "description": null,
-  "value": null,
-  "url": "https://www.competehub.dev/zh/competitions/lumaca2acb39df8e1dd29a915ac8897728bb",
-  "claim_deadline": "2026-12-12",
-  "validity": null,
-  "starts_at": null,
-  "ends_at": null,
-  "region": [
-   "unknown"
-  ],
-  "mode": "offline",
-  "location": "București",
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "contest"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {
-   "kind": "contest",
-   "platform": "luma",
-   "deadline_kind": "approx",
-   "first_fetched": "2026-12-09"
-  },
-  "refs": [
-   "competehub:lumaca2acb39df8e1dd29a915ac8897728bb"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "competehub",
-  "sources": [
-   {
-    "name": "competehub",
-    "url": "https://www.competehub.dev/zh/competitions/lumaca2acb39df8e1dd29a915ac8897728bb",
-    "ref": "lumaca2acb39df8e1dd29a915ac8897728bb",
-    "value": null,
-    "verified_at": null,
-    "status": null,
-    "fetched_at": "2026-12-09T04:20:21Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "hackathon",
-  "title": "AI爱好者巴黎：建造者日——Neo4j迷你黑客松",
-  "provider": "Luma",
-  "description": null,
-  "value": null,
-  "url": "https://www.competehub.dev/zh/competitions/lumab2d64e359f38e58ba9e8062eff446403",
-  "claim_deadline": null,
-  "validity": null,
-  "starts_at": null,
-  "ends_at": null,
-  "region": [
-   "unknown"
-  ],
-  "mode": "offline",
-  "location": "巴黎",
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "contest"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {
-   "kind": "contest",
-   "platform": "luma",
-   "first_fetched": "2026-12-09"
-  },
-  "refs": [
-   "competehub:lumab2d64e359f38e58ba9e8062eff446403"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "competehub",
-  "sources": [
-   {
-    "name": "competehub",
-    "url": "https://www.competehub.dev/zh/competitions/lumab2d64e359f38e58ba9e8062eff446403",
-    "ref": "lumab2d64e359f38e58ba9e8062eff446403",
-    "value": null,
-    "verified_at": null,
-    "status": null,
-    "fetched_at": "2026-12-09T04:20:21Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "hackathon",
-  "title": "FASE FINAL | IA黑客松 PUCP",
-  "provider": "Luma",
-  "description": null,
-  "value": null,
-  "url": "https://www.competehub.dev/zh/competitions/lumad3962f4d217542aba08629b59b8fa174",
-  "claim_deadline": "2026-12-12",
-  "validity": null,
-  "starts_at": null,
-  "ends_at": null,
-  "region": [
-   "unknown"
-  ],
-  "mode": "offline",
-  "location": "Lima",
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "contest"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {
-   "kind": "contest",
-   "platform": "luma",
-   "deadline_kind": "approx",
-   "first_fetched": "2026-12-09"
-  },
-  "refs": [
-   "competehub:lumad3962f4d217542aba08629b59b8fa174"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "competehub",
-  "sources": [
-   {
-    "name": "competehub",
-    "url": "https://www.competehub.dev/zh/competitions/lumad3962f4d217542aba08629b59b8fa174",
-    "ref": "lumad3962f4d217542aba08629b59b8fa174",
-    "value": null,
-    "verified_at": null,
-    "status": null,
-    "fetched_at": "2026-12-09T04:20:21Z"
+    "fetched_at": "2026-12-09T04:39:41Z"
    }
   ],
   "student_only": false
@@ -787,113 +470,7 @@
     "value": null,
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T04:20:21Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "hackathon",
-  "title": "人本智能 x 微软 x 耐久智能：蜂群工程黑客松",
-  "provider": "Luma",
-  "description": null,
-  "value": null,
-  "url": "https://www.competehub.dev/zh/competitions/lumaevt-wJFBri3ocOkzBIi",
-  "claim_deadline": "2026-12-13",
-  "validity": null,
-  "starts_at": null,
-  "ends_at": null,
-  "region": [
-   "unknown"
-  ],
-  "mode": "offline",
-  "location": "旧金山",
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "contest"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {
-   "kind": "contest",
-   "platform": "luma",
-   "deadline_kind": "approx",
-   "first_fetched": "2026-12-09"
-  },
-  "refs": [
-   "competehub:lumaevt-wJFBri3ocOkzBIi"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "competehub",
-  "sources": [
-   {
-    "name": "competehub",
-    "url": "https://www.competehub.dev/zh/competitions/lumaevt-wJFBri3ocOkzBIi",
-    "ref": "lumaevt-wJFBri3ocOkzBIi",
-    "value": null,
-    "verified_at": null,
-    "status": null,
-    "fetched_at": "2026-12-09T04:20:21Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "hackathon",
-  "title": "冲刺积压：Vercel x 工厂黑客马拉松",
-  "provider": "Luma",
-  "description": null,
-  "value": null,
-  "url": "https://www.competehub.dev/zh/competitions/lumaevt-fAafeEbyjYYJ6JI",
-  "claim_deadline": "2026-12-14",
-  "validity": null,
-  "starts_at": null,
-  "ends_at": null,
-  "region": [
-   "unknown"
-  ],
-  "mode": "offline",
-  "location": "旧金山",
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "contest"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {
-   "kind": "contest",
-   "platform": "luma",
-   "deadline_kind": "approx",
-   "first_fetched": "2026-12-09"
-  },
-  "refs": [
-   "competehub:lumaevt-fAafeEbyjYYJ6JI"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "competehub",
-  "sources": [
-   {
-    "name": "competehub",
-    "url": "https://www.competehub.dev/zh/competitions/lumaevt-fAafeEbyjYYJ6JI",
-    "ref": "lumaevt-fAafeEbyjYYJ6JI",
-    "value": null,
-    "verified_at": null,
-    "status": null,
-    "fetched_at": "2026-12-09T04:20:21Z"
+    "fetched_at": "2026-12-09T04:39:41Z"
    }
   ],
   "student_only": false
