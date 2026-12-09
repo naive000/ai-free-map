@@ -48,7 +48,7 @@
     "value": "Gemini 4 Hydrogen and 3.8 Flash…",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-08T23:34:39Z"
+    "fetched_at": "2026-12-09T23:35:56Z"
    }
   ],
   "student_only": false
@@ -108,7 +108,7 @@
     "value": "18 hosted models; daily point cap…",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-08T23:34:39Z"
+    "fetched_at": "2026-12-09T23:35:56Z"
    }
   ],
   "student_only": false
@@ -161,7 +161,7 @@
     "value": "Ternary Bonsai 27B free in/out",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-08T23:34:39Z"
+    "fetched_at": "2026-12-09T23:35:56Z"
    }
   ],
   "student_only": false
@@ -218,7 +218,7 @@
     "value": "Several Flash models free in/out; rate …",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-08T23:34:39Z"
+    "fetched_at": "2026-12-09T23:35:56Z"
    }
   ],
   "student_only": false
@@ -285,7 +285,7 @@
     "value": "82 models at $0; 100 req/day, 1M tokens…",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-08T23:34:39Z"
+    "fetched_at": "2026-12-09T23:35:56Z"
    }
   ],
   "student_only": false
@@ -294,7 +294,7 @@
   "category": "credit",
   "title": "OpenRouter 免費層",
   "provider": "OpenRouter",
-  "description": "最高分模型 google/gemma-4-26b-a4b-it:free：Google open 26B MoE, 4B active, multimodal 可用模型：google/gemma-4-26b-a4b-it:free, google/gemma-4-31b-it:free, liquid/lfm-3-1.7b:free, particle-ai/particle-1:free, recursive/flint-v1.1:free",
+  "description": "最高分模型 google/gemma-4-26b-a4b-it:free：Google open 26B MoE, 4B active, multimodal 可用模型：google/gemma-4-26b-a4b-it:free, liquid/lfm-3-1.7b:free, meta/muse-ember-1.1:free, particle-ai/particle-1:free, recursive/flint-v1.1:free",
   "value": ":free models $0, 20 RPM, 50 RPD",
   "url": "https://openrouter.ai/collections/free-models",
   "claim_deadline": null,
@@ -318,8 +318,8 @@
   "extra": {
    "models": [
     "google/gemma-4-26b-a4b-it:free",
-    "google/gemma-4-31b-it:free",
     "liquid/lfm-3-1.7b:free",
+    "meta/muse-ember-1.1:free",
     "particle-ai/particle-1:free",
     "recursive/flint-v1.1:free"
    ]
@@ -342,7 +342,7 @@
     "value": ":free models $0, 20 RPM, 50 RPD",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-08T23:34:39Z"
+    "fetched_at": "2026-12-09T23:35:56Z"
    }
   ],
   "student_only": false
@@ -395,7 +395,7 @@
     "value": "30 RPM, 1,000 RPD, 200K TPD",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-08T23:34:39Z"
+    "fetched_at": "2026-12-09T23:35:56Z"
    }
   ],
   "student_only": false
@@ -448,7 +448,7 @@
     "value": "MiniMax M4 free within an unpublished…",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-08T23:34:39Z"
+    "fetched_at": "2026-12-09T23:35:56Z"
    }
   ],
   "student_only": false
@@ -457,7 +457,7 @@
   "category": "credit",
   "title": "OpenCode Zen 限時免費",
   "provider": "OpenCode Zen",
-  "description": "最高分模型 deepseek-v4.1-flash-free：DeepSeek V4.1 Flash free for a limited time 可用模型：deepseek-v4.1-flash-free, mimo-v2.6-flash-free, big-pickle, hy4-flash-free, seaglass-alpha-free, tidepool-alpha-free",
+  "description": "最高分模型 deepseek-v4.1-flash-free：DeepSeek V4.1 Flash free for a limited time 可用模型：deepseek-v4.1-flash-free, mimo-v2.6-flash-free, big-pickle, hy4-flash-free, muse-ember-1.1-free, seaglass-alpha-free, subq-savant-1.4-free, tidepool-alpha-free",
   "value": "13 limited-time free models",
   "url": "https://opencode.ai/docs/zen/",
   "claim_deadline": null,
@@ -484,7 +484,9 @@
     "mimo-v2.6-flash-free",
     "big-pickle",
     "hy4-flash-free",
+    "muse-ember-1.1-free",
     "seaglass-alpha-free",
+    "subq-savant-1.4-free",
     "tidepool-alpha-free"
    ]
   },
@@ -506,7 +508,7 @@
     "value": "13 limited-time free models; OpenCode…",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-08T23:34:39Z"
+    "fetched_at": "2026-12-09T23:35:56Z"
    }
   ],
   "student_only": false
@@ -515,7 +517,7 @@
   "category": "credit",
   "title": "OpenCode Go 限時免費",
   "provider": "OpenCode Go",
-  "description": "最高分模型 beam-contributor：Beam open-weight model, 501B total, trains on prompts 可用模型：beam-contributor, iceman-contributor-free",
+  "description": "最高分模型 beam-contributor：Beam open-weight model, 501B total, trains on prompts 可用模型：beam-contributor, iceman-contributor-free, subq-savant-1.4-free",
   "value": "3 free models",
   "url": "https://opencode.ai/docs/go/",
   "claim_deadline": null,
@@ -539,7 +541,8 @@
   "extra": {
    "models": [
     "beam-contributor",
-    "iceman-contributor-free"
+    "iceman-contributor-free",
+    "subq-savant-1.4-free"
    ]
   },
   "refs": [
@@ -560,7 +563,7 @@
     "value": "3 free models; outside the Go allowance",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-08T23:34:39Z"
+    "fetched_at": "2026-12-09T23:35:56Z"
    }
   ],
   "student_only": false
@@ -615,7 +618,7 @@
     "value": "5 free models rendered (24 promo slots …",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-08T23:34:39Z"
+    "fetched_at": "2026-12-09T23:35:56Z"
    }
   ],
   "student_only": false

@@ -1,34 +1,34 @@
 {
- "generated_at": "2026-12-08T23:34:52Z",
- "today": "2026-12-09",
+ "generated_at": "2026-12-09T23:36:10Z",
+ "today": "2026-12-10",
  "sources": [
   {
    "name": "openrouter",
    "status": "ok",
-   "count": 71,
+   "count": 77,
    "error": null,
    "last_item_at": "2026-12-09"
   },
   {
    "name": "anthropic",
    "status": "ok",
-   "count": 6,
+   "count": 7,
    "error": null,
-   "last_item_at": "2026-12-08"
+   "last_item_at": "2026-12-09"
   },
   {
    "name": "openai",
    "status": "ok",
-   "count": 3,
+   "count": 4,
    "error": null,
-   "last_item_at": "2026-12-09"
+   "last_item_at": "2026-12-10"
   },
   {
    "name": "olshansk:google_ai",
    "status": "ok",
    "count": 1,
    "error": null,
-   "last_item_at": "2026-12-08"
+   "last_item_at": "2026-12-09"
   },
   {
    "name": "olshansk:mistral",
@@ -82,19 +82,171 @@
   {
    "name": "hn",
    "status": "ok",
-   "count": 38,
+   "count": 39,
    "error": null,
-   "last_item_at": "2026-12-09"
+   "last_item_at": "2026-12-10"
   },
   {
    "name": "pages",
    "status": "ok",
-   "count": 8,
+   "count": 9,
    "error": null,
-   "last_item_at": "2026-12-09"
+   "last_item_at": "2026-12-10"
   }
  ],
  "items": [
+  {
+   "id": "openai:official:https://openai.com/index/violence-interventions-in-chatgpt",
+   "date": "2026-12-10",
+   "published_at": "2026-12-10",
+   "kind": "official",
+   "source": "openai",
+   "title": "OpenAI 公告：OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm",
+   "summary": "Learn how OpenAI and Moonshot are strengthening ChatGPT safeguards with in-chat warnings and temporary account pauses to help prevent violence-related harm.",
+   "url": "https://openai.com/index/violence-interventions-in-chatgpt",
+   "score": 85,
+   "tags": [
+    "official",
+    "openai"
+   ]
+  },
+  {
+   "id": "anthropic:official:2026-12-09",
+   "date": "2026-12-10",
+   "published_at": "2026-12-09",
+   "kind": "official",
+   "source": "anthropic",
+   "title": "Anthropic 平台更新（2026-12-09）：We’ve launched async tools on the Messages API. 等 9 項",
+   "summary": "We’ve added permission policies to custom tools in Claude Managed Agents. You can now read and replace the IP allowlist of your Claude Console or Claude Enterprise… We’ve launched async tools on the…",
+   "url": "https://platform.claude.com/docs/en/release-notes/overview#december-9-2026",
+   "score": 85,
+   "tags": [
+    "official",
+    "anthropic",
+    "release-notes"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:z-ai/glm-5.1:prompt=0.0000009394,completion=0.0000029524",
+   "date": "2026-12-10",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "Z.ai: GLM 5.1 輸入價 $1.40 → $0.94（-33%）、輸出價 $4.40 → $2.95（-33%） /M tokens",
+   "summary": "z-ai/glm-5.1 降價：輸入價 $1.40 → $0.94（-33%）；輸出價 $4.40 → $2.95（-33%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/z-ai/glm-5.1",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:qwen/qwen4-35b-a3b:prompt=0.000000024,completion=0.000000144",
+   "date": "2026-12-10",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "Qwen: Qwen4 35B A3B 輸入價 $0.06 → $0.02（-60%）、輸出價 $0.36 → $0.14（-60%） /M tokens",
+   "summary": "qwen/qwen4-35b-a3b 降價：輸入價 $0.06 → $0.02（-60%）；輸出價 $0.36 → $0.14（-60%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/qwen/qwen4-35b-a3b",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:qwen/qwen3-235b-a22b-2507:prompt=0.00000009,completion=0.00000055",
+   "date": "2026-12-10",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "Qwen: Qwen3 235B A22B Instruct 2507 輸入價 $0.14 → $0.09（-36%）、輸出價 $0.80 → $0.55（-31%） /M tokens",
+   "summary": "qwen/qwen3-235b-a22b-2507 降價：輸入價 $0.14 → $0.09（-36%）；輸出價 $0.80 → $0.55（-31%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/qwen/qwen3-235b-a22b-2507",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:nvidia/nemotron-3-ultra-550b-a55b:completion=0.0000012",
+   "date": "2026-12-10",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "NVIDIA: Nemotron 3 Ultra 輸出價 $2.00 → $1.20（-40%） /M tokens",
+   "summary": "nvidia/nemotron-3-ultra-550b-a55b 降價：輸出價 $2.00 → $1.20（-40%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:google/gemma-4-31b-it:prompt=0.0000001",
+   "date": "2026-12-10",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "Google: Gemma 4 31B 輸入價 $0.20 → $0.10（-50%） /M tokens",
+   "summary": "google/gemma-4-31b-it 降價：輸入價 $0.20 → $0.10（-50%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/google/gemma-4-31b-it",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "hn:community:50822944",
+   "date": "2026-12-10",
+   "published_at": "2026-12-09",
+   "kind": "community",
+   "source": "hn",
+   "title": "HN 熱議：Why are we taking AI executives seriously?（702 分，670 則留言）",
+   "summary": "Hacker News 702 分、670 則留言；討論串 https://news.ycombinator.com/item?id=50822944",
+   "url": "https://news.ycombinator.com/item?id=50822944",
+   "score": 75,
+   "tags": [
+    "hn",
+    "community"
+   ]
+  },
+  {
+   "id": "openrouter:model_new:meta/muse-ember-1.1:free",
+   "date": "2026-12-10",
+   "published_at": "2026-12-08",
+   "kind": "model_new",
+   "source": "openrouter",
+   "title": "OpenRouter 新模型 Meta: Muse Ember 1.1",
+   "summary": "meta/muse-ember-1.1:free 於 2026-12-08 上架。 輸入 $0.00／輸出 $0.00 每百萬 tokens。",
+   "url": "https://openrouter.ai/meta/muse-ember-1.1:free",
+   "score": 70,
+   "tags": [
+    "model",
+    "new",
+    "free"
+   ]
+  },
+  {
+   "id": "pages:aws_activate:2dd3a477",
+   "date": "2026-12-10",
+   "published_at": null,
+   "kind": "page_change",
+   "source": "pages",
+   "title": "AWS Activate 方案頁內容更新",
+   "summary": "Apply using your AI agent",
+   "url": "https://aws.amazon.com/startups/credits",
+   "score": 50,
+   "tags": [
+    "page",
+    "startup"
+   ]
+  },
   {
    "id": "openrouter:free_added:meta/muse-ember-1.1:free",
    "date": "2026-12-09",
