@@ -1,235 +1,229 @@
 {
- "generated_at": "2026-12-09T19:33:18Z",
+ "generated_at": "2026-12-09T21:26:45Z",
  "sources": [
   {
    "name": "freetokens",
    "status": "ok",
    "count": 306,
-   "ms": 106,
-   "at": "2026-12-09T19:33:18Z"
+   "ms": 69,
+   "at": "2026-12-09T21:26:45Z"
   },
   {
    "name": "aifree",
-   "status": "failed",
-   "error": "AIINTEL_FAIL 模擬失敗",
-   "count": 0,
-   "ms": 0,
-   "at": "2026-12-09T19:33:18Z",
-   "last_ok": "2026-12-09T19:32:47Z",
-   "used_snapshot": 402
+   "status": "ok",
+   "count": 402,
+   "ms": 198,
+   "at": "2026-12-09T21:26:45Z"
   },
   {
    "name": "sourcey",
-   "status": "failed",
-   "error": "AIINTEL_FAIL 模擬失敗",
-   "count": 0,
-   "ms": 0,
-   "at": "2026-12-09T19:33:18Z",
-   "last_ok": "2026-12-09T19:32:47Z",
-   "used_snapshot": 685
+   "status": "ok",
+   "count": 685,
+   "ms": 4205,
+   "at": "2026-12-09T21:26:45Z"
   },
   {
    "name": "free_llm",
    "status": "ok",
    "count": 88,
-   "ms": 58,
-   "at": "2026-12-09T19:33:18Z"
+   "ms": 22,
+   "at": "2026-12-09T21:26:45Z"
   },
   {
    "name": "mnfst",
    "status": "ok",
    "count": 17,
-   "ms": 17,
-   "at": "2026-12-09T19:33:18Z"
+   "ms": 5,
+   "at": "2026-12-09T21:26:45Z"
   },
   {
    "name": "tokenation",
    "status": "ok",
    "count": 11,
-   "ms": 10,
-   "at": "2026-12-09T19:33:18Z"
+   "ms": 5,
+   "at": "2026-12-09T21:26:45Z"
   },
   {
    "name": "devpost",
    "status": "ok",
    "count": 140,
-   "ms": 58,
-   "at": "2026-12-09T19:33:18Z"
+   "ms": 27,
+   "at": "2026-12-09T21:26:45Z"
   },
   {
    "name": "freebie_radar",
    "status": "ok",
    "count": 87,
-   "ms": 58,
-   "at": "2026-12-09T19:33:18Z"
+   "ms": 22,
+   "at": "2026-12-09T21:26:45Z"
   },
   {
    "name": "superteam",
    "status": "ok",
    "count": 2,
-   "ms": 4,
-   "at": "2026-12-09T19:33:18Z"
+   "ms": 1,
+   "at": "2026-12-09T21:26:45Z"
   },
   {
    "name": "grants_gov",
    "status": "ok",
    "count": 7,
-   "ms": 20,
-   "at": "2026-12-09T19:33:18Z"
+   "ms": 5,
+   "at": "2026-12-09T21:26:45Z"
   },
   {
    "name": "nsf",
    "status": "ok",
    "count": 2,
-   "ms": 11,
-   "at": "2026-12-09T19:33:18Z"
+   "ms": 4,
+   "at": "2026-12-09T21:26:45Z"
   },
   {
    "name": "bhuntr",
    "status": "ok",
    "count": 13,
-   "ms": 480,
-   "at": "2026-12-09T19:33:18Z"
+   "ms": 176,
+   "at": "2026-12-09T21:26:45Z"
   },
   {
    "name": "kktix",
    "status": "ok",
    "count": 0,
-   "ms": 50,
-   "at": "2026-12-09T19:33:18Z"
+   "ms": 7,
+   "at": "2026-12-09T21:26:45Z"
   },
   {
    "name": "sbir",
    "status": "ok",
    "count": 1,
-   "ms": 71,
-   "at": "2026-12-09T19:33:18Z"
+   "ms": 5,
+   "at": "2026-12-09T21:26:45Z"
   },
   {
    "name": "moda_adi",
    "status": "ok",
    "count": 1,
-   "ms": 27,
-   "at": "2026-12-09T19:33:18Z"
+   "ms": 6,
+   "at": "2026-12-09T21:26:45Z"
   },
   {
    "name": "nstc",
    "status": "ok",
    "count": 2,
-   "ms": 21,
-   "at": "2026-12-09T19:33:18Z"
+   "ms": 5,
+   "at": "2026-12-09T21:26:45Z"
   },
   {
    "name": "ida",
    "status": "ok",
    "count": 1,
-   "ms": 13,
-   "at": "2026-12-09T19:33:18Z"
+   "ms": 3,
+   "at": "2026-12-09T21:26:45Z"
   },
   {
    "name": "ttms",
    "status": "ok",
    "count": 24,
-   "ms": 126,
-   "at": "2026-12-09T19:33:18Z"
+   "ms": 19,
+   "at": "2026-12-09T21:26:45Z"
   },
   {
    "name": "taiwanjobs",
    "status": "ok",
    "count": 6,
-   "ms": 75,
-   "at": "2026-12-09T19:33:18Z"
+   "ms": 31,
+   "at": "2026-12-09T21:26:45Z"
   },
   {
    "name": "yourator",
    "status": "ok",
    "count": 62,
-   "ms": 39,
-   "at": "2026-12-09T19:33:18Z"
+   "ms": 10,
+   "at": "2026-12-09T21:26:45Z"
   },
   {
    "name": "modelscope",
    "status": "ok",
    "count": 4,
-   "ms": 324,
-   "at": "2026-12-09T19:33:18Z"
+   "ms": 121,
+   "at": "2026-12-09T21:26:45Z"
   },
   {
    "name": "tianchi",
    "status": "ok",
    "count": 7,
-   "ms": 36,
-   "at": "2026-12-09T19:33:18Z"
+   "ms": 2,
+   "at": "2026-12-09T21:26:45Z"
   },
   {
    "name": "aistudio",
    "status": "ok",
    "count": 2,
-   "ms": 36,
-   "at": "2026-12-09T19:33:18Z"
+   "ms": 3,
+   "at": "2026-12-09T21:26:45Z"
   },
   {
    "name": "cn_grants",
    "status": "ok",
    "count": 2,
-   "ms": 82,
-   "at": "2026-12-09T19:33:18Z"
+   "ms": 17,
+   "at": "2026-12-09T21:26:45Z"
   },
   {
    "name": "eu_ft",
    "status": "ok",
    "count": 51,
-   "ms": 2464,
-   "at": "2026-12-09T19:33:18Z"
+   "ms": 527,
+   "at": "2026-12-09T21:26:45Z"
   },
   {
    "name": "innovate_uk",
    "status": "ok",
    "count": 7,
-   "ms": 339,
-   "at": "2026-12-09T19:33:18Z"
+   "ms": 96,
+   "at": "2026-12-09T21:26:45Z"
   },
   {
    "name": "nlnet",
    "status": "ok",
    "count": 3,
-   "ms": 24,
-   "at": "2026-12-09T19:33:18Z"
+   "ms": 17,
+   "at": "2026-12-09T21:26:45Z"
   },
   {
    "name": "nedo",
    "status": "ok",
    "count": 3,
-   "ms": 28,
-   "at": "2026-12-09T19:33:18Z"
+   "ms": 9,
+   "at": "2026-12-09T21:26:45Z"
   },
   {
    "name": "kstartup",
    "status": "ok",
    "count": 3,
-   "ms": 54,
-   "at": "2026-12-09T19:33:18Z"
+   "ms": 20,
+   "at": "2026-12-09T21:26:45Z"
   },
   {
    "name": "zindi",
    "status": "ok",
    "count": 10,
-   "ms": 49,
-   "at": "2026-12-09T19:33:18Z"
+   "ms": 13,
+   "at": "2026-12-09T21:26:45Z"
   },
   {
    "name": "competehub",
    "status": "ok",
-   "count": 11,
-   "ms": 63,
-   "at": "2026-12-09T19:33:18Z"
+   "count": 5,
+   "ms": 10,
+   "at": "2026-12-09T21:26:45Z"
   },
   {
    "name": "yangmao",
    "status": "ok",
    "count": 0,
-   "ms": 14,
-   "at": "2026-12-09T19:33:18Z"
+   "ms": 4,
+   "at": "2026-12-09T21:26:45Z"
   }
  ],
  "warnings": [],
@@ -251,7 +245,7 @@
    "claim_deadline": 57
   },
   "hackathon": {
-   "value": 54,
+   "value": 56,
    "claim_deadline": 97
   },
   "startup": {

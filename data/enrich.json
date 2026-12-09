@@ -8537,17 +8537,6 @@
    "at": "2026-12-08",
    "hash": "045ea567b084cb34be8bef43e1158c324535587b"
   },
-  "credit:mongodb:mongodb-atlas-free-cluster-m0": {
-   "title_zh": "MongoDB Atlas 免費叢集 M0",
-   "summary_zh": "每個專案可建一個永久免費 M0 叢集，512 MB 儲存與向量搜尋",
-   "tw": "unknown",
-   "tw_reason": "原文未寫地區或資格限制",
-   "needs_company": null,
-   "needs_card": false,
-   "model": "deepseek-flash",
-   "at": "2026-12-08",
-   "hash": "00696a1a2e0f6141f46b31af4ec105caa642c0a6"
-  },
   "credit:monobot:monobot-ai-free-trial": {
    "title_zh": "Monobot.AI 免費試用",
    "summary_zh": "新帳號送 100 次機器人回覆與 10 分鐘語音，免綁卡",
@@ -10792,17 +10781,6 @@
    "at": "2026-12-08",
    "hash": "18825cb1c51bcc1a1bc1c50fe52d67834f772a9f"
   },
-  "startup:bubble:3-000-in-bubble-credits-for-microsoft-fo": {
-   "title_zh": "Bubble 提供微軟新創成員 3,000 美元額度",
-   "summary_zh": "Microsoft for Startups 成員用全新 Bubble 帳號可獲 3",
-   "tw": "unknown",
-   "tw_reason": "限微軟新創成員，未寫地區",
-   "needs_company": true,
-   "needs_card": null,
-   "model": "deepseek-flash",
-   "at": "2026-12-08",
-   "hash": "42e72d4e394329cdce7ba4650432210ba32738e5"
-  },
   "startup:appsmith:30-000-in-appsmith-credits-for-12-months": {
    "title_zh": "Appsmith 3 萬美元一年期額度",
    "summary_zh": "符合條件的新創可獲 3 萬美元額度與 Business 方案功能",
@@ -10869,28 +10847,6 @@
    "at": "2026-12-08",
    "hash": "b54436e152e24dd10235db46ac3de9bcd420d8c0"
   },
-  "startup:chroma:5-000-chroma-credit-for-posthog-startup": {
-   "title_zh": "PostHog 新創成員 5,000 美元 Chroma 額度",
-   "summary_zh": "獲選加入 PostHog for Startups 者可獲 5",
-   "tw": "unknown",
-   "tw_reason": "原文未寫地區限制",
-   "needs_company": true,
-   "needs_card": null,
-   "model": "deepseek-flash",
-   "at": "2026-12-08",
-   "hash": "a8cbcb3bbfe815d5f02febbd895955aceddceb9c"
-  },
-  "startup:deepchecks:5-000-in-deepchecks-credits-for-nvidia-i": {
-   "title_zh": "NVIDIA Inception 成員 5",
-   "summary_zh": "NVIDIA Inception 新創成員可獲 Deepchecks LLM 評估平台…",
-   "tw": "unknown",
-   "tw_reason": "原文未寫地區限制",
-   "needs_company": true,
-   "needs_card": null,
-   "model": "deepseek-flash",
-   "at": "2026-12-08",
-   "hash": "ad7cfafe6a562919d374702228ef438f95086a5f"
-  },
   "startup:sendpulse:5-000-in-sendpulse-credits-for-12-months": {
    "title_zh": "SendPulse 5,000 美元額度 12 個月",
    "summary_zh": "成立三年內、產品具創新性的新創可獲 5,000 美元額度為期 12 個月",
@@ -10901,17 +10857,6 @@
    "model": "deepseek-flash",
    "at": "2026-12-08",
    "hash": "8bb06b625b782c1b5e53f2ea63c386d1944168c3"
-  },
-  "startup:surrealdb:5-000-in-surrealdb-cloud-and-agent-memor": {
-   "title_zh": "SurrealDB 5,000 美元雲端與 Agent Memory 額度",
-   "summary_zh": "種子輪至 A 輪、以 SurrealDB 建產品的新創可獲 5",
-   "tw": "unknown",
-   "tw_reason": "原文未寫地區限制",
-   "needs_company": true,
-   "needs_card": null,
-   "model": "deepseek-flash",
-   "at": "2026-12-08",
-   "hash": "b409312fb4e0632cd958787bd093e7dd0db1919b"
   },
   "startup:dockhive:5-000-in-cloud-credits-for-startups": {
    "title_zh": "DockHive 新創 5,000 美元雲端額度",
@@ -12937,17 +12882,6 @@
    "at": "2026-12-08",
    "hash": "a013a65772066c560ae05f65fc611e05d4517328"
   },
-  "startup:clientia:clientia-founders-plan-discount": {
-   "title_zh": "Clientia 創辦人方案折扣",
-   "summary_zh": "成立未滿三年、年營收低於 50 萬歐元的公司，Studio 或 Atelier 減 50…",
-   "tw": "unknown",
-   "tw_reason": "原文未寫地區或國籍限制",
-   "needs_company": true,
-   "needs_card": null,
-   "model": "deepseek-flash",
-   "at": "2026-12-08",
-   "hash": "e86da0fe3ec3003d98e486aa6a391773145df41a"
-  },
   "startup:cloud66:cloudmatch-startup-credit-match": {
    "title_zh": "Cloud 66 新創雲端額度對接",
    "summary_zh": "新創客戶可獲主要雲端額度 10% 的 Cloud 66 額度，最高 500 美元",
@@ -13409,17 +13343,6 @@
    "model": "deepseek-flash",
    "at": "2026-12-08",
    "hash": "5a0bef927b3babc13e200b846c4e11c02467a808"
-  },
-  "startup:massdriver:discounted-massdriver-plans-for-microsof": {
-   "title_zh": "Massdriver 提供 Microsoft for Startups 會員…",
-   "summary_zh": "Microsoft for Startups 會員首年 Massdriver 席位減 3…",
-   "tw": "unknown",
-   "tw_reason": "原文未寫地區限制",
-   "needs_company": true,
-   "needs_card": null,
-   "model": "deepseek-flash",
-   "at": "2026-12-08",
-   "hash": "d1652019e3bee4dfa58dae98dd2b744bde3ed453"
   },
   "startup:akinda:discounted-first-akinda-business-subscri": {
    "title_zh": "Akinda 商業方案首期折扣",
@@ -14367,17 +14290,6 @@
    "at": "2026-12-08",
    "hash": "7b9fa304a884b5f218929498d66fde4b054ec9b9"
   },
-  "startup:grackerai:grackerai-for-startups": {
-   "title_zh": "GrackerAI 新創方案",
-   "summary_zh": "資安、DevTools、B2B SaaS 新創可享 Team 方案減 50% 共 12…",
-   "tw": "unknown",
-   "tw_reason": "原文未寫地區或國籍限制",
-   "needs_company": true,
-   "needs_card": null,
-   "model": "deepseek-flash",
-   "at": "2026-12-08",
-   "hash": "9f88d676a8fb0d949bf3d460dcd66d4e21595b85"
-  },
   "startup:gradium:gradium-for-startups": {
    "title_zh": "Gradium 新創方案",
    "summary_zh": "種子輪或 A 輪、25 人以下新創可獲 6 個月 M 方案額度",
@@ -14674,17 +14586,6 @@
    "model": "deepseek-flash",
    "at": "2026-12-08",
    "hash": "f796723854366bde9da53ec3620d28e059c83a2f"
-  },
-  "startup:humanloop:humanloop-discount-for-microsoft-for-sta": {
-   "title_zh": "Humanloop 微軟新創方案折扣",
-   "summary_zh": "Microsoft for Startups 會員享 Humanloop 付費方案減 5…",
-   "tw": "unknown",
-   "tw_reason": "原文未寫地區限制",
-   "needs_company": true,
-   "needs_card": null,
-   "model": "deepseek-flash",
-   "at": "2026-12-08",
-   "hash": "4d42fcb9c7559f7108f95d439939ad6ef52cb670"
   },
   "startup:hume:hume-ai-startup-program": {
    "title_zh": "Hume AI 新創方案",
@@ -18160,7 +18061,7 @@
    "needs_card": null,
    "model": "deepseek-flash",
    "at": "2026-12-08",
-   "hash": "ab03ba90e6204821ee9004b8939c89c562001963"
+   "hash": "1db21dec4d75477687fded9818073f208e63378d"
   },
   "startup:catalyst:up-to-nzd-1-000-per-month-for-cloud-nati": {
    "title_zh": "每月最高 1,000 紐元雲端原生開發額度",
@@ -19153,5 +19054,16 @@
    "hash": "1c4fd3a0c05397558239dfb45c166f367935359d"
   }
  },
- "gone": {}
+ "gone": {
+  "startup:clevertap:clevertap-essentials-mid-year-sale": "2026-12-10",
+  "startup:databricks:databricks-for-startups-program": "2026-12-10",
+  "startup:redis:redis-startup-program": "2026-12-10"
+ },
+ "trunc_retry": {
+  "credit:mongodb:mongodb-atlas-free-cluster-m0": {
+   "hash": "00696a1a2e0f6141f46b31af4ec105caa642c0a6",
+   "at": "2026-12-10",
+   "n": 1
+  }
+ }
 }

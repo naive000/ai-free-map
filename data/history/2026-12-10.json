@@ -2,12 +2,20 @@
  "date": "2026-12-10",
  "bootstrap": false,
  "added": [
+  "grant:華梵學校財團法人華梵大學:企業數位轉型ai自動化數據應用人才培訓第01期-2",
   "hackathon:luma:晚餐与演示之夜-物理ai",
   "hackathon:luma:黑ai-氛围编码dj之夜",
   "hackathon:台灣扶桑商車股份有限公司:fu音計畫-ai音樂創作募集",
-  "hackathon:台灣永續能源研究基金會:2027-台灣ai賦能永續獎"
+  "hackathon:台灣永續能源研究基金會:2027-台灣ai賦能永續獎",
+  "startup:databricks:databricks-for-startups-program-credits"
  ],
  "gone": [
-  "hackathon:devpost:promptwarsxsyntaxsquad"
+  "hackathon:devpost:promptwarsxsyntaxsquad",
+  "hackathon:luma:叛逃ai-早期预警与归因黑客松",
+  "hackathon:luma:恶意ai-早期预警与归因黑客松",
+  "hackathon:luma:恶意ai-早期预警与归因黑客松-2",
+  "hackathon:luma:恶意ai-早期预警与归因黑客松-3",
+  "hackathon:luma:晚餐与演示之夜-物理ai",
+  "hackathon:luma:黑ai-氛围编码dj之夜"
  ]
 }
