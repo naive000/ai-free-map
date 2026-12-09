@@ -18920,6 +18920,193 @@
    "model": "deepseek-flash",
    "at": "2026-12-09",
    "hash": "380b090a8dcf8f0395b06e6860bfcebf162f73ef"
+  },
+  "hackathon:luma:人工智能资助黑客松-创始人学位": {
+   "title_zh": "人工智慧資助黑客松 · 創辦人學位",
+   "summary_zh": "黑客松競賽，主題為人工智慧資助與創辦人學位",
+   "tw": "unknown",
+   "tw_reason": "原文未寫資格",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-09",
+   "hash": "44e8df5898efa612830508536ddb1c191e2fcd56"
+  },
+  "hackathon:luma:fase-final-ia黑客松-pucp": {
+   "title_zh": "FASE FINAL｜IA 黑客松 PUCP",
+   "summary_zh": "黑客松決賽，主題為人工智慧",
+   "tw": "unknown",
+   "tw_reason": "原文未寫資格",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-09",
+   "hash": "856f3eb96e2c2c1d6a591eec6b72da9cccc599b9"
+  },
+  "hackathon:luma:xen项目-破解type-1虚拟机-开源研讨会": {
+   "title_zh": "Xen 專案：破解 Type-1 虛擬機",
+   "summary_zh": "開源研討會，主題為破解 Type-1 虛擬機",
+   "tw": "unknown",
+   "tw_reason": "原文未寫資格",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-09",
+   "hash": "dce124e1fe39a603619e8b5330c995268b1f1f02"
+  },
+  "hackathon:luma:教育ai黑客松": {
+   "title_zh": "教育 AI 黑客松",
+   "summary_zh": "黑客松競賽，主題為教育人工智慧",
+   "tw": "unknown",
+   "tw_reason": "原文未寫資格",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-09",
+   "hash": "7e5c0f704930573f4dcf70513511f176af00aa2c"
+  },
+  "hackathon:luma:黑客手表-使用zephyr为开源智能手表开发应用-开源工坊": {
+   "title_zh": "黑客手錶：用 Zephyr 開發開源智慧手錶應用",
+   "summary_zh": "開源工坊，教用 Zephyr 為開源智慧手錶開發應用",
+   "tw": "unknown",
+   "tw_reason": "原文未寫資格",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-09",
+   "hash": "83c8885c5b3f917a94c755c1d790e4a1d5ae9003"
+  },
+  "hackathon:luma:2026伦敦-恶意ai-早期预警与归因黑客松": {
+   "title_zh": "2026 倫敦惡意 AI 早期預警與歸因黑客松",
+   "summary_zh": "倫敦黑客松，主題為惡意 AI 早期預警與歸因",
+   "tw": "unknown",
+   "tw_reason": "原文未寫資格",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-09",
+   "hash": "f4fa0678853ebbc5c46ff4da876952dd330aaef1"
+  },
+  "hackathon:luma:恶意ai-早期预警与归因黑客松": {
+   "title_zh": "惡意 AI：早期預警與歸因黑客松",
+   "summary_zh": "黑客松競賽，主題為惡意 AI 早期預警與歸因",
+   "tw": "unknown",
+   "tw_reason": "原文未寫資格",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-09",
+   "hash": "8131c6aebf007f42b68cbe8572a6d95092cb64fd"
+  },
+  "hackathon:luma:恶意ai-早期预警与归因黑客松-3": {
+   "title_zh": "惡意 AI：早期預警與歸因黑客松",
+   "summary_zh": "黑客松競賽，主題為惡意 AI 早期預警與歸因",
+   "tw": "unknown",
+   "tw_reason": "原文未寫資格",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-09",
+   "hash": "8131c6aebf007f42b68cbe8572a6d95092cb64fd"
+  },
+  "hackathon:luma:流氓ai-早期预警与归因黑客松": {
+   "title_zh": "流氓AI：早期預警與歸因黑客松",
+   "summary_zh": "黑客松競賽，主題為AI早期預警與歸因",
+   "tw": "unknown",
+   "tw_reason": "原文未寫資格",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-09",
+   "hash": "252c720c03048ac07de3376933725b79c7c40678"
+  },
+  "hackathon:luma:人本智能-x-微软-x-耐久智能-蜂群工程黑客松": {
+   "title_zh": "人本智慧 x 微軟 x 耐久智慧：蜂群工程黑客松",
+   "summary_zh": "黑客松競賽，主題為蜂群工程",
+   "tw": "unknown",
+   "tw_reason": "原文未寫資格",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-09",
+   "hash": "da33b4b51df843319ffae3020b08d77ef9519bdd"
+  },
+  "hackathon:luma:叛逃ai-早期预警与归因黑客松": {
+   "title_zh": "叛逃AI：早期預警與歸因黑客松",
+   "summary_zh": "黑客松競賽，主題為AI早期預警與歸因",
+   "tw": "unknown",
+   "tw_reason": "原文未寫資格",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-09",
+   "hash": "6dc5b0d19047f5ac19cce20c243d3b037f10100c"
+  },
+  "hackathon:luma:恶意ai-早期预警与归因黑客松-2": {
+   "title_zh": "惡意AI：早期預警與歸因黑客松",
+   "summary_zh": "黑客松競賽，主題為AI早期預警與歸因",
+   "tw": "unknown",
+   "tw_reason": "原文未寫資格",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-09",
+   "hash": "14d29c859bfcfaff63c8aea8664ba0ed96eb942f"
+  },
+  "hackathon:luma:冲刺积压-vercel-x-工厂黑客马拉松": {
+   "title_zh": "衝刺積壓：Vercel x 工廠黑客松",
+   "summary_zh": "黑客松競賽，由 Vercel 與工廠合辦",
+   "tw": "unknown",
+   "tw_reason": "原文未寫資格",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-09",
+   "hash": "45ad07c9aca99f6ed68cad862d3777ebfbe2d978"
+  },
+  "hackathon:luma:阿基尔假日黑客马拉松": {
+   "title_zh": "阿基爾假日黑客松",
+   "summary_zh": "黑客松競賽，主題為假日",
+   "tw": "unknown",
+   "tw_reason": "原文未寫資格",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-09",
+   "hash": "106509360b34ba29f280840a0362641cdb900951"
+  },
+  "hackathon:luma:交易代理冬季黑客-圣诞版-5k-奖品": {
+   "title_zh": "交易代理冬季黑客（聖誕版）",
+   "summary_zh": "黑客松競賽，主題為交易代理，有獎品",
+   "tw": "unknown",
+   "tw_reason": "原文未寫資格",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-09",
+   "hash": "5d97d7dbe2159d0009e03d71d6222fd21425dd80"
+  },
+  "hackathon:luma:ai爱好者巴黎-建造者日-neo4j迷你黑客松": {
+   "title_zh": "AI愛好者巴黎：建造者日 Neo4j 迷你黑客松",
+   "summary_zh": "黑客松競賽，主題為 Neo4j",
+   "tw": "unknown",
+   "tw_reason": "原文未寫資格",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-09",
+   "hash": "8f5b6d30c39cd5878c9ebd64fa56dcb23129f6f4"
+  },
+  "hackathon:luma:开普敦黑客松-构建具有持久记忆的ai代理": {
+   "title_zh": "開普敦黑客松：打造具持久記憶的 AI 代理",
+   "summary_zh": "開普敦黑客松，主題為打造具持久記憶的 AI 代理",
+   "tw": "unknown",
+   "tw_reason": "原文未寫資格",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-09",
+   "hash": "3802db92acacfdc5362b285410bfc6b761734c82"
   }
  },
  "gone": {}
