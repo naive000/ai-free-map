@@ -392,3 +392,6 @@ kbd { font: 11px var(--mono); border: 1px solid var(--line); border-bottom-width
 .rp-sum { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
 .foot .disclaimer { margin: 8px 0 0; color: var(--muted); }
 .td-sec[data-sec="featured"] { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+
+/* 工具版頁首的「回首頁」連結 */
+.homelink { margin-right: auto; text-decoration: none; }

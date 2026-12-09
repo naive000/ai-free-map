@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 情報儀表板｜工具版</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232563eb'/><path d='M9 22l5-12h4l5 12h-4l-1-3h-4l-1 3z' fill='white'/></svg>">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <div class="brand">
+      <h1>AI 情報儀表板</h1>
+      <p class="sub" id="updated">載入中…</p>
+    </div>
+    <a class="btn homelink" href="./" title="回到帳本首頁">← 回首頁</a>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="wrap"><div class="banner" id="banner" role="status" hidden></div></div>
+  <div class="wrap viewbar">
+    <div class="views" id="views" role="tablist" aria-label="檢視方式">
+      <button class="view" data-view="today" role="tab">今天</button>
+      <button class="view" data-view="ask" role="tab">問一句</button>
+      <button class="view" data-view="news" role="tab">AI 動態</button>
+      <button class="view" data-view="cards" role="tab">卡片</button>
+      <button class="view" data-view="inbox" role="tab">分流收件匣</button>
+      <button class="view" data-view="dir" role="tab">供應商名錄</button>
+    </div>
+    <button type="button" class="btn prefbtn" id="prefBtn" title="隱藏不想看的分類、地區、需信用卡項目">⚙ 偏好<span id="prefN"></span></button>
+  </div>
+  <nav class="wrap tabs" id="tabs" role="tablist"></nav>
+</header>
+
+<main class="wrap">
+  <section id="viewRoot" role="tabpanel" hidden></section>
+  <div id="cardsView" role="tabpanel">
+  <section class="toolbar" aria-label="篩選">
+    <input id="q" type="search" placeholder="搜尋標題、供應商、標籤…" autocomplete="off">
+    <select id="region" aria-label="地區"></select>
+    <select id="mode" aria-label="線上或線下"></select>
+    <select id="sort" aria-label="排序"></select>
+    <label class="chk" id="cardWrap"><input type="checkbox" id="nocard"> 免信用卡</label>
+    <label class="chk"><input type="checkbox" id="showOld"> 顯示已截止／已消失</label>
+    <label class="chk"><input type="checkbox" id="showBroken"> 顯示失效</label>
+    <label class="chk"><input type="checkbox" id="showSkip"> 顯示已略過</label>
+  </section>
+  <button type="button" class="btn morefilters" id="moreFilters" aria-expanded="false">更多篩選與標籤 ▾</button>
+  <div class="tags" id="tagbar"></div>
+  <div class="active-filter" id="activeFilter" hidden></div>
+  <p class="resultline" id="resultline"></p>
+  <p class="legend">覆核：<span class="dot verified"></span>有效 <span class="dot pending"></span>待確認 <span class="dot stale"></span>過時 <span class="dot broken"></span>失效 · <b>AA</b> = Artificial Analysis 模型評分 · <b>NEW</b> = 自上次造訪後新出現</p>
+  <section class="grid" id="grid" aria-live="polite"></section>
+  <div class="more"><button id="more" class="btn" hidden>載入更多</button></div>
+  </div>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<footer class="wrap foot"><div id="foot"></div><p class="disclaimer" id="disclaimer">資格判讀與中文摘要由 AI 產生，可能有誤，申請前請以官方頁面為準。</p></footer>
+
+<dialog id="detail" aria-labelledby="dTitle">
+  <form method="dialog" class="dlg">
+    <header class="dlg-head">
+      <div>
+        <p class="dlg-prov" id="dProv"></p>
+        <h2 id="dTitle"></h2>
+        <p class="dlg-orig" id="dOrig" hidden></p>
+      </div>
+      <button class="x" value="close" aria-label="關閉">×</button>
+    </header>
+    <div class="dlg-body">
+      <p class="dlg-value" id="dValue"></p>
+      <p class="dlg-sum" id="dSum" hidden></p>
+      <div class="dlg-flags" id="dFlags"></div>
+      <dl class="facts" id="dFacts"></dl>
+      <p class="desc" id="dDesc"></p>
+      <h3>來源說法</h3>
+      <ul class="srcs" id="dSrcs"></ul>
+      <h3 id="dReviewH">人工覆核</h3>
+      <div class="review" id="dReview">
+        <div class="seg" role="radiogroup" aria-label="覆核狀態">
+          <label><input type="radio" name="rs" value="verified"><span>✓ 有效</span></label>
+          <label><input type="radio" name="rs" value="pending"><span>待確認</span></label>
+          <label><input type="radio" name="rs" value="stale"><span>資訊過時</span></label>
+          <label><input type="radio" name="rs" value="broken"><span>✕ 失效</span></label>
+        </div>
+        <textarea id="dNote" rows="2" placeholder="備註（repo 是公開的，別寫私人資訊）"></textarea>
+        <div class="review-row">
+          <button type="button" class="btn primary" id="dSave">儲存覆核</button>
+          <span class="saved" id="dSaved"></span>
+        </div>
+      </div>
+    </div>
+    <footer class="dlg-foot">
+      <a class="btn" id="dReport" target="_blank" rel="noopener" title="在 GitHub 開一則 issue 回報這筆的錯誤">回報有誤 ↗</a>
+      <a class="btn primary" id="dGo" target="_blank" rel="noopener">前往官方頁面 ↗</a>
+    </footer>
+  </form>
+</dialog>
+<dialog id="prefs" aria-labelledby="pfTitle">
+  <form method="dialog" class="dlg">
+    <header class="dlg-head"><div><p class="dlg-prov">套用到今天、卡片、收件匣、名錄</p><h2 id="pfTitle">偏好：隱藏不想看的</h2></div>
+      <button class="x" value="close" aria-label="關閉">×</button></header>
+    <div class="dlg-body" id="prefBody"></div>
+    <footer class="dlg-foot"><button type="button" class="btn" id="prefReset">全部顯示</button><button class="btn primary" value="close">完成</button></footer>
+  </form>
+</dialog>
+<script src="app.js"></script>
+<script src="views.js"></script>
+</body>
+</html>

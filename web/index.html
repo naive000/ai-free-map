@@ -2,109 +2,106 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI 情報儀表板</title>
-<link rel="stylesheet" href="style.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232563eb'/><path d='M9 22l5-12h4l5 12h-4l-1-3h-4l-1 3z' fill='white'/></svg>">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 情報儀表板｜每天自動整理可以免費拿的 AI 額度、比賽、補助</title>
+<meta name="description" content="每天自動整理可以免費拿的 AI 額度、新創雲端方案、比賽、補助、折扣與簽到積分。每筆先替台灣人判斷拿不拿得到、要不要公司與信用卡，AI 判讀僅供參考，以官方為準。">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#131313" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f1ea" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI 情報儀表板">
+<meta property="og:title" content="AI 情報儀表板｜每天自動整理可以免費拿的 AI 額度、比賽、補助">
+<meta property="og:description" content="每筆都標明台灣可否、要不要公司與信用卡。每天自動更新，AI 判讀僅供參考，以官方為準。">
+<meta property="og:url" content="https://naive000.github.io/ai-free-map/">
+<meta property="og:image" content="https://naive000.github.io/ai-free-map/share/default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%233cffd0'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23131313' stroke-width='2.4'/><path d='M20 12l-2.4 5.6L12 20l2.4-5.6z' fill='%23131313'/></svg>">
+<script>
+/* 先設好深淺色，避免載入時閃一下（偏好記在 localStorage，讀不到就跟系統） */
+(function(){var r=document.documentElement;try{var s=localStorage.getItem('aic-theme');if(s==='light'||s==='dark')r.setAttribute('data-theme',s)}catch(e){}
+var t=r.getAttribute('data-theme');if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)r.setAttribute('data-dark','')})();
+</script>
+<link rel="stylesheet" href="ledger.css">
 </head>
 <body>
+<a class="skip" href="#featured">跳到今日精選</a>
 <header class="top">
   <div class="wrap top-row">
-    <div class="brand">
-      <h1>AI 情報儀表板</h1>
-      <p class="sub" id="updated">載入中…</p>
-    </div>
-    <div class="stats" id="stats"></div>
+    <a class="brand" href="./"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M10.6 5.4L9 9 5.4 10.6 7 7z"/></svg></span>AI 情報儀表板</a>
+    <form class="search" id="search" role="search">
+      <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4L14 14"/></svg>
+      <input id="q" type="search" placeholder="搜尋：Gemini、黑客松、免綁卡…" aria-label="搜尋項目" autocomplete="off">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+    <button class="ibtn fopen" id="fopen" type="button" aria-controls="adv" aria-expanded="false"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4.5h12M2 11.5h12"/><circle cx="5.5" cy="4.5" r="1.7"/><circle cx="10.5" cy="11.5" r="1.7"/></svg>篩選<span class="n" id="fcount"></span></button>
+    <button class="ibtn theme" id="theme" type="button" aria-label="切換深淺色"><svg class="ic ic-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg><svg class="ic ic-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 10.2A5.6 5.6 0 0 1 5.8 2.8a5.6 5.6 0 1 0 7.4 7.4z"/></svg></button>
   </div>
-  <div class="wrap"><div class="banner" id="banner" role="status" hidden></div></div>
-  <div class="wrap viewbar">
-    <div class="views" id="views" role="tablist" aria-label="檢視方式">
-      <button class="view" data-view="today" role="tab">今天</button>
-      <button class="view" data-view="ask" role="tab">問一句</button>
-      <button class="view" data-view="news" role="tab">AI 動態</button>
-      <button class="view" data-view="cards" role="tab">卡片</button>
-      <button class="view" data-view="inbox" role="tab">分流收件匣</button>
-      <button class="view" data-view="dir" role="tab">供應商名錄</button>
+  <div class="wrap filter-row">
+    <div class="types" role="group" aria-label="類型"><button type="button" class="tbtn all" data-type="" aria-pressed="true">全部</button><button type="button" class="tbtn c-mint" data-type="credit" aria-pressed="false"><i aria-hidden="true"></i>額度</button><button type="button" class="tbtn c-yellow" data-type="startup" aria-pressed="false"><i aria-hidden="true"></i>新創方案</button><button type="button" class="tbtn c-pink" data-type="hackathon" aria-pressed="false"><i aria-hidden="true"></i>比賽</button><button type="button" class="tbtn c-bone" data-type="grant" aria-pressed="false"><i aria-hidden="true"></i>補助與就業</button><button type="button" class="tbtn c-coral" data-type="deal" aria-pressed="false"><i aria-hidden="true"></i>折扣</button><button type="button" class="tbtn c-sky" data-type="checkin" aria-pressed="false"><i aria-hidden="true"></i>簽到積分</button></div>
+    <div class="adv" id="adv" role="group" aria-label="進階篩選">
+      <div class="adv-head"><span>篩選</span><button class="ibtn" type="button" data-close aria-label="關閉篩選"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
+      <label class="fld">地區<select id="f-rg"><option value="">全部</option><option value="taiwan">台灣</option><option value="china">中國</option><option value="asia">亞洲</option><option value="europe">歐洲</option><option value="na">美國／加拿大</option><option value="global">全球</option><option value="other">其他／未標示</option></select></label>
+      <label class="fld">截止<select id="f-due"><option value="">不限</option><option value="7">7 天內</option><option value="30">30 天內</option><option value="none">無截止日</option></select></label>
+      <label class="fld">金額<select id="f-amt"><option value="">不限</option><option value="any">有標金額</option><option value="1k">約 US$1 千以上</option><option value="10k">約 US$1 萬以上</option><option value="100k">約 US$10 萬以上</option></select></label>
+      <label class="fld" title="預設不列出台灣不可申請的項目">台灣可否<select id="f-tw"><option value="">預設</option><option value="yes">可以</option><option value="unk">未確認</option><option value="no">不可</option><option value="all">全部</option></select></label>
+      <label class="fld">排序<select id="f-sort"><option value="pick">精選順序</option><option value="due">截止最近</option><option value="amt">金額最高</option><option value="new">最新收錄</option></select></label>
+      <button class="clear" type="button" data-reset>清除條件</button>
+      <button class="done" type="button" data-close>看結果</button>
     </div>
-    <button type="button" class="btn prefbtn" id="prefBtn" title="隱藏不想看的分類、地區、需信用卡項目">⚙ 偏好<span id="prefN"></span></button>
   </div>
-  <nav class="wrap tabs" id="tabs" role="tablist"></nav>
 </header>
-
-<main class="wrap">
-  <section id="viewRoot" role="tabpanel" hidden></section>
-  <div id="cardsView" role="tabpanel">
-  <section class="toolbar" aria-label="篩選">
-    <input id="q" type="search" placeholder="搜尋標題、供應商、標籤…" autocomplete="off">
-    <select id="region" aria-label="地區"></select>
-    <select id="mode" aria-label="線上或線下"></select>
-    <select id="sort" aria-label="排序"></select>
-    <label class="chk" id="cardWrap"><input type="checkbox" id="nocard"> 免信用卡</label>
-    <label class="chk"><input type="checkbox" id="showOld"> 顯示已截止／已消失</label>
-    <label class="chk"><input type="checkbox" id="showBroken"> 顯示失效</label>
-    <label class="chk"><input type="checkbox" id="showSkip"> 顯示已略過</label>
-  </section>
-  <button type="button" class="btn morefilters" id="moreFilters" aria-expanded="false">更多篩選與標籤 ▾</button>
-  <div class="tags" id="tagbar"></div>
-  <div class="active-filter" id="activeFilter" hidden></div>
-  <p class="resultline" id="resultline"></p>
-  <p class="legend">覆核：<span class="dot verified"></span>有效 <span class="dot pending"></span>待確認 <span class="dot stale"></span>過時 <span class="dot broken"></span>失效 · <b>AA</b> = Artificial Analysis 模型評分 · <b>NEW</b> = 自上次造訪後新出現</p>
-  <section class="grid" id="grid" aria-live="polite"></section>
-  <div class="more"><button id="more" class="btn" hidden>載入更多</button></div>
+<div class="scrim" data-close></div>
+<section class="wrap intro" aria-label="說明">
+  <div class="intro-row">
+    <p><span class="lg-long">每天自動整理可以免費拿的 AI 額度、比賽、補助。點任一列看詳情；AI 判讀僅供參考，以官方為準。</span><span class="lg-short">AI 判讀僅供參考，以官方為準。</span></p>
+    <button class="howbtn" id="howbtn" type="button" aria-expanded="false" aria-controls="legend">怎麼看？</button>
   </div>
+  <p class="legend" id="legend" aria-label="台灣可否圖例"><span>台灣可否：</span>
+    <span class="lg"><b class="tw yes"><svg class="ic ic-yes" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path class="ck" d="M4.6 8.3l2.2 2.2 4.6-4.8"/></svg>可以</b>官方沒擋台灣</span>
+    <span class="lg"><b class="tw no"><svg class="ic ic-no" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="1.8" width="12.4" height="12.4"/><path d="M5.2 5.2l5.6 5.6M10.8 5.2l-5.6 5.6"/></svg>不可</b>台灣拿不到（預設不列出）</span>
+    <span class="lg"><b class="tw unk"><svg class="ic ic-unk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><circle class="dot" cx="8" cy="8" r="1.1"/></svg>未確認</b>官方沒寫清楚</span>
+    <span class="lg"><abbr class="ai" title="AI 判讀，以官方為準">AI</abbr>由 AI 判讀</span>
+  </p>
+</section>
+<div class="wrap status">
+  <span class="res" id="res" aria-live="polite">載入中…</span>
+  <span id="st-upd"></span>
+  <span class="hide-s" id="st-soon"></span>
+  <span class="hide-s" id="st-new"></span>
+  <span class="hide-s" id="st-all"></span>
+  <span class="keys"><kbd>j</kbd> <kbd>k</kbd> 上下　<kbd>o</kbd> 展開　<kbd>/</kbd> 搜尋　<kbd>Esc</kbd> 收合</span>
+</div>
+<main class="wrap board" id="main">
+  <div class="ledger" id="ledger" tabindex="-1">
+    <div class="cols" aria-hidden="true"><span></span><span>類型</span><span>台灣可否</span><span>項目　一句話重點</span><span>價值</span><span class="c-rg">地區</span><span>截止</span><span>公司／卡</span><span></span></div>
+    <div id="notice-slot"></div>
+    <section class="grp" id="featured" aria-labelledby="h-featured">
+      <h2 id="h-featured"><span class="gt">今日精選</span></h2>
+      <div class="skel" aria-hidden="true"><div class="sk-row lead"></div><div class="sk-row"></div><div class="sk-row"></div><div class="sk-row"></div><div class="sk-row"></div></div>
+    </section>
+    <section class="grp" id="new" aria-labelledby="h-new" hidden></section>
+    <section class="grp" id="more" aria-labelledby="h-more" hidden></section>
+    <div class="empty-all" id="empty-all" hidden>沒有符合條件的項目。<br><button type="button" class="btn" data-reset>清除篩選</button></div>
+  </div>
+  <aside class="rail" aria-label="側欄">
+    <section id="due" aria-labelledby="h-due"><h2 id="h-due">即將截止</h2><div class="skel" aria-hidden="true"><div class="sk-row"></div><div class="sk-row"></div><div class="sk-row"></div></div></section>
+    <section id="cats" aria-labelledby="h-cats"><h2 id="h-cats">分類入口</h2></section>
+    <section id="signals" aria-labelledby="h-sig"><h2 id="h-sig">AI 動態</h2></section>
+  </aside>
 </main>
-<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-
-<footer class="wrap foot"><div id="foot"></div><p class="disclaimer" id="disclaimer">資格判讀與中文摘要由 AI 產生，可能有誤，申請前請以官方頁面為準。</p></footer>
-
-<dialog id="detail" aria-labelledby="dTitle">
-  <form method="dialog" class="dlg">
-    <header class="dlg-head">
-      <div>
-        <p class="dlg-prov" id="dProv"></p>
-        <h2 id="dTitle"></h2>
-        <p class="dlg-orig" id="dOrig" hidden></p>
-      </div>
-      <button class="x" value="close" aria-label="關閉">×</button>
-    </header>
-    <div class="dlg-body">
-      <p class="dlg-value" id="dValue"></p>
-      <p class="dlg-sum" id="dSum" hidden></p>
-      <div class="dlg-flags" id="dFlags"></div>
-      <dl class="facts" id="dFacts"></dl>
-      <p class="desc" id="dDesc"></p>
-      <h3>來源說法</h3>
-      <ul class="srcs" id="dSrcs"></ul>
-      <h3 id="dReviewH">人工覆核</h3>
-      <div class="review" id="dReview">
-        <div class="seg" role="radiogroup" aria-label="覆核狀態">
-          <label><input type="radio" name="rs" value="verified"><span>✓ 有效</span></label>
-          <label><input type="radio" name="rs" value="pending"><span>待確認</span></label>
-          <label><input type="radio" name="rs" value="stale"><span>資訊過時</span></label>
-          <label><input type="radio" name="rs" value="broken"><span>✕ 失效</span></label>
-        </div>
-        <textarea id="dNote" rows="2" placeholder="備註（repo 是公開的，別寫私人資訊）"></textarea>
-        <div class="review-row">
-          <button type="button" class="btn primary" id="dSave">儲存覆核</button>
-          <span class="saved" id="dSaved"></span>
-        </div>
-      </div>
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p><strong>資料以各官方頁面為準。</strong>額度、資格與截止日隨時會變，申請前請按「前往官方」確認。「台灣可否」「要不要公司／信用卡」由 AI 依原始說明判讀，標有 <abbr class="ai" title="AI 判讀，以官方為準">AI</abbr> 記號（AI 判讀，以官方為準），可能判斷錯誤；看到錯誤請在該筆展開後按「回報有誤」。本站不代辦申請，也不收取任何費用。</p>
+      <p class="srcs" id="attr"></p>
+      <p><a class="toolink" href="tool.html">工具版</a>（今天、問一句、卡片、分流收件匣、供應商名錄）</p>
     </div>
-    <footer class="dlg-foot">
-      <a class="btn" id="dReport" target="_blank" rel="noopener" title="在 GitHub 開一則 issue 回報這筆的錯誤">回報有誤 ↗</a>
-      <a class="btn primary" id="dGo" target="_blank" rel="noopener">前往官方頁面 ↗</a>
-    </footer>
-  </form>
-</dialog>
-<dialog id="prefs" aria-labelledby="pfTitle">
-  <form method="dialog" class="dlg">
-    <header class="dlg-head"><div><p class="dlg-prov">套用到今天、卡片、收件匣、名錄</p><h2 id="pfTitle">偏好：隱藏不想看的</h2></div>
-      <button class="x" value="close" aria-label="關閉">×</button></header>
-    <div class="dlg-body" id="prefBody"></div>
-    <footer class="dlg-foot"><button type="button" class="btn" id="prefReset">全部顯示</button><button class="btn primary" value="close">完成</button></footer>
-  </form>
-</dialog>
-<script src="app.js"></script>
-<script src="views.js"></script>
+    <p class="upd" id="foot-upd"></p>
+  </div>
+</footer>
+<script src="s2t.js" defer></script>
+<script src="ledger.js" defer></script>
 </body>
 </html>

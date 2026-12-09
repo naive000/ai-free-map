@@ -49,7 +49,7 @@ def static_checks(b, port, ok):
             errors, api = [], []
             pg.on("pageerror", lambda e: errors.append(str(e)))
             pg.on("request", lambda r: "/api/" in r.url and api.append(r.url))
-            pg.goto(surl)
+            pg.goto(surl + "tool.html")
             pg.wait_for_selector(".td-hero", timeout=10000)
             pg.screenshot(path=str(SHOTS / "static-today.png"), full_page=True)
             pg.click('[data-view="cards"]')
@@ -86,13 +86,14 @@ def static_checks(b, port, ok):
             ok("唯讀版：沒有呼叫 /api", not api, "; ".join(api[:3]))
             ok("唯讀版：沒有 JS 錯誤", not errors, "; ".join(errors[:2]))
             pg.close()
+            ledger_static_checks(b, surl, ok)
         finally:
             st.terminate()
             st.wait(timeout=5)
 
 
 def ai_checks(b, url, ok):
-    """AI 加值欄位的畫面：中文標題與一句話、台灣可否標籤、預設隱藏規則與偏好開關、連結失效、今日精選、中文搜尋、手機版面。"""
+    """（url 傳進來的是工具版 tool.html 的網址）AI 加值欄位的畫面：中文標題與一句話、台灣可否標籤、預設隱藏規則與偏好開關、連結失效、今日精選、中文搜尋、手機版面。"""
     from urllib.parse import quote
     pg = b.new_page(viewport={"width": 1366, "height": 900})
     errors = []
@@ -302,6 +303,528 @@ def ai_checks(b, url, ok):
 
 
 
+# ===================== 帳本首頁（web/index.html + ledger.js） =====================
+CONTRAST_JS = """(sels) => {
+  const parse = (c) => { const m = c.match(/rgba?\\(([^)]+)\\)/); if (!m) return null;
+    const p = m[1].split(/[,\\/\\s]+/).filter(Boolean).map(Number); return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 }; };
+  const over = (f, b) => ({ r: f.r * f.a + b.r * (1 - f.a), g: f.g * f.a + b.g * (1 - f.a), b: f.b * f.a + b.b * (1 - f.a), a: 1 });
+  const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); };
+  const bgOf = (el) => { const st = []; for (let e = el; e; e = e.parentElement) { const c = parse(getComputedStyle(e).backgroundColor); if (c && c.a > 0) { st.push(c); if (c.a >= 1) break; } }
+    let bg = { r: 255, g: 255, b: 255, a: 1 }; for (let i = st.length - 1; i >= 0; i--) bg = over(st[i], bg); return bg; };
+  const out = [];
+  for (const sel of sels) {
+    const el = [...document.querySelectorAll(sel)].find((e) => e.offsetParent !== null && (e.textContent || e.placeholder || '').trim());
+    if (!el) { out.push({ sel, missing: true }); continue; }
+    const cs = getComputedStyle(el), bg = bgOf(el), fg = over(parse(cs.color), bg);
+    const a = lum(fg), b = lum(bg), r = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    out.push({ sel, ratio: Math.round(r * 100) / 100, fg: cs.color, bg: `rgb(${Math.round(bg.r)},${Math.round(bg.g)},${Math.round(bg.b)})`, size: cs.fontSize });
+  }
+  return out; }"""
+CONTRAST_SELS = [
+    ".row:not(.lead) .ttl a",            # 標題
+    ".row:not(.lead) .sum",              # 一句話重點
+    ".row:not(.lead) .tile",             # 類型小標
+    ".row .tw.yes .twl", ".row .tw.unk .twl", ".legend .tw.no",   # 台灣可否狀態字
+    ".row .due.urgent", ".row .due:not(.urgent):not(.none)", ".row .due.none",   # 截止
+    ".row .rq.yes", ".row .rq.no", ".row .rq.unk",                # 公司／卡
+    ".row .val", ".row .rg", ".row .stamp", ".row .tw abbr.ai",
+    ".row.lead .ttl a", ".row.lead .sum", ".row.lead .tile", ".row.lead .twl",
+    ".row.open .sum", ".row.open .detail .lede", ".row.open .detail dt", ".row.open .detail dd",
+    ".row.open .btn.primary", ".row.open .btn:not(.primary):not(.ghost)", ".row.open .btn.ghost",   # 按鈕字
+    ".cols span:nth-child(4)", ".grp h2 .gt", ".grp h2 .gn", ".grp h2 .gnote",
+    ".status .res", "#st-upd", ".status kbd", ".intro p", ".legend", ".tbtn.all", ".tbtn.c-mint", ".fld", ".fld select",
+    "#q", ".clear", ".rail h2", ".rail h2 small", ".dstamp b", ".dstamp span:last-child", ".dt", ".cat .cn", ".cat .cc",
+    ".sig .sd", ".sig .sk", ".sig a", ".cat-note", ".foot p", ".foot a", ".foot .upd",
+]
+
+
+def contrast_report(pg, ok, label):
+    rep = pg.evaluate(CONTRAST_JS, CONTRAST_SELS)
+    got = [r for r in rep if not r.get("missing")]
+    low = sorted(got, key=lambda r: r["ratio"])[:3]
+    worst = low[0] if low else {"ratio": 0, "sel": "-"}
+    missing = [r["sel"] for r in rep if r.get("missing")]
+    ok(f"對比度（{label}）：{len(got)} 種元素的字色對有效背景都 ≥ 4.5:1",
+       len(got) >= 40 and all(r["ratio"] >= 4.5 for r in got),
+       f"最低 {worst['ratio']}（{worst['sel']}，{worst.get('fg')} on {worst.get('bg')}）；未量到：{missing}")
+    return worst["ratio"], [r for r in got if r["ratio"] < 4.5]
+
+
+def ledger_checks(b, url, ok):
+    """帳本首頁（本機 server）：區塊、展開、深連結、鍵盤、篩選、搜尋、網址狀態、回報、分享、深淺色、手機版、對比度。"""
+    import re
+    from urllib.parse import quote
+    ctx = b.new_context(viewport={"width": 1440, "height": 900}, color_scheme="dark", permissions=["clipboard-read", "clipboard-write"])
+    pg = ctx.new_page()
+    errors, hosts = [], set()
+    pg.on("pageerror", lambda e: errors.append(str(e)))
+    pg.on("console", lambda m: m.type == "error" and errors.append("console: " + m.text))
+    pg.on("request", lambda r: hosts.add(r.url.split("/")[2]) if r.url.startswith("http") else None)
+    pg.goto(url)
+    pg.wait_for_selector("body[data-ready]", timeout=10000)
+    pg.wait_for_selector("body[data-sig-ready]", timeout=10000)
+    L = "window.__ledger"
+    ok("帳本：/tool.html 由 server 正常供檔，且有連回首頁的連結", urllib.request.urlopen(url + "tool.html", timeout=5).status == 200
+       and 'href="./"' in urllib.request.urlopen(url + "tool.html", timeout=5).read().decode())
+    head = pg.evaluate("""() => ({ lang: document.documentElement.lang, desc: !!document.querySelector('meta[name=description]')?.content,
+        og: ['og:title', 'og:description', 'og:image', 'og:type'].every((k) => !!document.querySelector(`meta[property="${k}"]`)?.content),
+        img: document.querySelector('meta[property="og:image"]').content, tc: document.querySelector('meta[name="twitter:card"]')?.content,
+        title: document.title })""")
+    ok("帳本：<head> 有 description、og:title/description/image/type、twitter:card=summary_large_image",
+       head["lang"] == "zh-Hant" and head["desc"] and head["og"] and head["tc"] == "summary_large_image" and head["img"].endswith("share/default.png"), str(head))
+    ok("帳本：名稱是「AI 情報儀表板」、沒有設計稿的品牌名、沒有外部 CDN／字型請求",
+       "AI 情報儀表板" in pg.locator(".brand").inner_text() and "白拿羅盤" not in pg.content() and "情報站" not in pg.locator("body").inner_text()
+       and hosts <= {url.split("/")[2]}, str(hosts))
+
+    # ---- 區塊 ----
+    exp = pg.evaluate(f"""() => {{ const L = {L}; return L.meta.featured.map((i) => L.byId.get(i)).filter((it) => it && it._live && it._tw !== 'no').map((it) => it.id); }}""")
+    got = pg.locator("#featured .row").evaluate_all("a => a.map(x => x.dataset.id)")
+    stamps = pg.locator("#featured .row .stamp").all_inner_texts()
+    ok("精選：順序同 meta.featured、編號 01..NN 連號、第一筆是頭條", got == exp and stamps == [f"{i:02d}" for i in range(1, len(exp) + 1)]
+       and pg.locator("#featured .row").first.get_attribute("class").count("lead") == 1, f"{len(got)} 筆 {stamps[:3]}")
+    fresh = pg.evaluate(f"""() => [...document.querySelectorAll('#new .row')].map((r) => {{ const it = {L}.byId.get(r.dataset.id); return [it.first_seen_at, it._feat]; }})""")
+    ok("本週新增：有資料、都在 meta.today 前 7 天內、不含精選",
+       len(fresh) > 0 and all(f >= pg.evaluate(f"(() => {{ const t = new Date({L}.meta.today + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() - 7); return t.toISOString().slice(0, 10); }})()") and not ft for f, ft in fresh), f"{len(fresh)} 筆")
+    due = pg.evaluate(f"""() => [...document.querySelectorAll('#due .dg a')].map((a) => {{ const it = {L}.byId.get(decodeURIComponent(a.getAttribute('href').slice(1))); return it._days; }})""")
+    ok("即將截止：側欄迷你時間軸有資料、都在 14 天內且未過期", len(due) > 0 and all(d is not None and 0 <= d <= 14 for d in due) and pg.locator("#due .dnode").count() > 0, f"{len(due)} 筆")
+    cats = pg.locator("#cats .cat").evaluate_all("a => a.map(x => [x.dataset.type, +x.querySelector('.cc').textContent])")
+    base_n = pg.evaluate(f"{L}.base().length")
+    ok("分類入口：6 個類型、筆數加總＝有效項目數", len(cats) == 6 and sum(n for _, n in cats) == base_n, f"{cats} / {base_n}")
+    sig = pg.locator("#signals .sig li").count()
+    sig_n = len(json.loads((ROOT / "data" / "signals.json").read_text())["items"])
+    ok("AI 動態：列出前 6 則（含日期、種類字、連結）", sig == min(6, sig_n) and pg.locator("#signals .sig li a").first.get_attribute("href").startswith("http"), f"{sig} 則")
+    pg.screenshot(path=str(SHOTS / "ledger-desktop.png"))
+
+    # ---- 列的內容 ----
+    r2 = pg.locator("#featured .row").nth(1)
+    ok("每列：類型小標（寫字）、中文標題、一句話重點、台灣可否（形狀＋文字＋AI 記號）、截止、價值、公司／卡",
+       all(r2.locator(c).count() >= 1 for c in (".tile", ".ttl a", ".sum", ".tw svg", ".tw .twl", ".tw abbr.ai", ".due", ".val", ".req .rq"))
+       and r2.locator(".tile").inner_text().strip() != "")
+    t0 = pg.evaluate(f"""() => {{ const r = document.querySelector('#featured .row'); const it = {L}.byId.get(r.dataset.id); return [(it.ai?.title_zh || it.title), r.querySelector('.ttl a').textContent]; }}""")
+    ok("每列：標題用 ai.title_zh（沒有才用 title）", t0[0] == t0[1], str(t0))
+    ok("頁首：有白話說明一行與台灣可否圖例（可以／不可／未確認＋AI）",
+       "每天自動整理可以免費拿的 AI 額度" in pg.locator(".intro").inner_text() and all(w in pg.locator(".legend").inner_text() for w in ("可以", "不可", "未確認", "AI"))
+       and pg.locator(".legend svg").count() == 3)
+    ok("頁尾：免責聲明、資料來源連結、「工具版」連結", "AI 判讀，以官方為準" in pg.locator("footer").inner_text() and pg.locator("footer a[href^=http]").count() >= 3
+       and pg.locator('footer a[href="tool.html"]').count() == 1)
+
+    # ---- 展開與 Esc ----
+    row = pg.locator("#featured .row").nth(2)
+    row.locator(".line").click(position={"x": 400, "y": 10})
+    ok("點列就地展開：價值／截止／地區／要公司／要信用卡／最後確認／來源＋四個按鈕", row.locator(".detail").is_visible()
+       and all(w in row.locator(".detail").inner_text() for w in ("價值", "截止", "地區", "要公司", "要信用卡", "最後確認", "來源", "前往官方", "複製連結", "分享", "回報有誤"))
+       and "AI 判讀，以官方為準" in row.locator(".detail").inner_text() and row.locator(".xp").get_attribute("aria-expanded") == "true")
+    ok("展開：一句話重點完整顯示（lede）", row.locator(".lede").count() == 1 and pg.evaluate("e => e.scrollHeight <= e.clientHeight + 1", row.locator(".lede").element_handle()))
+    pg.screenshot(path=str(SHOTS / "ledger-expand.png"))
+    go = row.locator(".detail a.btn.primary")
+    ok("展開：前往官方是新分頁且只允許 http(s)", go.get_attribute("target") == "_blank" and go.get_attribute("href").startswith("http") and "noopener" in go.get_attribute("rel"))
+    pg.keyboard.press("Escape")
+    ok("Esc 收合展開的列", not row.locator(".detail").is_visible() and "open" not in row.get_attribute("class"))
+
+    # ---- 鍵盤 ----
+    pg.locator("body").click(position={"x": 5, "y": 5})
+    pg.keyboard.press("j")
+    f1 = pg.evaluate("document.activeElement.closest('.row')?.dataset.id")
+    pg.keyboard.press("j")
+    f2 = pg.evaluate("document.activeElement.closest('.row')?.dataset.id")
+    pg.keyboard.press("k")
+    f3 = pg.evaluate("document.activeElement.closest('.row')?.dataset.id")
+    ok("鍵盤 j／k：往下兩列、往上一列", f1 == got[0] and f2 == got[1] and f3 == got[0], f"{f1[:20]} {f2[:20]} {f3[:20]}")
+    pg.keyboard.press("o")
+    ok("鍵盤 o：展開目前列", pg.locator(f'#ledger .row[data-id="{got[0]}"] .detail').is_visible())
+    pg.keyboard.press("o")
+    ok("鍵盤 o：再按一次收合", not pg.locator(f'#ledger .row[data-id="{got[0]}"] .detail').is_visible())
+    pg.keyboard.press("/")
+    ok("鍵盤 /：跳到搜尋框", pg.evaluate("document.activeElement.id") == "q")
+    pg.keyboard.press("Escape")
+    pg.locator("body").click(position={"x": 5, "y": 5})
+
+    # ---- 篩選 ----
+    def total():
+        return int(re.search(r"顯示 (\d+)／", pg.locator("#res").inner_text()).group(1))
+
+    def rows_ok(js):
+        return pg.evaluate(f"""() => [...document.querySelectorAll('#ledger .row')].every((r) => {{ const it = {L}.byId.get(r.dataset.id); return ({js}); }})""")
+    n0 = total()
+    pg.click('.tbtn[data-type="hackathon"]')
+    ok("篩選：類型（比賽）", 0 < total() < n0 and rows_ok("it.category === 'hackathon'") and "type=hackathon" in pg.url, f"{total()} 筆")
+    pg.click('.tbtn[data-type=""]')
+    pg.select_option("#f-rg", "taiwan")
+    ok("篩選：地區（台灣）", 0 < total() < n0 and rows_ok("(it.region || []).includes('taiwan')"), f"{total()} 筆")
+    pg.select_option("#f-rg", "europe")
+    ok("篩選：地區群組（歐洲含英國）", total() > 0 and rows_ok("(it.region || []).some((x) => ['europe', 'uk'].includes(x))"), f"{total()} 筆")
+    pg.select_option("#f-rg", "")
+    pg.select_option("#f-due", "7")
+    ok("篩選：截止 7 天內", 0 < total() < n0 and rows_ok("it._days !== null && it._days <= 7"), f"{total()} 筆")
+    pg.select_option("#f-due", "30")
+    n30 = total()
+    ok("篩選：截止 30 天內（比 7 天多）", rows_ok("it._days !== null && it._days <= 30") and n30 > 0, f"{n30} 筆")
+    pg.select_option("#f-due", "none")
+    ok("篩選：無截止日", total() > 0 and rows_ok("it._days === null"), f"{total()} 筆")
+    pg.select_option("#f-due", "")
+    pg.select_option("#f-amt", "any")
+    ok("篩選：有標金額", 0 < total() < n0 and rows_ok("it._amt > 0"), f"{total()} 筆")
+    pg.select_option("#f-amt", "10k")
+    ok("篩選：金額 US$1 萬以上", 0 < total() and rows_ok("it._amt >= 10000"), f"{total()} 筆")
+    pg.select_option("#f-amt", "")
+    pg.select_option("#f-tw", "yes")
+    ok("篩選：台灣可否＝可以", 0 < total() < n0 and rows_ok("it._tw === 'yes'"), f"{total()} 筆")
+    pg.select_option("#f-tw", "unk")
+    ok("篩選：台灣可否＝未確認", total() > 0 and rows_ok("it._tw === 'unk'"), f"{total()} 筆")
+    pg.select_option("#f-tw", "no")
+    n_no = total()
+    ok("篩選：台灣可否＝不可（選了才看得到）", n_no > 0 and rows_ok("it._tw === 'no'") and pg.locator("#ledger .row .tw.no").count() > 0, f"{n_no} 筆")
+    pg.select_option("#f-tw", "all")
+    ok("篩選：台灣可否＝全部（含不可）", total() == n0 + n_no and n_no > 0, f"{total()} = {n0}+{n_no}")
+    pg.select_option("#f-tw", "")
+    ok("台灣不可：預設首頁與列表不顯示", total() == n0 and pg.locator("#ledger .row .tw.no").count() == 0
+       and pg.evaluate(f"{L}.base().every((it) => it._tw !== 'no')"), f"{n0} 筆")
+    pg.select_option("#f-sort", "due")
+    ds = pg.evaluate(f"""() => [...document.querySelectorAll('#more .row')].map((r) => {{ const d = {L}.byId.get(r.dataset.id)._days; return d === null ? 9999 : d; }})""")
+    ok("排序：截止最近（其他區由近到遠）", ds == sorted(ds) and len(ds) > 1, str(ds[:5]))
+    pg.select_option("#f-sort", "amt")
+    am = pg.evaluate(f"""() => [...document.querySelectorAll('#more .row')].map((r) => {L}.byId.get(r.dataset.id)._amt)""")
+    ok("排序：金額最高（其他區由大到小）", am == sorted(am, reverse=True) and am[0] > 0, str(am[:5]))
+    pg.select_option("#f-sort", "new")
+    nw = pg.evaluate(f"""() => [...document.querySelectorAll('#more .row')].map((r) => {L}.byId.get(r.dataset.id).first_seen_at)""")
+    ok("排序：最新收錄", nw == sorted(nw, reverse=True), str(nw[:3]))
+    pg.select_option("#f-sort", "pick")
+
+    # ---- 分類入口點了會篩 ----
+    pg.click('#cats .cat[data-type="credit"]')
+    ok("分類入口：點了套用類型篩選（並標示按下）", rows_ok("it.category === 'credit'") and pg.locator('.tbtn[data-type="credit"]').get_attribute("aria-pressed") == "true"
+       and pg.locator('#cats .cat[data-type="credit"]').get_attribute("aria-pressed") == "true")
+    pg.click('#cats .cat[data-type="credit"]')
+    ok("分類入口：再點一次取消", total() == n0)
+
+    # ---- 搜尋 ----
+    kw = pg.evaluate(f"""() => {{ const it = {L}.base().find((x) => x.ai?.title_zh && x.provider && /[一-鿿]/.test(x.ai.title_zh) && x.ai.title_zh.replace(/[^一-鿿]/g, '').length >= 4);
+        return [it.ai.title_zh.replace(/[^一-鿿]/g, '').slice(0, 2), it.provider.split(/\\s+/)[0]]; }}""")
+    expect_n = lambda terms: pg.evaluate(f"""(terms) => {{ const T = {L}.labels; return {L}.base().filter((it) => {{ const h = {L}.toTrad([it.ai?.title_zh, it.title, it.provider, it.ai?.summary_zh, it.value, (it.tags || []).join(' '),
+        T.CAT[it.category]?.full, T.CAT[it.category]?.label, (it.region || []).map((r) => (T.REGION_LABEL[r] || '') + ' ' + (T.REGION_SHORT[r] || '')).join(' ')].join(' ')).toLowerCase(); return terms.every((t) => h.includes(t)); }}).length; }}""", terms)
+    pg.fill("#q", kw[0])
+    pg.wait_for_timeout(400)
+    ok("中文搜尋：單一關鍵字（比對中文標題、重點等）", total() == expect_n([kw[0].lower()]) and total() > 0, f"{kw[0]} → {total()} 筆")
+    pg.fill("#q", f"{kw[0]}  {kw[1].upper()}")
+    pg.wait_for_timeout(400)
+    ok("中文搜尋：兩個關鍵字（空白分隔＝AND）＋不分大小寫", total() == expect_n([kw[0].lower(), kw[1].lower()]) and 0 < total(), f"{kw[0]} {kw[1].upper()} → {total()} 筆")
+    ok("搜尋寫進網址", "q=" in pg.url, pg.url[-60:])
+    pg.fill("#q", "免费")
+    pg.wait_for_timeout(400)
+    n_s, = [total()]
+    pg.fill("#q", "免費")
+    pg.wait_for_timeout(400)
+    ok("搜尋簡繁統一：「免费」與「免費」結果數相同（且 > 0）", n_s == total() > 0, f"免费 {n_s} / 免費 {total()}")
+    pg.fill("#q", "比賽")
+    pg.wait_for_timeout(400)
+    ok("搜尋比對類型中文名：「比賽」> 0", total() > 0, f"{total()} 筆")
+    pg.fill("#q", "台灣")
+    pg.wait_for_timeout(400)
+    n_tw_rg = pg.evaluate(f"{L}.base().filter((it) => (it.region || []).includes('taiwan')).length")
+    ok("搜尋比對地區中文名：「台灣」結果數 ≥ 地區為台灣的有效筆數", total() >= n_tw_rg > 0, f"{total()} ≥ {n_tw_rg}")
+    pg.fill("#q", "zzqq不存在的關鍵字")
+    pg.wait_for_timeout(400)
+    ok("篩到空：顯示空狀態與「清除篩選」", pg.locator("#empty-all").is_visible() and pg.locator("#empty-all [data-reset]").is_visible() and pg.locator("#ledger .row").count() == 0)
+    pg.click("#empty-all [data-reset]")
+    ok("清除篩選：回到全部、搜尋框清空、網址乾淨", total() == n0 and pg.input_value("#q") == "" and "?" not in pg.url)
+
+    # ---- 網址狀態：重新整理還在 ----
+    pg.select_option("#f-rg", "taiwan")
+    pg.select_option("#f-due", "30")
+    pg.fill("#q", "ai")
+    pg.wait_for_timeout(400)
+    n_f = total()
+    qs = pg.evaluate("location.search")
+    pg.reload()
+    pg.wait_for_selector("body[data-ready]")
+    ok("篩選寫進網址、重新整理還在", all(w in qs for w in ("rg=taiwan", "due=30", "q=ai")) and pg.input_value("#f-rg") == "taiwan"
+       and pg.input_value("#f-due") == "30" and pg.input_value("#q") == "ai" and total() == n_f and pg.locator(".fld select.set").count() == 2, qs)
+    pg.screenshot(path=str(SHOTS / "ledger-filter.png"))
+    pg.goto(url)
+    pg.wait_for_selector("body[data-ready]")
+
+    # ---- 深連結 #<id> ----
+    deep = pg.evaluate(f"""() => {{ const L = {L}.compute(); return [L.more[75].id, {L}.items.find((it) => it.status === 'gone')?.id, {L}.items.find((it) => it._live && it._tw === 'no')?.id]; }}""")
+    pg.goto(url + "#" + quote(deep[0], safe=""))
+    pg.wait_for_selector("body[data-ready]")
+    pg.wait_for_selector(f'#ledger .row.open')
+    r = pg.locator("#ledger .row.open")
+    box = r.bounding_box()
+    ok("深連結 #<id>：自動展開、捲到可視範圍、閃一下（排在分頁之後也找得到）", r.count() == 1 and r.get_attribute("data-id") == deep[0]
+       and 0 <= box["y"] < 500 and "hit" in r.get_attribute("class") and r.locator(".detail").is_visible(), f"y={box['y']:.0f}")
+    pg.goto(url + "#" + quote(deep[2], safe=""))
+    pg.wait_for_selector("#ledger .row.open")
+    ok("深連結：台灣不可的項目也能打開（自動放寬台灣可否篩選）", pg.locator("#ledger .row.open").evaluate_all("rs => rs.map((r) => r.dataset.id)").count(deep[2]) == 1
+       and pg.locator("#ledger .row.open .line .tw.no").count() >= 1)
+    pg.goto(url + "#" + quote(deep[1], safe=""))
+    pg.wait_for_selector("body[data-ready]")
+    ok("深連結：已消失的項目 → 「這筆已下架或過期」", "這筆已下架或過期" in pg.locator("#notice-slot").inner_text() and deep[1] not in pg.locator("#ledger .row").evaluate_all("rs => rs.map((r) => r.dataset.id)"))
+    pg.goto(url + "#nope%2Fnot-exist")
+    pg.wait_for_selector("body[data-ready]")
+    ok("深連結：完全找不到的 id → 「找不到這筆，可能已移除」（和已下架的提示分開）",
+       "找不到這筆，可能已移除" in pg.locator("#notice-slot").inner_text() and "已下架" not in pg.locator("#notice-slot").inner_text())
+    pg.goto(url)
+    pg.wait_for_selector("body[data-ready]")
+    pg.focus(".skip")
+    pg.keyboard.press("Enter")
+    pg.wait_for_timeout(200)
+    ok("skip link「跳到今日精選」：不會當成項目 id（沒有下架／找不到提示）、網址是 #featured", pg.locator("#notice-slot").inner_text().strip() == "" and pg.evaluate("location.hash") == "#featured")
+    relax = pg.evaluate(f"""() => [{L}.items.find((it) => it._live && it._tw !== 'no' && it.category === 'hackathon')?.id, {L}.items.find((it) => it._live && it._tw !== 'no' && it.category === 'credit')?.id]""")
+    pg.goto(url + "?type=credit#" + quote(relax[0], safe=""))
+    pg.wait_for_selector("#ledger .row.open")
+    ok("深連結放寬篩選：?type=credit 開比賽項目 → 畫面清成全部、網址同步（沒有 type=、保留 #id）",
+       pg.evaluate(f"{L}.S.type") == "" and "type=" not in pg.evaluate("location.search") and pg.evaluate("decodeURIComponent(location.hash.slice(1))") == relax[0]
+       and pg.locator('.tbtn[data-type=""]').get_attribute("aria-pressed") == "true", pg.url[-80:])
+    pg.goto(url + "?type=credit#" + quote(relax[1], safe=""))
+    pg.wait_for_selector("#ledger .row.open")
+    ok("深連結沒放寬：?type=credit 開額度項目 → 篩選與網址維持", pg.evaluate(f"{L}.S.type") == "credit" and "type=credit" in pg.evaluate("location.search"))
+    pg.goto(url)
+    pg.wait_for_selector("body[data-ready]")
+    pg.click('#due .dg a >> nth=0')
+    ok("側欄即將截止：點了展開該筆", pg.locator("#ledger .row.open").count() == 1)
+
+    # ---- 截止與過期用看的人當天日期（Asia/Taipei），取 max(meta.today, 瀏覽器日期) ----
+    for when, label in (("2030-01-01T12:00:00+08:00", "遠在 meta.today 之後"), ("2020-01-01T12:00:00+08:00", "早於 meta.today")):
+        ck = ctx.new_page()
+        ck.clock.set_fixed_time(when)
+        ck.goto(url)
+        ck.wait_for_selector("body[data-ready]")
+        r = ck.evaluate(f"""() => ({{ today: {L}.today(), meta: {L}.meta.today, expired: {L}.base().filter((it) => it.claim_deadline && it.claim_deadline.slice(0, 10) < {L}.today()).length,
+            due: document.querySelectorAll('#due .dg a').length, base: {L}.base().length }})""")
+        if when.startswith("2030"):
+            ok(f"看的人日期 {label}：用瀏覽器的台灣當地日期、已過期的不顯示（列表與側欄）", r["today"] == "2030-01-01" and r["expired"] == 0 and r["due"] == 0 and r["base"] > 0, str(r))
+        else:
+            ok(f"看的人日期 {label}：不倒退，仍用 meta.today", r["today"] == r["meta"] and r["base"] > 0, str(r))
+        ck.close()
+
+    # ---- 回報有誤 ----
+    FORM = {"siteName": "AI 情報儀表板", "siteUrl": "https://example.test/base", "reportForm": {"url": "https://docs.google.com/forms/d/e/FAKEFORM/viewform",
+            "entries": {"id": "entry.111", "title": "entry.222", "link": "entry.333"}}, "cfBeaconToken": ""}
+    pg.route("**/site.json", lambda rt: rt.fulfill(status=200, content_type="application/json", body=json.dumps(FORM)))
+    pg.goto(url)
+    pg.wait_for_selector("body[data-ready]")
+    pg.locator("#featured .row").nth(1).locator(".line").click(position={"x": 400, "y": 10})
+    info = pg.evaluate(f"""() => {{ const r = document.querySelectorAll('#featured .row')[1]; const it = {L}.byId.get(r.dataset.id);
+        const a = r.querySelector('a[data-report]'); return {{ href: a.getAttribute('href'), target: a.target, id: it.id, title: {L}.titleOf(it), share: {L}.shareUrl(it) }}; }}""")
+    exp_href = (FORM["reportForm"]["url"] + "?usp=pp_url&entry.111=" + quote(info["id"], safe="") + "&entry.222=" + quote(info["title"], safe="")
+                + "&entry.333=" + quote(info["share"], safe=""))
+    ok("回報有誤：有表單網址時 → 預填 id／標題／分享網址、新分頁", info["href"] == exp_href and info["target"] == "_blank", info["href"][:140])
+    ok("分享網址：沒有 slug（本機版）→ siteUrl 加 #id（補上結尾斜線）", info["share"] == "https://example.test/base/#" + quote(info["id"], safe="") and "i/" not in info["share"], info["share"])
+    FORM["reportForm"]["entries"]["link"] = ""
+    pg.unroute("**/site.json")
+    pg.route("**/site.json", lambda rt: rt.fulfill(status=200, content_type="application/json", body=json.dumps(FORM)))
+    pg.reload(); pg.wait_for_selector("body[data-ready]")
+    pg.locator("#featured .row").nth(1).locator(".line").click(position={"x": 400, "y": 10})
+    h2 = pg.locator("#featured .row").nth(1).locator("a[data-report]").get_attribute("href")
+    ok("回報有誤：entries 某欄為空 → 略過該參數", "entry.333" not in h2 and "entry.111=" in h2 and "entry.222=" in h2, h2[-80:])
+    FORM["reportForm"]["url"] = ""
+    pg.unroute("**/site.json")
+    pg.route("**/site.json", lambda rt: rt.fulfill(status=200, content_type="application/json", body=json.dumps(FORM)))
+    pg.reload(); pg.wait_for_selector("body[data-ready]")
+    pg.locator("#featured .row").nth(1).locator(".line").click(position={"x": 400, "y": 10})
+    h3 = pg.locator("#featured .row").nth(1).locator("a[data-report]").get_attribute("href")
+    ok("回報有誤：表單 url 為空 → 退回 GitHub issue 預填", h3.startswith("https://github.com/naive000/ai-free-map/issues/new?title=") and "body=" in h3, h3[:100])
+    pg.unroute("**/site.json")
+    pg.route("**/site.json", lambda rt: rt.fulfill(status=404, body="{}"))
+    pg.reload(); pg.wait_for_selector("body[data-ready]")
+    ok("site.json 讀不到 → 用預設值（分享網址仍是 https://naive000.github.io/ai-free-map/）", pg.evaluate(f"{L}.site.siteUrl") == "https://naive000.github.io/ai-free-map/")
+    pg.unroute("**/site.json")
+
+    # ---- 複製連結與分享 ----
+    pg.goto(url)
+    pg.wait_for_selector("body[data-ready]")
+    rw = pg.locator("#featured .row").nth(3)
+    rw.locator(".line").click(position={"x": 400, "y": 10})
+    rid, want = pg.evaluate(f"""() => {{ const r = document.querySelectorAll('#featured .row')[3]; return [r.dataset.id, {L}.shareUrl({L}.byId.get(r.dataset.id))]; }}""")
+    rw.locator("[data-copy]").click()
+    clip = pg.evaluate("navigator.clipboard.readText()")
+    ok("複製連結：剪貼簿是分享網址（本機版＝siteUrl#id）", clip == want and clip.endswith("#" + quote(rid, safe="")) and "已複製" in rw.locator("[data-copy]").inner_text(), clip[:90])
+    pg.evaluate("() => { window.__shared = null; navigator.share = (d) => { window.__shared = d; return Promise.resolve(); }; }")
+    rw.locator("[data-share]").click()
+    sh = pg.evaluate("window.__shared")
+    ok("分享：支援 navigator.share 時用它（帶標題與分享網址）", sh and sh["url"] == want and "AI 情報儀表板" in sh["title"], str(sh)[:100])
+    pg.evaluate("() => { navigator.share = undefined; navigator.clipboard.writeText('x'); }")
+    rw.locator("[data-share]").click()
+    pg.wait_for_timeout(200)
+    ok("分享：不支援 navigator.share 時改複製連結", pg.evaluate("navigator.clipboard.readText()") == want)
+
+    # ---- 深淺色 ----
+    ok("深淺色：跟隨系統（dark 情境預設是深色）", pg.evaluate("document.documentElement.hasAttribute('data-dark')") and pg.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(19, 19, 19)")
+    low_dark, bad_dark = contrast_report(pg, ok, "深色")
+    pg.locator("#featured .row").nth(2).locator(".line").click(position={"x": 400, "y": 10})
+    for cls in ("mint", "yellow", "pink", "bone", "coral", "sky"):   # 頭條磚可能是任何一色
+        pg.evaluate("c => { const r = document.querySelector('#featured .row.lead'); r.className = r.className.replace(/c-\\w+/, 'c-' + c); }", cls)
+        rep = pg.evaluate(CONTRAST_JS, [".row.lead .ttl a", ".row.lead .sum", ".row.lead .tile", ".row.lead .twl", ".row.lead .due", ".row.lead .val", ".row.lead .stamp", ".row.lead .rq"])
+        bad = [r for r in rep if not r.get("missing") and r["ratio"] < 4.5]
+        ok(f"對比度（深色）：頭條磚 c-{cls} 上的字都 ≥ 4.5:1", not bad, str(bad)[:200])
+    pg.reload(); pg.wait_for_selector("body[data-ready]")
+    pg.locator("#featured .row").nth(2).locator(".line").click(position={"x": 400, "y": 10})
+    pg.locator("#theme").click()
+    ok("深淺色：切換鈕改成淺色並記在 localStorage", pg.evaluate("document.documentElement.dataset.theme") == "light" and pg.evaluate("localStorage.getItem('aic-theme')") == "light"
+       and not pg.evaluate("document.documentElement.hasAttribute('data-dark')") and pg.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(243, 241, 234)")
+    pg.locator("#featured .row").nth(2).locator(".line").click(position={"x": 400, "y": 10}) if not pg.locator("#featured .row").nth(2).locator(".detail").is_visible() else None
+    pg.screenshot(path=str(SHOTS / "ledger-desktop-light.png"))
+    low_light, bad_light = contrast_report(pg, ok, "淺色")
+    for cls in ("mint", "yellow", "pink", "bone", "coral", "sky"):
+        pg.evaluate("c => { const r = document.querySelector('#featured .row.lead'); r.className = r.className.replace(/c-\\w+/, 'c-' + c); }", cls)
+        rep = pg.evaluate(CONTRAST_JS, [".row.lead .ttl a", ".row.lead .sum", ".row.lead .tile", ".row.lead .twl", ".row.lead .due", ".row.lead .val", ".row.lead .stamp", ".row.lead .rq"])
+        bad = [r for r in rep if not r.get("missing") and r["ratio"] < 4.5]
+        ok(f"對比度（淺色）：頭條磚 c-{cls} 上的字都 ≥ 4.5:1", not bad, str(bad)[:200])
+    pg.reload(); pg.wait_for_selector("body[data-ready]")
+    ok("深淺色：重新整理後記住淺色", pg.evaluate("document.documentElement.dataset.theme") == "light" and pg.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(243, 241, 234)")
+    print(f"    （對比度最低：深色 {low_dark}、淺色 {low_light}）")
+    pg.evaluate("localStorage.clear()")
+    errors = [e for e in errors if "status of 404" not in e]   # 上面刻意把 site.json 回 404 測預設值，那一則 console 訊息是預期的
+    ok("帳本：桌面沒有 JS／console 錯誤", not errors, "; ".join(errors[:3]))
+    ctx.close()
+
+    # 淺色系統情境：不設 localStorage → 跟系統
+    c2 = b.new_context(viewport={"width": 1440, "height": 900}, color_scheme="light")
+    p2 = c2.new_page()
+    p2.goto(url)
+    p2.wait_for_selector("body[data-ready]")
+    ok("深淺色：跟隨系統（light 情境預設是淺色）", not p2.evaluate("document.documentElement.hasAttribute('data-dark')"))
+    c2.close()
+
+    # ===== 手機 390×844 =====
+    for scheme in ("light", "dark"):
+        mc = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True, color_scheme=scheme)
+        m = mc.new_page()
+        merr = []
+        m.on("pageerror", lambda e: merr.append(str(e)))
+        m.goto(url)
+        m.wait_for_selector("body[data-ready]")
+        m.wait_for_selector("body[data-sig-ready]")
+        sw = m.evaluate("document.documentElement.scrollWidth")
+        ok(f"手機 390（{scheme}）：無橫向捲動", sw <= 390, f"scrollWidth={sw}")
+        lead = m.evaluate("() => { const r = document.querySelector('#featured .row .line').getBoundingClientRect(); return { top: Math.round(r.top), bottom: Math.round(r.bottom) }; }")
+        ok(f"手機 390×844（{scheme}）：今日精選第一筆（頭條列）top 與 bottom 都在首屏 844 以內", 0 < lead["top"] and lead["bottom"] <= 844, str(lead))
+        if scheme == "light":
+            hb = m.locator("#howbtn").bounding_box()
+            ok("手機 390：圖例預設收起、「怎麼看？」鈕 ≥ 44px，點開才看到圖例", hb["height"] >= 44 and hb["width"] >= 44 and not m.locator(".legend").is_visible()
+               and m.locator("#howbtn").get_attribute("aria-expanded") == "false")
+            ty = m.evaluate("() => { const t = document.querySelector('.types'); return { ov: getComputedStyle(t).overflowX, sc: t.scrollWidth > t.clientWidth, fade: getComputedStyle(t.closest('.filter-row'), '::after').content }; }")
+            ok("手機 390：類型 pill 列是水平捲動容器（overflow-x:auto、右緣淡出提示）且不造成整頁橫向捲動", ty["ov"] == "auto" and ty["sc"] and ty["fade"] != "none" and m.evaluate("document.documentElement.scrollWidth") <= 390, str(ty))
+        m.screenshot(path=str(SHOTS / ("ledger-mobile.png" if scheme == "light" else "ledger-mobile-dark.png")))
+        if scheme == "light":
+            m.click("#howbtn")
+            ok("手機 390：按「怎麼看？」展開圖例（aria-expanded=true）", m.locator(".legend").is_visible() and m.locator("#howbtn").get_attribute("aria-expanded") == "true")
+            m.click("#howbtn")
+        cut = m.evaluate("""() => [...document.querySelectorAll('#ledger .row .sum, #ledger .row .meta .val')].map((e) => { const cs = getComputedStyle(e);
+            return { bad: e.scrollHeight > e.clientHeight + 1 || cs.textOverflow === 'ellipsis' || (cs.webkitLineClamp && cs.webkitLineClamp !== 'none') || cs.display === 'none' || (cs.overflow !== 'visible' && e.scrollWidth > e.clientWidth + 1),
+                     t: e.textContent.slice(0, 20) }; })""")
+        n_sum = m.locator("#ledger .row .sum").count()
+        ok(f"手機 390（{scheme}）：一句話重點與價值完整可讀（不截斷、沒有省略號／line-clamp）", n_sum > 20 and not [c for c in cut if c["bad"]], f"{n_sum} 則重點，被截斷：{[c['t'] for c in cut if c['bad']][:3]}")
+        if scheme == "dark":
+            tt = m.evaluate("""() => { const sel = ['.xp', '.tbtn', '.cat', '.fopen', '.theme', '.dg a', '.sig a', '#q', '.more-wrap .btn', '#ledger .row .line', '.foot .toolink'];
+                const bad = []; let n = 0;
+                for (const s of sel) for (const e of document.querySelectorAll(s)) { if (!e.offsetParent) continue; const r = e.getBoundingClientRect(); n++;
+                    if (r.height < 43.5 || (['.xp', '.fopen', '.theme', '.cat', '.tbtn'].includes(s) && r.width < 43.5)) bad.push(s + ' ' + Math.round(r.width) + 'x' + Math.round(r.height)); }
+                return { n, bad: bad.slice(0, 5), nbad: bad.length }; }""")
+            ok("手機 390：觸控目標（展開鈕、類型鈕、分類、側欄連結、搜尋、整列）≥ 44px", tt["n"] > 40 and tt["nbad"] == 0, str(tt))
+            m.locator("#featured .row").nth(1).locator(".line").click(position={"x": 100, "y": 10})
+            tt2 = m.evaluate("""() => [...document.querySelectorAll('.row.open .btn')].map((e) => Math.round(e.getBoundingClientRect().height))""")
+            ok("手機 390：展開後四個按鈕 ≥ 44px 高、仍無橫向捲動", len(tt2) == 4 and min(tt2) >= 44 and m.evaluate("document.documentElement.scrollWidth") <= 390, str(tt2))
+            m.click("#fopen")
+            m.wait_for_timeout(400)
+            sel_h = m.evaluate("""() => [...document.querySelectorAll('#adv select, #adv .clear, #adv .done')].map((e) => Math.round(e.getBoundingClientRect().height))""")
+            ok("手機 390：篩選抽屜打開、下拉與按鈕 ≥ 44px", m.evaluate("document.body.classList.contains('drawer')") and sel_h and min(sel_h) >= 44, str(sel_h))
+            m.screenshot(path=str(SHOTS / "ledger-mobile-drawer.png"))
+            m.select_option("#f-due", "30")
+            m.click("#adv .done")
+            ok("手機 390：抽屜選截止 30 天 → 看結果收合、篩選數徽章", not m.evaluate("document.body.classList.contains('drawer')") and m.locator("#fcount").inner_text() == "1")
+            m.select_option("#f-due", "")
+        if scheme == "light":
+            order = m.evaluate("[...document.querySelectorAll('.grp, #due, #cats, #signals')].filter((e) => e.offsetParent).sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top).map((e) => e.id)")
+            ok("手機 390：側欄拆開插回清單（精選→即將截止→本週新增→其他→分類→AI 動態）", order == ["featured", "due", "new", "more", "cats", "signals"], str(order))
+        ok(f"手機 390（{scheme}）：沒有 JS 錯誤", not merr, "; ".join(merr[:2]))
+        mc.close()
+
+    # ===== 即將截止側欄：各寬度都不溢出、長標題以省略號收尾 =====
+    over, ell = {}, 0
+    for w in (1440, 1100, 768, 390):
+        oc = b.new_context(viewport={"width": w, "height": 900}, **({"is_mobile": True, "has_touch": True} if w == 390 else {}))
+        op = oc.new_page()
+        op.goto(url)
+        op.wait_for_selector("body[data-ready]")
+        r = op.evaluate("""() => { const d = document.getElementById('due').getBoundingClientRect().right;
+            const a = [...document.querySelectorAll('#due .dg a')].map((x) => x.getBoundingClientRect().right - d);
+            return { n: a.length, max: Math.max(...a), sw: document.body.scrollWidth, ell: [...document.querySelectorAll('#due .dt')].filter((e) => e.scrollWidth > e.clientWidth).length }; }""")
+        over[w] = r
+        ell += r["ell"]
+        oc.close()
+    ok("即將截止側欄：1440／1100／768／390 寬，#due .dg a 的右緣都 ≤ #due 右緣＋1", all(r["n"] > 0 and r["max"] <= 1 for r in over.values()), str(over))
+    ok("即將截止側欄：手機 390 下 body.scrollWidth ≤ 390、長標題真的以省略號收尾（.dt 有被截）", over[390]["sw"] <= 390 and ell > 0, f"sw={over[390]['sw']} 被截 {ell} 個")
+
+    # ===== 載入骨架：資料慢的時候先出骨架、不擋首屏 =====
+    sc = b.new_context(viewport={"width": 1440, "height": 900})
+    sp = sc.new_page()
+    def slow(rt):
+        sp.wait_for_timeout(1200)
+        rt.continue_()
+    sp.route("**/api/data", slow)
+    sp.goto(url, wait_until="commit")
+    sp.wait_for_selector(".sk-row", timeout=3000)
+    ok("載入中先顯示骨架（資料還沒到）", sp.locator(".sk-row").count() > 0 and sp.locator("#ledger .row").count() == 0 and "載入中" in sp.locator("#res").inner_text())
+    sp.wait_for_selector("body[data-ready]", timeout=10000)
+    ok("資料到了之後骨架換成列", sp.locator("#ledger .row").count() > 0 and sp.locator(".sk-row").count() == 0)
+    sc.close()
+
+
+def ledger_static_checks(b, surl, ok):
+    """唯讀版（build_site 輸出 + 靜態 server）上的帳本：lite.json、slug 分享網址、首屏效能、不打 /api。"""
+    from urllib.parse import quote
+    # --- 首屏效能：navigation 開始到第一筆列出現（本機、無節流、headless Chromium，跑 5 次取最大值）---
+    times = []
+    for _ in range(5):
+        c = b.new_context(viewport={"width": 1366, "height": 900})
+        c.add_init_script("""new MutationObserver((_, ob) => { if (document.querySelector('#ledger .row')) { window.__firstRow = performance.now(); ob.disconnect(); } })
+            .observe(document, { childList: true, subtree: true });""")
+        p = c.new_page()
+        p.goto(surl)
+        p.wait_for_function("window.__firstRow > 0", timeout=10000)
+        times.append(round(p.evaluate("window.__firstRow")))
+        c.close()
+    ok("首屏效能（唯讀版、lite.json、本機）：navigation 到第一筆列出現 < 2000ms", max(times) < 2000, f"5 次：{times} ms（本機 loopback、無網路節流）")
+
+    c = b.new_context(viewport={"width": 1440, "height": 900}, permissions=["clipboard-read", "clipboard-write"])
+    pg = c.new_page()
+    errors, api, urls = [], [], []
+    pg.on("pageerror", lambda e: errors.append(str(e)))
+    pg.on("request", lambda r: "/api/" in r.url and api.append(r.url))
+    pg.on("response", lambda r: urls.append((r.url.rsplit("/", 2)[-1], r.status)))
+    pg.goto(surl)
+    pg.wait_for_selector("body[data-ready]")
+    pg.wait_for_selector("body[data-sig-ready]")
+    ok("唯讀版帳本：讀 data/lite.json、signals 讀 data/signals.json、不打 /api", ("lite.json", 200) in urls and ("signals.json", 200) in urls and not api and pg.locator("#ledger .row").count() > 20, str(urls[:6]))
+    ok("唯讀版帳本：沒有外部資源請求", not [u for u in pg.evaluate("performance.getEntriesByType('resource').map((e) => e.name)") if not u.startswith(surl)])
+    lite_keys = pg.evaluate("Object.keys(window.__ledger.items[0]).filter((k) => !k.startsWith('_'))")
+    ok("唯讀版帳本：只用 lite.json 的鍵（沒有 description／eligibility／extra／review）", not ({"description", "eligibility", "extra", "review", "refs"} & set(lite_keys)), str(lite_keys))
+    info = pg.evaluate("""() => { const L = window.__ledger; const r = document.querySelector('#featured .row'); const it = L.byId.get(r.dataset.id); return [it.id, it.slug, L.shareUrl(it), L.site.siteUrl]; }""")
+    ok("分享網址：有 slug → siteUrl + i/<slug>.html", info[1] and info[2] == f"{info[3]}i/{info[1]}.html", info[2])
+    import urllib.request
+    ok("分享頁 i/<slug>.html 在站上存在", urllib.request.urlopen(f"{surl}i/{info[1]}.html", timeout=5).status == 200)
+    pg.locator("#featured .row").first.locator(".line").click(position={"x": 400, "y": 10})
+    pg.locator("#featured .row").first.locator("[data-copy]").click()
+    ok("唯讀版：複製連結＝分享頁網址", pg.evaluate("navigator.clipboard.readText()") == info[2])
+    rp = pg.locator("#featured .row").first.locator("a[data-report]").get_attribute("href")
+    ok("唯讀版：回報有誤（site.json 沒設表單）→ GitHub issue", rp.startswith("https://github.com/naive000/ai-free-map/issues/new"), rp[:80])
+    pg.goto(surl + "#" + quote(info[0], safe=""))
+    pg.wait_for_selector("#ledger .row.open")
+    ok("唯讀版：index.html#<id> 深連結展開", pg.locator("#ledger .row.open").get_attribute("data-id") == info[0])
+    ok("唯讀版帳本：沒有 JS 錯誤", not errors, "; ".join(errors[:2]))
+    pg.screenshot(path=str(SHOTS / "ledger-static.png"))
+    # lite.json 404 → 退回 data.json
+    pg2 = c.new_page()
+    seen = []
+    pg2.on("response", lambda r: seen.append((r.url.rsplit("/", 1)[-1], r.status)))
+    pg2.route("**/data/lite.json", lambda rt: rt.fulfill(status=404, body="nope"))
+    pg2.goto(surl)
+    pg2.wait_for_selector("body[data-ready]")
+    ok("lite.json 404 → 退回 data/data.json 仍能顯示", ("data.json", 200) in seen and pg2.locator("#ledger .row").count() > 20, str(seen[:6]))
+    c.close()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=7899)
@@ -331,7 +854,7 @@ def main():
                 pg = b.new_page(viewport={"width": 1366, "height": 900}, color_scheme=scheme)
                 errors = []
                 pg.on("pageerror", lambda e: errors.append(str(e)))
-                pg.goto(url)
+                pg.goto(url + "tool.html")
                 pg.wait_for_selector(".td-hero", timeout=10000)
                 if scheme == "light":
                     # ===== 今天（預設首頁） =====
@@ -545,6 +1068,9 @@ def main():
                     pg.wait_for_selector(".ib")
                     take_n = pg.locator('[data-act="tr-folder"][data-v="take"] em').inner_text()
                     ok("重新整理後分流決定還在", take_n == "1", f"已收下 {take_n}")
+                    # 預設資料夾可能只剩 1 筆（依當天資料），切到「收件匣」全部再測 j
+                    pg.click('[data-act="tr-folder"][data-v="inbox"]')
+                    pg.wait_for_timeout(300)
                     pg.locator(".rw").first.click()
                     pg.keyboard.press("j")
                     pg.wait_for_timeout(200)
@@ -715,17 +1241,17 @@ def main():
                 pg.close()
             # 手機寬度
             m = b.new_page(viewport={"width": 375, "height": 812}, device_scale_factor=2, is_mobile=True)
-            m.goto(url)
+            m.goto(url + "tool.html")
             m.wait_for_selector(".td-hero")
             sw = m.evaluate("document.documentElement.scrollWidth")
             ok("手機「今天」不橫向捲動", sw <= 375, f"scrollWidth={sw}")
             m.screenshot(path=str(SHOTS / "mobile-today.png"), full_page=True)
-            m.goto(url + "#ask?q=" + "本週 折扣")
+            m.goto(url + "tool.html#ask?q=" + "本週 折扣")
             m.wait_for_selector(".v-ask .aq")
             sw = m.evaluate("document.documentElement.scrollWidth")
             ok("手機「問一句」不橫向捲動", sw <= 375, f"scrollWidth={sw}")
             m.screenshot(path=str(SHOTS / "mobile-ask.png"), full_page=True)
-            m.goto(url + "#credit")
+            m.goto(url + "tool.html#credit")
             m.wait_for_selector(".card")
             sw = m.evaluate("document.documentElement.scrollWidth")
             ok("375px 不橫向捲動", sw <= 375, f"scrollWidth={sw}")
@@ -754,7 +1280,8 @@ def main():
             sw = m.evaluate("document.documentElement.scrollWidth")
             ok("手機名錄點供應商 → 顯示優惠且不橫向捲動", m.locator(".pp .off").first.is_visible() and sw <= 375, f"scrollWidth={sw}")
             m.screenshot(path=str(SHOTS / "mobile-dir.png"))
-            ai_checks(b, url, ok)
+            ai_checks(b, url + "tool.html", ok)
+            ledger_checks(b, url, ok)
             static_checks(b, a.port + 1, ok)
             b.close()
     finally:

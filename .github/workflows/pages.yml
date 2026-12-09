@@ -6,7 +6,7 @@ on:
     types: [completed]
   push:
     branches: [main]
-    paths: ["web/**", "review.json", "scripts/build_site.py", "server.py", ".github/workflows/pages.yml"]
+    paths: ["web/**", "review.json", "scripts/build_site.py", "scripts/make_share.py", "server.py", "requirements.txt", "s2t_table.py", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -30,6 +30,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: 安裝分享圖需要的中文字型與 Pillow
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk
+          pip install -r requirements.txt   # 含 Pillow==12.2.0
+      - name: 快取分享預覽圖（版面或內容 hash 相同就不重畫；build 結束會刪掉沒用到的圖，所以大小不會一直長）
+        uses: actions/cache@v4
+        with:
+          path: .cache/share
+          key: share-${{ hashFiles('scripts/make_share.py') }}-${{ github.run_id }}
+          restore-keys: |
+            share-${{ hashFiles('scripts/make_share.py') }}-
       - name: build
         run: python3 scripts/build_site.py _site
       - uses: actions/configure-pages@v5

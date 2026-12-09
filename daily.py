@@ -159,6 +159,15 @@ def main(argv=None):
         bump_status("fail", "validate 未通過：%s" % first)
     elif problems:
         bump_status("warn", "；".join(problems))
+    if rc == 0:   # 分享連結索引：記下每一筆的 slug，項目之後從資料移除時分享頁仍導回首頁（不 404）
+        try:
+            sys.path.insert(0, str(ROOT))
+            from scripts.build_site import update_share_index
+            n = update_share_index(load_json(DATA / "data.json", {}).get("items") or [])
+            print("分享連結索引：新增 %d 筆" % n)
+        except Exception as e:   # 不擋每日流程，但要講出來
+            print("⚠ 分享連結索引更新失敗：%s" % e, file=sys.stderr)
+            bump_status("warn", "分享連結索引更新失敗：%s" % e)
 
     print("\n=== 每日流程摘要（%.0fs）===" % (time.time() - t_all))
     for name, code, sec in summary:

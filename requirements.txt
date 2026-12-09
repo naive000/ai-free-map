@@ -1,1 +1,2 @@
 pyyaml>=6
+Pillow==12.2.0
