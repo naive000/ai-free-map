@@ -27,7 +27,7 @@
   "prize_usd": 120000,
   "eligibility": null,
   "extra": {
-   "participants": 8792,
+   "participants": 9061,
    "period": "Oct 27 - Dec 22, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/624/479/datas/medium_square.png",
    "organizer": "Atlassian"
@@ -50,7 +50,7 @@
     "value": "獎金 $120,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -83,7 +83,7 @@
   "prize_usd": 10000,
   "eligibility": null,
   "extra": {
-   "participants": 4704,
+   "participants": 4898,
    "period": "Nov 11, 2026 - Jan 11, 2027",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/839/029/datas/medium_square.png",
    "organizer": "Cognizant"
@@ -106,7 +106,7 @@
     "value": "獎金 $10,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -139,7 +139,7 @@
   "prize_usd": 50000,
   "eligibility": null,
   "extra": {
-   "participants": 4235,
+   "participants": 4348,
    "period": "Nov 02 - Dec 15, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/522/477/datas/medium_square.jpg",
    "organizer": "QNX"
@@ -162,63 +162,7 @@
     "value": "獎金 $50,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "hackathon",
-  "title": "Cloud9 x JetBrains: Sky's The Limit Hackathon 2026",
-  "provider": "Devpost",
-  "description": null,
-  "value": "獎金 $25,000",
-  "url": "https://cloud9.devpost.com/",
-  "claim_deadline": "2027-01-12",
-  "validity": null,
-  "starts_at": "2026-11-17",
-  "ends_at": null,
-  "region": [
-   "global"
-  ],
-  "mode": "online",
-  "location": "Online",
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "devpost",
-   "databases",
-   "gaming",
-   "ai"
-  ],
-  "score": null,
-  "prize_usd": 25000,
-  "eligibility": null,
-  "extra": {
-   "participants": 2636,
-   "period": "Nov 17, 2026 - Jan 12, 2027",
-   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/636/541/datas/medium_square.png",
-   "organizer": "Cloud9"
-  },
-  "refs": [
-   "devpost:31571"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "devpost",
-  "sources": [
-   {
-    "name": "devpost",
-    "url": "https://cloud9.devpost.com/",
-    "ref": "31571",
-    "value": "獎金 $25,000",
-    "verified_at": null,
-    "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -251,7 +195,7 @@
   "prize_usd": 30000,
   "eligibility": null,
   "extra": {
-   "participants": 2545,
+   "participants": 2759,
    "period": "Dec 01, 2026 - Jan 25, 2027",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/786/948/datas/medium_square.png",
    "organizer": "Twilio"
@@ -274,7 +218,63 @@
     "value": "獎金 $30,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "Cloud9 x JetBrains: Sky's The Limit Hackathon 2026",
+  "provider": "Devpost",
+  "description": null,
+  "value": "獎金 $25,000",
+  "url": "https://cloud9.devpost.com/",
+  "claim_deadline": "2027-01-12",
+  "validity": null,
+  "starts_at": "2026-11-17",
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": "online",
+  "location": "Online",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "devpost",
+   "databases",
+   "gaming",
+   "ai"
+  ],
+  "score": null,
+  "prize_usd": 25000,
+  "eligibility": null,
+  "extra": {
+   "participants": 2735,
+   "period": "Nov 17, 2026 - Jan 12, 2027",
+   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/636/541/datas/medium_square.png",
+   "organizer": "Cloud9"
+  },
+  "refs": [
+   "devpost:31571"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "devpost",
+  "sources": [
+   {
+    "name": "devpost",
+    "url": "https://cloud9.devpost.com/",
+    "ref": "31571",
+    "value": "獎金 $25,000",
+    "verified_at": null,
+    "status": "open",
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -307,7 +307,7 @@
   "prize_usd": 46000,
   "eligibility": null,
   "extra": {
-   "participants": 2804,
+   "participants": 2822,
    "period": "Oct 22 - Dec 16, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/624/690/datas/medium_square.png",
    "organizer": "UGREEN"
@@ -330,7 +330,7 @@
     "value": "獎金 $46,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -363,7 +363,7 @@
   "prize_usd": 7800,
   "eligibility": null,
   "extra": {
-   "participants": 2035,
+   "participants": 2083,
    "period": "Oct 20 - Dec 21, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/004/995/823/datas/medium_square.jpg",
    "organizer": "Arbiter"
@@ -386,7 +386,7 @@
     "value": "獎金 $7,800",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -419,7 +419,7 @@
   "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 1677,
+   "participants": 1727,
    "period": "Nov 11 - Dec 11, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/838/437/datas/medium_square.png",
    "organizer": "Neo4j"
@@ -442,7 +442,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -475,7 +475,7 @@
   "prize_usd": 51000,
   "eligibility": null,
   "extra": {
-   "participants": 851,
+   "participants": 873,
    "period": "Nov 18, 2026 - Feb 01, 2027",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/142/419/datas/medium_square.png",
    "organizer": "XR Bootcamp"
@@ -498,7 +498,7 @@
     "value": "獎金 $51,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -531,7 +531,7 @@
   "prize_usd": 4500,
   "eligibility": null,
   "extra": {
-   "participants": 1286,
+   "participants": 1296,
    "period": "Nov 07 - Dec 25, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/785/867/datas/medium_square.png",
    "organizer": "cite & slayy"
@@ -554,7 +554,7 @@
     "value": "獎金 $4,500",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -587,7 +587,7 @@
   "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 1261,
+   "participants": 1294,
    "period": "Nov 01 - Dec 26, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/989/370/datas/medium_square.png",
    "organizer": "Shail & Sharaf",
@@ -611,7 +611,7 @@
     "value": "獎金 CAD 1,050",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -644,7 +644,7 @@
   "prize_usd": 64000,
   "eligibility": null,
   "extra": {
-   "participants": 766,
+   "participants": 782,
    "period": "Nov 02 - Dec 11, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/715/013/datas/medium_square.png",
    "organizer": "AWS"
@@ -667,7 +667,7 @@
     "value": "獎金 $64,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -700,7 +700,7 @@
   "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 1145,
+   "participants": 1147,
    "period": "Jul 16, 2026 - Jan 15, 2027",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/004/909/585/datas/medium_square.png",
    "organizer": "nill"
@@ -723,7 +723,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -756,7 +756,7 @@
   "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 1063,
+   "participants": 1081,
    "period": "Oct 27 - Dec 09, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/723/285/datas/medium_square.png",
    "organizer": "Yasir Insights"
@@ -779,7 +779,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -812,7 +812,7 @@
   "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 797,
+   "participants": 809,
    "period": "Nov 04 - Dec 18, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/366/043/datas/medium_square.png",
    "organizer": "HETIC",
@@ -836,7 +836,7 @@
     "value": "獎金 EUR 1,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -869,7 +869,7 @@
   "prize_usd": 280,
   "eligibility": null,
   "extra": {
-   "participants": 679,
+   "participants": 695,
    "period": "Oct 17 - Dec 09, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/602/787/datas/medium_square.png",
    "organizer": "SafeSpace"
@@ -892,7 +892,7 @@
     "value": "獎金 $280",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -925,7 +925,7 @@
   "prize_usd": 15000,
   "eligibility": null,
   "extra": {
-   "participants": 663,
+   "participants": 685,
    "period": "Dec 01 - 31, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/996/562/datas/medium_square.png",
    "organizer": "Zyrelyx"
@@ -948,7 +948,7 @@
     "value": "獎金 $15,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -981,7 +981,7 @@
   "prize_usd": 150,
   "eligibility": null,
   "extra": {
-   "participants": 600,
+   "participants": 631,
    "period": "Nov 05 - Dec 10, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/785/560/datas/medium_square.png",
    "organizer": "AI OpenBuild"
@@ -1004,7 +1004,7 @@
     "value": "獎金 $150",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -1037,7 +1037,7 @@
   "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 517,
+   "participants": 532,
    "period": "Nov 01 - Dec 16, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/767/299/datas/medium_square.png",
    "organizer": "ML Empowerment Foundation"
@@ -1060,7 +1060,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -1093,7 +1093,7 @@
   "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 513,
+   "participants": 515,
    "period": "Jul 18, 2026 - Jan 14, 2027",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/004/929/208/datas/medium_square.png",
    "organizer": "Student Organization"
@@ -1116,7 +1116,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -1149,7 +1149,7 @@
   "prize_usd": 500,
   "eligibility": null,
   "extra": {
-   "participants": 493,
+   "participants": 511,
    "period": "Nov 08 - Dec 15, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/825/168/datas/medium_square.png",
    "organizer": "Silicon Hacks Team"
@@ -1172,7 +1172,7 @@
     "value": "獎金 $500",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -1205,7 +1205,7 @@
   "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 445,
+   "participants": 446,
    "period": "Aug 23, 2026 - Jan 02, 2027",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/163/349/datas/medium_square.jpg",
    "organizer": "Binnovative"
@@ -1228,7 +1228,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -1261,7 +1261,7 @@
   "prize_usd": 225,
   "eligibility": null,
   "extra": {
-   "participants": 425,
+   "participants": 430,
    "period": "Oct 17 - Dec 20, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/825/268/datas/medium_square.png",
    "organizer": "AccessEDnpo"
@@ -1284,7 +1284,7 @@
     "value": "獎金 $225",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -1316,7 +1316,7 @@
   "prize_usd": 125,
   "eligibility": null,
   "extra": {
-   "participants": 392,
+   "participants": 400,
    "period": "Oct 18 - Dec 10, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/618/250/datas/medium_square.png",
    "organizer": "HackathonForEveryone"
@@ -1339,7 +1339,7 @@
     "value": "獎金 $125",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -1372,7 +1372,7 @@
   "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 347,
+   "participants": 356,
    "period": "Nov 15, 2026 - Feb 15, 2027",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/903/863/datas/medium_square.jpg",
    "organizer": "Teens in AI"
@@ -1395,7 +1395,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -1428,7 +1428,7 @@
   "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 333,
+   "participants": 343,
    "period": "Nov 10 - Dec 13, 2026",
    "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
    "organizer": "Girls Who Code"
@@ -1451,7 +1451,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -1484,7 +1484,7 @@
   "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 315,
+   "participants": 322,
    "period": "Dec 05 - 12, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/631/271/datas/medium_square.jpg",
    "organizer": "CS4ALL"
@@ -1507,7 +1507,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -1539,7 +1539,7 @@
   "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 302,
+   "participants": 306,
    "period": "Oct 17 - Dec 10, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/618/083/datas/medium_square.png",
    "organizer": "HackathonForEveryone"
@@ -1562,7 +1562,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -1595,7 +1595,7 @@
   "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 280,
+   "participants": 290,
    "period": "Dec 04 - 24, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/855/318/datas/medium_square.jpg",
    "organizer": "LoveHack"
@@ -1618,7 +1618,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -1651,7 +1651,7 @@
   "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 261,
+   "participants": 276,
    "period": "Nov 19 - Dec 09, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/966/592/datas/medium_square.png",
    "organizer": "Creators AI"
@@ -1674,7 +1674,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -1707,7 +1707,7 @@
   "prize_usd": 3000,
   "eligibility": null,
   "extra": {
-   "participants": 241,
+   "participants": 246,
    "period": "Nov 03, 2026 - Feb 01, 2027",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/705/871/datas/medium_square.jpg",
    "organizer": "BranchOut!"
@@ -1730,7 +1730,7 @@
     "value": "獎金 $3,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -1763,7 +1763,7 @@
   "prize_usd": 100,
   "eligibility": null,
   "extra": {
-   "participants": 231,
+   "participants": 241,
    "period": "Nov 30 - Dec 19, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/016/115/datas/medium_square.png",
    "organizer": "GlobalInnovationLeague"
@@ -1786,7 +1786,7 @@
     "value": "獎金 $100",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -1819,7 +1819,7 @@
   "prize_usd": 5000,
   "eligibility": null,
   "extra": {
-   "participants": 200,
+   "participants": 222,
    "period": "Dec 08 - 31, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/994/680/datas/medium_square.png",
    "organizer": "AI SKILLS LAB KIET"
@@ -1842,7 +1842,7 @@
     "value": "獎金 $5,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -1875,7 +1875,7 @@
   "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 179,
+   "participants": 183,
    "period": "Nov 29 - Dec 18, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/023/499/datas/medium_square.png",
    "organizer": "GlobalInnovationLeague"
@@ -1898,7 +1898,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -1931,7 +1931,7 @@
   "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 158,
+   "participants": 162,
    "period": "Dec 05 - 27, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/053/856/datas/medium_square.png",
    "organizer": "GlobalInnovationLeague"
@@ -1954,7 +1954,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -1987,7 +1987,7 @@
   "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 147,
+   "participants": 148,
    "period": "Dec 01 - 28, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/053/798/datas/medium_square.png",
    "organizer": "GlobalInnovationLeague"
@@ -2010,7 +2010,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -2043,7 +2043,7 @@
   "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 144,
+   "participants": 147,
    "period": "Nov 05 - Dec 24, 2026",
    "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
    "organizer": "Tech Council - Jain Univeristy"
@@ -2066,7 +2066,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -2098,7 +2098,7 @@
   "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 143,
+   "participants": 145,
    "period": "Dec 05 - 26, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/100/307/datas/medium_square.png",
    "organizer": "GlobalInnovationLeague"
@@ -2121,7 +2121,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -2154,7 +2154,7 @@
   "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 136,
+   "participants": 138,
    "period": "Dec 05 - 26, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/100/345/datas/medium_square.png",
    "organizer": "GlobalInnovationLeague"
@@ -2177,7 +2177,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -2210,7 +2210,7 @@
   "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 130,
+   "participants": 131,
    "period": "Dec 05 - 26, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/100/196/datas/medium_square.png",
    "organizer": "GlobalInnovationLeague"
@@ -2233,7 +2233,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -2265,7 +2265,7 @@
   "prize_usd": 2930,
   "eligibility": null,
   "extra": {
-   "participants": 120,
+   "participants": 128,
    "period": "Dec 06 - 20, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/970/903/datas/medium_square.png",
    "organizer": "Hackstead"
@@ -2288,7 +2288,61 @@
     "value": "獎金 $2,930",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "TechArenaX Vibe Coding Challenge — Season 01",
+  "provider": "Devpost",
+  "description": null,
+  "value": "獎金 $50",
+  "url": "https://techarenax-vcc-s01.devpost.com/",
+  "claim_deadline": "2026-12-09",
+  "validity": null,
+  "starts_at": "2026-12-06",
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": "online",
+  "location": "Online",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "devpost",
+   "beginner friendly"
+  ],
+  "score": null,
+  "prize_usd": 50,
+  "eligibility": null,
+  "extra": {
+   "participants": 112,
+   "period": "Dec 06 - 09, 2026",
+   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/007/225/datas/medium_square.png",
+   "organizer": "TecharenaX"
+  },
+  "refs": [
+   "devpost:32251"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "devpost",
+  "sources": [
+   {
+    "name": "devpost",
+    "url": "https://techarenax-vcc-s01.devpost.com/",
+    "ref": "32251",
+    "value": "獎金 $50",
+    "verified_at": null,
+    "status": "open",
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -2321,7 +2375,7 @@
   "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 87,
+   "participants": 106,
    "period": "Dec 02 - 09, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/064/459/datas/medium_square.png",
    "organizer": "Hackspire AI"
@@ -2344,61 +2398,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "hackathon",
-  "title": "TechArenaX Vibe Coding Challenge — Season 01",
-  "provider": "Devpost",
-  "description": null,
-  "value": "獎金 $50",
-  "url": "https://techarenax-vcc-s01.devpost.com/",
-  "claim_deadline": "2026-12-09",
-  "validity": null,
-  "starts_at": "2026-12-06",
-  "ends_at": null,
-  "region": [
-   "global"
-  ],
-  "mode": "online",
-  "location": "Online",
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "devpost",
-   "beginner friendly"
-  ],
-  "score": null,
-  "prize_usd": 50,
-  "eligibility": null,
-  "extra": {
-   "participants": 82,
-   "period": "Dec 06 - 09, 2026",
-   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/007/225/datas/medium_square.png",
-   "organizer": "TecharenaX"
-  },
-  "refs": [
-   "devpost:32251"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "devpost",
-  "sources": [
-   {
-    "name": "devpost",
-    "url": "https://techarenax-vcc-s01.devpost.com/",
-    "ref": "32251",
-    "value": "獎金 $50",
-    "verified_at": null,
-    "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -2430,7 +2430,7 @@
   "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 82,
+   "participants": 88,
    "period": "Nov 10 - Dec 10, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/825/212/datas/medium_square.png",
    "organizer": "bayhacks"
@@ -2453,120 +2453,7 @@
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "hackathon",
-  "title": "305 CodeFest Edition December 2026 — 305Hackathons.vercel.app",
-  "provider": "Devpost",
-  "description": null,
-  "value": null,
-  "url": "https://305codefestdec2026.devpost.com/",
-  "claim_deadline": "2026-12-31",
-  "validity": null,
-  "starts_at": "2026-12-01",
-  "ends_at": null,
-  "region": [
-   "global"
-  ],
-  "mode": "online",
-  "location": "Online",
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "devpost",
-   "beginner friendly",
-   "cybersecurity",
-   "education"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {
-   "participants": 74,
-   "period": "Dec 01 - 31, 2026",
-   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/578/109/datas/medium_square.png",
-   "organizer": "COLORSTACKatFIU"
-  },
-  "refs": [
-   "devpost:31734"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "devpost",
-  "sources": [
-   {
-    "name": "devpost",
-    "url": "https://305codefestdec2026.devpost.com/",
-    "ref": "31734",
-    "value": null,
-    "verified_at": null,
-    "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "hackathon",
-  "title": "HACKRISE'26",
-  "provider": "Devpost",
-  "description": null,
-  "value": "獎金 INR 1,000",
-  "url": "https://hackrise-26.devpost.com/",
-  "claim_deadline": "2027-01-31",
-  "validity": null,
-  "starts_at": "2026-11-29",
-  "ends_at": null,
-  "region": [
-   "global"
-  ],
-  "mode": "online",
-  "location": "Online",
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "devpost",
-   "devops",
-   "ai",
-   "web"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {
-   "participants": 74,
-   "period": "Nov 29, 2026 - Jan 31, 2027",
-   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/734/193/datas/medium_square.jpg",
-   "organizer": "Mulearn MBCCET",
-   "prize_currency": "INR"
-  },
-  "refs": [
-   "devpost:31924"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "devpost",
-  "sources": [
-   {
-    "name": "devpost",
-    "url": "https://hackrise-26.devpost.com/",
-    "ref": "31924",
-    "value": "獎金 INR 1,000",
-    "verified_at": null,
-    "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -2599,7 +2486,7 @@
   "prize_usd": 50,
   "eligibility": null,
   "extra": {
-   "participants": 72,
+   "participants": 78,
    "period": "Nov 23 - Dec 20, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/987/844/datas/medium_square.jpeg",
    "organizer": "Perceive"
@@ -2622,75 +2509,19 @@
     "value": "獎金 $50",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
  },
  {
   "category": "hackathon",
-  "title": "unihacks",
+  "title": "HACKRISE'26",
   "provider": "Devpost",
   "description": null,
-  "value": null,
-  "url": "https://unihacks-youth.devpost.com/",
-  "claim_deadline": "2027-01-25",
-  "validity": null,
-  "starts_at": "2026-11-15",
-  "ends_at": null,
-  "region": [
-   "global"
-  ],
-  "mode": "online",
-  "location": "Online",
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "devpost",
-   "beginner friendly",
-   "education",
-   "social impact"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {
-   "participants": 56,
-   "period": "Nov 15, 2026 - Jan 25, 2027",
-   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/928/718/datas/medium_square.png",
-   "organizer": "VidOpt LLC"
-  },
-  "refs": [
-   "devpost:32141"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "devpost",
-  "sources": [
-   {
-    "name": "devpost",
-    "url": "https://unihacks-youth.devpost.com/",
-    "ref": "32141",
-    "value": null,
-    "verified_at": null,
-    "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "hackathon",
-  "title": "Global Open source competition (Elite Coders Winter of Code)",
-  "provider": "Devpost",
-  "description": null,
-  "value": null,
-  "url": "https://ecwoc.devpost.com/",
-  "claim_deadline": "2026-12-31",
+  "value": "獎金 INR 1,000",
+  "url": "https://hackrise-26.devpost.com/",
+  "claim_deadline": "2027-01-31",
   "validity": null,
   "starts_at": "2026-11-29",
   "ends_at": null,
@@ -2703,21 +2534,22 @@
   "signup": null,
   "tags": [
    "devpost",
-   "beginner friendly",
-   "no-code",
-   "open ended"
+   "devops",
+   "ai",
+   "web"
   ],
   "score": null,
   "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 53,
-   "period": "Nov 29 - Dec 31, 2026",
-   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/031/238/datas/medium_square.png",
-   "organizer": "elite coders"
+   "participants": 78,
+   "period": "Nov 29, 2026 - Jan 31, 2027",
+   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/734/193/datas/medium_square.jpg",
+   "organizer": "Mulearn MBCCET",
+   "prize_currency": "INR"
   },
   "refs": [
-   "devpost:32267"
+   "devpost:31924"
   ],
   "review": {
    "status": "pending",
@@ -2729,12 +2561,68 @@
   "sources": [
    {
     "name": "devpost",
-    "url": "https://ecwoc.devpost.com/",
-    "ref": "32267",
+    "url": "https://hackrise-26.devpost.com/",
+    "ref": "31924",
+    "value": "獎金 INR 1,000",
+    "verified_at": null,
+    "status": "open",
+    "fetched_at": "2026-12-09T19:33:18Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "305 CodeFest Edition December 2026 — 305Hackathons.vercel.app",
+  "provider": "Devpost",
+  "description": null,
+  "value": null,
+  "url": "https://305codefestdec2026.devpost.com/",
+  "claim_deadline": "2026-12-31",
+  "validity": null,
+  "starts_at": "2026-12-01",
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": "online",
+  "location": "Online",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "devpost",
+   "beginner friendly",
+   "cybersecurity",
+   "education"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "participants": 75,
+   "period": "Dec 01 - 31, 2026",
+   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/578/109/datas/medium_square.png",
+   "organizer": "COLORSTACKatFIU"
+  },
+  "refs": [
+   "devpost:31734"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "devpost",
+  "sources": [
+   {
+    "name": "devpost",
+    "url": "https://305codefestdec2026.devpost.com/",
+    "ref": "31734",
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -2767,7 +2655,7 @@
   "prize_usd": 35,
   "eligibility": null,
   "extra": {
-   "participants": 50,
+   "participants": 68,
    "period": "Dec 07 - 18, 2026",
    "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
    "organizer": "Hack4Service"
@@ -2790,21 +2678,21 @@
     "value": "獎金 $35",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
  },
  {
   "category": "hackathon",
-  "title": "PhysTech 2027: Physical Activity and Technology Hack Day",
+  "title": "unihacks",
   "provider": "Devpost",
   "description": null,
   "value": null,
-  "url": "https://phystech2027.devpost.com/",
-  "claim_deadline": "2027-06-26",
+  "url": "https://unihacks-youth.devpost.com/",
+  "claim_deadline": "2027-01-25",
   "validity": null,
-  "starts_at": "2026-11-04",
+  "starts_at": "2026-11-15",
   "ends_at": null,
   "region": [
    "global"
@@ -2816,20 +2704,20 @@
   "tags": [
    "devpost",
    "beginner friendly",
-   "health",
-   "open ended"
+   "education",
+   "social impact"
   ],
   "score": null,
   "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 42,
-   "period": "Nov 04, 2026 - Jun 26, 2027",
-   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/788/274/datas/medium_square.png",
-   "organizer": "Binnovative"
+   "participants": 57,
+   "period": "Nov 15, 2026 - Jan 25, 2027",
+   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/928/718/datas/medium_square.png",
+   "organizer": "VidOpt LLC"
   },
   "refs": [
-   "devpost:31974"
+   "devpost:32141"
   ],
   "review": {
    "status": "pending",
@@ -2841,139 +2729,26 @@
   "sources": [
    {
     "name": "devpost",
-    "url": "https://phystech2027.devpost.com/",
-    "ref": "31974",
+    "url": "https://unihacks-youth.devpost.com/",
+    "ref": "32141",
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
  },
  {
   "category": "hackathon",
-  "title": "AGENTRA 2K26",
+  "title": "Global Open source competition (Elite Coders Winter of Code)",
   "provider": "Devpost",
   "description": null,
   "value": null,
-  "url": "https://agentra-2k26.devpost.com/",
-  "claim_deadline": "2027-02-12",
+  "url": "https://ecwoc.devpost.com/",
+  "claim_deadline": "2026-12-31",
   "validity": null,
-  "starts_at": "2026-12-04",
-  "ends_at": null,
-  "region": [
-   "global"
-  ],
-  "mode": "online",
-  "location": "Online",
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "devpost",
-   "ai",
-   "open ended",
-   "productivity"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {
-   "participants": 28,
-   "period": "Dec 04, 2026 - Feb 12, 2027",
-   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/079/626/datas/medium_square.png",
-   "organizer": "Innovation Hacks"
-  },
-  "refs": [
-   "devpost:31641"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "devpost",
-  "sources": [
-   {
-    "name": "devpost",
-    "url": "https://agentra-2k26.devpost.com/",
-    "ref": "31641",
-    "value": null,
-    "verified_at": null,
-    "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "hackathon",
-  "title": "Codeathon '27",
-  "provider": "Devpost",
-  "description": null,
-  "value": "獎金 INR 35,000",
-  "url": "https://codeathon-27.devpost.com/",
-  "claim_deadline": "2027-01-06",
-  "validity": null,
-  "starts_at": "2026-12-07",
-  "ends_at": null,
-  "region": [
-   "global"
-  ],
-  "mode": "online",
-  "location": "Online",
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "devpost",
-   "web3",
-   "cybersecurity",
-   "ai"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {
-   "participants": 22,
-   "period": "Dec 07, 2026 - Jan 06, 2027",
-   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/088/431/datas/medium_square.jpeg",
-   "organizer": "SECE",
-   "prize_currency": "INR"
-  },
-  "refs": [
-   "devpost:32309"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "devpost",
-  "sources": [
-   {
-    "name": "devpost",
-    "url": "https://codeathon-27.devpost.com/",
-    "ref": "32309",
-    "value": "獎金 INR 35,000",
-    "verified_at": null,
-    "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "hackathon",
-  "title": "Westlake_Chaparrals_Hack",
-  "provider": "Devpost",
-  "description": null,
-  "value": null,
-  "url": "https://chaparrals.devpost.com/",
-  "claim_deadline": "2026-12-12",
-  "validity": null,
-  "starts_at": "2026-12-05",
+  "starts_at": "2026-11-29",
   "ends_at": null,
   "region": [
    "global"
@@ -2992,13 +2767,13 @@
   "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 11,
-   "period": "Dec 05 - 12, 2026",
-   "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
-   "organizer": "Westlake High School"
+   "participants": 56,
+   "period": "Nov 29 - Dec 31, 2026",
+   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/031/238/datas/medium_square.png",
+   "organizer": "elite coders"
   },
   "refs": [
-   "devpost:31767"
+   "devpost:32267"
   ],
   "review": {
    "status": "pending",
@@ -3010,12 +2785,12 @@
   "sources": [
    {
     "name": "devpost",
-    "url": "https://chaparrals.devpost.com/",
-    "ref": "31767",
+    "url": "https://ecwoc.devpost.com/",
+    "ref": "32267",
     "value": null,
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -3048,7 +2823,7 @@
   "prize_usd": 500,
   "eligibility": null,
   "extra": {
-   "participants": 9,
+   "participants": 49,
    "period": "Dec 08 - 29, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/116/897/datas/medium_square.png",
    "organizer": "LeapOn"
@@ -3071,7 +2846,232 @@
     "value": "獎金 $500",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "PhysTech 2027: Physical Activity and Technology Hack Day",
+  "provider": "Devpost",
+  "description": null,
+  "value": null,
+  "url": "https://phystech2027.devpost.com/",
+  "claim_deadline": "2027-06-26",
+  "validity": null,
+  "starts_at": "2026-11-04",
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": "online",
+  "location": "Online",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "devpost",
+   "beginner friendly",
+   "health",
+   "open ended"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "participants": 43,
+   "period": "Nov 04, 2026 - Jun 26, 2027",
+   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/788/274/datas/medium_square.png",
+   "organizer": "Binnovative"
+  },
+  "refs": [
+   "devpost:31974"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "devpost",
+  "sources": [
+   {
+    "name": "devpost",
+    "url": "https://phystech2027.devpost.com/",
+    "ref": "31974",
+    "value": null,
+    "verified_at": null,
+    "status": "open",
+    "fetched_at": "2026-12-09T19:33:18Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "AGENTRA 2K26",
+  "provider": "Devpost",
+  "description": null,
+  "value": null,
+  "url": "https://agentra-2k26.devpost.com/",
+  "claim_deadline": "2027-02-12",
+  "validity": null,
+  "starts_at": "2026-12-04",
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": "online",
+  "location": "Online",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "devpost",
+   "ai",
+   "open ended",
+   "productivity"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "participants": 35,
+   "period": "Dec 04, 2026 - Feb 12, 2027",
+   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/079/626/datas/medium_square.png",
+   "organizer": "Innovation Hacks"
+  },
+  "refs": [
+   "devpost:31641"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "devpost",
+  "sources": [
+   {
+    "name": "devpost",
+    "url": "https://agentra-2k26.devpost.com/",
+    "ref": "31641",
+    "value": null,
+    "verified_at": null,
+    "status": "open",
+    "fetched_at": "2026-12-09T19:33:18Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "Codeathon '27",
+  "provider": "Devpost",
+  "description": null,
+  "value": "獎金 INR 35,000",
+  "url": "https://codeathon-27.devpost.com/",
+  "claim_deadline": "2027-01-06",
+  "validity": null,
+  "starts_at": "2026-12-07",
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": "online",
+  "location": "Online",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "devpost",
+   "web3",
+   "cybersecurity",
+   "ai"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "participants": 31,
+   "period": "Dec 07, 2026 - Jan 06, 2027",
+   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/088/431/datas/medium_square.jpeg",
+   "organizer": "SECE",
+   "prize_currency": "INR"
+  },
+  "refs": [
+   "devpost:32309"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "devpost",
+  "sources": [
+   {
+    "name": "devpost",
+    "url": "https://codeathon-27.devpost.com/",
+    "ref": "32309",
+    "value": "獎金 INR 35,000",
+    "verified_at": null,
+    "status": "open",
+    "fetched_at": "2026-12-09T19:33:18Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "Westlake_Chaparrals_Hack",
+  "provider": "Devpost",
+  "description": null,
+  "value": null,
+  "url": "https://chaparrals.devpost.com/",
+  "claim_deadline": "2026-12-12",
+  "validity": null,
+  "starts_at": "2026-12-05",
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": "online",
+  "location": "Online",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "devpost",
+   "beginner friendly",
+   "no-code",
+   "open ended"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "participants": 12,
+   "period": "Dec 05 - 12, 2026",
+   "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
+   "organizer": "Westlake High School"
+  },
+  "refs": [
+   "devpost:31767"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "devpost",
+  "sources": [
+   {
+    "name": "devpost",
+    "url": "https://chaparrals.devpost.com/",
+    "ref": "31767",
+    "value": null,
+    "verified_at": null,
+    "status": "open",
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -3102,7 +3102,7 @@
   "prize_usd": 1000,
   "eligibility": null,
   "extra": {
-   "participants": 5,
+   "participants": 7,
    "period": "Dec 08 - 31, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/131/548/datas/medium_square.png",
    "organizer": "Cal Poly San Luis Obispo"
@@ -3125,7 +3125,7 @@
     "value": "獎金 $1,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -3158,7 +3158,7 @@
   "prize_usd": 147105,
   "eligibility": null,
   "extra": {
-   "participants": 2477,
+   "participants": 2516,
    "period": "Dec 19, 2026 - Jan 18, 2027",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/321/162/datas/medium_square.png",
    "organizer": "Cosmo Hacks"
@@ -3181,7 +3181,7 @@
     "value": "獎金 $147,105",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -3214,7 +3214,7 @@
   "prize_usd": 11000,
   "eligibility": null,
   "extra": {
-   "participants": 602,
+   "participants": 611,
    "period": "Jan 25 - Feb 11, 2027",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/004/828/557/datas/medium_square.jpg",
    "organizer": "DevNetwork"
@@ -3237,7 +3237,7 @@
     "value": "獎金 $11,000",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -3270,7 +3270,7 @@
   "prize_usd": 3260,
   "eligibility": null,
   "extra": {
-   "participants": 320,
+   "participants": 337,
    "period": "Dec 10 - 18, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/975/028/datas/medium_square.png",
    "organizer": "ryze"
@@ -3293,7 +3293,7 @@
     "value": "獎金 $3,260",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -3326,7 +3326,7 @@
   "prize_usd": 10000,
   "eligibility": null,
   "extra": {
-   "participants": 292,
+   "participants": 293,
    "period": "Feb 02 - 04, 2027",
    "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
    "organizer": "IWU"
@@ -3349,117 +3349,7 @@
     "value": "獎金 $10,000",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "hackathon",
-  "title": "Syntax Hacks 2026",
-  "provider": "Devpost",
-  "description": null,
-  "value": null,
-  "url": "https://syntax-hacks-2026.devpost.com/",
-  "claim_deadline": "2027-01-17",
-  "validity": null,
-  "starts_at": "2026-12-14",
-  "ends_at": null,
-  "region": [
-   "global"
-  ],
-  "mode": "online",
-  "location": "Online",
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "devpost",
-   "open ended"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {
-   "participants": 243,
-   "period": "Dec 14, 2026 - Jan 17, 2027",
-   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/854/379/datas/medium_square.png",
-   "organizer": "Syntax Hacks Team"
-  },
-  "refs": [
-   "devpost:32103"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "devpost",
-  "sources": [
-   {
-    "name": "devpost",
-    "url": "https://syntax-hacks-2026.devpost.com/",
-    "ref": "32103",
-    "value": null,
-    "verified_at": null,
-    "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "hackathon",
-  "title": "checkpoint 1 — games for good",
-  "provider": "Devpost",
-  "description": null,
-  "value": "獎金 $15,560",
-  "url": "https://checkpoint-1.devpost.com/",
-  "claim_deadline": "2027-01-10",
-  "validity": null,
-  "starts_at": "2027-01-08",
-  "ends_at": null,
-  "region": [
-   "global"
-  ],
-  "mode": "online",
-  "location": "Online",
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "devpost",
-   "gaming",
-   "ai",
-   "social impact"
-  ],
-  "score": null,
-  "prize_usd": 15560,
-  "eligibility": null,
-  "extra": {
-   "participants": 237,
-   "period": "Jan 08 - 10, 2027",
-   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/966/540/datas/medium_square.png",
-   "organizer": "Checkpoint"
-  },
-  "refs": [
-   "devpost:31222"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "devpost",
-  "sources": [
-   {
-    "name": "devpost",
-    "url": "https://checkpoint-1.devpost.com/",
-    "ref": "31222",
-    "value": "獎金 $15,560",
-    "verified_at": null,
-    "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -3492,7 +3382,7 @@
   "prize_usd": 29961,
   "eligibility": null,
   "extra": {
-   "participants": 226,
+   "participants": 265,
    "period": "Dec 20 - 27, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/080/048/datas/medium_square.png",
    "organizer": "ForgeHacks"
@@ -3515,21 +3405,21 @@
     "value": "獎金 $29,961",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
  },
  {
   "category": "hackathon",
-  "title": "PromptWarsXSyntaxSquad",
+  "title": "Syntax Hacks 2026",
   "provider": "Devpost",
   "description": null,
-  "value": "獎金 INR 30,000",
-  "url": "https://promptwarsxsyntaxsquad.devpost.com/",
-  "claim_deadline": "2026-12-09",
+  "value": null,
+  "url": "https://syntax-hacks-2026.devpost.com/",
+  "claim_deadline": "2027-01-17",
   "validity": null,
-  "starts_at": "2026-12-09",
+  "starts_at": "2026-12-14",
   "ends_at": null,
   "region": [
    "global"
@@ -3540,22 +3430,19 @@
   "signup": null,
   "tags": [
    "devpost",
-   "beginner friendly",
-   "ai",
-   "web"
+   "open ended"
   ],
   "score": null,
   "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 204,
-   "period": "Dec 09, 2026",
-   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/013/992/datas/medium_square.png",
-   "organizer": "syntaxsquad",
-   "prize_currency": "INR"
+   "participants": 261,
+   "period": "Dec 14, 2026 - Jan 17, 2027",
+   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/854/379/datas/medium_square.png",
+   "organizer": "Syntax Hacks Team"
   },
   "refs": [
-   "devpost:32225"
+   "devpost:32103"
   ],
   "review": {
    "status": "pending",
@@ -3567,12 +3454,68 @@
   "sources": [
    {
     "name": "devpost",
-    "url": "https://promptwarsxsyntaxsquad.devpost.com/",
-    "ref": "32225",
-    "value": "獎金 INR 30,000",
+    "url": "https://syntax-hacks-2026.devpost.com/",
+    "ref": "32103",
+    "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "checkpoint 1 — games for good",
+  "provider": "Devpost",
+  "description": null,
+  "value": "獎金 $15,560",
+  "url": "https://checkpoint-1.devpost.com/",
+  "claim_deadline": "2027-01-10",
+  "validity": null,
+  "starts_at": "2027-01-08",
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": "online",
+  "location": "Online",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "devpost",
+   "gaming",
+   "ai",
+   "social impact"
+  ],
+  "score": null,
+  "prize_usd": 15560,
+  "eligibility": null,
+  "extra": {
+   "participants": 244,
+   "period": "Jan 08 - 10, 2027",
+   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/966/540/datas/medium_square.png",
+   "organizer": "Checkpoint"
+  },
+  "refs": [
+   "devpost:31222"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "devpost",
+  "sources": [
+   {
+    "name": "devpost",
+    "url": "https://checkpoint-1.devpost.com/",
+    "ref": "31222",
+    "value": "獎金 $15,560",
+    "verified_at": null,
+    "status": "upcoming",
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -3604,7 +3547,7 @@
   "prize_usd": 150,
   "eligibility": null,
   "extra": {
-   "participants": 158,
+   "participants": 160,
    "period": "Dec 31, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/003/858/918/datas/medium_square.jpeg",
    "organizer": "HoustonHacks2026"
@@ -3627,7 +3570,7 @@
     "value": "獎金 $150",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -3660,7 +3603,7 @@
   "prize_usd": 5000,
   "eligibility": null,
   "extra": {
-   "participants": 146,
+   "participants": 153,
    "period": "Mar 01 - 15, 2027",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/500/480/datas/medium_square.png",
    "organizer": "OSC"
@@ -3683,7 +3626,7 @@
     "value": "獎金 $5,000",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -3716,7 +3659,7 @@
   "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 137,
+   "participants": 139,
    "period": "Dec 18 - 20, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/901/622/datas/medium_square.png",
    "organizer": "Ovo Talent"
@@ -3739,7 +3682,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -3770,7 +3713,7 @@
   "prize_usd": 10000,
   "eligibility": null,
   "extra": {
-   "participants": 128,
+   "participants": 132,
    "period": "Jan 01 - Mar 31, 2027",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/988/522/datas/medium_square.png",
    "organizer": "Paramam"
@@ -3793,7 +3736,7 @@
     "value": "獎金 $10,000",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -3826,7 +3769,7 @@
   "prize_usd": 700,
   "eligibility": null,
   "extra": {
-   "participants": 114,
+   "participants": 115,
    "period": "Jan 26 - Mar 26, 2027",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/700/868/datas/medium_square.png",
    "organizer": "Global NGO Executive Committee"
@@ -3849,7 +3792,7 @@
     "value": "獎金 $700",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -3882,7 +3825,7 @@
   "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 113,
+   "participants": 114,
    "period": "Mar 12 - 27, 2028",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/004/427/203/datas/medium_square.jpeg",
    "organizer": "HARD MODE",
@@ -3906,7 +3849,7 @@
     "value": "獎金 INR 100,000",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -3939,7 +3882,7 @@
   "prize_usd": 10200,
   "eligibility": null,
   "extra": {
-   "participants": 106,
+   "participants": 107,
    "period": "Feb 06 - 13, 2027",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/631/248/datas/medium_square.png",
    "organizer": "AI for Human Impact"
@@ -3962,7 +3905,7 @@
     "value": "獎金 $10,200",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -4018,119 +3961,7 @@
     "value": "獎金 $450",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "hackathon",
-  "title": "Global FinTech Innovation Challenge 2026",
-  "provider": "Devpost",
-  "description": null,
-  "value": null,
-  "url": "https://global-fintech-2026.devpost.com/",
-  "claim_deadline": "2026-12-27",
-  "validity": null,
-  "starts_at": "2026-12-20",
-  "ends_at": null,
-  "region": [
-   "global"
-  ],
-  "mode": "online",
-  "location": "Online",
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "devpost",
-   "beginner friendly",
-   "fintech",
-   "ai"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {
-   "participants": 72,
-   "period": "Dec 20 - 27, 2026",
-   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/053/879/datas/medium_square.png",
-   "organizer": "GlobalInnovationLeague"
-  },
-  "refs": [
-   "devpost:32284"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "devpost",
-  "sources": [
-   {
-    "name": "devpost",
-    "url": "https://global-fintech-2026.devpost.com/",
-    "ref": "32284",
-    "value": null,
-    "verified_at": null,
-    "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "hackathon",
-  "title": "HackStorm 3.0: Sense, Think and Act",
-  "provider": "Devpost",
-  "description": null,
-  "value": "獎金 $5,200",
-  "url": "https://hackstorm3.devpost.com/",
-  "claim_deadline": "2027-01-17",
-  "validity": null,
-  "starts_at": "2027-01-15",
-  "ends_at": null,
-  "region": [
-   "us"
-  ],
-  "mode": "offline",
-  "location": "San Francisco, California, USA",
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "devpost",
-   "devops",
-   "iot",
-   "robotic process automation"
-  ],
-  "score": null,
-  "prize_usd": 5200,
-  "eligibility": null,
-  "extra": {
-   "participants": 68,
-   "period": "Jan 15 - 17, 2027",
-   "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
-   "organizer": "HackStorm"
-  },
-  "refs": [
-   "devpost:31141"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "devpost",
-  "sources": [
-   {
-    "name": "devpost",
-    "url": "https://hackstorm3.devpost.com/",
-    "ref": "31141",
-    "value": "獎金 $5,200",
-    "verified_at": null,
-    "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -4163,7 +3994,7 @@
   "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 68,
+   "participants": 75,
    "period": "Jan 25 - Feb 01, 2027",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/997/404/datas/medium_square.png",
    "organizer": "SunnyHacks"
@@ -4186,7 +4017,119 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "Global FinTech Innovation Challenge 2026",
+  "provider": "Devpost",
+  "description": null,
+  "value": null,
+  "url": "https://global-fintech-2026.devpost.com/",
+  "claim_deadline": "2026-12-27",
+  "validity": null,
+  "starts_at": "2026-12-20",
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": "online",
+  "location": "Online",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "devpost",
+   "beginner friendly",
+   "fintech",
+   "ai"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "participants": 74,
+   "period": "Dec 20 - 27, 2026",
+   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/053/879/datas/medium_square.png",
+   "organizer": "GlobalInnovationLeague"
+  },
+  "refs": [
+   "devpost:32284"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "devpost",
+  "sources": [
+   {
+    "name": "devpost",
+    "url": "https://global-fintech-2026.devpost.com/",
+    "ref": "32284",
+    "value": null,
+    "verified_at": null,
+    "status": "upcoming",
+    "fetched_at": "2026-12-09T19:33:18Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "HackStorm 3.0: Sense, Think and Act",
+  "provider": "Devpost",
+  "description": null,
+  "value": "獎金 $5,200",
+  "url": "https://hackstorm3.devpost.com/",
+  "claim_deadline": "2027-01-17",
+  "validity": null,
+  "starts_at": "2027-01-15",
+  "ends_at": null,
+  "region": [
+   "us"
+  ],
+  "mode": "offline",
+  "location": "San Francisco, California, USA",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "devpost",
+   "devops",
+   "iot",
+   "robotic process automation"
+  ],
+  "score": null,
+  "prize_usd": 5200,
+  "eligibility": null,
+  "extra": {
+   "participants": 69,
+   "period": "Jan 15 - 17, 2027",
+   "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
+   "organizer": "HackStorm"
+  },
+  "refs": [
+   "devpost:31141"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "devpost",
+  "sources": [
+   {
+    "name": "devpost",
+    "url": "https://hackstorm3.devpost.com/",
+    "ref": "31141",
+    "value": "獎金 $5,200",
+    "verified_at": null,
+    "status": "upcoming",
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -4219,7 +4162,7 @@
   "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 60,
+   "participants": 61,
    "period": "Dec 15 - 18, 2026",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/019/765/datas/medium_square.jpg",
    "organizer": "women in data",
@@ -4243,7 +4186,7 @@
     "value": "獎金 EUR 500",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -4276,7 +4219,7 @@
   "prize_usd": 12500,
   "eligibility": null,
   "extra": {
-   "participants": 59,
+   "participants": 60,
    "period": "May 31 - Jun 17, 2027",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/959/088/datas/medium_square.jpg",
    "organizer": "DevNetwork"
@@ -4299,7 +4242,7 @@
     "value": "獎金 $12,500",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -4356,7 +4299,7 @@
     "value": "獎金 CAD 10,000",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -4389,7 +4332,7 @@
   "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 51,
+   "participants": 52,
    "period": "Jan 08 - 11, 2027",
    "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
    "organizer": "Computer Science and AI Circle @ IISH"
@@ -4412,7 +4355,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -4445,7 +4388,7 @@
   "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 50,
+   "participants": 51,
    "period": "Jan 22 - 24, 2027",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/778/923/datas/medium_square.png",
    "organizer": "Hoya Hacks"
@@ -4468,7 +4411,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -4501,7 +4444,7 @@
   "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 46,
+   "participants": 47,
    "period": "Dec 19, 2026 - Jan 06, 2027",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/968/264/datas/medium_square.png",
    "organizer": "CodeTheCure"
@@ -4524,7 +4467,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -4557,7 +4500,7 @@
   "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 43,
+   "participants": 44,
    "period": "Feb 27 - 28, 2027",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/729/239/datas/medium_square.png",
    "organizer": "HackTCNJ"
@@ -4580,7 +4523,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -4636,7 +4579,7 @@
     "value": "獎金 $300",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -4669,7 +4612,7 @@
   "prize_usd": 1500,
   "eligibility": null,
   "extra": {
-   "participants": 36,
+   "participants": 37,
    "period": "Jan 27 - Feb 24, 2027",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/945/667/datas/medium_square.png",
    "organizer": "Launchly"
@@ -4692,7 +4635,7 @@
     "value": "獎金 $1,500",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -4725,7 +4668,7 @@
   "prize_usd": 100,
   "eligibility": null,
   "extra": {
-   "participants": 33,
+   "participants": 34,
    "period": "Feb 06, 2027",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/824/481/datas/medium_square.png",
    "organizer": "Pennovation Works"
@@ -4748,7 +4691,7 @@
     "value": "獎金 $100",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -4781,7 +4724,7 @@
   "prize_usd": 2090,
   "eligibility": null,
   "extra": {
-   "participants": 30,
+   "participants": 32,
    "period": "Feb 05 - 12, 2027",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/015/070/datas/medium_square.png",
    "organizer": "BurHacks"
@@ -4804,7 +4747,7 @@
     "value": "獎金 $2,090",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -4859,7 +4802,7 @@
     "value": "獎金 $10,000",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -4892,7 +4835,7 @@
   "prize_usd": 12500,
   "eligibility": null,
   "extra": {
-   "participants": 25,
+   "participants": 28,
    "period": "Sep 03 - 10, 2027",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/045/891/datas/medium_square.jpg",
    "organizer": "DevNetwork"
@@ -4915,7 +4858,7 @@
     "value": "獎金 $12,500",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -4948,7 +4891,7 @@
   "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 24,
+   "participants": 26,
    "period": "Feb 14 - 21, 2027",
    "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/619/670/datas/medium_square.png",
    "organizer": "MegaHackathonLeague"
@@ -4971,7 +4914,119 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "AI Sprouts Winter Hackathon",
+  "provider": "Devpost",
+  "description": null,
+  "value": "獎金 $100",
+  "url": "https://ai-sprouts-winter-hackathon.devpost.com/",
+  "claim_deadline": "2026-12-13",
+  "validity": null,
+  "starts_at": "2026-12-12",
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": "online",
+  "location": "Online",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "devpost",
+   "beginner friendly",
+   "ai",
+   "web"
+  ],
+  "score": null,
+  "prize_usd": 100,
+  "eligibility": null,
+  "extra": {
+   "participants": 24,
+   "period": "Dec 12 - 13, 2026",
+   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/032/433/datas/medium_square.jpg",
+   "organizer": "AI Sprouts"
+  },
+  "refs": [
+   "devpost:32272"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "devpost",
+  "sources": [
+   {
+    "name": "devpost",
+    "url": "https://ai-sprouts-winter-hackathon.devpost.com/",
+    "ref": "32272",
+    "value": "獎金 $100",
+    "verified_at": null,
+    "status": "upcoming",
+    "fetched_at": "2026-12-09T19:33:18Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "CrackleHacks",
+  "provider": "Devpost",
+  "description": null,
+  "value": "獎金 $335",
+  "url": "https://cracklehacks.devpost.com/",
+  "claim_deadline": "2026-12-30",
+  "validity": null,
+  "starts_at": "2026-12-20",
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": "online",
+  "location": "Online",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "devpost",
+   "education",
+   "gaming",
+   "web"
+  ],
+  "score": null,
+  "prize_usd": 335,
+  "eligibility": null,
+  "extra": {
+   "participants": 24,
+   "period": "Dec 20 - 30, 2026",
+   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/001/987/datas/medium_square.png",
+   "organizer": "Hyperlattice"
+  },
+  "refs": [
+   "devpost:30359"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "devpost",
+  "sources": [
+   {
+    "name": "devpost",
+    "url": "https://cracklehacks.devpost.com/",
+    "ref": "30359",
+    "value": "獎金 $335",
+    "verified_at": null,
+    "status": "upcoming",
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -5027,21 +5082,21 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
  },
  {
   "category": "hackathon",
-  "title": "CrackleHacks",
+  "title": "Knightlytics",
   "provider": "Devpost",
   "description": null,
-  "value": "獎金 $335",
-  "url": "https://cracklehacks.devpost.com/",
-  "claim_deadline": "2026-12-30",
+  "value": "獎金 $100",
+  "url": "https://knightlytics.devpost.com/",
+  "claim_deadline": "2027-04-11",
   "validity": null,
-  "starts_at": "2026-12-20",
+  "starts_at": "2027-04-09",
   "ends_at": null,
   "region": [
    "global"
@@ -5052,21 +5107,21 @@
   "signup": null,
   "tags": [
    "devpost",
-   "education",
-   "gaming",
-   "web"
+   "beginner friendly",
+   "databases",
+   "ai"
   ],
   "score": null,
-  "prize_usd": 335,
+  "prize_usd": 100,
   "eligibility": null,
   "extra": {
    "participants": 21,
-   "period": "Dec 20 - 30, 2026",
-   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/001/987/datas/medium_square.png",
-   "organizer": "Hyperlattice"
+   "period": "Apr 09 - 11, 2027",
+   "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
+   "organizer": "UCF"
   },
   "refs": [
-   "devpost:30359"
+   "devpost:32149"
   ],
   "review": {
    "status": "pending",
@@ -5078,12 +5133,12 @@
   "sources": [
    {
     "name": "devpost",
-    "url": "https://cracklehacks.devpost.com/",
-    "ref": "30359",
-    "value": "獎金 $335",
+    "url": "https://knightlytics.devpost.com/",
+    "ref": "32149",
+    "value": "獎金 $100",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -5140,21 +5195,21 @@
     "value": "獎金 CAD 100",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
  },
  {
   "category": "hackathon",
-  "title": "AI Sprouts Winter Hackathon",
+  "title": "FrostByte",
   "provider": "Devpost",
   "description": null,
-  "value": "獎金 $100",
-  "url": "https://ai-sprouts-winter-hackathon.devpost.com/",
-  "claim_deadline": "2026-12-13",
+  "value": "獎金 $59,793",
+  "url": "https://frost-byte.devpost.com/",
+  "claim_deadline": "2027-01-17",
   "validity": null,
-  "starts_at": "2026-12-12",
+  "starts_at": "2027-01-02",
   "ends_at": null,
   "region": [
    "global"
@@ -5165,21 +5220,21 @@
   "signup": null,
   "tags": [
    "devpost",
-   "beginner friendly",
+   "health",
    "ai",
-   "web"
+   "beginner friendly"
   ],
   "score": null,
-  "prize_usd": 100,
+  "prize_usd": 59793,
   "eligibility": null,
   "extra": {
    "participants": 20,
-   "period": "Dec 12 - 13, 2026",
-   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/032/433/datas/medium_square.jpg",
-   "organizer": "AI Sprouts"
+   "period": "Jan 02 - 17, 2027",
+   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/068/717/datas/medium_square.png",
+   "organizer": "FrostByte"
   },
   "refs": [
-   "devpost:32272"
+   "devpost:32308"
   ],
   "review": {
    "status": "pending",
@@ -5191,12 +5246,12 @@
   "sources": [
    {
     "name": "devpost",
-    "url": "https://ai-sprouts-winter-hackathon.devpost.com/",
-    "ref": "32272",
-    "value": "獎金 $100",
+    "url": "https://frost-byte.devpost.com/",
+    "ref": "32308",
+    "value": "獎金 $59,793",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -5250,119 +5305,7 @@
     "value": "獎金 $1,000",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "hackathon",
-  "title": "Knightlytics",
-  "provider": "Devpost",
-  "description": null,
-  "value": "獎金 $100",
-  "url": "https://knightlytics.devpost.com/",
-  "claim_deadline": "2027-04-11",
-  "validity": null,
-  "starts_at": "2027-04-09",
-  "ends_at": null,
-  "region": [
-   "global"
-  ],
-  "mode": "online",
-  "location": "Online",
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "devpost",
-   "beginner friendly",
-   "databases",
-   "ai"
-  ],
-  "score": null,
-  "prize_usd": 100,
-  "eligibility": null,
-  "extra": {
-   "participants": 20,
-   "period": "Apr 09 - 11, 2027",
-   "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
-   "organizer": "UCF"
-  },
-  "refs": [
-   "devpost:32149"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "devpost",
-  "sources": [
-   {
-    "name": "devpost",
-    "url": "https://knightlytics.devpost.com/",
-    "ref": "32149",
-    "value": "獎金 $100",
-    "verified_at": null,
-    "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "hackathon",
-  "title": "FrostByte",
-  "provider": "Devpost",
-  "description": null,
-  "value": "獎金 $59,793",
-  "url": "https://frost-byte.devpost.com/",
-  "claim_deadline": "2027-01-17",
-  "validity": null,
-  "starts_at": "2027-01-02",
-  "ends_at": null,
-  "region": [
-   "global"
-  ],
-  "mode": "online",
-  "location": "Online",
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "devpost",
-   "health",
-   "ai",
-   "beginner friendly"
-  ],
-  "score": null,
-  "prize_usd": 59793,
-  "eligibility": null,
-  "extra": {
-   "participants": 19,
-   "period": "Jan 02 - 17, 2027",
-   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/068/717/datas/medium_square.png",
-   "organizer": "FrostByte"
-  },
-  "refs": [
-   "devpost:32308"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "devpost",
-  "sources": [
-   {
-    "name": "devpost",
-    "url": "https://frost-byte.devpost.com/",
-    "ref": "32308",
-    "value": "獎金 $59,793",
-    "verified_at": null,
-    "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -5418,7 +5361,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -5474,7 +5417,64 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "Interloop AI Hackathon",
+  "provider": "Devpost",
+  "description": null,
+  "value": "獎金 INR 65,000",
+  "url": "https://interloop-ai-hackathon.devpost.com/",
+  "claim_deadline": "2027-01-07",
+  "validity": null,
+  "starts_at": "2027-01-01",
+  "ends_at": null,
+  "region": [
+   "india"
+  ],
+  "mode": "offline",
+  "location": "Gurugram, Delhi NCR (Exact Venue TBA)",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "devpost",
+   "cybersecurity",
+   "commerce",
+   "ai"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "participants": 15,
+   "period": "Jan 01 - 07, 2027",
+   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/122/197/datas/medium_square.png",
+   "organizer": "Interloop Consulting",
+   "prize_currency": "INR"
+  },
+  "refs": [
+   "devpost:32320"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "devpost",
+  "sources": [
+   {
+    "name": "devpost",
+    "url": "https://interloop-ai-hackathon.devpost.com/",
+    "ref": "32320",
+    "value": "獎金 INR 65,000",
+    "verified_at": null,
+    "status": "upcoming",
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -5530,7 +5530,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -5586,7 +5586,7 @@
     "value": "獎金 $6,000",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -5642,7 +5642,7 @@
     "value": "獎金 $300",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -5698,7 +5698,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -5753,47 +5753,47 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
  },
  {
   "category": "hackathon",
-  "title": "Interloop AI Hackathon",
+  "title": "ATM: Agents, Trust & Money | Agentic Payments Hackathon Toronto 2.0",
   "provider": "Devpost",
   "description": null,
-  "value": "獎金 INR 65,000",
-  "url": "https://interloop-ai-hackathon.devpost.com/",
-  "claim_deadline": "2027-01-07",
+  "value": "獎金 CAD 2,223",
+  "url": "https://atmhackathon.devpost.com/",
+  "claim_deadline": "2027-02-28",
   "validity": null,
-  "starts_at": "2027-01-01",
+  "starts_at": "2027-02-21",
   "ends_at": null,
   "region": [
-   "india"
+   "canada"
   ],
   "mode": "offline",
-  "location": "Gurugram, Delhi NCR (Exact Venue TBA)",
+  "location": "Highline Beta Hub",
   "requires_card": null,
   "signup": null,
   "tags": [
    "devpost",
-   "cybersecurity",
-   "commerce",
+   "web3",
+   "fintech",
    "ai"
   ],
   "score": null,
   "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 11,
-   "period": "Jan 01 - 07, 2027",
-   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/122/197/datas/medium_square.png",
-   "organizer": "Interloop Consulting",
-   "prize_currency": "INR"
+   "participants": 10,
+   "period": "Feb 21 - 28, 2027",
+   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/066/716/datas/medium_square.png",
+   "organizer": "Caitlin Carter",
+   "prize_currency": "CAD"
   },
   "refs": [
-   "devpost:32320"
+   "devpost:32304"
   ],
   "review": {
    "status": "pending",
@@ -5805,12 +5805,12 @@
   "sources": [
    {
     "name": "devpost",
-    "url": "https://interloop-ai-hackathon.devpost.com/",
-    "ref": "32320",
-    "value": "獎金 INR 65,000",
+    "url": "https://atmhackathon.devpost.com/",
+    "ref": "32304",
+    "value": "獎金 CAD 2,223",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -5866,7 +5866,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -5922,47 +5922,46 @@
     "value": "獎金 $2,500",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
  },
  {
   "category": "hackathon",
-  "title": "ATM: Agents, Trust & Money | Agentic Payments Hackathon Toronto 2.0",
+  "title": "JanHacks™ 2027",
   "provider": "Devpost",
   "description": null,
-  "value": "獎金 CAD 2,223",
-  "url": "https://atmhackathon.devpost.com/",
-  "claim_deadline": "2027-02-28",
+  "value": null,
+  "url": "https://janhacks-2027.devpost.com/",
+  "claim_deadline": "2027-03-01",
   "validity": null,
-  "starts_at": "2027-02-21",
+  "starts_at": "2027-01-01",
   "ends_at": null,
   "region": [
-   "canada"
+   "global"
   ],
-  "mode": "offline",
-  "location": "Highline Beta Hub",
+  "mode": "online",
+  "location": "Online",
   "requires_card": null,
   "signup": null,
   "tags": [
    "devpost",
-   "web3",
-   "fintech",
-   "ai"
+   "beginner friendly",
+   "design",
+   "open ended"
   ],
   "score": null,
   "prize_usd": null,
   "eligibility": null,
   "extra": {
    "participants": 9,
-   "period": "Feb 21 - 28, 2027",
-   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/066/716/datas/medium_square.png",
-   "organizer": "Caitlin Carter",
-   "prize_currency": "CAD"
+   "period": "Jan 01 - Mar 01, 2027",
+   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/018/192/datas/medium_square.png",
+   "organizer": "JanHacks"
   },
   "refs": [
-   "devpost:32304"
+   "devpost:32209"
   ],
   "review": {
    "status": "pending",
@@ -5974,12 +5973,12 @@
   "sources": [
    {
     "name": "devpost",
-    "url": "https://atmhackathon.devpost.com/",
-    "ref": "32304",
-    "value": "獎金 CAD 2,223",
+    "url": "https://janhacks-2027.devpost.com/",
+    "ref": "32209",
+    "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -6035,63 +6034,7 @@
     "value": "獎金 $3,600",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "hackathon",
-  "title": "JanHacks™ 2027",
-  "provider": "Devpost",
-  "description": null,
-  "value": null,
-  "url": "https://janhacks-2027.devpost.com/",
-  "claim_deadline": "2027-03-01",
-  "validity": null,
-  "starts_at": "2027-01-01",
-  "ends_at": null,
-  "region": [
-   "global"
-  ],
-  "mode": "online",
-  "location": "Online",
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "devpost",
-   "beginner friendly",
-   "design",
-   "open ended"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {
-   "participants": 8,
-   "period": "Jan 01 - Mar 01, 2027",
-   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/018/192/datas/medium_square.png",
-   "organizer": "JanHacks"
-  },
-  "refs": [
-   "devpost:32209"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "devpost",
-  "sources": [
-   {
-    "name": "devpost",
-    "url": "https://janhacks-2027.devpost.com/",
-    "ref": "32209",
-    "value": null,
-    "verified_at": null,
-    "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -6146,7 +6089,63 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "SC Quantathon v4",
+  "provider": "Devpost",
+  "description": null,
+  "value": "獎金 $250",
+  "url": "https://sc-quantathon-v4.devpost.com/",
+  "claim_deadline": "2027-10-24",
+  "validity": null,
+  "starts_at": "2027-10-23",
+  "ends_at": null,
+  "region": [
+   "other"
+  ],
+  "mode": "offline",
+  "location": "Watt Family Innovation Center",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "devpost",
+   "beginner friendly",
+   "ai",
+   "quantum"
+  ],
+  "score": null,
+  "prize_usd": 250,
+  "eligibility": null,
+  "extra": {
+   "participants": 7,
+   "period": "Oct 23 - 24, 2027",
+   "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
+   "organizer": "Clemson Quantum"
+  },
+  "refs": [
+   "devpost:31543"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "devpost",
+  "sources": [
+   {
+    "name": "devpost",
+    "url": "https://sc-quantathon-v4.devpost.com/",
+    "ref": "31543",
+    "value": "獎金 $250",
+    "verified_at": null,
+    "status": "upcoming",
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -6202,7 +6201,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -6259,7 +6258,7 @@
     "value": "獎金 CAD 1,000",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -6315,7 +6314,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -6370,46 +6369,46 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
  },
  {
   "category": "hackathon",
-  "title": "SC Quantathon v4",
+  "title": "Meltdown Hacks",
   "provider": "Devpost",
   "description": null,
-  "value": "獎金 $250",
-  "url": "https://sc-quantathon-v4.devpost.com/",
-  "claim_deadline": "2027-10-24",
+  "value": null,
+  "url": "https://meltdown-hacks.devpost.com/",
+  "claim_deadline": "2026-12-16",
   "validity": null,
-  "starts_at": "2027-10-23",
+  "starts_at": "2026-12-10",
   "ends_at": null,
   "region": [
-   "other"
+   "global"
   ],
-  "mode": "offline",
-  "location": "Watt Family Innovation Center",
+  "mode": "online",
+  "location": "Online",
   "requires_card": null,
   "signup": null,
   "tags": [
    "devpost",
    "beginner friendly",
-   "ai",
-   "quantum"
+   "gaming",
+   "open ended"
   ],
   "score": null,
-  "prize_usd": 250,
+  "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 6,
-   "period": "Oct 23 - 24, 2027",
-   "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
-   "organizer": "Clemson Quantum"
+   "participants": 5,
+   "period": "Dec 10 - 16, 2026",
+   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/118/148/datas/medium_square.jpg",
+   "organizer": "Markham Hackers"
   },
   "refs": [
-   "devpost:31543"
+   "devpost:32339"
   ],
   "review": {
    "status": "pending",
@@ -6421,12 +6420,68 @@
   "sources": [
    {
     "name": "devpost",
-    "url": "https://sc-quantathon-v4.devpost.com/",
-    "ref": "31543",
-    "value": "獎金 $250",
+    "url": "https://meltdown-hacks.devpost.com/",
+    "ref": "32339",
+    "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "AI in Finance: Investing & Financial Decisions",
+  "provider": "Devpost",
+  "description": null,
+  "value": null,
+  "url": "https://ai-in-finance-investing.devpost.com/",
+  "claim_deadline": "2027-01-10",
+  "validity": null,
+  "starts_at": "2026-12-10",
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": "online",
+  "location": "Online",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "devpost",
+   "beginner friendly",
+   "fintech",
+   "ai"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "participants": 5,
+   "period": "Dec 10, 2026 - Jan 10, 2027",
+   "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
+   "organizer": "Open Health AI Collective"
+  },
+  "refs": [
+   "devpost:32343"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "devpost",
+  "sources": [
+   {
+    "name": "devpost",
+    "url": "https://ai-in-finance-investing.devpost.com/",
+    "ref": "32343",
+    "value": null,
+    "verified_at": null,
+    "status": "upcoming",
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -6482,63 +6537,7 @@
     "value": "獎金 $9,112",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "hackathon",
-  "title": "Meltdown Hacks",
-  "provider": "Devpost",
-  "description": null,
-  "value": null,
-  "url": "https://meltdown-hacks.devpost.com/",
-  "claim_deadline": "2026-12-16",
-  "validity": null,
-  "starts_at": "2026-12-10",
-  "ends_at": null,
-  "region": [
-   "global"
-  ],
-  "mode": "online",
-  "location": "Online",
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "devpost",
-   "beginner friendly",
-   "gaming",
-   "open ended"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {
-   "participants": 4,
-   "period": "Dec 10 - 16, 2026",
-   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/118/148/datas/medium_square.jpg",
-   "organizer": "Markham Hackers"
-  },
-  "refs": [
-   "devpost:32339"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "devpost",
-  "sources": [
-   {
-    "name": "devpost",
-    "url": "https://meltdown-hacks.devpost.com/",
-    "ref": "32339",
-    "value": null,
-    "verified_at": null,
-    "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -6594,21 +6593,21 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
  },
  {
   "category": "hackathon",
-  "title": "AI in Finance: Investing & Financial Decisions",
+  "title": "delete",
   "provider": "Devpost",
   "description": null,
   "value": null,
-  "url": "https://ai-in-finance-investing.devpost.com/",
-  "claim_deadline": "2027-01-10",
+  "url": "https://lancerhacks-x-32289.devpost.com/",
+  "claim_deadline": "2027-02-28",
   "validity": null,
-  "starts_at": "2026-12-10",
+  "starts_at": "2027-02-27",
   "ends_at": null,
   "region": [
    "global"
@@ -6620,20 +6619,20 @@
   "tags": [
    "devpost",
    "beginner friendly",
-   "fintech",
-   "ai"
+   "ai",
+   "open ended"
   ],
   "score": null,
   "prize_usd": null,
   "eligibility": null,
   "extra": {
-   "participants": 3,
-   "period": "Dec 10, 2026 - Jan 10, 2027",
+   "participants": 4,
+   "period": "Feb 27 - 28, 2027",
    "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
-   "organizer": "Open Health AI Collective"
+   "organizer": "Build305"
   },
   "refs": [
-   "devpost:32343"
+   "devpost:32289"
   ],
   "review": {
    "status": "pending",
@@ -6645,12 +6644,68 @@
   "sources": [
    {
     "name": "devpost",
-    "url": "https://ai-in-finance-investing.devpost.com/",
-    "ref": "32343",
+    "url": "https://lancerhacks-x-32289.devpost.com/",
+    "ref": "32289",
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "Steel City Codes Healthcare Hackathon",
+  "provider": "Devpost",
+  "description": null,
+  "value": null,
+  "url": "https://scc-healthcare-hackathon.devpost.com/",
+  "claim_deadline": "2027-01-15",
+  "validity": null,
+  "starts_at": "2027-01-01",
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": "online",
+  "location": "Online",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "devpost",
+   "beginner friendly",
+   "health",
+   "ai"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "participants": 3,
+   "period": "Jan 01 - 15, 2027",
+   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/037/439/datas/medium_square.png",
+   "organizer": "Steel City Codes"
+  },
+  "refs": [
+   "devpost:32031"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "devpost",
+  "sources": [
+   {
+    "name": "devpost",
+    "url": "https://scc-healthcare-hackathon.devpost.com/",
+    "ref": "32031",
+    "value": null,
+    "verified_at": null,
+    "status": "upcoming",
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -6705,63 +6760,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "hackathon",
-  "title": "delete",
-  "provider": "Devpost",
-  "description": null,
-  "value": null,
-  "url": "https://lancerhacks-x-32289.devpost.com/",
-  "claim_deadline": "2027-02-28",
-  "validity": null,
-  "starts_at": "2027-02-27",
-  "ends_at": null,
-  "region": [
-   "global"
-  ],
-  "mode": "online",
-  "location": "Online",
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "devpost",
-   "beginner friendly",
-   "ai",
-   "open ended"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {
-   "participants": 3,
-   "period": "Feb 27 - 28, 2027",
-   "image": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
-   "organizer": "Build305"
-  },
-  "refs": [
-   "devpost:32289"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "devpost",
-  "sources": [
-   {
-    "name": "devpost",
-    "url": "https://lancerhacks-x-32289.devpost.com/",
-    "ref": "32289",
-    "value": null,
-    "verified_at": null,
-    "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -6816,7 +6815,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -6871,63 +6870,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "hackathon",
-  "title": "Steel City Codes Healthcare Hackathon",
-  "provider": "Devpost",
-  "description": null,
-  "value": null,
-  "url": "https://scc-healthcare-hackathon.devpost.com/",
-  "claim_deadline": "2027-01-15",
-  "validity": null,
-  "starts_at": "2027-01-01",
-  "ends_at": null,
-  "region": [
-   "global"
-  ],
-  "mode": "online",
-  "location": "Online",
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "devpost",
-   "beginner friendly",
-   "health",
-   "ai"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {
-   "participants": 2,
-   "period": "Jan 01 - 15, 2027",
-   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/037/439/datas/medium_square.png",
-   "organizer": "Steel City Codes"
-  },
-  "refs": [
-   "devpost:32031"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "devpost",
-  "sources": [
-   {
-    "name": "devpost",
-    "url": "https://scc-healthcare-hackathon.devpost.com/",
-    "ref": "32031",
-    "value": null,
-    "verified_at": null,
-    "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -6981,7 +6924,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -7037,7 +6980,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -7092,7 +7035,7 @@
     "value": "獎金 $500",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -7148,7 +7091,7 @@
     "value": "獎金 $250",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -7204,7 +7147,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -7260,7 +7203,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -7315,7 +7258,7 @@
     "value": "獎金 $250",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -7371,7 +7314,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -7427,7 +7370,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -7484,7 +7427,7 @@
     "value": "獎金 INR 100,000",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -7541,7 +7484,63 @@
     "value": "獎金 INR 100,000",
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "Innovation AI",
+  "provider": "Devpost",
+  "description": null,
+  "value": null,
+  "url": "https://innovation-ai.devpost.com/",
+  "claim_deadline": "2027-01-22",
+  "validity": null,
+  "starts_at": "2027-01-15",
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": "online",
+  "location": "Online",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "devpost",
+   "beginner friendly",
+   "mobile",
+   "web"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "participants": 1,
+   "period": "Jan 15 - 22, 2027",
+   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/138/063/datas/medium_square.png",
+   "organizer": "Butt Networks"
+  },
+  "refs": [
+   "devpost:32357"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "devpost",
+  "sources": [
+   {
+    "name": "devpost",
+    "url": "https://innovation-ai.devpost.com/",
+    "ref": "32357",
+    "value": null,
+    "verified_at": null,
+    "status": "upcoming",
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -7596,7 +7595,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -7651,7 +7650,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -7707,7 +7706,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -7762,62 +7761,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "hackathon",
-  "title": "Innovation AI",
-  "provider": "Devpost",
-  "description": null,
-  "value": null,
-  "url": "https://innovation-ai.devpost.com/",
-  "claim_deadline": "2027-01-22",
-  "validity": null,
-  "starts_at": "2027-01-15",
-  "ends_at": null,
-  "region": [
-   "global"
-  ],
-  "mode": "online",
-  "location": "Online",
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "devpost",
-   "beginner friendly",
-   "mobile",
-   "web"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {
-   "period": "Jan 15 - 22, 2027",
-   "image": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/138/063/datas/medium_square.png",
-   "organizer": "Butt Networks"
-  },
-  "refs": [
-   "devpost:32357"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "devpost",
-  "sources": [
-   {
-    "name": "devpost",
-    "url": "https://innovation-ai.devpost.com/",
-    "ref": "32357",
-    "value": null,
-    "verified_at": null,
-    "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -7872,7 +7816,7 @@
     "value": null,
     "verified_at": null,
     "status": "upcoming",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false

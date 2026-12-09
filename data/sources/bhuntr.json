@@ -1,6 +1,109 @@
 [
  {
   "category": "hackathon",
+  "title": "FU音計畫 AI音樂創作募集",
+  "provider": "台灣扶桑商車股份有限公司",
+  "description": null,
+  "value": null,
+  "url": "https://bhuntr.com/tw/competitions/tworie48zapslp08y8",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "bhuntr",
+   "contest"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "contest",
+   "platform_end": "2027-01-14"
+  },
+  "refs": [
+   "bhuntr:tworie48zapslp08y8"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "bhuntr",
+  "sources": [
+   {
+    "name": "bhuntr",
+    "url": "https://bhuntr.com/tw/competitions/tworie48zapslp08y8",
+    "ref": "tworie48zapslp08y8",
+    "value": null,
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T19:33:18Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "2027 台灣AI賦能永續獎",
+  "provider": "台灣永續能源研究基金會",
+  "description": null,
+  "value": null,
+  "url": "https://bhuntr.com/tw/competitions/m0vodm60gn0bvwy45y",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "bhuntr",
+   "contest"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "contest"
+  },
+  "refs": [
+   "bhuntr:m0vodm60gn0bvwy45y"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "bhuntr",
+  "sources": [
+   {
+    "name": "bhuntr",
+    "url": "https://bhuntr.com/tw/competitions/m0vodm60gn0bvwy45y",
+    "ref": "m0vodm60gn0bvwy45y",
+    "value": null,
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T19:33:18Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
   "title": "CartesianForms: Architecture Reimagined｜AI建築國際競賽",
   "provider": "FORMAS.AI, PAACADEMY, Parametric Architecture",
   "description": null,
@@ -46,7 +149,7 @@
     "value": "總獎金 US$5,000",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -99,7 +202,7 @@
     "value": null,
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -153,7 +256,7 @@
     "value": "總獎金 NT$32.7 萬",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -205,7 +308,7 @@
     "value": null,
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -257,7 +360,7 @@
     "value": "總獎金 NT$9.3 萬",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -309,7 +412,7 @@
     "value": "總獎金 US$10,000",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -363,7 +466,7 @@
     "value": "總獎金 NT$36 萬",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -415,7 +518,7 @@
     "value": "總獎金 NT$20 萬",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -467,7 +570,7 @@
     "value": "總獎金 NT$100 萬，首獎 NT$40 萬",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -518,7 +621,7 @@
     "value": "總獎金 US$10,000",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -569,7 +672,7 @@
     "value": null,
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false

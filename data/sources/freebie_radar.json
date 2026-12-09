@@ -43,7 +43,7 @@
     "value": "100积分/天",
     "verified_at": "2026-11-16",
     "status": "WorkBuddy客户端 · Buddy加油站",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -92,7 +92,7 @@
     "value": "500积分/月",
     "verified_at": "2026-11-16",
     "status": "官方积分说明",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -141,7 +141,7 @@
     "value": "累计1000+积分",
     "verified_at": "2026-11-16",
     "status": "WorkBuddy客户端 · 成长计划",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -190,7 +190,7 @@
     "value": "100积分/天",
     "verified_at": "2026-11-16",
     "status": "Trae客户端签到入口",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -239,7 +239,7 @@
     "value": "4000积分",
     "verified_at": "2026-11-16",
     "status": "Trae官方下载页",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -288,7 +288,7 @@
     "value": "2000积分",
     "verified_at": "2026-11-16",
     "status": "Trae官方活动",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": true
@@ -337,7 +337,7 @@
     "value": "400~1000积分/天",
     "verified_at": "2026-11-16",
     "status": "MiniMax Code客户端",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -386,7 +386,7 @@
     "value": "100积分/天 + 新用户限时300积分 + 邀请最高2000积分",
     "verified_at": "2026-12-01",
     "status": "千问办公官网 + 运营派（网易）12-01 官方活动整理",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -435,7 +435,7 @@
     "value": "200点/天",
     "verified_at": "2026-11-16",
     "status": "豆包工作官网",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -484,7 +484,7 @@
     "value": "1000积分/天",
     "verified_at": "2026-11-16",
     "status": "华为云官方帮助中心（Skill 创新大赛规则页）+ 华为云码道计费说明",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -533,7 +533,7 @@
     "value": "新户1000积分（3个月）+ 每日100积分",
     "verified_at": "2026-11-16",
     "status": "讯飞开放平台",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -582,7 +582,7 @@
     "value": "7天Lite权益",
     "verified_at": "2026-11-16",
     "status": "GitCode官方",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -631,7 +631,7 @@
     "value": "7000万~1亿Tokens（每模型约100万）",
     "verified_at": "2026-11-23",
     "status": "阿里云帮助中心（免费额度与用完即停规则）+ 2026 双11 官方活动解读",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -680,7 +680,7 @@
     "value": "500万Tokens",
     "verified_at": "2026-11-16",
     "status": "火山引擎官方",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -729,7 +729,7 @@
     "value": "各100万Tokens（1年有效）+ 视频/3D生成积分包",
     "verified_at": "2026-12-08",
     "status": "腾讯云官方文档（2026-11-18 复核）+ 腾讯云开发者社区 + 腾讯云 11-20 计费公告（smzdm 11-22 清单转引） + 腾讯混元官方公众号 11-27 发布稿",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -778,7 +778,7 @@
     "value": "GPU 36小时/月 + 2000次API/天",
     "verified_at": "2026-11-16",
     "status": "魔搭官方",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -827,7 +827,7 @@
     "value": "100~1000+小时GPU",
     "verified_at": "2026-12-03",
     "status": "魔搭官方活动",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -876,7 +876,7 @@
     "value": "1500积分/天",
     "verified_at": "2026-11-16",
     "status": "扣子官方",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -925,7 +925,7 @@
     "value": "免费试用包/月（数额不固定）",
     "verified_at": "2026-11-16",
     "status": "可灵官方",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -974,7 +974,7 @@
     "value": "60~100积分/天 + 新人300",
     "verified_at": "2026-11-16",
     "status": "即梦官方",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -1023,7 +1023,7 @@
     "value": "新人1000 + 100积分/天",
     "verified_at": "2026-11-16",
     "status": "海螺AI官方",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -1072,7 +1072,7 @@
     "value": "16元代金券 + 零价格模型",
     "verified_at": "2026-11-29",
     "status": "硅基流动官方 + CNESA 11-21 周报 + 11-23 官网核对版 + 硅基流动 11-28 官方公告（AI早报 11-28 转引）",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -1121,7 +1121,7 @@
     "value": "2000万Tokens",
     "verified_at": "2026-11-16",
     "status": "智谱官方",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -1170,7 +1170,7 @@
     "value": "永久免费 + 100万/模型",
     "verified_at": "2026-11-16",
     "status": "百度智能云官方",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -1219,7 +1219,7 @@
     "value": "15元代金券",
     "verified_at": "2026-11-16",
     "status": "Kimi开放平台",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -1268,7 +1268,7 @@
     "value": "70~210元算力金",
     "verified_at": "2026-11-16",
     "status": "趋动云官方",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -1317,7 +1317,7 @@
     "value": "10元体验金",
     "verified_at": "2026-11-16",
     "status": "AutoDL官方",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -1366,7 +1366,7 @@
     "value": "2核ARM/12GB 永久免费",
     "verified_at": "2026-11-16",
     "status": "Oracle官方",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -1415,7 +1415,7 @@
     "value": "双方各5000积分",
     "verified_at": "2026-11-16",
     "status": "熙娱传媒官方",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -1464,7 +1464,7 @@
     "value": "8款模型Token Plan公测免费 + U1.5/U1.6 Lite生图公测免费（每5小时1500次）",
     "verified_at": "2026-11-26",
     "status": "商汤官方 Token Plan + 平台服务公告（2026-10-27）",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -1513,7 +1513,7 @@
     "value": "每日1亿Tokens（充值满100元升10亿）",
     "verified_at": "2026-12-07",
     "status": "七牛云官方活动页（12-07 直连复核，活动进行中）+ 腾讯网实测",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -1562,7 +1562,7 @@
     "value": "10亿Tokens（31天有效）",
     "verified_at": "2026-11-27",
     "status": "讯飞星辰 MaaS 官方",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -1611,7 +1611,7 @@
     "value": "500万Tokens（每模型50万）",
     "verified_at": "2026-11-16",
     "status": "京东云官方活动页",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -1660,7 +1660,7 @@
     "value": "500万Tokens（30天有效）",
     "verified_at": "2026-11-29",
     "status": "DeepSeek 开放平台 + 21世纪经济报道/央广网 2026-11-16~17 + DeepSeek API 官方文档 2026-11-18 + AI模型优惠速报 11-29 档",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -1709,7 +1709,7 @@
     "value": "5000万Tokens",
     "verified_at": "2026-11-16",
     "status": "腾讯云 ADP 官方 + 腾讯元器停服公告（迁移指引）",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -1758,7 +1758,7 @@
     "value": "每日3亿（工作日）/5亿（周末）Tokens + Start Plan 新客每天800万（5天）",
     "verified_at": "2026-11-30",
     "status": "智谱 ZCode 官方",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -1807,7 +1807,7 @@
     "value": "每日100 Credits + 模型免费 + 新人300 Credits",
     "verified_at": "2026-11-16",
     "status": "Qoder 官方文档 + 阿里云开发者社区（2026-11-02）",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -1856,7 +1856,7 @@
     "value": "每日50灵感值（约200张图）",
     "verified_at": "2026-11-16",
     "status": "阿里通义万相官方",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -1905,7 +1905,7 @@
     "value": "10亿Tokens + 10万张生图（申请后6个月有效）",
     "verified_at": "2026-12-07",
     "status": "微信开放社区官方公告 + 腾讯云开发 CloudBase 官方文档（11-24/11-29 复核） + 微信官方 11-25 阶段进展 + 多家媒体实领细则 + aihot 12-07 官方文档口径复核",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -1954,7 +1954,7 @@
     "value": "800灵点/月",
     "verified_at": "2026-11-16",
     "status": "WPS 官方",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -2003,7 +2003,7 @@
     "value": "8点/天 + 新手100点",
     "verified_at": "2026-11-16",
     "status": "AI Studio 官方竞赛页与官网规则",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -2052,7 +2052,7 @@
     "value": "每日最高500万Tokens/模型",
     "verified_at": "2026-11-16",
     "status": "llmtr.com 官方文档 + awesome-free-ai-coding（2026-11-01 实测验证）",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -2101,7 +2101,7 @@
     "value": "5000次/月 + 托管100次/天",
     "verified_at": "2026-11-16",
     "status": "inferbase.ai/pricing 官方页 + awesome-free-ai-coding（2026-11-01 实测验证）",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -2150,7 +2150,7 @@
     "value": "2500万Tokens（30天有效）",
     "verified_at": "2026-11-16",
     "status": "移动云帮助中心官方文档 article/102036",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -2199,7 +2199,7 @@
     "value": "1000万Tokens（新用户实名）",
     "verified_at": "2026-11-16",
     "status": "longcat.chat官方平台横幅 + 南方日报/腾讯云开发者社区多源佐证（2026-11-05）",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -2248,7 +2248,7 @@
     "value": "每月10000分钟GPU（T4 16G）+ 1万分钟开发时长",
     "verified_at": "2026-11-16",
     "status": "aitujian.cn / tools321 免费额度汇总（2026-11核对，腾讯云官网产品页长期权益）",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -2297,7 +2297,7 @@
     "value": "每月50万Tokens（免绑卡）",
     "verified_at": "2026-11-16",
     "status": "腾讯云官方文档 + EdgeOne Makers 商业化公告（2026-11）",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -2346,7 +2346,7 @@
     "value": "40个免费端点，不限Token（多数模型40次/分钟，名单动态调整）",
     "verified_at": "2026-11-17",
     "status": "新浪科技 2026-11-07 + build.nvidia.com 官方 FAQ 与模型页（Free Endpoint 标签实抓）",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -2395,7 +2395,7 @@
     "value": "每周2500积分（约2.6亿U2-Flash Token/月）+5个语音OCR资源包+U2-Flash新用户1亿",
     "verified_at": "2026-11-20",
     "status": "云知声官方公众号 2026-11-01 发布 + MaaS 平台 U Plan 订阅概要页/升级公告",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -2444,7 +2444,7 @@
     "value": "300 元/年抵扣金（可换 Qoder CN 专业版 1 个月 / Meoo 5 万积分 / 百炼 50 元节省计划）",
     "verified_at": "2026-11-16",
     "status": "阿里云大学云工开物官方页（university.aliyun.com/action/qoder，2026-11-12 核实）",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": true
@@ -2493,7 +2493,7 @@
     "value": "每周 30 小时 GPU（T4×2，按资源浮动）",
     "verified_at": "2026-11-16",
     "status": "Kaggle 官方文档（efficient-gpu-usage，2026-11-12 核实）+ 社区实测",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -2542,7 +2542,7 @@
     "value": "1亿Token（新用户）",
     "verified_at": "2026-11-16",
     "status": "360官方发布会（人民网2026-07-29报道）+ AI模型优惠速报2026-11-11 + 攻壳智能体工具页，多源一致",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -2591,7 +2591,7 @@
     "value": "个人 200 万 Tokens / 企业 500 万 Tokens（1 年有效）",
     "verified_at": "2026-11-16",
     "status": "讯飞开放平台 Spark-Audio-1.0 服务页价目区 + IT之家/DoNews 2026-11-12 报道",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -2640,7 +2640,7 @@
     "value": "注册 5000 永久积分 + 每日 5000（刷新不累积）+ 新手任务 1 万",
     "verified_at": "2026-11-16",
     "status": "讯飞官方公告 + 公开报道（2026-11-16）",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -2689,7 +2689,7 @@
     "value": "8个限免位（0元/百万tokens，含3个OCR、1个重排、1个嵌入等专用能力）",
     "verified_at": "2026-11-17",
     "status": "AI免费模型日报11-16（据官方MaaS页面核对）",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -2738,7 +2738,7 @@
     "value": "每日免费额度（数值未公布，倍率0.00x，用完后按积分计）",
     "verified_at": "2026-12-01",
     "status": "腾讯混元官方公众号11-16 + AI免费模型日报11-17实测 + 腾讯WorkBuddy 11-30延期公告（运营派12-01转述）",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -2787,7 +2787,7 @@
     "value": "12款零价格模型（11-27 官方名单，动态增减）",
     "verified_at": "2026-11-29",
     "status": "OpenCode 官方 Console 文档 11-27 名单（saibodan  deals/opencode-zen 11-29 核验转引） + AI模型优惠速报 11-23/11-29 档 + 11-23 官网核对版",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -2836,7 +2836,7 @@
     "value": "基础会员 ¥0 永久免费（基础模型）+ 每日签到 100 积分 + 邀请 1 人 5000 积分",
     "verified_at": "2026-11-18",
     "status": "MonkeyCode 官网定价页（2026-11-18 核实）+ GitHub chaitin/MonkeyCode",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -2885,7 +2885,7 @@
     "value": "个人用户免费、不限使用次数（限速防滥用）",
     "verified_at": "2026-11-18",
     "status": "CodeGeeX 官网 + 2026-11 免费编程工具横评（多源一致）",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -2934,7 +2934,7 @@
     "value": "兑换码领4500万Token限期包（12-09清零）+ 注册后每日约3500万Token日额度",
     "verified_at": "2026-11-20",
     "status": "无问芯穹官方兑换页 wwlib.cn + 什么值得买全网AI免费权益清单(11-17/18/19) + 信息安全知识库 secv.cc 11-17",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -2983,7 +2983,7 @@
     "value": "cogview-3-flash 生图 + cogvideox-flash 生视频（0元长期不限量）",
     "verified_at": "2026-11-21",
     "status": "AI模型优惠速报 11-20/11-21 档（新增 0 元免费视觉位）+ 智谱 BigModel 开放平台官方定价页",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -3032,7 +3032,7 @@
     "value": "Lite 免费30天（每日1000名）/ Pro体验版 免费7天（每日10:00放100名）",
     "verified_at": "2026-11-22",
     "status": "AtomCode 官方登录文档 atomcode.atomgit.com/docs/zh/login.html + AI模型优惠速报11-22档 + huohuahub 11-22 + CSDN 实测教程，多源一致",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -3081,7 +3081,7 @@
     "value": "体验版 ¥0（基础500积分/月）+ 限免期补全不限次、自动任务99个",
     "verified_at": "2026-11-22",
     "status": "腾讯云官方开发者社区 cloud.tencent.com/developer/article/2789598（2026-11）+ coderlog 核官方定价页 + caimpare/aiagentswatch 定价佐证，多源一致",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -3130,7 +3130,7 @@
     "value": "每日10000 Neurons 算力点（按日刷新）",
     "verified_at": "2026-11-30",
     "status": "Cloudflare 官方定价文档 developers.cloudflare.com（2026-11-24 核实）+ AI羊毛站 11-24 条目",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -3179,7 +3179,7 @@
     "value": "内置 GLM-5.3/GLM-5.1，单账号默认每分钟50次请求",
     "verified_at": "2026-11-25",
     "status": "华为开发者联盟官方博客《DevEco Code 上手：免费 GLM + 三种模式》（11月）+ 百度百科鸿蒙PC词条 + 两篇公众号11-24/11-25实测，多源一致",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -3228,7 +3228,7 @@
     "value": "1000创作积分（邮箱注册；GitHub注册2000）",
     "verified_at": "2026-11-26",
     "status": "腾讯 Miora 官方 miora.design + 百度百科词条 + 攻壳智能体目录 + CSDN 实测(163162426) + 华军软件园，多源核实",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -3277,7 +3277,7 @@
     "value": "每天5次免费生成3D模型（Hy3D 3.6）",
     "verified_at": "2026-11-28",
     "status": "腾讯混元官方公众号 11-27《久等了！腾讯混元Hy3D 3.6来了》+ 腾讯新闻 11-27 + 中华网科技/动点科技/同花顺 11-27 多源一致",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -3326,7 +3326,7 @@
     "value": "1个月Ultra订阅 + 20000 Credits",
     "verified_at": "2026-11-28",
     "status": "Qoder 官方活动页 qoder.com/zh/open-source-activity 与 docs.qoder.com/zh/events/opensource + AI早报 11-28 + whichaicoder/tahoo 11-27 多源核实",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -3375,7 +3375,7 @@
     "value": "3000 积分（视频/图片生成）",
     "verified_at": "2026-11-30",
     "status": "海螺AI官网首页横幅（hailuoai.video，2026-11-30 WebFetch 核实）+ AI模型优惠速报 11-30 + TaskPanel 11-29 核验",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -3424,7 +3424,7 @@
     "value": "1个月个人标准版会员 + 2000通用积分（积分1个月有效）",
     "verified_at": "2026-12-01",
     "status": "千问办公官方规则页 docs.qwenwork.cn《限时：绑定电商店铺领取98元会员权益》（华军软件园12-01全文转述）+ 运营派（网易）12-01",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -3473,7 +3473,7 @@
     "value": "30天个人基础版会员（含500积分）",
     "verified_at": "2026-12-01",
     "status": "运营派（网易）12-01 千问办公福利整理（引官方活动规则）",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -3522,7 +3522,7 @@
     "value": "5000积分（新用户）+ 每日首登2000积分",
     "verified_at": "2026-12-03",
     "status": "阿里云官方活动页 aliyun.com/benefit/scene/meoo（12-02 WebFetch 核实「个人版新用户送 5000 积分」）+ 赛博鸡蛋 11-17/18 + 微信公众号 11-29 评测笔记",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -3571,7 +3571,7 @@
     "value": "3000积分（新用户）+ 300积分/天签到 + 邀请双方各3000",
     "verified_at": "2026-12-03",
     "status": "官方活动中心 code.phanthy.com/work/activities（12-03 WebFetch 核实 3000/300/各 3000 与 30 天有效原文）+ saibodan.com/deals/phanthy-work 核验 2026-12-03（首次收录 2026-11-17）",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -3620,7 +3620,7 @@
     "value": "12000积分（登录即得）+ 常规拍摄限定期内可用",
     "verified_at": "2026-12-03",
     "status": "秘塔官网 metaso.cn「全民开机」入口（12-03 WebFetch 确认官网与产品）+ 2026-12-01~12-03 多篇独立公众号实测（影像志Pro / 梅梅老师 / 赛博宇宙 12 月清单 / 白拿 12000 积分实测，均显示 12,000 KAIJI 积分到账界面）；官方活动页未单列数字与截止日，数字为产品内实测口径",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -3669,7 +3669,7 @@
     "value": "100万Token（每天 · 到账后30天有效）",
     "verified_at": "2026-12-03",
     "status": "aihot.news/free-tokens（2026-12-03 更新，标注核实日期）+ 官方活动页；本批为聚合源补录，待巡检二次复核",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -3718,7 +3718,7 @@
     "value": "100积分（每天 · 次日5点清零）",
     "verified_at": "2026-12-03",
     "status": "aihot.news/free-tokens（2026-12-03 更新，标注核实日期）+ 官方活动页；本批为聚合源补录，待巡检二次复核",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -3767,7 +3767,7 @@
     "value": "4首歌（每天 · 不累积）",
     "verified_at": "2026-12-03",
     "status": "aihot.news/free-tokens（2026-12-03 更新，标注核实日期）+ 官方活动页；本批为聚合源补录，待巡检二次复核",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -3816,7 +3816,7 @@
     "value": "本地转写1次/天（最长30分钟）",
     "verified_at": "2026-12-03",
     "status": "aihot.news/free-tokens（2026-12-03 更新，标注核实日期）+ 官方活动页；本批为聚合源补录，待巡检二次复核",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -3865,7 +3865,7 @@
     "value": "50次/天（免输入与输出费用）",
     "verified_at": "2026-12-03",
     "status": "aihot.news/free-tokens（2026-12-03 更新，标注核实日期）+ 官方活动页；本批为聚合源补录，待巡检二次复核",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -3914,7 +3914,7 @@
     "value": "2000积分（7天体验卡）",
     "verified_at": "2026-12-03",
     "status": "aihot.news/free-tokens（2026-12-03 更新，标注核实日期）+ 官方活动页；本批为聚合源补录，待巡检二次复核",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -3963,7 +3963,7 @@
     "value": "10亿Token + 10万张生图（6个月）",
     "verified_at": "2026-12-03",
     "status": "aihot.news/free-tokens（2026-12-03 更新，标注核实日期）+ 官方活动页；本批为聚合源补录，待巡检二次复核",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -4012,7 +4012,7 @@
     "value": "图文翻译接口（免注册 · 次数以官方为准）",
     "verified_at": "2026-12-03",
     "status": "aihot.news/free-tokens（2026-12-03 更新，标注核实日期）+ 官方活动页；本批为聚合源补录，待巡检二次复核",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -4061,7 +4061,7 @@
     "value": "每日限额内 0 积分使用（至12月17日）",
     "verified_at": "2026-12-04",
     "status": "aihot.news/free-tokens（2026-12-04 更新，标注核实日期）+ TRAE 官方文档 WebFetch 核实；待巡检二次复核",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -4110,7 +4110,7 @@
     "value": "限免期内输入/输出/缓存命中均 0 元",
     "verified_at": "2026-12-04",
     "status": "aihot.news/free-tokens（2026-12-04 更新，标注核实日期）+ 硅基流动官方公告 WebFetch 核实；待巡检二次复核",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -4159,7 +4159,7 @@
     "value": "个人1亿Token（30天）/企业10亿",
     "verified_at": "2026-12-06",
     "status": "雄安国际Token服务平台官网 xatokenhub.com（可达）+ 百度百科 + 腾讯网/AI澎 12-05 实测文章 + 夜雨聆风 12-06 汇总，多源交叉核实；待巡检二次复核",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -4208,7 +4208,7 @@
     "value": "每日120积分（至12月15日）",
     "verified_at": "2026-12-08",
     "status": "扣子官方公告 docs.coze.cn 直连核实（2026-12-08 补官方链接）+ 此前 IT之家/腾讯新闻/网易/IT168 多源转载",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -4257,7 +4257,7 @@
     "value": "每日限额内0积分",
     "verified_at": "2026-12-08",
     "status": "aihot.news/free-tokens（2026-12-08 更新，标注核实日期）+ Qoder CN 官方活动文档 WebFetch 核实；待巡检二次复核",
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false

@@ -48,7 +48,7 @@
     "value": "Gemini 4 Hydrogen and 3.8 Flash…",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -108,7 +108,7 @@
     "value": "18 hosted models; daily point cap…",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -161,7 +161,7 @@
     "value": "Ternary Bonsai 27B free in/out",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -218,7 +218,7 @@
     "value": "Several Flash models free in/out; rate …",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -285,7 +285,7 @@
     "value": "82 models at $0; 100 req/day, 1M tokens…",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -342,7 +342,7 @@
     "value": ":free models $0, 20 RPM, 50 RPD",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -395,7 +395,7 @@
     "value": "30 RPM, 1,000 RPD, 200K TPD",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -448,7 +448,7 @@
     "value": "MiniMax M4 free within an unpublished…",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -506,7 +506,7 @@
     "value": "13 limited-time free models; OpenCode…",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -560,7 +560,7 @@
     "value": "3 free models; outside the Go allowance",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
@@ -615,7 +615,7 @@
     "value": "5 free models rendered (24 promo slots …",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false

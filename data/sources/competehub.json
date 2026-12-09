@@ -1,12 +1,12 @@
 [
  {
   "category": "hackathon",
-  "title": "人工智能资助黑客松 · 创始人学位",
+  "title": "晚餐与演示之夜——物理AI",
   "provider": "Luma",
   "description": null,
   "value": null,
-  "url": "https://www.competehub.dev/zh/competitions/luma41834adddc9f04a10191cf8a8779d184",
-  "claim_deadline": "2026-12-10",
+  "url": "https://www.competehub.dev/zh/competitions/lumaevt-iczOKO31YekG4JS",
+  "claim_deadline": "2026-12-11",
   "validity": null,
   "starts_at": null,
   "ends_at": null,
@@ -14,7 +14,7 @@
    "unknown"
   ],
   "mode": "offline",
-  "location": "Sabaneta",
+  "location": "San Jose",
   "requires_card": null,
   "signup": null,
   "tags": [
@@ -27,10 +27,10 @@
    "kind": "contest",
    "platform": "luma",
    "deadline_kind": "approx",
-   "first_fetched": "2026-12-09"
+   "first_fetched": "2026-12-10"
   },
   "refs": [
-   "competehub:luma41834adddc9f04a10191cf8a8779d184"
+   "competehub:lumaevt-iczOKO31YekG4JS"
   ],
   "review": {
    "status": "pending",
@@ -42,23 +42,23 @@
   "sources": [
    {
     "name": "competehub",
-    "url": "https://www.competehub.dev/zh/competitions/luma41834adddc9f04a10191cf8a8779d184",
-    "ref": "luma41834adddc9f04a10191cf8a8779d184",
+    "url": "https://www.competehub.dev/zh/competitions/lumaevt-iczOKO31YekG4JS",
+    "ref": "lumaevt-iczOKO31YekG4JS",
     "value": null,
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
  },
  {
   "category": "hackathon",
-  "title": "《2026伦敦——恶意AI：早期预警与归因黑客松》",
+  "title": "黑AI：氛围编码DJ之夜",
   "provider": "Luma",
   "description": null,
   "value": null,
-  "url": "https://www.competehub.dev/zh/competitions/lumad4594c496b21c4f22d312bcef6f67aff",
+  "url": "https://www.competehub.dev/zh/competitions/lumaevt-JXBNDWw8ESDioGy",
   "claim_deadline": "2026-12-13",
   "validity": null,
   "starts_at": null,
@@ -67,7 +67,7 @@
    "unknown"
   ],
   "mode": "offline",
-  "location": "伦敦",
+  "location": "奥斯汀",
   "requires_card": null,
   "signup": null,
   "tags": [
@@ -80,10 +80,10 @@
    "kind": "contest",
    "platform": "luma",
    "deadline_kind": "approx",
-   "first_fetched": "2026-12-09"
+   "first_fetched": "2026-12-10"
   },
   "refs": [
-   "competehub:lumad4594c496b21c4f22d312bcef6f67aff"
+   "competehub:lumaevt-JXBNDWw8ESDioGy"
   ],
   "review": {
    "status": "pending",
@@ -95,32 +95,32 @@
   "sources": [
    {
     "name": "competehub",
-    "url": "https://www.competehub.dev/zh/competitions/lumad4594c496b21c4f22d312bcef6f67aff",
-    "ref": "lumad4594c496b21c4f22d312bcef6f67aff",
+    "url": "https://www.competehub.dev/zh/competitions/lumaevt-JXBNDWw8ESDioGy",
+    "ref": "lumaevt-JXBNDWw8ESDioGy",
     "value": null,
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T04:39:41Z"
+    "fetched_at": "2026-12-09T19:33:18Z"
    }
   ],
   "student_only": false
  },
  {
   "category": "hackathon",
-  "title": "叛逃AI：早期预警与归因黑客松",
+  "title": "开普敦黑客松：构建具有持久记忆的AI代理",
   "provider": "Luma",
   "description": null,
   "value": null,
-  "url": "https://www.competehub.dev/zh/competitions/luma99ea24743dc6f717fe6374593f2d87f7",
-  "claim_deadline": "2026-12-13",
+  "url": "https://www.competehub.dev/zh/competitions/lumaf922e2731ea5295dc752e97e21e3eb3b",
+  "claim_deadline": null,
   "validity": null,
   "starts_at": null,
   "ends_at": null,
   "region": [
-   "global"
+   "unknown"
   ],
-  "mode": "online",
-  "location": null,
+  "mode": "offline",
+  "location": "开普敦",
   "requires_card": null,
   "signup": null,
   "tags": [
@@ -132,11 +132,11 @@
   "extra": {
    "kind": "contest",
    "platform": "luma",
-   "deadline_kind": "approx",
-   "first_fetched": "2026-12-09"
+   "first_fetched": "2026-12-09",
+   "dropped_on": "2026-12-10"
   },
   "refs": [
-   "competehub:luma99ea24743dc6f717fe6374593f2d87f7"
+   "competehub:lumaf922e2731ea5295dc752e97e21e3eb3b"
   ],
   "review": {
    "status": "pending",
@@ -148,167 +148,8 @@
   "sources": [
    {
     "name": "competehub",
-    "url": "https://www.competehub.dev/zh/competitions/luma99ea24743dc6f717fe6374593f2d87f7",
-    "ref": "luma99ea24743dc6f717fe6374593f2d87f7",
-    "value": null,
-    "verified_at": null,
-    "status": null,
-    "fetched_at": "2026-12-09T04:39:41Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "hackathon",
-  "title": "《恶意AI：早期预警与归因黑客松》",
-  "provider": "Luma",
-  "description": null,
-  "value": null,
-  "url": "https://www.competehub.dev/zh/competitions/luma8bba4958b49335e88dc749e5e041d514",
-  "claim_deadline": "2026-12-13",
-  "validity": null,
-  "starts_at": null,
-  "ends_at": null,
-  "region": [
-   "global"
-  ],
-  "mode": "online",
-  "location": null,
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "contest"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {
-   "kind": "contest",
-   "platform": "luma",
-   "deadline_kind": "approx",
-   "first_fetched": "2026-12-09"
-  },
-  "refs": [
-   "competehub:luma8bba4958b49335e88dc749e5e041d514"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "competehub",
-  "sources": [
-   {
-    "name": "competehub",
-    "url": "https://www.competehub.dev/zh/competitions/luma8bba4958b49335e88dc749e5e041d514",
-    "ref": "luma8bba4958b49335e88dc749e5e041d514",
-    "value": null,
-    "verified_at": null,
-    "status": null,
-    "fetched_at": "2026-12-09T04:39:41Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "hackathon",
-  "title": "恶意AI：早期预警与归因黑客松",
-  "provider": "Luma",
-  "description": null,
-  "value": null,
-  "url": "https://www.competehub.dev/zh/competitions/luma8de369d82c9c8a504ca878c2a6976ecd",
-  "claim_deadline": "2026-12-13",
-  "validity": null,
-  "starts_at": null,
-  "ends_at": null,
-  "region": [
-   "global"
-  ],
-  "mode": "online",
-  "location": null,
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "contest"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {
-   "kind": "contest",
-   "platform": "luma",
-   "deadline_kind": "approx",
-   "first_fetched": "2026-12-09"
-  },
-  "refs": [
-   "competehub:luma8de369d82c9c8a504ca878c2a6976ecd"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "competehub",
-  "sources": [
-   {
-    "name": "competehub",
-    "url": "https://www.competehub.dev/zh/competitions/luma8de369d82c9c8a504ca878c2a6976ecd",
-    "ref": "luma8de369d82c9c8a504ca878c2a6976ecd",
-    "value": null,
-    "verified_at": null,
-    "status": null,
-    "fetched_at": "2026-12-09T04:39:41Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "hackathon",
-  "title": "《流氓AI：早期预警与归因黑客松》",
-  "provider": "Luma",
-  "description": null,
-  "value": null,
-  "url": "https://www.competehub.dev/zh/competitions/luma735167ac494353852b6ac6c3796636e5",
-  "claim_deadline": "2026-12-13",
-  "validity": null,
-  "starts_at": null,
-  "ends_at": null,
-  "region": [
-   "global"
-  ],
-  "mode": "online",
-  "location": null,
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "contest"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {
-   "kind": "contest",
-   "platform": "luma",
-   "deadline_kind": "approx",
-   "first_fetched": "2026-12-09"
-  },
-  "refs": [
-   "competehub:luma735167ac494353852b6ac6c3796636e5"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "competehub",
-  "sources": [
-   {
-    "name": "competehub",
-    "url": "https://www.competehub.dev/zh/competitions/luma735167ac494353852b6ac6c3796636e5",
-    "ref": "luma735167ac494353852b6ac6c3796636e5",
+    "url": "https://www.competehub.dev/zh/competitions/lumaf922e2731ea5295dc752e97e21e3eb3b",
+    "ref": "lumaf922e2731ea5295dc752e97e21e3eb3b",
     "value": null,
     "verified_at": null,
     "status": null,
@@ -345,7 +186,8 @@
    "kind": "contest",
    "platform": "luma",
    "deadline_kind": "approx",
-   "first_fetched": "2026-12-09"
+   "first_fetched": "2026-12-09",
+   "dropped_on": "2026-12-10"
   },
   "refs": [
    "competehub:lumad4c49ba0590e7ef008761d1561b9bf2a"
@@ -372,12 +214,12 @@
  },
  {
   "category": "hackathon",
-  "title": "开普敦黑客松：构建具有持久记忆的AI代理",
+  "title": "《2026伦敦——恶意AI：早期预警与归因黑客松》",
   "provider": "Luma",
   "description": null,
   "value": null,
-  "url": "https://www.competehub.dev/zh/competitions/lumaf922e2731ea5295dc752e97e21e3eb3b",
-  "claim_deadline": null,
+  "url": "https://www.competehub.dev/zh/competitions/lumad4594c496b21c4f22d312bcef6f67aff",
+  "claim_deadline": "2026-12-13",
   "validity": null,
   "starts_at": null,
   "ends_at": null,
@@ -385,7 +227,7 @@
    "unknown"
   ],
   "mode": "offline",
-  "location": "开普敦",
+  "location": "伦敦",
   "requires_card": null,
   "signup": null,
   "tags": [
@@ -397,10 +239,12 @@
   "extra": {
    "kind": "contest",
    "platform": "luma",
-   "first_fetched": "2026-12-09"
+   "deadline_kind": "approx",
+   "first_fetched": "2026-12-09",
+   "dropped_on": "2026-12-10"
   },
   "refs": [
-   "competehub:lumaf922e2731ea5295dc752e97e21e3eb3b"
+   "competehub:lumad4594c496b21c4f22d312bcef6f67aff"
   ],
   "review": {
    "status": "pending",
@@ -412,8 +256,8 @@
   "sources": [
    {
     "name": "competehub",
-    "url": "https://www.competehub.dev/zh/competitions/lumaf922e2731ea5295dc752e97e21e3eb3b",
-    "ref": "lumaf922e2731ea5295dc752e97e21e3eb3b",
+    "url": "https://www.competehub.dev/zh/competitions/lumad4594c496b21c4f22d312bcef6f67aff",
+    "ref": "lumad4594c496b21c4f22d312bcef6f67aff",
     "value": null,
     "verified_at": null,
     "status": null,
@@ -450,7 +294,8 @@
    "kind": "contest",
    "platform": "luma",
    "deadline_kind": "approx",
-   "first_fetched": "2026-12-09"
+   "first_fetched": "2026-12-09",
+   "dropped_on": "2026-12-10"
   },
   "refs": [
    "competehub:lumaac500b392bd650cd43388ff78c05dba5"
@@ -467,6 +312,276 @@
     "name": "competehub",
     "url": "https://www.competehub.dev/zh/competitions/lumaac500b392bd650cd43388ff78c05dba5",
     "ref": "lumaac500b392bd650cd43388ff78c05dba5",
+    "value": null,
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T04:39:41Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "叛逃AI：早期预警与归因黑客松",
+  "provider": "Luma",
+  "description": null,
+  "value": null,
+  "url": "https://www.competehub.dev/zh/competitions/luma99ea24743dc6f717fe6374593f2d87f7",
+  "claim_deadline": "2026-12-13",
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": "online",
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "contest"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "contest",
+   "platform": "luma",
+   "deadline_kind": "approx",
+   "first_fetched": "2026-12-09",
+   "dropped_on": "2026-12-10"
+  },
+  "refs": [
+   "competehub:luma99ea24743dc6f717fe6374593f2d87f7"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "competehub",
+  "sources": [
+   {
+    "name": "competehub",
+    "url": "https://www.competehub.dev/zh/competitions/luma99ea24743dc6f717fe6374593f2d87f7",
+    "ref": "luma99ea24743dc6f717fe6374593f2d87f7",
+    "value": null,
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T04:39:41Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "恶意AI：早期预警与归因黑客松",
+  "provider": "Luma",
+  "description": null,
+  "value": null,
+  "url": "https://www.competehub.dev/zh/competitions/luma8de369d82c9c8a504ca878c2a6976ecd",
+  "claim_deadline": "2026-12-13",
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": "online",
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "contest"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "contest",
+   "platform": "luma",
+   "deadline_kind": "approx",
+   "first_fetched": "2026-12-09",
+   "dropped_on": "2026-12-10"
+  },
+  "refs": [
+   "competehub:luma8de369d82c9c8a504ca878c2a6976ecd"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "competehub",
+  "sources": [
+   {
+    "name": "competehub",
+    "url": "https://www.competehub.dev/zh/competitions/luma8de369d82c9c8a504ca878c2a6976ecd",
+    "ref": "luma8de369d82c9c8a504ca878c2a6976ecd",
+    "value": null,
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T04:39:41Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "《恶意AI：早期预警与归因黑客松》",
+  "provider": "Luma",
+  "description": null,
+  "value": null,
+  "url": "https://www.competehub.dev/zh/competitions/luma8bba4958b49335e88dc749e5e041d514",
+  "claim_deadline": "2026-12-13",
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": "online",
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "contest"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "contest",
+   "platform": "luma",
+   "deadline_kind": "approx",
+   "first_fetched": "2026-12-09",
+   "dropped_on": "2026-12-10"
+  },
+  "refs": [
+   "competehub:luma8bba4958b49335e88dc749e5e041d514"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "competehub",
+  "sources": [
+   {
+    "name": "competehub",
+    "url": "https://www.competehub.dev/zh/competitions/luma8bba4958b49335e88dc749e5e041d514",
+    "ref": "luma8bba4958b49335e88dc749e5e041d514",
+    "value": null,
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T04:39:41Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "《流氓AI：早期预警与归因黑客松》",
+  "provider": "Luma",
+  "description": null,
+  "value": null,
+  "url": "https://www.competehub.dev/zh/competitions/luma735167ac494353852b6ac6c3796636e5",
+  "claim_deadline": "2026-12-13",
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": "online",
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "contest"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "contest",
+   "platform": "luma",
+   "deadline_kind": "approx",
+   "first_fetched": "2026-12-09",
+   "dropped_on": "2026-12-10"
+  },
+  "refs": [
+   "competehub:luma735167ac494353852b6ac6c3796636e5"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "competehub",
+  "sources": [
+   {
+    "name": "competehub",
+    "url": "https://www.competehub.dev/zh/competitions/luma735167ac494353852b6ac6c3796636e5",
+    "ref": "luma735167ac494353852b6ac6c3796636e5",
+    "value": null,
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T04:39:41Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "人工智能资助黑客松 · 创始人学位",
+  "provider": "Luma",
+  "description": null,
+  "value": null,
+  "url": "https://www.competehub.dev/zh/competitions/luma41834adddc9f04a10191cf8a8779d184",
+  "claim_deadline": "2026-12-10",
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "unknown"
+  ],
+  "mode": "offline",
+  "location": "Sabaneta",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "contest"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "contest",
+   "platform": "luma",
+   "deadline_kind": "approx",
+   "first_fetched": "2026-12-09",
+   "dropped_on": "2026-12-10"
+  },
+  "refs": [
+   "competehub:luma41834adddc9f04a10191cf8a8779d184"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "competehub",
+  "sources": [
+   {
+    "name": "competehub",
+    "url": "https://www.competehub.dev/zh/competitions/luma41834adddc9f04a10191cf8a8779d184",
+    "ref": "luma41834adddc9f04a10191cf8a8779d184",
     "value": null,
     "verified_at": null,
     "status": null,

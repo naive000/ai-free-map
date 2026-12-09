@@ -1,7 +1,7 @@
 {
  "name": "daily-fetch",
- "level": "ok",
- "message": "共 1935 筆，新增 0、消失 0",
- "updatedAt": "2026-12-09T12:39:46+08:00",
+ "level": "warn",
+ "message": "來源失敗：aifree、sourcey（沿用上一份）",
+ "updatedAt": "2026-12-10T03:33:28+08:00",
  "staleAfterHours": 26
 }

@@ -1,41 +1,41 @@
 {
- "generated_at": "2026-12-09T04:05:43Z",
- "today": "2026-12-09",
+ "generated_at": "2026-12-09T19:33:44Z",
+ "today": "2026-12-10",
  "sources": [
   {
    "name": "openrouter",
    "status": "ok",
-   "count": 93,
+   "count": 98,
    "error": null,
-   "last_item_at": "2026-12-09"
+   "last_item_at": "2026-11-26"
   },
   {
    "name": "anthropic",
    "status": "ok",
    "count": 6,
    "error": null,
-   "last_item_at": "2026-12-08"
+   "last_item_at": "2026-11-23"
   },
   {
    "name": "openai",
    "status": "ok",
    "count": 3,
    "error": null,
-   "last_item_at": "2026-12-09"
+   "last_item_at": "2026-11-24"
   },
   {
    "name": "olshansk:google_ai",
    "status": "ok",
    "count": 1,
    "error": null,
-   "last_item_at": "2026-12-08"
+   "last_item_at": "2026-11-24"
   },
   {
    "name": "olshansk:mistral",
    "status": "ok",
    "count": 4,
    "error": null,
-   "last_item_at": "2026-12-03"
+   "last_item_at": "2026-11-05"
   },
   {
    "name": "olshansk:xainews",
@@ -46,17 +46,17 @@
   },
   {
    "name": "olshansk:groq",
-   "status": "ok",
+   "status": "stale",
    "count": 0,
    "error": null,
-   "last_item_at": "2026-12-02"
+   "last_item_at": "2026-10-15"
   },
   {
    "name": "olshansk:cohere",
    "status": "ok",
    "count": 0,
    "error": null,
-   "last_item_at": "2026-12-07"
+   "last_item_at": "2026-11-23"
   },
   {
    "name": "olshansk:ollama",
@@ -77,24 +77,115 @@
    "status": "ok",
    "count": 24,
    "error": null,
-   "last_item_at": "2026-12-05"
+   "last_item_at": "2026-11-24"
   },
   {
    "name": "hn",
-   "status": "ok",
+   "status": "failed",
    "count": 34,
-   "error": null,
+   "error": "離線模式但沒有快取：https://hn.algolia.com/api/v1/search_by_date?tags=story&numericFilters=points>=30,created_at_i>1796457600&hitsPerPage=100",
    "last_item_at": "2026-12-09"
   },
   {
    "name": "pages",
    "status": "ok",
-   "count": 10,
+   "count": 11,
    "error": null,
-   "last_item_at": "2026-12-09"
+   "last_item_at": "2026-12-10"
   }
  ],
  "items": [
+  {
+   "id": "openrouter:free_removed:meta/muse-ember-1.1:free",
+   "date": "2026-12-10",
+   "published_at": null,
+   "kind": "free_removed",
+   "source": "openrouter",
+   "title": "OpenRouter 免費模型下架 Meta: Muse Ember 1.1",
+   "summary": "meta/muse-ember-1.1:free 已從 OpenRouter 模型清單消失。",
+   "url": "https://openrouter.ai/meta/muse-ember-1.1:free",
+   "score": 90,
+   "tags": [
+    "free",
+    "model",
+    "quota"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:z-ai/glm-5.3-flash:completion=0.0000000815",
+   "date": "2026-12-10",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "Z.ai: GLM 5.3 Flash 輸出價 $0.18 → $0.08（-56%） /M tokens",
+   "summary": "z-ai/glm-5.3-flash 降價：輸出價 $0.18 → $0.08（-56%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/z-ai/glm-5.3-flash",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:qwen/qwen3-coder-30b-a3b-instruct:prompt=0.00000007,completion=0.00000028",
+   "date": "2026-12-10",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "Qwen: Qwen3 Coder 30B A3B Instruct 輸入價 $0.15 → $0.07（-53%）、輸出價 $0.60 → $0.28（-53%） /M tokens",
+   "summary": "qwen/qwen3-coder-30b-a3b-instruct 降價：輸入價 $0.15 → $0.07（-53%）；輸出價 $0.60 → $0.28（-53%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/qwen/qwen3-coder-30b-a3b-instruct",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:inclusionai/lingsante-3.1-air-vl:prompt=0.00000006,completion=0.00000018",
+   "date": "2026-12-10",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "inclusionAI: LingSante 3.1 Air VL 輸入價 $0.12 → $0.06（-50%）、輸出價 $0.36 → $0.18（-50%） /M tokens",
+   "summary": "inclusionai/lingsante-3.1-air-vl 降價：輸入價 $0.12 → $0.06（-50%）；輸出價 $0.36 → $0.18（-50%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/inclusionai/lingsante-3.1-air-vl",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:deepseek/deepseek-v4.1-flash:prompt=0.000000051",
+   "date": "2026-12-10",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "DeepSeek: DeepSeek V4.1 Flash 輸入價 $0.12 → $0.05（-57%） /M tokens",
+   "summary": "deepseek/deepseek-v4.1-flash 降價：輸入價 $0.12 → $0.05（-57%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "pages:aws_activate:656e744f",
+   "date": "2026-12-10",
+   "published_at": null,
+   "kind": "page_change",
+   "source": "pages",
+   "title": "AWS Activate 方案頁內容更新",
+   "summary": "主要文字有變動（無新增句子，僅刪減）。",
+   "url": "https://aws.amazon.com/startups/credits",
+   "score": 50,
+   "tags": [
+    "page",
+    "startup"
+   ]
+  },
   {
    "id": "openrouter:free_added:meta/muse-ember-1.1:free",
    "date": "2026-12-09",

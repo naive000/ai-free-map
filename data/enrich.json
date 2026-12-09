@@ -3984,15 +3984,15 @@
    "hash": "ee38910cc24bb914b44fb9a29ab5966e8e2ddf0c"
   },
   "hackathon:zindi:csir-insti-farmedge-tinyml-challenge": {
-   "title_zh": "CSIR-INSTI FarmEdge TinyML 挑戰賽",
-   "summary_zh": "線上競賽，用離線 AI 協助非洲小農預測作物產量，獎金 1,000 美元",
+   "title_zh": "FarmEdge TinyML 挑戰賽",
+   "summary_zh": "線上競賽，用離線 AI 幫小農預測作物生長與產量，獎金 1,000 美元",
    "tw": "yes",
-   "tw_reason": "明寫開放所有人參加",
+   "tw_reason": "開放所有人參加",
    "needs_company": null,
    "needs_card": null,
    "model": "deepseek-flash",
-   "at": "2026-12-08",
-   "hash": "a326b7ca688f904af064cd129559ddc614d601ad"
+   "at": "2026-12-10",
+   "hash": "8bcf238669867c92c7a888a727e922a96d1a948a"
   },
   "hackathon:devpost:janhackstm-2027": {
    "title_zh": "JanHacks 2027",
@@ -5151,14 +5151,14 @@
   },
   "credit:zed:zed-pro-for-students": {
    "title_zh": "Zed Pro 學生方案",
-   "summary_zh": "全球 18 歲以上大學生驗證後免費一年，含每月 10 美元 AI 額度",
+   "summary_zh": "全球大學生驗證後免費用一年，含每月 10 美元 AI 額度",
    "tw": "yes",
-   "tw_reason": "全球認可大學學生、18 歲以上",
+   "tw_reason": "全球認證大學學生皆可，未排除台灣",
    "needs_company": false,
    "needs_card": false,
    "model": "deepseek-flash",
-   "at": "2026-12-08",
-   "hash": "1dbebe7a867f3c396058d7afdc3609616e702b58"
+   "at": "2026-12-10",
+   "hash": "8db26f354b387d1a596c078a89650c7254e39016"
   },
   "credit:v0app:v0-free-for-students-1-year": {
    "title_zh": "v0 學生免費一年",
@@ -12917,14 +12917,14 @@
   },
   "startup:clickhouse:clickhouse-cloud-for-y-combinator": {
    "title_zh": "ClickHouse Cloud 給 Y Combinator 新創",
-   "summary_zh": "現任 YC 且未達 D 輪的公司可獲 1 萬美元額度，效期 24 個月",
+   "summary_zh": "YC 現任、D 輪前且新戶的新創可拿 1 萬美元額度與支援",
    "tw": "unknown",
-   "tw_reason": "限現任 YC 公司，未寫地區",
+   "tw_reason": "限 YC 現任公司，未寫地區限制",
    "needs_company": true,
    "needs_card": false,
    "model": "deepseek-flash",
-   "at": "2026-12-08",
-   "hash": "1f4453b84fc8536d2d07b35c9f8516068e709531"
+   "at": "2026-12-10",
+   "hash": "1aa609ad30a86f2173700e3ec1e9b758fb9429f8"
   },
   "startup:clickup:clickup-for-startups-program": {
    "title_zh": "ClickUp 新創計畫",
@@ -15403,14 +15403,14 @@
   },
   "startup:neon:neon-startup-program": {
    "title_zh": "Neon 新創方案",
-   "summary_zh": "自籌資金新創可拿最高 1,000 美元、創投支持最高 20 萬美元額度",
+   "summary_zh": "自籌新創最高 1,000 美元、創投支援最高 20 萬美元額度",
    "tw": "unknown",
    "tw_reason": "原文未寫地區或國籍限制",
    "needs_company": true,
    "needs_card": false,
    "model": "deepseek-flash",
-   "at": "2026-12-08",
-   "hash": "4911f765ef85f792a9ee7017f4d9178b211408b7"
+   "at": "2026-12-10",
+   "hash": "cbda2bc39ce2e00211a6ac80ef537e516f5e3d2f"
   },
   "startup:newrelic:new-relic-for-startups": {
    "title_zh": "New Relic 新創方案",
@@ -16096,14 +16096,14 @@
   },
   "startup:railway:railway-free-plan-and-trial-credits": {
    "title_zh": "Railway 免費方案與試用額度",
-   "summary_zh": "新帳號可獲一次性 5 美元試用額度，免費方案每月 1 美元",
+   "summary_zh": "新帳號送 5 美元試用額度，免費方案每月 1 美元可用於小型應用",
    "tw": "unknown",
-   "tw_reason": "原文未寫地區限制",
+   "tw_reason": "原文未寫地區或資格限制",
    "needs_company": null,
    "needs_card": false,
    "model": "deepseek-flash",
-   "at": "2026-12-08",
-   "hash": "71d5c619fd714fd248801d27540909e957d9d13e"
+   "at": "2026-12-10",
+   "hash": "29deb4d6f0a582eec659e495095301dcc05bcf89"
   },
   "startup:ramp:ramp-business-account-interest": {
    "title_zh": "Ramp 商業帳戶利息回饋",
@@ -17152,14 +17152,14 @@
   },
   "startup:tencent:tencent-cloud-free-tier": {
    "title_zh": "騰訊雲免費試用",
-   "summary_zh": "各產品新用戶可免費試用 CVM、儲存等多項服務",
+   "summary_zh": "新用戶可免費試用 30 多項產品，含 CVM、儲存與 TRTC",
    "tw": "unknown",
-   "tw_reason": "原文未寫地區或國籍限制",
+   "tw_reason": "僅限各產品新用戶，未寫地區限制",
    "needs_company": null,
    "needs_card": false,
    "model": "deepseek-flash",
-   "at": "2026-12-08",
-   "hash": "0a6e40026890dc1e46d66d38cf4e38512dee16ca"
+   "at": "2026-12-10",
+   "hash": "d4ff50008f7132ac086952b9aefbd76b23294260"
   },
   "startup:testgorilla:testgorilla-startup-program-start-track": {
    "title_zh": "TestGorilla 新創方案 Start 軌折扣",
@@ -19107,6 +19107,50 @@
    "model": "deepseek-flash",
    "at": "2026-12-09",
    "hash": "3802db92acacfdc5362b285410bfc6b761734c82"
+  },
+  "hackathon:台灣永續能源研究基金會:2027-台灣ai賦能永續獎": {
+   "title_zh": "2027 台灣AI賦能永續獎",
+   "summary_zh": "表揚善用 AI 創造永續影響的個人與組織，開放報名評選",
+   "tw": "yes",
+   "tw_reason": "台灣在地、開放我國立案單位與個人",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-10",
+   "hash": "73f752ec43cc5a09389d727580382b7f457cb814"
+  },
+  "hackathon:台灣扶桑商車股份有限公司:fu音計畫-ai音樂創作募集": {
+   "title_zh": "FU音計畫 AI音樂創作募集",
+   "summary_zh": "用 AI 創作 60–180 秒音樂投稿，限持台灣身分或居留證者",
+   "tw": "yes",
+   "tw_reason": "限持中華民國身分證或居留證者",
+   "needs_company": false,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-10",
+   "hash": "4431e019054d1bbac73909bdd6d19b6dd2c37643"
+  },
+  "hackathon:luma:晚餐与演示之夜-物理ai": {
+   "title_zh": "晚餐與演示之夜：物理AI",
+   "summary_zh": "物理 AI 主題的演示交流活動",
+   "tw": "unknown",
+   "tw_reason": "原文未寫資格與地點",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-10",
+   "hash": "93438b08f17658746fc65ae8ca01a635b73e8449"
+  },
+  "hackathon:luma:黑ai-氛围编码dj之夜": {
+   "title_zh": "黑AI：氛圍編碼DJ之夜",
+   "summary_zh": "氛圍編碼主題的 DJ 之夜活動",
+   "tw": "unknown",
+   "tw_reason": "原文未寫資格與地點",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-10",
+   "hash": "1c4fd3a0c05397558239dfb45c166f367935359d"
   }
  },
  "gone": {}
