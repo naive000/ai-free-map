@@ -1,0 +1,184 @@
+[
+ {
+  "category": "grant",
+  "title": "NLnet open call: grants for open source and open internet technology",
+  "provider": "NLnet Foundation",
+  "description": null,
+  "value": "每案 €5,000–€50,000",
+  "url": "https://nlnet.nl/propose/",
+  "claim_deadline": "2027-01-03",
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "europe"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "nlnet",
+   "open-source",
+   "eu-ngi"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "grant",
+   "license": "unknown",
+   "region_raw": "europe",
+   "ai_specific": false,
+   "currency": "EUR",
+   "amount": 50000,
+   "amount_min": 5000,
+   "deadline_local": "January 3rd 2027 12:00 CET",
+   "fund": "open call"
+  },
+  "refs": [
+   "nlnet:open-call"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "nlnet",
+  "sources": [
+   {
+    "name": "nlnet",
+    "url": "https://nlnet.nl/propose/",
+    "ref": "open-call",
+    "value": "每案 €5,000–€50,000",
+    "verified_at": null,
+    "status": "open",
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "grant",
+  "title": "NLnet Restack fund: Building a healthy open internet stack",
+  "provider": "NLnet Foundation",
+  "description": null,
+  "value": "每案 €5,000–€50,000",
+  "url": "https://nlnet.nl/restack/",
+  "claim_deadline": "2027-01-03",
+  "validity": null,
+  "starts_at": "2026-11-03",
+  "ends_at": null,
+  "region": [
+   "europe"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "nlnet",
+   "open-source",
+   "eu-ngi",
+   "restack"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "grant",
+   "license": "unknown",
+   "region_raw": "europe",
+   "ai_specific": false,
+   "currency": "EUR",
+   "amount": 50000,
+   "amount_min": 5000,
+   "deadline_local": "January 3rd 2027 12:00 CET",
+   "fund": "Restack"
+  },
+  "refs": [
+   "nlnet:restack"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "nlnet",
+  "sources": [
+   {
+    "name": "nlnet",
+    "url": "https://nlnet.nl/restack/",
+    "ref": "restack",
+    "value": "每案 €5,000–€50,000",
+    "verified_at": null,
+    "status": "open",
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "grant",
+  "title": "NLnet CodeSupply fund: Strengthen software supply chain security with packaging metadata",
+  "provider": "NLnet Foundation",
+  "description": null,
+  "value": "每案 €5,000–€50,000",
+  "url": "https://nlnet.nl/codesupply/",
+  "claim_deadline": "2027-01-03",
+  "validity": null,
+  "starts_at": "2026-11-03",
+  "ends_at": null,
+  "region": [
+   "europe"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "nlnet",
+   "open-source",
+   "eu-ngi",
+   "codesupply"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "grant",
+   "license": "unknown",
+   "region_raw": "europe",
+   "ai_specific": false,
+   "currency": "EUR",
+   "amount": 50000,
+   "amount_min": 5000,
+   "deadline_local": "January 3rd 2027 12:00 CET",
+   "fund": "CodeSupply"
+  },
+  "refs": [
+   "nlnet:codesupply"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "nlnet",
+  "sources": [
+   {
+    "name": "nlnet",
+    "url": "https://nlnet.nl/codesupply/",
+    "ref": "codesupply",
+    "value": "每案 €5,000–€50,000",
+    "verified_at": null,
+    "status": "open",
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ }
+]

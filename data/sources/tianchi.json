@@ -1,0 +1,406 @@
+[
+ {
+  "category": "hackathon",
+  "title": "第二届国际工程智能大赛-工程智能图模CAD+赛道：工程图纸矢量重建（PNG2SVG）",
+  "provider": "阿里天池",
+  "description": null,
+  "value": "獎金池 ¥100,000",
+  "url": "https://tianchi.aliyun.com/competition/entrance/532537/introduction",
+  "claim_deadline": "2027-02-15",
+  "validity": null,
+  "starts_at": "2026-11-30",
+  "ends_at": "2027-03-11",
+  "region": [
+   "china"
+  ],
+  "mode": "online",
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "tianchi",
+   "china"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "contest",
+   "platform": "阿里天池",
+   "deadline_kind": "registration",
+   "prize_cny": 100000,
+   "highlight": "奖金",
+   "visual_tab": 1
+  },
+  "refs": [
+   "tianchi:532537"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "tianchi",
+  "sources": [
+   {
+    "name": "tianchi",
+    "url": "https://tianchi.aliyun.com/competition/entrance/532537/introduction",
+    "ref": "532537",
+    "value": "獎金池 ¥100,000",
+    "verified_at": null,
+    "status": "報名中",
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "第二届国际工程智能大赛-工程智能图模CAD+赛道：基于CAD图纸的BIM重建（CAD2BIM）",
+  "provider": "阿里天池",
+  "description": null,
+  "value": "獎金池 ¥100,000",
+  "url": "https://tianchi.aliyun.com/competition/entrance/532538/introduction",
+  "claim_deadline": "2027-02-15",
+  "validity": null,
+  "starts_at": "2026-11-30",
+  "ends_at": "2027-03-11",
+  "region": [
+   "china"
+  ],
+  "mode": "online",
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "tianchi",
+   "china"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "contest",
+   "platform": "阿里天池",
+   "deadline_kind": "registration",
+   "prize_cny": 100000,
+   "highlight": "奖金",
+   "visual_tab": 1
+  },
+  "refs": [
+   "tianchi:532538"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "tianchi",
+  "sources": [
+   {
+    "name": "tianchi",
+    "url": "https://tianchi.aliyun.com/competition/entrance/532538/introduction",
+    "ref": "532538",
+    "value": "獎金池 ¥100,000",
+    "verified_at": null,
+    "status": "報名中",
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "2026 Qoder 高校创造力大赛",
+  "provider": "阿里天池",
+  "description": null,
+  "value": "獎金池 ¥88,500",
+  "url": "https://tianchi.aliyun.com/competition/entrance/532536/introduction",
+  "claim_deadline": "2026-12-15",
+  "validity": null,
+  "starts_at": "2026-10-29",
+  "ends_at": "2026-12-15",
+  "region": [
+   "china"
+  ],
+  "mode": "online",
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "tianchi",
+   "china",
+   "信息技术",
+   "教育"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "contest",
+   "platform": "阿里天池",
+   "deadline_kind": "end",
+   "prize_cny": 88500,
+   "highlight": "免费算力支持、实习内推机会",
+   "visual_tab": 1
+  },
+  "refs": [
+   "tianchi:532536"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "tianchi",
+  "sources": [
+   {
+    "name": "tianchi",
+    "url": "https://tianchi.aliyun.com/competition/entrance/532536/introduction",
+    "ref": "532536",
+    "value": "獎金池 ¥88,500",
+    "verified_at": null,
+    "status": "進行中",
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "知乎知学堂大模型挑战赛：大模型复杂表格识别与内容理解",
+  "provider": "阿里天池",
+  "description": null,
+  "value": "獎金池 ¥20,000",
+  "url": "https://tianchi.aliyun.com/competition/entrance/532510/introduction",
+  "claim_deadline": "2026-12-31",
+  "validity": null,
+  "starts_at": "2026-08-07",
+  "ends_at": "2026-12-31",
+  "region": [
+   "china"
+  ],
+  "mode": "online",
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "tianchi",
+   "china",
+   "自然语言处理",
+   "大语言模型"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "contest",
+   "platform": "阿里天池",
+   "deadline_kind": "registration",
+   "prize_cny": 20000,
+   "visual_tab": 1
+  },
+  "refs": [
+   "tianchi:532510"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "tianchi",
+  "sources": [
+   {
+    "name": "tianchi",
+    "url": "https://tianchi.aliyun.com/competition/entrance/532510/introduction",
+    "ref": "532510",
+    "value": "獎金池 ¥20,000",
+    "verified_at": null,
+    "status": "報名中",
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "2026CCL系列赛",
+  "provider": "阿里天池",
+  "description": null,
+  "value": "獎金池 ¥40,000",
+  "url": "https://tianchi.aliyun.com/competition/entrance/36/introduction",
+  "claim_deadline": "2026-12-31",
+  "validity": null,
+  "starts_at": "2026-05-15",
+  "ends_at": "2026-12-31",
+  "region": [
+   "china"
+  ],
+  "mode": "online",
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "tianchi",
+   "china",
+   "学术顶会论文发表"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "contest",
+   "platform": "阿里天池",
+   "deadline_kind": "end",
+   "prize_cny": 40000,
+   "is_series": true,
+   "highlight": "学术期刊",
+   "visual_tab": 1
+  },
+  "refs": [
+   "tianchi:36"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "tianchi",
+  "sources": [
+   {
+    "name": "tianchi",
+    "url": "https://tianchi.aliyun.com/competition/entrance/36/introduction",
+    "ref": "36",
+    "value": "獎金池 ¥40,000",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "余震预测技术国际大赛",
+  "provider": "阿里天池",
+  "description": null,
+  "value": "獎金池 30,000 幣別未確認",
+  "url": "https://tianchi.aliyun.com/competition/entrance/532460/introduction",
+  "claim_deadline": "2026-12-20",
+  "validity": null,
+  "starts_at": "2026-01-28",
+  "ends_at": "2026-12-20",
+  "region": [
+   "china"
+  ],
+  "mode": "online",
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "tianchi",
+   "china",
+   "地质科学",
+   "地震学",
+   "地球物理学"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "contest",
+   "platform": "阿里天池",
+   "deadline_kind": "end",
+   "prize_amount_raw": 30000,
+   "currency_code": 1,
+   "highlight": "地震局官方赛事",
+   "visual_tab": 2
+  },
+  "refs": [
+   "tianchi:532460"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "tianchi",
+  "sources": [
+   {
+    "name": "tianchi",
+    "url": "https://tianchi.aliyun.com/competition/entrance/532460/introduction",
+    "ref": "532460",
+    "value": "獎金池 30,000 幣別未確認",
+    "verified_at": null,
+    "status": "進行中",
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "OpenLET 具身智能挑战赛",
+  "provider": "阿里天池",
+  "description": null,
+  "value": "獎金池 ¥500,000",
+  "url": "https://tianchi.aliyun.com/competition/entrance/532515/introduction",
+  "claim_deadline": "2027-05-31",
+  "validity": null,
+  "starts_at": "2026-09-23",
+  "ends_at": "2027-05-31",
+  "region": [
+   "china"
+  ],
+  "mode": "online",
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "tianchi",
+   "china",
+   "机器人",
+   "工业制造",
+   "第三方竞赛"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "contest",
+   "platform": "阿里天池",
+   "deadline_kind": "registration",
+   "prize_cny": 500000,
+   "highlight": "真实场景，企业出题；真机数据，支持训练；实时评测，持续争榜",
+   "visual_tab": 3
+  },
+  "refs": [
+   "tianchi:532515"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "tianchi",
+  "sources": [
+   {
+    "name": "tianchi",
+    "url": "https://tianchi.aliyun.com/competition/entrance/532515/introduction",
+    "ref": "532515",
+    "value": "獎金池 ¥500,000",
+    "verified_at": null,
+    "status": "報名中",
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ }
+]

@@ -1,0 +1,58 @@
+[
+ {
+  "category": "grant",
+  "title": "SBIR 小型企業創新研發計畫（常態受理）",
+  "provider": "經濟部中小及新創企業署",
+  "description": null,
+  "value": "Phase 1 每案最高 NT$150 萬",
+  "url": "https://sbir.sme.gov.tw/sbir/info",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "sbir",
+   "tw-gov",
+   "startup"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "grant",
+   "ai_specific": false,
+   "license": "unknown",
+   "rolling": true,
+   "grant_twd": 1500000
+  },
+  "refs": [
+   "sbir:program"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "sbir",
+  "sources": [
+   {
+    "name": "sbir",
+    "url": "https://sbir.sme.gov.tw/sbir/info",
+    "ref": "program",
+    "value": "Phase 1 每案最高 NT$150 萬",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ }
+]

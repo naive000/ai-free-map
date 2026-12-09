@@ -1,0 +1,189 @@
+[
+ {
+  "category": "grant",
+  "title": "「ポスト5G情報通信システム基盤強化研究開発事業／記録レス介護実現のための介護特化モデル等に関する研究開発（委託）」の公募について",
+  "provider": "NEDO（日本新能源產業技術總合開發機構）",
+  "description": null,
+  "value": null,
+  "url": "https://www.nedo.go.jp/koubo/CD2_100456.html",
+  "claim_deadline": "2026-12-16",
+  "validity": null,
+  "starts_at": "2026-11-16",
+  "ends_at": null,
+  "region": [
+   "asia"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "nedo",
+   "japan",
+   "grant"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "grant",
+   "region_raw": "japan",
+   "lang": "ja",
+   "license": "unknown",
+   "status": "公募",
+   "nedo_field": "AI",
+   "business_class": "研究（委託、共同研究、補助）",
+   "target": "企業（団体等を含む）、大学等",
+   "deadline_local": "2026-11-16～2026-12-16",
+   "deadline_note": "2026年12月16日（水）正午まで",
+   "posted": "2026-11-16",
+   "attribution": "出典：NEDO（https://www.nedo.go.jp/koubo/）"
+  },
+  "refs": [
+   "nedo:CD2_100456"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "nedo",
+  "sources": [
+   {
+    "name": "nedo",
+    "url": "https://www.nedo.go.jp/koubo/CD2_100456.html",
+    "ref": "CD2_100456",
+    "value": null,
+    "verified_at": null,
+    "status": "公募",
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "grant",
+  "title": "「ポスト5G情報通信システム基盤強化研究開発事業／オフライン・オフグリッド環境で活用可能な生成AI基盤モデルの開発」の公募について（予告）",
+  "provider": "NEDO（日本新能源產業技術總合開發機構）",
+  "description": null,
+  "value": null,
+  "url": "https://www.nedo.go.jp/koubo/CD1_100460.html",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "asia"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "nedo",
+   "japan",
+   "grant",
+   "upcoming"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "grant",
+   "region_raw": "japan",
+   "lang": "ja",
+   "license": "unknown",
+   "status": "予告",
+   "nedo_field": "AI",
+   "business_class": "研究（委託、共同研究、補助）",
+   "target": "企業（団体等を含む）、大学等",
+   "posted": "2026-11-05",
+   "attribution": "出典：NEDO（https://www.nedo.go.jp/koubo/）"
+  },
+  "refs": [
+   "nedo:CD1_100460"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "nedo",
+  "sources": [
+   {
+    "name": "nedo",
+    "url": "https://www.nedo.go.jp/koubo/CD1_100460.html",
+    "ref": "CD1_100460",
+    "value": null,
+    "verified_at": null,
+    "status": "予告",
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "grant",
+  "title": "「ポスト5G情報通信システム基盤強化研究開発事業／生成AI基盤モデル開発のあり方及びGENIACの成果最大化に関する調査」及び「『NEDO懸賞金活用型プログラム／GENIAC-PRIZE 2027』の運営に関する調査」の公募について（予告）",
+  "provider": "NEDO（日本新能源產業技術總合開發機構）",
+  "description": null,
+  "value": null,
+  "url": "https://www.nedo.go.jp/koubo/CD1_100463.html",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "asia"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "nedo",
+   "japan",
+   "grant",
+   "upcoming"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "grant",
+   "region_raw": "japan",
+   "lang": "ja",
+   "license": "unknown",
+   "status": "予告",
+   "nedo_field": "AI",
+   "business_class": "調査等",
+   "target": "企業（団体等を含む）、大学等",
+   "posted": "2026-11-24",
+   "attribution": "出典：NEDO（https://www.nedo.go.jp/koubo/）"
+  },
+  "refs": [
+   "nedo:CD1_100463"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "nedo",
+  "sources": [
+   {
+    "name": "nedo",
+    "url": "https://www.nedo.go.jp/koubo/CD1_100463.html",
+    "ref": "CD1_100463",
+    "value": null,
+    "verified_at": null,
+    "status": "予告",
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ }
+]

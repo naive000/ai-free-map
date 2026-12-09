@@ -1,0 +1,57 @@
+[
+ {
+  "category": "grant",
+  "title": "公告受理本署116年度「協助傳統產業技術開發計畫（下稱本計畫）」之計畫補助申請。",
+  "provider": "經濟部產業發展署",
+  "description": null,
+  "value": null,
+  "url": "https://www.ida.gov.tw/ctlr?PRO=news.NewsView&id=43466&lang=0",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "ida",
+   "tw-gov"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "grant",
+   "ai_specific": false,
+   "license": "non-commercial",
+   "license_limited": true,
+   "published": "2026-12-04"
+  },
+  "refs": [
+   "ida:News/43466"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "ida",
+  "sources": [
+   {
+    "name": "ida",
+    "url": "https://www.ida.gov.tw/ctlr?PRO=news.NewsView&id=43466&lang=0",
+    "ref": "News/43466",
+    "value": null,
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ }
+]

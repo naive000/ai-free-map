@@ -1,0 +1,248 @@
+[
+ {
+  "category": "hackathon",
+  "title": "AIGC 赏金猎人计划 · 第二期",
+  "provider": "新影力人工智能公共数据平台",
+  "description": null,
+  "value": "獎金池 ¥4,000",
+  "url": "https://www.modelscope.cn/events/450",
+  "claim_deadline": "2026-12-25",
+  "validity": null,
+  "starts_at": "2026-12-04",
+  "ends_at": null,
+  "region": [
+   "china"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "modelscope",
+   "china",
+   "图片生成/视频生成赛"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "contest",
+   "platform": "魔搭社區",
+   "deadline_kind": "registration",
+   "prize_cny": 4000,
+   "organizers": [
+    "新影力人工智能公共数据平台"
+   ],
+   "registration_type": "both",
+   "member_limit": 1,
+   "category": "图片生成/视频生成赛",
+   "signup_url": "https://www.novaframe-ai.com/events/NOVA-2026-BOUNTY-02"
+  },
+  "refs": [
+   "modelscope:450"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "modelscope",
+  "sources": [
+   {
+    "name": "modelscope",
+    "url": "https://www.modelscope.cn/events/450",
+    "ref": "450",
+    "value": "獎金池 ¥4,000",
+    "verified_at": null,
+    "status": "進行中",
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "2026 高德空间智能开发者大赛正式开启！",
+  "provider": "高德开放平台",
+  "description": null,
+  "value": null,
+  "url": "https://www.modelscope.cn/events/443",
+  "claim_deadline": "2026-12-27",
+  "validity": null,
+  "starts_at": "2026-11-23",
+  "ends_at": null,
+  "region": [
+   "china"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "modelscope",
+   "china",
+   "应用开发赛"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "contest",
+   "platform": "魔搭社區",
+   "deadline_kind": "registration",
+   "organizers": [
+    "高德开放平台"
+   ],
+   "registration_type": "both",
+   "member_limit": 1,
+   "category": "应用开发赛",
+   "signup_url": "https://lbsai.amap.com/contests/tantuzhe"
+  },
+  "refs": [
+   "modelscope:443"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "modelscope",
+  "sources": [
+   {
+    "name": "modelscope",
+    "url": "https://www.modelscope.cn/events/443",
+    "ref": "443",
+    "value": null,
+    "verified_at": null,
+    "status": "進行中",
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "FlagOS开放计算全球挑战赛S2",
+  "provider": "众智FlagOS社区",
+  "description": null,
+  "value": null,
+  "url": "https://www.modelscope.cn/events/342",
+  "claim_deadline": "2026-12-31",
+  "validity": null,
+  "starts_at": "2026-07-19",
+  "ends_at": null,
+  "region": [
+   "china"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "modelscope",
+   "china",
+   "llm"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "contest",
+   "platform": "魔搭社區",
+   "deadline_kind": "registration",
+   "organizers": [
+    "众智FlagOS社区"
+   ],
+   "registration_type": "personal",
+   "category": "llm",
+   "signup_url": "https://flagos.io/Register?utm_source=modelscope"
+  },
+  "refs": [
+   "modelscope:342"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "modelscope",
+  "sources": [
+   {
+    "name": "modelscope",
+    "url": "https://www.modelscope.cn/events/342",
+    "ref": "342",
+    "value": null,
+    "verified_at": null,
+    "status": "進行中",
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "2026 SPARK S全球AI硬件创新大赛正式启动",
+  "provider": "涂鸦、杭创（人工智能）营、火花创研社",
+  "description": null,
+  "value": null,
+  "url": "https://www.modelscope.cn/events/439",
+  "claim_deadline": "2026-12-10",
+  "validity": null,
+  "starts_at": "2026-11-22",
+  "ends_at": null,
+  "region": [
+   "china"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "modelscope",
+   "china",
+   "应用开发赛"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "contest",
+   "platform": "魔搭社區",
+   "deadline_kind": "registration",
+   "organizers": [
+    "涂鸦",
+    "杭创（人工智能）营",
+    "火花创研社"
+   ],
+   "registration_type": "both",
+   "member_limit": 1,
+   "category": "应用开发赛",
+   "signup_url": "https://fcn11lrjuapx.feishu.cn/share/base/form/shrcnPNObBIxOIsf9Qjcdc6yVAN"
+  },
+  "refs": [
+   "modelscope:439"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "modelscope",
+  "sources": [
+   {
+    "name": "modelscope",
+    "url": "https://www.modelscope.cn/events/439",
+    "ref": "439",
+    "value": null,
+    "verified_at": null,
+    "status": "進行中",
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ }
+]

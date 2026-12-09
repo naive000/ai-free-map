@@ -48,7 +48,7 @@
     "value": "Gemini 4 Hydrogen and 3.8 Flash…",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-07T04:26:03Z"
+    "fetched_at": "2026-12-09T03:56:06Z"
    }
   ],
   "student_only": false
@@ -108,7 +108,7 @@
     "value": "18 hosted models; daily point cap…",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-07T04:26:03Z"
+    "fetched_at": "2026-12-09T03:56:06Z"
    }
   ],
   "student_only": false
@@ -161,7 +161,7 @@
     "value": "Ternary Bonsai 27B free in/out",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-07T04:26:03Z"
+    "fetched_at": "2026-12-09T03:56:06Z"
    }
   ],
   "student_only": false
@@ -218,7 +218,7 @@
     "value": "Several Flash models free in/out; rate …",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-07T04:26:03Z"
+    "fetched_at": "2026-12-09T03:56:06Z"
    }
   ],
   "student_only": false
@@ -228,7 +228,7 @@
   "title": "AiHubMix 免費層",
   "provider": "AiHubMix",
   "description": "最高分模型 xiaomi-mimo-v2.6-pro-free：Xiaomi MiMo V2.6 Pro flagship 可用模型：xiaomi-mimo-v2.6-pro-free, qwen3.8-max-free, coding-glm-5.3-free, coding-glm-5.3-flash-free, gemini-3.8-flash-free, xiaomi-mimo-v2.6-flash-free, hy3-free, gemini-3.5-flash-lite-free, coding-glm-4.6-free, coding-glm-4.7-free, coding-glm-5-free, coding-glm-5-turbo-free, coding-glm-5.1-free, coding-glm-5.2-free, coding-glm-5.4-free",
-  "value": "81 models at $0",
+  "value": "82 models at $0",
   "url": "https://aihubmix.com/models/free",
   "claim_deadline": null,
   "validity": null,
@@ -282,10 +282,10 @@
     "name": "tokenation",
     "url": "https://github.com/precis1onz/tokenation/blob/main/EVERGREEN.md",
     "ref": "evergreen:AiHubMix",
-    "value": "81 models at $0; 100 req/day, 1M tokens…",
+    "value": "82 models at $0; 100 req/day, 1M tokens…",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-07T04:26:03Z"
+    "fetched_at": "2026-12-09T03:56:06Z"
    }
   ],
   "student_only": false
@@ -294,7 +294,7 @@
   "category": "credit",
   "title": "OpenRouter 免費層",
   "provider": "OpenRouter",
-  "description": "最高分模型 baidu/ernie-5.5-flash-preview:free：Baidu ERNIE 5.5 Flash Preview, 280B parameters. 可用模型：baidu/ernie-5.5-flash-preview:free, google/gemma-4-26b-a4b-it:free, google/gemma-4-31b-it:free, liquid/lfm-3-1.7b:free, particle-ai/particle-1:free, recursive/flint-v1.1:free",
+  "description": "最高分模型 google/gemma-4-26b-a4b-it:free：Google open 26B MoE, 4B active, multimodal 可用模型：google/gemma-4-26b-a4b-it:free, google/gemma-4-31b-it:free, liquid/lfm-3-1.7b:free, particle-ai/particle-1:free, recursive/flint-v1.1:free",
   "value": ":free models $0, 20 RPM, 50 RPD",
   "url": "https://openrouter.ai/collections/free-models",
   "claim_deadline": null,
@@ -317,7 +317,6 @@
   "eligibility": null,
   "extra": {
    "models": [
-    "baidu/ernie-5.5-flash-preview:free",
     "google/gemma-4-26b-a4b-it:free",
     "google/gemma-4-31b-it:free",
     "liquid/lfm-3-1.7b:free",
@@ -343,7 +342,7 @@
     "value": ":free models $0, 20 RPM, 50 RPD",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-07T04:26:03Z"
+    "fetched_at": "2026-12-09T03:56:06Z"
    }
   ],
   "student_only": false
@@ -396,7 +395,60 @@
     "value": "30 RPM, 1,000 RPD, 200K TPD",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-07T04:26:03Z"
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "credit",
+  "title": "Qoder 限時免費",
+  "provider": "Qoder",
+  "description": "最高分模型 minimax-m4：MiniMax's flagship multimodal model for complex coding and professional work 可用模型：minimax-m4",
+  "value": "MiniMax M4 free within an unpublished…",
+  "url": "https://docs.qoder.com/events/minimax-m4-discount.md",
+  "claim_deadline": "2026-12-12",
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "unknown"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "limited-time",
+   "llm"
+  ],
+  "score": 91.13,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "models": [
+    "minimax-m4"
+   ]
+  },
+  "refs": [
+   "tokenation:limited-time:Qoder"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": true,
+  "_source": "tokenation",
+  "sources": [
+   {
+    "name": "tokenation",
+    "url": "https://github.com/precis1onz/tokenation/blob/main/LIMIT-TIME.md",
+    "ref": "limited-time:Qoder",
+    "value": "MiniMax M4 free within an unpublished…",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
    }
   ],
   "student_only": false
@@ -454,7 +506,7 @@
     "value": "13 limited-time free models; OpenCode…",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-07T04:26:03Z"
+    "fetched_at": "2026-12-09T03:56:06Z"
    }
   ],
   "student_only": false
@@ -508,7 +560,7 @@
     "value": "3 free models; outside the Go allowance",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-07T04:26:03Z"
+    "fetched_at": "2026-12-09T03:56:06Z"
    }
   ],
   "student_only": false
@@ -563,60 +615,7 @@
     "value": "5 free models rendered (24 promo slots …",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-07T04:26:03Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "credit",
-  "title": "Qoder 限時免費",
-  "provider": "Qoder",
-  "description": "最高分模型 efficient：Efficient standard-reasoning tier, not a model 可用模型：efficient",
-  "value": "Efficient tier free of Credits",
-  "url": "https://docs.qoder.com/events/efficientunlimited.md",
-  "claim_deadline": null,
-  "validity": null,
-  "starts_at": null,
-  "ends_at": null,
-  "region": [
-   "unknown"
-  ],
-  "mode": null,
-  "location": null,
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "limited-time",
-   "llm"
-  ],
-  "score": 67.6,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {
-   "models": [
-    "efficient"
-   ]
-  },
-  "refs": [
-   "tokenation:limited-time:Qoder"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": true,
-  "_source": "tokenation",
-  "sources": [
-   {
-    "name": "tokenation",
-    "url": "https://github.com/precis1onz/tokenation/blob/main/LIMIT-TIME.md",
-    "ref": "limited-time:Qoder",
-    "value": "Efficient tier free of Credits",
-    "verified_at": null,
-    "status": null,
-    "fetched_at": "2026-12-07T04:26:03Z"
+    "fetched_at": "2026-12-09T03:56:06Z"
    }
   ],
   "student_only": false

@@ -1,0 +1,112 @@
+[
+ {
+  "category": "grant",
+  "title": "116年度補助延攬研究學者暨執行專題研究計畫受理申請(自即日起至115年12月24日止受理申請)",
+  "provider": "國家科學及技術委員會",
+  "description": null,
+  "value": null,
+  "url": "https://www.nstc.gov.tw/folksonomy/detail/b8f94bde-1903-4785-be3c-deac1d9d8523?l=CH",
+  "claim_deadline": "2026-12-24",
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "nstc",
+   "tw-gov"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "grant",
+   "ai_specific": false,
+   "license": "non-commercial",
+   "license_limited": true,
+   "published": "2026-11-05"
+  },
+  "refs": [
+   "nstc:b8f94bde-1903-4785-be3c-deac1d9d8523"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "nstc",
+  "sources": [
+   {
+    "name": "nstc",
+    "url": "https://www.nstc.gov.tw/folksonomy/detail/b8f94bde-1903-4785-be3c-deac1d9d8523?l=CH",
+    "ref": "b8f94bde-1903-4785-be3c-deac1d9d8523",
+    "value": null,
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "grant",
+  "title": "國科會公開徵求116年度「科普活動計畫」，自即日起接受申請 。",
+  "provider": "國家科學及技術委員會",
+  "description": null,
+  "value": null,
+  "url": "https://www.nstc.gov.tw/folksonomy/detail/6c0f90aa-1879-4fdb-aa96-4f83fbe5582f?l=CH",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "nstc",
+   "tw-gov"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "grant",
+   "ai_specific": false,
+   "license": "non-commercial",
+   "license_limited": true,
+   "published": "2026-09-24"
+  },
+  "refs": [
+   "nstc:6c0f90aa-1879-4fdb-aa96-4f83fbe5582f"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "nstc",
+  "sources": [
+   {
+    "name": "nstc",
+    "url": "https://www.nstc.gov.tw/folksonomy/detail/6c0f90aa-1879-4fdb-aa96-4f83fbe5582f?l=CH",
+    "ref": "6c0f90aa-1879-4fdb-aa96-4f83fbe5582f",
+    "value": null,
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ }
+]

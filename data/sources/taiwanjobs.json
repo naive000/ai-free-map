@@ -1,0 +1,326 @@
+[
+ {
+  "category": "grant",
+  "title": "AI系統設計師（AI System Designer）",
+  "provider": "意向科技股份有限公司",
+  "description": null,
+  "value": "月薪 NT$29,500–50,000",
+  "url": "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2697537&HIRE_ID=14841779",
+  "claim_deadline": "2027-01-26",
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": "台北市大安區",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "job",
+   "taiwan-gov"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "job",
+   "published": "2026-12-09",
+   "license": "OGDL-TW-1.0",
+   "first_fetched": "2026-12-08"
+  },
+  "refs": [
+   "taiwanjobs:14841779"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "taiwanjobs",
+  "sources": [
+   {
+    "name": "taiwanjobs",
+    "url": "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2697537&HIRE_ID=14841779",
+    "ref": "14841779",
+    "value": "月薪 NT$29,500–50,000",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "grant",
+  "title": "【徵才】國立臺北教育大學數位科技設計學系116學年度第1學期新聘專任教師徵選公告-資訊工程或人工智慧專長",
+  "provider": "國立臺北教育大學",
+  "description": null,
+  "value": null,
+  "url": "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=415956&HIRE_ID=14860531",
+  "claim_deadline": "2027-02-26",
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": "台北市大安區",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "job",
+   "taiwan-gov"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "job",
+   "published": "2026-12-04",
+   "license": "OGDL-TW-1.0",
+   "first_fetched": "2026-12-08"
+  },
+  "refs": [
+   "taiwanjobs:14860531"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "taiwanjobs",
+  "sources": [
+   {
+    "name": "taiwanjobs",
+    "url": "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=415956&HIRE_ID=14860531",
+    "ref": "14860531",
+    "value": null,
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "grant",
+  "title": "AI 資訊服務業務專員",
+  "provider": "窩窩科技行銷股份有限公司",
+  "description": null,
+  "value": null,
+  "url": "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2732075&HIRE_ID=14844609",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": "台北市內湖區",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "job",
+   "taiwan-gov"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "job",
+   "published": "2026-11-27",
+   "license": "OGDL-TW-1.0",
+   "first_fetched": "2026-12-08"
+  },
+  "refs": [
+   "taiwanjobs:14844609"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "taiwanjobs",
+  "sources": [
+   {
+    "name": "taiwanjobs",
+    "url": "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2732075&HIRE_ID=14844609",
+    "ref": "14844609",
+    "value": null,
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "grant",
+  "title": "化學／材料 AI 研發驗證實習生",
+  "provider": "方礪科技有限公司",
+  "description": null,
+  "value": "時薪 NT$220–280",
+  "url": "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2728579&HIRE_ID=14835337",
+  "claim_deadline": "2026-12-22",
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": "台北市中正區",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "job",
+   "taiwan-gov"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "job",
+   "published": "2026-11-26",
+   "license": "OGDL-TW-1.0",
+   "first_fetched": "2026-12-08"
+  },
+  "refs": [
+   "taiwanjobs:14835337"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "taiwanjobs",
+  "sources": [
+   {
+    "name": "taiwanjobs",
+    "url": "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2728579&HIRE_ID=14835337",
+    "ref": "14835337",
+    "value": "時薪 NT$220–280",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "grant",
+  "title": "AI 跨領域實習生｜六邊形戰士／百變怪養成計畫",
+  "provider": "方礪科技有限公司",
+  "description": null,
+  "value": "時薪 NT$220–260",
+  "url": "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2728579&HIRE_ID=14832887",
+  "claim_deadline": "2026-12-22",
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": "台北市中正區",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "job",
+   "taiwan-gov"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "job",
+   "published": "2026-11-24",
+   "license": "OGDL-TW-1.0",
+   "first_fetched": "2026-12-08"
+  },
+  "refs": [
+   "taiwanjobs:14832887"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "taiwanjobs",
+  "sources": [
+   {
+    "name": "taiwanjobs",
+    "url": "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2728579&HIRE_ID=14832887",
+    "ref": "14832887",
+    "value": "時薪 NT$220–260",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "grant",
+  "title": "AI智慧照顧督導員(此為現場徵才活動職缺)",
+  "provider": "潤田健康有限公司附設臺北市私立潤田居家長照機構",
+  "description": null,
+  "value": "月薪 NT$40,000–42,000",
+  "url": "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2492471&HIRE_ID=14818765",
+  "claim_deadline": "2026-12-15",
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": "台北市中正區",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "job",
+   "taiwan-gov"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "job",
+   "published": "2026-11-17",
+   "license": "OGDL-TW-1.0",
+   "first_fetched": "2026-12-08"
+  },
+  "refs": [
+   "taiwanjobs:14818765"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "taiwanjobs",
+  "sources": [
+   {
+    "name": "taiwanjobs",
+    "url": "https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2492471&HIRE_ID=14818765",
+    "ref": "14818765",
+    "value": "月薪 NT$40,000–42,000",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ }
+]

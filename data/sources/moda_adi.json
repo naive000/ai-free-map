@@ -1,0 +1,56 @@
+[
+ {
+  "category": "grant",
+  "title": "116年度智慧雨林產業創生計畫-健康照護領域示範案及主題案補助申請須知",
+  "provider": "數位發展部數位產業署",
+  "description": "一、計畫目的 為落實大南方新矽谷推動方案， 鼓勵資/通訊服務業者、健康照護機構及大專校院等單位，協力解決照護機構共同痛點，跨領域發展健康照護產業AI及通訊技術之實證應用服務，進而擴散其效益，特辦理本徵案補助計畫 。 二、提案方式及計畫目標 本計畫以「場域出題、AI技術導入、人才共育」三方協作推動模式，由資/通訊服務業者及大專校院共同提案，且資/通訊服務業者須為主要提案單位，並鏈結健康照護機構場域，採「示範案」及「主題案」兩大類別徵案： （一）示範案：須鏈結健康照護場域（皆須在嘉、南、 高、屏地區），運用AI及通訊傳輸技術或非接觸式偵測技術（技術成熟度需達TRL6-7以上），於每一場域導入共2項（含）以上徵案主題之功能， 打造具備資料整合或數位雙生（如：可視化儀表板）等相關應用。9大徵案主題及其相關技術說明詳徵案須知。 （二）主題案：分為「智慧健康照護艙×地方健康雲」及 「AI賦能在宅醫療」兩大主題（相關技術說明詳徵案須知 ）： 1. 智慧健康照護艙×地方健康雲。 2. AI賦能在宅醫療。 三、徵案期間 自公告日起至116年1月8日(五)17:00止（徵案申請以全程線上方式受理，並以本計畫線上申請系統所紀錄時間為準，連結）",
+  "value": null,
+  "url": "https://moda.gov.tw/ADI/news/events/21748",
+  "claim_deadline": "2027-01-08",
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "moda-adi",
+   "tw-gov"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "本計畫以「場域出題、AI技術導入、人才共育」三方協作推動模式，由資/通訊服務業者及大專校院共同提案，且資/通訊服務業者須為主要提案單位，並鏈結健康照護機構場域，採「示範案」及「主題案」兩大類別徵案",
+  "extra": {
+   "kind": "grant",
+   "ai_specific": true,
+   "license": "CC0",
+   "published": "2026-12-07"
+  },
+  "refs": [
+   "moda_adi:events/21748"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "moda_adi",
+  "sources": [
+   {
+    "name": "moda_adi",
+    "url": "https://moda.gov.tw/ADI/news/events/21748",
+    "ref": "events/21748",
+    "value": null,
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ }
+]

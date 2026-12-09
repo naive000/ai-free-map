@@ -1,41 +1,41 @@
 {
- "generated_at": "2026-12-07T04:26:15Z",
- "today": "2026-12-07",
+ "generated_at": "2026-12-09T03:44:48Z",
+ "today": "2026-12-09",
  "sources": [
   {
    "name": "openrouter",
    "status": "ok",
-   "count": 57,
+   "count": 84,
    "error": null,
-   "last_item_at": "2026-12-04"
+   "last_item_at": "2026-11-26"
   },
   {
    "name": "anthropic",
    "status": "ok",
    "count": 5,
    "error": null,
-   "last_item_at": "2026-12-04"
+   "last_item_at": "2026-11-23"
   },
   {
    "name": "openai",
    "status": "ok",
    "count": 2,
    "error": null,
-   "last_item_at": "2026-12-05"
+   "last_item_at": "2026-11-24"
   },
   {
    "name": "olshansk:google_ai",
    "status": "ok",
    "count": 1,
    "error": null,
-   "last_item_at": "2026-12-03"
+   "last_item_at": "2026-11-24"
   },
   {
    "name": "olshansk:mistral",
    "status": "ok",
    "count": 4,
    "error": null,
-   "last_item_at": "2026-12-03"
+   "last_item_at": "2026-11-05"
   },
   {
    "name": "olshansk:xainews",
@@ -46,17 +46,17 @@
   },
   {
    "name": "olshansk:groq",
-   "status": "ok",
+   "status": "stale",
    "count": 0,
    "error": null,
-   "last_item_at": "2026-12-02"
+   "last_item_at": "2026-10-15"
   },
   {
    "name": "olshansk:cohere",
    "status": "ok",
    "count": 0,
    "error": null,
-   "last_item_at": "2026-12-04"
+   "last_item_at": "2026-11-23"
   },
   {
    "name": "olshansk:ollama",
@@ -75,26 +75,561 @@
   {
    "name": "hf",
    "status": "ok",
-   "count": 16,
+   "count": 21,
    "error": null,
-   "last_item_at": "2026-12-05"
+   "last_item_at": "2026-11-24"
   },
   {
    "name": "hn",
-   "status": "ok",
+   "status": "failed",
    "count": 29,
-   "error": null,
+   "error": "離線模式但沒有快取：https://hn.algolia.com/api/v1/search_by_date?tags=story&numericFilters=points>=30,created_at_i>1796400000&hitsPerPage=100",
    "last_item_at": "2026-12-07"
   },
   {
    "name": "pages",
    "status": "ok",
-   "count": 5,
+   "count": 8,
    "error": null,
-   "last_item_at": "2026-12-05"
+   "last_item_at": "2026-12-08"
   }
  ],
  "items": [
+  {
+   "id": "openrouter:free_removed:~recursive/flint-latest:free",
+   "date": "2026-12-08",
+   "published_at": null,
+   "kind": "free_removed",
+   "source": "openrouter",
+   "title": "OpenRouter 免費模型下架 Recursive: Flint Latest",
+   "summary": "~recursive/flint-latest:free 已從 OpenRouter 模型清單消失。",
+   "url": "https://openrouter.ai/~recursive/flint-latest:free",
+   "score": 90,
+   "tags": [
+    "free",
+    "model",
+    "quota"
+   ]
+  },
+  {
+   "id": "openrouter:free_removed:scaledown/toolcall:free",
+   "date": "2026-12-08",
+   "published_at": null,
+   "kind": "free_removed",
+   "source": "openrouter",
+   "title": "OpenRouter 免費模型下架 ScaleDown: Toolcall",
+   "summary": "scaledown/toolcall:free 已從 OpenRouter 模型清單消失。",
+   "url": "https://openrouter.ai/scaledown/toolcall:free",
+   "score": 90,
+   "tags": [
+    "free",
+    "model",
+    "quota"
+   ]
+  },
+  {
+   "id": "openrouter:free_removed:recursive/flint-v1.1:free",
+   "date": "2026-12-08",
+   "published_at": null,
+   "kind": "free_removed",
+   "source": "openrouter",
+   "title": "OpenRouter 免費模型下架 Recursive: Flint 1.1",
+   "summary": "recursive/flint-v1.1:free 已從 OpenRouter 模型清單消失。",
+   "url": "https://openrouter.ai/recursive/flint-v1.1:free",
+   "score": 90,
+   "tags": [
+    "free",
+    "model",
+    "quota"
+   ]
+  },
+  {
+   "id": "openrouter:free_added:recursive/flint-v1.0:free",
+   "date": "2026-12-08",
+   "published_at": "2026-10-22",
+   "kind": "free_added",
+   "source": "openrouter",
+   "title": "OpenRouter 新增免費模型 Recursive: Flint",
+   "summary": "recursive/flint-v1.0:free 上架於 OpenRouter 免費額度（Recursive: Flint）。",
+   "url": "https://openrouter.ai/recursive/flint-v1.0:free",
+   "score": 90,
+   "tags": [
+    "free",
+    "model",
+    "quota"
+   ]
+  },
+  {
+   "id": "openrouter:free_added:baidu/ernie-5.5-flash-preview:free",
+   "date": "2026-12-08",
+   "published_at": "2026-11-11",
+   "kind": "free_added",
+   "source": "openrouter",
+   "title": "OpenRouter 新增免費模型 Baidu: ERNIE-5.5-Flash-Preview",
+   "summary": "baidu/ernie-5.5-flash-preview:free 上架於 OpenRouter 免費額度（Baidu: ERNIE-5.5-Flash-Preview）。",
+   "url": "https://openrouter.ai/baidu/ernie-5.5-flash-preview:free",
+   "score": 90,
+   "tags": [
+    "free",
+    "model",
+    "quota"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:~z-ai/glm-latest:prompt=0.0000000698,completion=0.00000132",
+   "date": "2026-12-08",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "Z.ai: GLM Latest 輸入價 $1.20 → $0.07（-94%）、輸出價 $4.00 → $1.32（-67%） /M tokens",
+   "summary": "~z-ai/glm-latest 降價：輸入價 $1.20 → $0.07（-94%）；輸出價 $4.00 → $1.32（-67%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/~z-ai/glm-latest",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:~google/gemini-pro-latest:prompt=0.000002,completion=0.00001",
+   "date": "2026-12-08",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "Google: Gemini Pro Latest 輸入價 $4.00 → $2.00（-50%）、輸出價 $20.00 → $10.00（-50%） /M tokens",
+   "summary": "~google/gemini-pro-latest 降價：輸入價 $4.00 → $2.00（-50%）；輸出價 $20.00 → $10.00（-50%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/~google/gemini-pro-latest",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:~deepseek/deepseek-pro-latest:prompt=0.0000000999",
+   "date": "2026-12-08",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "DeepSeek: DeepSeek Pro Latest 輸入價 $0.30 → $0.10（-67%） /M tokens",
+   "summary": "~deepseek/deepseek-pro-latest 降價：輸入價 $0.30 → $0.10（-67%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/~deepseek/deepseek-pro-latest",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:tencent/hy4:prompt=0.000000417,completion=0.0000012505",
+   "date": "2026-12-08",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "Tencent: Hy4 輸入價 $0.83 → $0.42（-50%）、輸出價 $2.50 → $1.25（-50%） /M tokens",
+   "summary": "tencent/hy4 降價：輸入價 $0.83 → $0.42（-50%）；輸出價 $2.50 → $1.25（-50%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/tencent/hy4",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:tencent/hy4-flash:prompt=0.000000035,completion=0.0000001405",
+   "date": "2026-12-08",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "Tencent: Hy4 flash 輸入價 $0.07 → $0.04（-50%）、輸出價 $0.28 → $0.14（-50%） /M tokens",
+   "summary": "tencent/hy4-flash 降價：輸入價 $0.07 → $0.04（-50%）；輸出價 $0.28 → $0.14（-50%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/tencent/hy4-flash",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:sakana/sakana-namazu:prompt=0.00000095,completion=0.000004",
+   "date": "2026-12-08",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "Sakana: Sakana Namazu 輸入價 $1.90 → $0.95（-50%）、輸出價 $6.00 → $4.00（-33%） /M tokens",
+   "summary": "sakana/sakana-namazu 降價：輸入價 $1.90 → $0.95（-50%）；輸出價 $6.00 → $4.00（-33%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/sakana/sakana-namazu",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:ricursiveai/ripple-65b-preview:prompt=0.0000001,completion=0.0000003",
+   "date": "2026-12-08",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "Ricursive: Ripple 65B Preview 輸入價 $0.20 → $0.10（-50%）、輸出價 $0.60 → $0.30（-50%） /M tokens",
+   "summary": "ricursiveai/ripple-65b-preview 降價：輸入價 $0.20 → $0.10（-50%）；輸出價 $0.60 → $0.30（-50%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/ricursiveai/ripple-65b-preview",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:openai/gpt-oss-safeguard-20b:prompt=0.000000075",
+   "date": "2026-12-08",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "OpenAI: gpt-oss-safeguard-20b 輸入價 $0.17 → $0.07（-56%） /M tokens",
+   "summary": "openai/gpt-oss-safeguard-20b 降價：輸入價 $0.17 → $0.07（-56%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/openai/gpt-oss-safeguard-20b",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:openai/gpt-oss-120b:prompt=0.00000005,completion=0.00000025",
+   "date": "2026-12-08",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "OpenAI: gpt-oss-120b 輸入價 $0.09 → $0.05（-44%）、輸出價 $0.36 → $0.25（-31%） /M tokens",
+   "summary": "openai/gpt-oss-120b 降價：輸入價 $0.09 → $0.05（-44%）；輸出價 $0.36 → $0.25（-31%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/openai/gpt-oss-120b",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:openai/gpt-5.6-sol:prompt=0.000004,completion=0.00002",
+   "date": "2026-12-08",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "OpenAI: GPT-5.6 Sol 輸入價 $5.50 → $4.00（-27%）、輸出價 $33.00 → $20.00（-39%） /M tokens",
+   "summary": "openai/gpt-5.6-sol 降價：輸入價 $5.50 → $4.00（-27%）；輸出價 $33.00 → $20.00（-39%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/openai/gpt-5.6-sol",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:openai/gpt-5.6-sol:batch:prompt=0.000002,completion=0.00001",
+   "date": "2026-12-08",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "OpenAI: GPT-5.6 Sol (batch) 輸入價 $2.50 → $2.00（-20%）、輸出價 $15.00 → $10.00（-33%） /M tokens",
+   "summary": "openai/gpt-5.6-sol:batch 降價：輸入價 $2.50 → $2.00（-20%）；輸出價 $15.00 → $10.00（-33%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/openai/gpt-5.6-sol:batch",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:openai/gpt-5.6-sol-pro:prompt=0.000004,completion=0.00002",
+   "date": "2026-12-08",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "OpenAI: GPT-5.6 Sol Pro 輸入價 $5.00 → $4.00（-20%）、輸出價 $30.00 → $20.00（-33%） /M tokens",
+   "summary": "openai/gpt-5.6-sol-pro 降價：輸入價 $5.00 → $4.00（-20%）；輸出價 $30.00 → $20.00（-33%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/openai/gpt-5.6-sol-pro",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:openai/gpt-5.6-sol-pro:batch:prompt=0.000002,completion=0.00001",
+   "date": "2026-12-08",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "OpenAI: GPT-5.6 Sol Pro (batch) 輸入價 $2.50 → $2.00（-20%）、輸出價 $15.00 → $10.00（-33%） /M tokens",
+   "summary": "openai/gpt-5.6-sol-pro:batch 降價：輸入價 $2.50 → $2.00（-20%）；輸出價 $15.00 → $10.00（-33%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/openai/gpt-5.6-sol-pro:batch",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:moonshotai/kimi-k2.6:prompt=0.00000065",
+   "date": "2026-12-08",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "MoonshotAI: Kimi K2.6 輸入價 $0.95 → $0.65（-32%） /M tokens",
+   "summary": "moonshotai/kimi-k2.6 降價：輸入價 $0.95 → $0.65（-32%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/moonshotai/kimi-k2.6",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:inclusionai/ling-3.1-flash:prompt=0.000000075,completion=0.000000225",
+   "date": "2026-12-08",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "inclusionAI: Ling 3.1 Flash 輸入價 $0.30 → $0.07（-75%）、輸出價 $0.90 → $0.22（-75%） /M tokens",
+   "summary": "inclusionai/ling-3.1-flash 降價：輸入價 $0.30 → $0.07（-75%）；輸出價 $0.90 → $0.22（-75%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/inclusionai/ling-3.1-flash",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:google/gemma-3-4b-it:prompt=0.00000004,completion=0.00000005",
+   "date": "2026-12-08",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "Google: Gemma 3 4B 輸入價 $0.05 → $0.04（-20%）、輸出價 $0.10 → $0.05（-50%） /M tokens",
+   "summary": "google/gemma-3-4b-it 降價：輸入價 $0.05 → $0.04（-20%）；輸出價 $0.10 → $0.05（-50%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/google/gemma-3-4b-it",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:google/gemini-4-carbon:prompt=0.000002,completion=0.00001",
+   "date": "2026-12-08",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "Google: Gemini 4 Carbon 輸入價 $4.00 → $2.00（-50%）、輸出價 $20.00 → $10.00（-50%） /M tokens",
+   "summary": "google/gemini-4-carbon 降價：輸入價 $4.00 → $2.00（-50%）；輸出價 $20.00 → $10.00（-50%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/google/gemini-4-carbon",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:google/gemini-4-carbon:batch:prompt=0.000001,completion=0.000005",
+   "date": "2026-12-08",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "Google: Gemini 4 Carbon (batch) 輸入價 $2.00 → $1.00（-50%）、輸出價 $10.00 → $5.00（-50%） /M tokens",
+   "summary": "google/gemini-4-carbon:batch 降價：輸入價 $2.00 → $1.00（-50%）；輸出價 $10.00 → $5.00（-50%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/google/gemini-4-carbon:batch",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:google/gemini-4-argon:prompt=0.000002,completion=0.00001",
+   "date": "2026-12-08",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "Google: Gemini 4 Argon 輸入價 $4.00 → $2.00（-50%）、輸出價 $20.00 → $10.00（-50%） /M tokens",
+   "summary": "google/gemini-4-argon 降價：輸入價 $4.00 → $2.00（-50%）；輸出價 $20.00 → $10.00（-50%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/google/gemini-4-argon",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:google/gemini-4-argon:batch:prompt=0.000001,completion=0.000005",
+   "date": "2026-12-08",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "Google: Gemini 4 Argon (batch) 輸入價 $2.00 → $1.00（-50%）、輸出價 $10.00 → $5.00（-50%） /M tokens",
+   "summary": "google/gemini-4-argon:batch 降價：輸入價 $2.00 → $1.00（-50%）；輸出價 $10.00 → $5.00（-50%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/google/gemini-4-argon:batch",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:deepseek/deepseek-v4-pro-0813:prompt=0.0000000999",
+   "date": "2026-12-08",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "DeepSeek: DeepSeek V4 Pro 0813 輸入價 $0.30 → $0.10（-67%） /M tokens",
+   "summary": "deepseek/deepseek-v4-pro-0813 降價：輸入價 $0.30 → $0.10（-67%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/deepseek/deepseek-v4-pro-0813",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:deepseek/deepseek-v4-flash-0731:prompt=0.0000000456",
+   "date": "2026-12-08",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "DeepSeek: DeepSeek V4 Flash 0731 輸入價 $0.06 → $0.05（-24%） /M tokens",
+   "summary": "deepseek/deepseek-v4-flash-0731 降價：輸入價 $0.06 → $0.05（-24%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/deepseek/deepseek-v4-flash-0731",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "hf:trending:SulphurAI/Sulphur-3",
+   "date": "2026-12-08",
+   "published_at": "2026-11-01",
+   "kind": "trending",
+   "source": "hf",
+   "title": "Hugging Face 熱門模型 SulphurAI/Sulphur-3（趨勢第 2，1535 讚）",
+   "summary": "首次進榜；minimax-h3；下載 888085，趨勢分 513。",
+   "url": "https://huggingface.co/SulphurAI/Sulphur-3",
+   "score": 58,
+   "tags": [
+    "hf",
+    "model",
+    "trending"
+   ]
+  },
+  {
+   "id": "hf:trending:llamaindex/OCRia-nano-1",
+   "date": "2026-12-08",
+   "published_at": "2026-11-04",
+   "kind": "trending",
+   "source": "hf",
+   "title": "Hugging Face 熱門模型 llamaindex/OCRia-nano-1（趨勢第 5，467 讚）",
+   "summary": "首次進榜；image-to-text、liteparse；下載 12632，趨勢分 316。",
+   "url": "https://huggingface.co/llamaindex/OCRia-nano-1",
+   "score": 55,
+   "tags": [
+    "hf",
+    "model",
+    "trending"
+   ]
+  },
+  {
+   "id": "hf:trending:nvidia/Nemotron-Labs-Image-30B-A3B",
+   "date": "2026-12-08",
+   "published_at": "2026-09-25",
+   "kind": "trending",
+   "source": "hf",
+   "title": "Hugging Face 熱門模型 nvidia/Nemotron-Labs-Image-30B-A3B（趨勢第 6，459 讚）",
+   "summary": "首次進榜；text-to-image、transformers；下載 2331，趨勢分 153。",
+   "url": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B",
+   "score": 54,
+   "tags": [
+    "hf",
+    "model",
+    "trending"
+   ]
+  },
+  {
+   "id": "hf:trending:inworld/voice-isolator",
+   "date": "2026-12-08",
+   "published_at": "2026-11-14",
+   "kind": "trending",
+   "source": "hf",
+   "title": "Hugging Face 熱門模型 inworld/voice-isolator（趨勢第 7，1090 讚）",
+   "summary": "首次進榜；audio-to-audio、inworld-voice-isolation；下載 25148，趨勢分 135.5。",
+   "url": "https://huggingface.co/inworld/voice-isolator",
+   "score": 53,
+   "tags": [
+    "hf",
+    "model",
+    "trending"
+   ]
+  },
+  {
+   "id": "pages:openai_startups:cacb4a47",
+   "date": "2026-12-08",
+   "published_at": null,
+   "kind": "page_change",
+   "source": "pages",
+   "title": "OpenAI 新創方案 方案頁內容更新",
+   "summary": "StartupNov 10, 2026 StartupNov 12, 2026",
+   "url": "https://openai.com/startups/",
+   "score": 50,
+   "tags": [
+    "page",
+    "startup"
+   ]
+  },
+  {
+   "id": "pages:nvidia_inception:5ac4d543",
+   "date": "2026-12-08",
+   "published_at": null,
+   "kind": "page_change",
+   "source": "pages",
+   "title": "NVIDIA Inception 方案頁內容更新",
+   "summary": "Get exposure to the investors in NVIDIA’s extensive VC network through Inception Capital Connect (based on eligibility).",
+   "url": "https://www.nvidia.com/en-us/startups/",
+   "score": 50,
+   "tags": [
+    "page",
+    "startup"
+   ]
+  },
+  {
+   "id": "pages:cloudflare_startups:6d42c482",
+   "date": "2026-12-08",
+   "published_at": null,
+   "kind": "page_change",
+   "source": "pages",
+   "title": "Cloudflare 新創方案 方案頁內容更新",
+   "summary": "As a Startup Plan participant, you will only be able to use up to $10,000 of Credits for any R2 service and $50,000 for Workers AI, the actual amount depends on your tier.",
+   "url": "https://www.cloudflare.com/forstartups/",
+   "score": 50,
+   "tags": [
+    "page",
+    "startup"
+   ]
+  },
+  {
+   "id": "hf:trending:apple/DepthPro2",
+   "date": "2026-12-08",
+   "published_at": "2026-11-04",
+   "kind": "trending",
+   "source": "hf",
+   "title": "Hugging Face 熱門模型 apple/DepthPro2（趨勢第 10，1434 讚）",
+   "summary": "首次進榜；depth-estimation、depth-pro-2；下載 0，趨勢分 110。",
+   "url": "https://huggingface.co/apple/DepthPro2",
+   "score": 50,
+   "tags": [
+    "hf",
+    "model",
+    "trending"
+   ]
+  },
   {
    "id": "openrouter:free_removed:baidu/ernie-5.5-flash-preview:free",
    "date": "2026-12-07",

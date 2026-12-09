@@ -1,0 +1,577 @@
+[
+ {
+  "category": "hackathon",
+  "title": "CartesianForms: Architecture Reimagined｜AI建築國際競賽",
+  "provider": "FORMAS.AI, PAACADEMY, Parametric Architecture",
+  "description": null,
+  "value": "總獎金 US$5,000",
+  "url": "https://bhuntr.com/tw/competitions/33z9q6dj27xp737ika",
+  "claim_deadline": "2026-12-13",
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "bhuntr",
+   "contest"
+  ],
+  "score": null,
+  "prize_usd": 5000,
+  "eligibility": null,
+  "extra": {
+   "kind": "contest",
+   "platform_end": "2026-12-23"
+  },
+  "refs": [
+   "bhuntr:33z9q6dj27xp737ika"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "bhuntr",
+  "sources": [
+   {
+    "name": "bhuntr",
+    "url": "https://bhuntr.com/tw/competitions/33z9q6dj27xp737ika",
+    "ref": "33z9q6dj27xp737ika",
+    "value": "總獎金 US$5,000",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "2027全國創意與智慧科技競賽暨AI協作挑戰賽",
+  "provider": "中華資訊與科技教育學會",
+  "description": null,
+  "value": null,
+  "url": "https://bhuntr.com/tw/competitions/v5czmtqmifcpnosv36",
+  "claim_deadline": "2027-03-11",
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "bhuntr",
+   "contest"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "contest",
+   "platform_end": "2027-06-02",
+   "official_url": "https://www.cacet.org/web/2027creation/index.html"
+  },
+  "refs": [
+   "bhuntr:v5czmtqmifcpnosv36"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "bhuntr",
+  "sources": [
+   {
+    "name": "bhuntr",
+    "url": "https://bhuntr.com/tw/competitions/v5czmtqmifcpnosv36",
+    "ref": "v5czmtqmifcpnosv36",
+    "value": null,
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "2027就「AI」護台灣！反詐騙AI公益創作大賽",
+  "provider": "孵化科未來 FOCO Future",
+  "description": null,
+  "value": "總獎金 NT$32.7 萬",
+  "url": "https://bhuntr.com/tw/competitions/8xlybqqrb1bq0ff7bo",
+  "claim_deadline": "2027-02-21",
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "bhuntr",
+   "contest"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "contest",
+   "platform_end": "2027-03-01",
+   "prize_twd": 327000,
+   "official_url": "https://www.focofuture.com/"
+  },
+  "refs": [
+   "bhuntr:8xlybqqrb1bq0ff7bo"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "bhuntr",
+  "sources": [
+   {
+    "name": "bhuntr",
+    "url": "https://bhuntr.com/tw/competitions/8xlybqqrb1bq0ff7bo",
+    "ref": "8xlybqqrb1bq0ff7bo",
+    "value": "總獎金 NT$32.7 萬",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "2027 AI 數感盃｜新詩圖文暨創意出題競賽",
+  "provider": "數感盃活動小組",
+  "description": null,
+  "value": null,
+  "url": "https://bhuntr.com/tw/competitions/37v1ourx278zugxs6g",
+  "claim_deadline": "2027-01-20",
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "bhuntr",
+   "contest"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "contest",
+   "platform_end": "2027-03-08"
+  },
+  "refs": [
+   "bhuntr:37v1ourx278zugxs6g"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "bhuntr",
+  "sources": [
+   {
+    "name": "bhuntr",
+    "url": "https://bhuntr.com/tw/competitions/37v1ourx278zugxs6g",
+    "ref": "37v1ourx278zugxs6g",
+    "value": null,
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "科林研發 x 清華大學 - 2027 半導體AI科學營",
+  "provider": "Lam Research 科林研發",
+  "description": null,
+  "value": "總獎金 NT$9.3 萬",
+  "url": "https://bhuntr.com/tw/competitions/lamresearchsummercamp2027",
+  "claim_deadline": "2027-03-31",
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "bhuntr",
+   "contest"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "contest",
+   "prize_twd": 93000
+  },
+  "refs": [
+   "bhuntr:lamresearchsummercamp2027"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "bhuntr",
+  "sources": [
+   {
+    "name": "bhuntr",
+    "url": "https://bhuntr.com/tw/competitions/lamresearchsummercamp2027",
+    "ref": "lamresearchsummercamp2027",
+    "value": "總獎金 NT$9.3 萬",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "Vernacular AI Architecture 傳統在地建築 × AI 國際建築競賽",
+  "provider": "Archibest",
+  "description": null,
+  "value": "總獎金 US$10,000",
+  "url": "https://bhuntr.com/tw/competitions/8mdj10b2y6hkpu0v93",
+  "claim_deadline": "2026-12-31",
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "bhuntr",
+   "contest"
+  ],
+  "score": null,
+  "prize_usd": 10000,
+  "eligibility": null,
+  "extra": {
+   "kind": "contest",
+   "official_url": "https://archibestcompetitions.com/competitions/4"
+  },
+  "refs": [
+   "bhuntr:8mdj10b2y6hkpu0v93"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "bhuntr",
+  "sources": [
+   {
+    "name": "bhuntr",
+    "url": "https://bhuntr.com/tw/competitions/8mdj10b2y6hkpu0v93",
+    "ref": "8mdj10b2y6hkpu0v93",
+    "value": "總獎金 US$10,000",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "2026 三好AI創新應用競賽",
+  "provider": "佛光大學、佛光山叢林學院",
+  "description": null,
+  "value": "總獎金 NT$36 萬",
+  "url": "https://bhuntr.com/tw/competitions/cwcw1l15c05m6vxuu5",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "bhuntr",
+   "contest"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "contest",
+   "platform_end": "2026-12-16",
+   "prize_twd": 360000,
+   "official_url": "https://3goodai.fgu.edu.tw/"
+  },
+  "refs": [
+   "bhuntr:cwcw1l15c05m6vxuu5"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "bhuntr",
+  "sources": [
+   {
+    "name": "bhuntr",
+    "url": "https://bhuntr.com/tw/competitions/cwcw1l15c05m6vxuu5",
+    "ref": "cwcw1l15c05m6vxuu5",
+    "value": "總獎金 NT$36 萬",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "漫界beta AI創作漫畫",
+  "provider": "搜咖科技股份有限公司",
+  "description": null,
+  "value": "總獎金 NT$20 萬",
+  "url": "https://bhuntr.com/tw/competitions/t6luo6smog0io5p7wq",
+  "claim_deadline": "2027-02-15",
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "bhuntr",
+   "contest"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "contest",
+   "prize_twd": 200000
+  },
+  "refs": [
+   "bhuntr:t6luo6smog0io5p7wq"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "bhuntr",
+  "sources": [
+   {
+    "name": "bhuntr",
+    "url": "https://bhuntr.com/tw/competitions/t6luo6smog0io5p7wq",
+    "ref": "t6luo6smog0io5p7wq",
+    "value": "總獎金 NT$20 萬",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "法國皇家 AI for Pets 創新徵件計畫",
+  "provider": "獎金獵人",
+  "description": null,
+  "value": "總獎金 NT$100 萬，首獎 NT$40 萬",
+  "url": "https://bhuntr.com/tw/competitions/AIforPets",
+  "claim_deadline": "2027-01-06",
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "bhuntr",
+   "contest"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "contest",
+   "prize_twd": 1000000
+  },
+  "refs": [
+   "bhuntr:AIforPets"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "bhuntr",
+  "sources": [
+   {
+    "name": "bhuntr",
+    "url": "https://bhuntr.com/tw/competitions/AIforPets",
+    "ref": "AIforPets",
+    "value": "總獎金 NT$100 萬，首獎 NT$40 萬",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "AI Gaudí｜The Gaudí Nexus 高迪主題AI建築競賽",
+  "provider": "Archademy",
+  "description": null,
+  "value": "總獎金 US$10,000",
+  "url": "https://bhuntr.com/tw/competitions/yt548k1v5jrvlzlws7",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "bhuntr",
+   "contest"
+  ],
+  "score": null,
+  "prize_usd": 10000,
+  "eligibility": null,
+  "extra": {
+   "kind": "contest"
+  },
+  "refs": [
+   "bhuntr:yt548k1v5jrvlzlws7"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "bhuntr",
+  "sources": [
+   {
+    "name": "bhuntr",
+    "url": "https://bhuntr.com/tw/competitions/yt548k1v5jrvlzlws7",
+    "ref": "yt548k1v5jrvlzlws7",
+    "value": "總獎金 US$10,000",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "2027 TSMC IT CareerHack 第8屆 台積電校園黑客松",
+  "provider": "台積電 IT",
+  "description": null,
+  "value": null,
+  "url": "https://bhuntr.com/tw/competitions/5y65s67d4cen0lu3ew",
+  "claim_deadline": "2026-12-27",
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "bhuntr",
+   "contest"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "contest"
+  },
+  "refs": [
+   "bhuntr:5y65s67d4cen0lu3ew"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "bhuntr",
+  "sources": [
+   {
+    "name": "bhuntr",
+    "url": "https://bhuntr.com/tw/competitions/5y65s67d4cen0lu3ew",
+    "ref": "5y65s67d4cen0lu3ew",
+    "value": null,
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ }
+]

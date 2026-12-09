@@ -1,0 +1,423 @@
+[
+ {
+  "category": "grant",
+  "title": "EPSRC AI ICURe Engage - January 2027",
+  "provider": "EPSRC",
+  "description": null,
+  "value": null,
+  "url": "https://iuk-business-connect.org.uk/opportunities/epsrc-ai-icure-engage-january-2027/",
+  "claim_deadline": "2026-12-10",
+  "validity": null,
+  "starts_at": "2026-10-29",
+  "ends_at": null,
+  "region": [
+   "uk"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "uk-grant",
+   "innovate-uk"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "grant",
+   "license": "unknown",
+   "region_raw": "uk",
+   "ai_specific": true,
+   "deadline_local": "10/12/2026 11:59pm",
+   "funder": "EPSRC",
+   "opportunity_type": "Business growth , Funding , Training and resources",
+   "platform": "Innovate UK Business Connect"
+  },
+  "refs": [
+   "innovate_uk:bc-epsrc-ai-icure-engage-january-2027"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "innovate_uk",
+  "sources": [
+   {
+    "name": "innovate_uk",
+    "url": "https://iuk-business-connect.org.uk/opportunities/epsrc-ai-icure-engage-january-2027/",
+    "ref": "bc-epsrc-ai-icure-engage-january-2027",
+    "value": null,
+    "verified_at": null,
+    "status": "open",
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "grant",
+  "title": "EIT Health: Innovation Validation Call 2027",
+  "provider": "Horizon Europe",
+  "description": null,
+  "value": "每案最高 €850,000",
+  "url": "https://iuk-business-connect.org.uk/opportunities/eit-health-innovation-validation-call-2027/",
+  "claim_deadline": "2027-01-13",
+  "validity": null,
+  "starts_at": "2026-10-14",
+  "ends_at": null,
+  "region": [
+   "europe"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "uk-grant",
+   "innovate-uk"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "grant",
+   "license": "unknown",
+   "region_raw": "europe",
+   "ai_specific": false,
+   "deadline_local": "13/01/2027 3:00pm",
+   "amount": 850000,
+   "currency": "EUR",
+   "funder": "Horizon Europe",
+   "opportunity_type": "Collaboration , Funding",
+   "platform": "Innovate UK Business Connect"
+  },
+  "refs": [
+   "innovate_uk:bc-eit-health-innovation-validation-call-2027"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "innovate_uk",
+  "sources": [
+   {
+    "name": "innovate_uk",
+    "url": "https://iuk-business-connect.org.uk/opportunities/eit-health-innovation-validation-call-2027/",
+    "ref": "bc-eit-health-innovation-validation-call-2027",
+    "value": "每案最高 €850,000",
+    "verified_at": null,
+    "status": "open",
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "grant",
+  "title": "EIT AI & Robotics Community: Factory X",
+  "provider": "Horizon Europe",
+  "description": null,
+  "value": "每案 €500,000–€900,000",
+  "url": "https://iuk-business-connect.org.uk/opportunities/eit-ai-robotics-community-factory-x/",
+  "claim_deadline": "2027-01-18",
+  "validity": null,
+  "starts_at": "2026-11-23",
+  "ends_at": null,
+  "region": [
+   "europe"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "uk-grant",
+   "innovate-uk"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "grant",
+   "license": "unknown",
+   "region_raw": "europe",
+   "ai_specific": true,
+   "deadline_local": "18/01/2027 4:00pm",
+   "amount": 900000,
+   "currency": "EUR",
+   "funder": "Horizon Europe",
+   "opportunity_type": "Collaboration , Funding",
+   "platform": "Innovate UK Business Connect"
+  },
+  "refs": [
+   "innovate_uk:bc-eit-ai-robotics-community-factory-x"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "innovate_uk",
+  "sources": [
+   {
+    "name": "innovate_uk",
+    "url": "https://iuk-business-connect.org.uk/opportunities/eit-ai-robotics-community-factory-x/",
+    "ref": "bc-eit-ai-robotics-community-factory-x",
+    "value": "每案 €500,000–€900,000",
+    "verified_at": null,
+    "status": "open",
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "grant",
+  "title": "EPSRC AI ICURe Discover Sprint - February 2027",
+  "provider": "EPSRC",
+  "description": null,
+  "value": "最高 £2,500",
+  "url": "https://iuk-business-connect.org.uk/opportunities/epsrc-ai-icure-discover-sprint-february-2027/",
+  "claim_deadline": "2027-01-18",
+  "validity": null,
+  "starts_at": "2026-12-07",
+  "ends_at": null,
+  "region": [
+   "uk"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "uk-grant",
+   "innovate-uk"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "grant",
+   "license": "unknown",
+   "region_raw": "uk",
+   "ai_specific": true,
+   "deadline_local": "18/01/2027 11:59pm",
+   "amount": 2500,
+   "currency": "GBP",
+   "funder": "EPSRC",
+   "opportunity_type": "Business growth , Funding , Training and resources",
+   "platform": "Innovate UK Business Connect"
+  },
+  "refs": [
+   "innovate_uk:bc-epsrc-ai-icure-discover-sprint-february-2027"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "innovate_uk",
+  "sources": [
+   {
+    "name": "innovate_uk",
+    "url": "https://iuk-business-connect.org.uk/opportunities/epsrc-ai-icure-discover-sprint-february-2027/",
+    "ref": "bc-epsrc-ai-icure-discover-sprint-february-2027",
+    "value": "最高 £2,500",
+    "verified_at": null,
+    "status": "open",
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "grant",
+  "title": "Increasing Energy Efficiency of AI Systems Strand 1: emerging technologies",
+  "provider": "Innovate UK",
+  "description": null,
+  "value": "每案 £100,000–£500,000",
+  "url": "https://iuk-business-connect.org.uk/opportunities/increasing-energy-efficiency-of-ai-systems-strand-1-emerging-technologies/",
+  "claim_deadline": "2027-01-20",
+  "validity": null,
+  "starts_at": "2026-11-24",
+  "ends_at": null,
+  "region": [
+   "uk"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "uk-grant",
+   "innovate-uk"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "grant",
+   "license": "unknown",
+   "region_raw": "uk",
+   "ai_specific": true,
+   "deadline_local": "20/01/2027 11:00am",
+   "amount": 500000,
+   "currency": "GBP",
+   "funder": "Innovate UK",
+   "opportunity_type": "Funding",
+   "platform": "Innovate UK Business Connect",
+   "ifs_competition_id": "2623",
+   "apply_url": "https://apply-for-innovation-funding.service.gov.uk/competition/2623/overview/56eca707-9b29-493a-b192-a2b19bcdf7ce"
+  },
+  "refs": [
+   "innovate_uk:2623"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "innovate_uk",
+  "sources": [
+   {
+    "name": "innovate_uk",
+    "url": "https://iuk-business-connect.org.uk/opportunities/increasing-energy-efficiency-of-ai-systems-strand-1-emerging-technologies/",
+    "ref": "2623",
+    "value": "每案 £100,000–£500,000",
+    "verified_at": null,
+    "status": "open",
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "grant",
+  "title": "Increasing Energy Efficiency of AI Systems Strand 2: ready to accelerate",
+  "provider": "Innovate UK",
+  "description": null,
+  "value": "每案 £1M–£3M",
+  "url": "https://iuk-business-connect.org.uk/opportunities/increasing-energy-efficiency-of-ai-systems-strand-2/",
+  "claim_deadline": "2027-01-20",
+  "validity": null,
+  "starts_at": "2026-11-24",
+  "ends_at": null,
+  "region": [
+   "uk"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "uk-grant",
+   "innovate-uk"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "grant",
+   "license": "unknown",
+   "region_raw": "uk",
+   "ai_specific": true,
+   "deadline_local": "20/01/2027 11:00am",
+   "amount": 3000000,
+   "currency": "GBP",
+   "funder": "Innovate UK",
+   "opportunity_type": "Collaboration , Funding",
+   "platform": "Innovate UK Business Connect",
+   "ifs_competition_id": "2624",
+   "apply_url": "https://apply-for-innovation-funding.service.gov.uk/competition/2624/overview/0d597772-a841-4b82-ab80-51c09cda2206"
+  },
+  "refs": [
+   "innovate_uk:2624"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "innovate_uk",
+  "sources": [
+   {
+    "name": "innovate_uk",
+    "url": "https://iuk-business-connect.org.uk/opportunities/increasing-energy-efficiency-of-ai-systems-strand-2/",
+    "ref": "2624",
+    "value": "每案 £1M–£3M",
+    "verified_at": null,
+    "status": "open",
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "grant",
+  "title": "ARIA: Safeguarded AI - Cybersecurity",
+  "provider": "ARIA",
+  "description": null,
+  "value": "每案 £2.5M–£3.5M",
+  "url": "https://iuk-business-connect.org.uk/opportunities/aria-safeguarded-ai-cybersecurity-rolling-call/",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "uk"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "uk-grant",
+   "innovate-uk"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "grant",
+   "license": "unknown",
+   "region_raw": "uk",
+   "ai_specific": true,
+   "amount": 3500000,
+   "currency": "GBP",
+   "funder": "ARIA",
+   "opportunity_type": "Collaboration , Commercial challenges , Contracts & procurement , Funding",
+   "platform": "Innovate UK Business Connect"
+  },
+  "refs": [
+   "innovate_uk:bc-aria-safeguarded-ai-cybersecurity-rolling-call"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "innovate_uk",
+  "sources": [
+   {
+    "name": "innovate_uk",
+    "url": "https://iuk-business-connect.org.uk/opportunities/aria-safeguarded-ai-cybersecurity-rolling-call/",
+    "ref": "bc-aria-safeguarded-ai-cybersecurity-rolling-call",
+    "value": "每案 £2.5M–£3.5M",
+    "verified_at": null,
+    "status": "open",
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ }
+]

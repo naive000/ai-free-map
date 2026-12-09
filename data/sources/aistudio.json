@@ -1,0 +1,117 @@
+[
+ {
+  "category": "hackathon",
+  "title": "千言数据集：对话共指消解评测",
+  "provider": "飛槳 AI Studio",
+  "description": null,
+  "value": "千言定制大礼包",
+  "url": "https://aistudio.baidu.com/competition/detail/550/0/introduction",
+  "claim_deadline": "2026-12-31",
+  "validity": null,
+  "starts_at": "2022-10-13",
+  "ends_at": "2026-12-31",
+  "region": [
+   "china"
+  ],
+  "mode": "online",
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "aistudio",
+   "china",
+   "对话共指消解"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "contest",
+   "platform": "飛槳 AI Studio",
+   "deadline_kind": "end",
+   "process": "报名中",
+   "match_type": 4,
+   "reward_text": "千言定制大礼包"
+  },
+  "refs": [
+   "aistudio:550"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aistudio",
+  "sources": [
+   {
+    "name": "aistudio",
+    "url": "https://aistudio.baidu.com/competition/detail/550/0/introduction",
+    "ref": "550",
+    "value": "千言定制大礼包",
+    "verified_at": null,
+    "status": "报名中",
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "野生动物目标检测挑战赛",
+  "provider": "飛槳 AI Studio",
+  "description": null,
+  "value": "神秘礼品",
+  "url": "https://aistudio.baidu.com/competition/detail/1407/0/introduction",
+  "claim_deadline": "2026-12-31",
+  "validity": null,
+  "starts_at": "2025-10-14",
+  "ends_at": "2026-12-31",
+  "region": [
+   "china"
+  ],
+  "mode": "online",
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "aistudio",
+   "china",
+   "cv",
+   "目标检测"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "contest",
+   "platform": "飛槳 AI Studio",
+   "deadline_kind": "end",
+   "process": "报名中",
+   "match_type": 1,
+   "reward_text": "神秘礼品"
+  },
+  "refs": [
+   "aistudio:1407"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "aistudio",
+  "sources": [
+   {
+    "name": "aistudio",
+    "url": "https://aistudio.baidu.com/competition/detail/1407/0/introduction",
+    "ref": "1407",
+    "value": "神秘礼品",
+    "verified_at": null,
+    "status": "报名中",
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ }
+]

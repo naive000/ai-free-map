@@ -1,0 +1,1370 @@
+[
+ {
+  "category": "grant",
+  "title": "YOLO AI影像辨識與3D產品設計工程師培訓班第01期",
+  "provider": "新竹市電腦商業同業公會",
+  "description": null,
+  "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+  "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=FFA5543D8FB742658206E65BD0025927",
+  "claim_deadline": "2026-12-24",
+  "validity": null,
+  "starts_at": "2026-12-30",
+  "ends_at": "2027-03-31",
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": "新竹市 民族路31號10-11樓",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "training",
+   "taiwan-gov"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "15–29 歲本國籍失業或待業青年；每人限參加一次",
+  "extra": {
+   "kind": "training",
+   "license": "gov-open",
+   "class_starts": "2026-12-30",
+   "fee": "80388 元 （學員自付額10000元）",
+   "hours": "412 小時",
+   "branch": "勞動力發展署桃竹苗分署",
+   "signup_window": "115/01/01 ～ 115/12/24"
+  },
+  "refs": [
+   "ttms:FFA5543D8FB742658206E65BD0025927"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "ttms",
+  "sources": [
+   {
+    "name": "ttms",
+    "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=FFA5543D8FB742658206E65BD0025927",
+    "ref": "FFA5543D8FB742658206E65BD0025927",
+    "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "grant",
+  "title": "AI智慧應用開發實戰養成班(第12梯次)第12期",
+  "provider": "財團法人商業發展研究院",
+  "description": null,
+  "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+  "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=4491CDB440ED4A19BD29BD25D8087C82",
+  "claim_deadline": "2026-12-24",
+  "validity": null,
+  "starts_at": "2026-12-29",
+  "ends_at": "2027-05-06",
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": "桃園市 復興路46號8-9樓",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "training",
+   "taiwan-gov"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "15–29 歲本國籍失業或待業青年；每人限參加一次",
+  "extra": {
+   "kind": "training",
+   "license": "gov-open",
+   "class_starts": "2026-12-29",
+   "fee": "82502 元 （學員自付額10000元）",
+   "hours": "462 小時",
+   "branch": "勞動力發展署桃竹苗分署",
+   "signup_window": "115/04/01 ～ 115/12/24 （以向訓練單位報名順序為準，額滿為止）"
+  },
+  "refs": [
+   "ttms:4491CDB440ED4A19BD29BD25D8087C82"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "ttms",
+  "sources": [
+   {
+    "name": "ttms",
+    "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=4491CDB440ED4A19BD29BD25D8087C82",
+    "ref": "4491CDB440ED4A19BD29BD25D8087C82",
+    "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "grant",
+  "title": "企業數位轉型AI自動化數據應用人才培訓第01期",
+  "provider": "華梵學校財團法人華梵大學",
+  "description": null,
+  "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+  "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=494F76964191403FA13C9ABB06EB947D",
+  "claim_deadline": "2026-12-20",
+  "validity": null,
+  "starts_at": "2026-12-22",
+  "ends_at": "2027-03-02",
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": "臺中市 綠川西街135號12樓之1(福爾摩沙雲創基地)",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "training",
+   "taiwan-gov"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "15–29 歲本國籍失業或待業青年；每人限參加一次",
+  "extra": {
+   "kind": "training",
+   "license": "gov-open",
+   "class_starts": "2026-12-22",
+   "fee": "76540 元 （學員自付額10000元）",
+   "hours": "280 小時",
+   "branch": "勞動力發展署中彰投分署",
+   "signup_window": "115/06/01 ～ 115/12/20"
+  },
+  "refs": [
+   "ttms:494F76964191403FA13C9ABB06EB947D"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "ttms",
+  "sources": [
+   {
+    "name": "ttms",
+    "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=494F76964191403FA13C9ABB06EB947D",
+    "ref": "494F76964191403FA13C9ABB06EB947D",
+    "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "grant",
+  "title": "SMIL 故事繪本與 AI個人出版自動化專業人員培訓班第01期",
+  "provider": "國立臺中教育大學",
+  "description": null,
+  "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+  "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=F9765464BFA548C1A6EAF919CD86FFAA",
+  "claim_deadline": "2027-01-09",
+  "validity": null,
+  "starts_at": "2026-12-30",
+  "ends_at": "2027-03-18",
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": "臺中市 台中市西區向上路一段六號",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "training",
+   "taiwan-gov"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "15–29 歲本國籍失業或待業青年；每人限參加一次",
+  "extra": {
+   "kind": "training",
+   "license": "gov-open",
+   "class_starts": "2026-12-30",
+   "fee": "74571 元 （學員自付額10000元）",
+   "hours": "400 小時",
+   "branch": "勞動力發展署中彰投分署",
+   "signup_window": "115/06/01 ～ 116/01/09"
+  },
+  "refs": [
+   "ttms:F9765464BFA548C1A6EAF919CD86FFAA"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "ttms",
+  "sources": [
+   {
+    "name": "ttms",
+    "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=F9765464BFA548C1A6EAF919CD86FFAA",
+    "ref": "F9765464BFA548C1A6EAF919CD86FFAA",
+    "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "grant",
+  "title": "企業數位轉型AI自動化數據應用人才培訓第02期",
+  "provider": "華梵學校財團法人華梵大學",
+  "description": null,
+  "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+  "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=1AC6B976B0A840B7A5D85B3EB08D8735",
+  "claim_deadline": "2026-12-16",
+  "validity": null,
+  "starts_at": "2026-12-17",
+  "ends_at": "2027-02-25",
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": "臺南市 中山路147號4樓(文化大學推廣中心台南校分部一般教室404)",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "training",
+   "taiwan-gov"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "15–29 歲本國籍失業或待業青年；每人限參加一次",
+  "extra": {
+   "kind": "training",
+   "license": "gov-open",
+   "class_starts": "2026-12-17",
+   "fee": "69918 元 （學員自付額10000元）",
+   "hours": "280 小時",
+   "branch": "勞動力發展署雲嘉南分署",
+   "signup_window": "115/06/15 ～ 115/12/16"
+  },
+  "refs": [
+   "ttms:1AC6B976B0A840B7A5D85B3EB08D8735"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "ttms",
+  "sources": [
+   {
+    "name": "ttms",
+    "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=1AC6B976B0A840B7A5D85B3EB08D8735",
+    "ref": "1AC6B976B0A840B7A5D85B3EB08D8735",
+    "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "grant",
+  "title": "企業數位轉型AI自動化數據應用人才培訓第01期",
+  "provider": "華梵學校財團法人華梵大學",
+  "description": null,
+  "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+  "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=C5AA5663CF314E928359C7A9E4B9AD9C",
+  "claim_deadline": "2026-12-26",
+  "validity": null,
+  "starts_at": "2026-12-28",
+  "ends_at": "2027-03-05",
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": "高雄市 中正四路215號3樓",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "training",
+   "taiwan-gov"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "15–29 歲本國籍失業或待業青年；每人限參加一次",
+  "extra": {
+   "kind": "training",
+   "license": "gov-open",
+   "class_starts": "2026-12-28",
+   "fee": "70000 元 （學員自付額10000元）",
+   "hours": "280 小時",
+   "branch": "勞動力發展署高屏澎東分署",
+   "signup_window": "115/06/22 ～ 115/12/26 （以向訓練單位報名順序為準，額滿為止）"
+  },
+  "refs": [
+   "ttms:C5AA5663CF314E928359C7A9E4B9AD9C"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "ttms",
+  "sources": [
+   {
+    "name": "ttms",
+    "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=C5AA5663CF314E928359C7A9E4B9AD9C",
+    "ref": "C5AA5663CF314E928359C7A9E4B9AD9C",
+    "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "grant",
+  "title": "智慧化數位商務：AI 自動化整合與全通路營運專班第02期",
+  "provider": "臺南市直轄市電腦商業同業公會",
+  "description": null,
+  "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+  "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=A9CDC886D11E4219A2B7CFE31FF93D6C",
+  "claim_deadline": "2026-12-29",
+  "validity": null,
+  "starts_at": "2026-12-31",
+  "ends_at": "2027-03-11",
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": "臺南市 中山東路430號4F4B教室",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "training",
+   "taiwan-gov"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "15–29 歲本國籍失業或待業青年；每人限參加一次",
+  "extra": {
+   "kind": "training",
+   "license": "gov-open",
+   "class_starts": "2026-12-31",
+   "fee": "51484 元 （學員自付額10000元）",
+   "hours": "304 小時",
+   "branch": "勞動力發展署雲嘉南分署",
+   "signup_window": "115/06/30 ～ 115/12/29 （以向訓練單位報名順序為準，額滿為止）"
+  },
+  "refs": [
+   "ttms:A9CDC886D11E4219A2B7CFE31FF93D6C"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "ttms",
+  "sources": [
+   {
+    "name": "ttms",
+    "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=A9CDC886D11E4219A2B7CFE31FF93D6C",
+    "ref": "A9CDC886D11E4219A2B7CFE31FF93D6C",
+    "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "grant",
+  "title": "生成式AI數位行銷實戰班第02期",
+  "provider": "中國文化大學",
+  "description": null,
+  "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+  "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=3D58CE1A95B344EF8BDCFAD5FA5904E1",
+  "claim_deadline": "2026-12-10",
+  "validity": null,
+  "starts_at": "2026-12-16",
+  "ends_at": "2027-02-19",
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": "臺南市 中山路147號4樓 402教室",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "training",
+   "taiwan-gov"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "15–29 歲本國籍失業或待業青年；每人限參加一次",
+  "extra": {
+   "kind": "training",
+   "license": "gov-open",
+   "class_starts": "2026-12-16",
+   "fee": "41140 元 （學員自付額10000元）",
+   "hours": "242 小時",
+   "branch": "勞動力發展署雲嘉南分署",
+   "signup_window": "115/07/01 ～ 115/12/10"
+  },
+  "refs": [
+   "ttms:3D58CE1A95B344EF8BDCFAD5FA5904E1"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "ttms",
+  "sources": [
+   {
+    "name": "ttms",
+    "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=3D58CE1A95B344EF8BDCFAD5FA5904E1",
+    "ref": "3D58CE1A95B344EF8BDCFAD5FA5904E1",
+    "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "grant",
+  "title": "生成式AI與AI Agent實戰班(第1梯次)第01期",
+  "provider": "華梵學校財團法人華梵大學",
+  "description": null,
+  "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+  "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=2D28A5A7C3FF450DA67DC63BDDA41D0B",
+  "claim_deadline": "2026-12-16",
+  "validity": null,
+  "starts_at": "2026-12-18",
+  "ends_at": "2027-03-10",
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": "新北市 文化路二段242號6樓(華梵大學新北板橋中心)",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "training",
+   "taiwan-gov"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "15–29 歲本國籍失業或待業青年；每人限參加一次",
+  "extra": {
+   "kind": "training",
+   "license": "gov-open",
+   "class_starts": "2026-12-18",
+   "fee": "65438 元 （學員自付額10000元）",
+   "hours": "400 小時",
+   "branch": "勞動力發展署北基宜花金馬分署",
+   "signup_window": "115/07/01 ～ 115/12/16 （以向訓練單位報名順序為準，額滿為止）"
+  },
+  "refs": [
+   "ttms:2D28A5A7C3FF450DA67DC63BDDA41D0B"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "ttms",
+  "sources": [
+   {
+    "name": "ttms",
+    "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=2D28A5A7C3FF450DA67DC63BDDA41D0B",
+    "ref": "2D28A5A7C3FF450DA67DC63BDDA41D0B",
+    "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "grant",
+  "title": "廠區智慧AI監測與城市基礎設施數位化養成班第01期",
+  "provider": "財團法人工業技術研究院",
+  "description": null,
+  "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+  "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=FD0C7D8C25A14ABCB275E00CD3A8A70B",
+  "claim_deadline": "2026-12-16",
+  "validity": null,
+  "starts_at": "2026-12-22",
+  "ends_at": "2027-02-23",
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": "高雄市 一心一路243號4樓",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "training",
+   "taiwan-gov"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "15–29 歲本國籍失業或待業青年；每人限參加一次",
+  "extra": {
+   "kind": "training",
+   "license": "gov-open",
+   "class_starts": "2026-12-22",
+   "fee": "60000 元 （學員自付額10000元）",
+   "hours": "234 小時",
+   "branch": "勞動力發展署高屏澎東分署",
+   "signup_window": "115/07/01 ～ 115/12/16"
+  },
+  "refs": [
+   "ttms:FD0C7D8C25A14ABCB275E00CD3A8A70B"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "ttms",
+  "sources": [
+   {
+    "name": "ttms",
+    "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=FD0C7D8C25A14ABCB275E00CD3A8A70B",
+    "ref": "FD0C7D8C25A14ABCB275E00CD3A8A70B",
+    "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "grant",
+  "title": "AI與遊戲開發製作實戰班第01期",
+  "provider": "華梵學校財團法人華梵大學",
+  "description": null,
+  "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+  "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=81AD4288C5094B9A99CC243AC4C5104A",
+  "claim_deadline": "2026-12-19",
+  "validity": null,
+  "starts_at": "2026-12-21",
+  "ends_at": "2027-02-24",
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": "高雄市 博愛一路287號9樓",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "training",
+   "taiwan-gov"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "15–29 歲本國籍失業或待業青年；每人限參加一次",
+  "extra": {
+   "kind": "training",
+   "license": "gov-open",
+   "class_starts": "2026-12-21",
+   "fee": "65000 元 （學員自付額10000元）",
+   "hours": "288 小時",
+   "branch": "勞動力發展署高屏澎東分署",
+   "signup_window": "115/07/01 ～ 115/12/19 （以向訓練單位報名順序為準，額滿為止）"
+  },
+  "refs": [
+   "ttms:81AD4288C5094B9A99CC243AC4C5104A"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "ttms",
+  "sources": [
+   {
+    "name": "ttms",
+    "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=81AD4288C5094B9A99CC243AC4C5104A",
+    "ref": "81AD4288C5094B9A99CC243AC4C5104A",
+    "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "grant",
+  "title": "企業AI資安防護實戰人才養成班第01期",
+  "provider": "財團法人工業技術研究院",
+  "description": null,
+  "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+  "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=8F45062A6C424CDA8AA2F22117DAFC47",
+  "claim_deadline": "2026-12-19",
+  "validity": null,
+  "starts_at": "2026-12-22",
+  "ends_at": "2027-02-16",
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": "高雄市 博愛一路391號3F-1",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "training",
+   "taiwan-gov"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "15–29 歲本國籍失業或待業青年；每人限參加一次",
+  "extra": {
+   "kind": "training",
+   "license": "gov-open",
+   "class_starts": "2026-12-22",
+   "fee": "85000 元 （學員自付額10000元）",
+   "hours": "184 小時",
+   "branch": "勞動力發展署高屏澎東分署",
+   "signup_window": "115/07/01 ～ 115/12/19 （以向訓練單位報名順序為準，額滿為止）"
+  },
+  "refs": [
+   "ttms:8F45062A6C424CDA8AA2F22117DAFC47"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "ttms",
+  "sources": [
+   {
+    "name": "ttms",
+    "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=8F45062A6C424CDA8AA2F22117DAFC47",
+    "ref": "8F45062A6C424CDA8AA2F22117DAFC47",
+    "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "grant",
+  "title": "AI Agent跨領域應用與AI企業自動化實務班第01期",
+  "provider": "國立高雄科技大學",
+  "description": null,
+  "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+  "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=8E017AC3811943F2BC1DF3537EF2677C",
+  "claim_deadline": "2026-12-22",
+  "validity": null,
+  "starts_at": "2026-12-28",
+  "ends_at": "2027-02-22",
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": "高雄市 建工路415號",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "training",
+   "taiwan-gov"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "15–29 歲本國籍失業或待業青年；每人限參加一次",
+  "extra": {
+   "kind": "training",
+   "license": "gov-open",
+   "class_starts": "2026-12-28",
+   "fee": "70000 元 （學員自付額10000元）",
+   "hours": "245 小時",
+   "branch": "勞動力發展署高屏澎東分署",
+   "signup_window": "115/07/01 ～ 115/12/22"
+  },
+  "refs": [
+   "ttms:8E017AC3811943F2BC1DF3537EF2677C"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "ttms",
+  "sources": [
+   {
+    "name": "ttms",
+    "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=8E017AC3811943F2BC1DF3537EF2677C",
+    "ref": "8E017AC3811943F2BC1DF3537EF2677C",
+    "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "grant",
+  "title": "AI應用與數據分析師人才養成班第01期",
+  "provider": "國立高雄科技大學",
+  "description": null,
+  "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+  "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=A027053AD460459A8530AB5CEAA65203",
+  "claim_deadline": "2026-12-25",
+  "validity": null,
+  "starts_at": "2026-12-28",
+  "ends_at": "2027-03-03",
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": "高雄市 建工路415號",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "training",
+   "taiwan-gov"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "15–29 歲本國籍失業或待業青年；每人限參加一次",
+  "extra": {
+   "kind": "training",
+   "license": "gov-open",
+   "class_starts": "2026-12-28",
+   "fee": "65000 元 （學員自付額10000元）",
+   "hours": "240 小時",
+   "branch": "勞動力發展署高屏澎東分署",
+   "signup_window": "115/07/01 ～ 115/12/25"
+  },
+  "refs": [
+   "ttms:A027053AD460459A8530AB5CEAA65203"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "ttms",
+  "sources": [
+   {
+    "name": "ttms",
+    "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=A027053AD460459A8530AB5CEAA65203",
+    "ref": "A027053AD460459A8530AB5CEAA65203",
+    "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "grant",
+  "title": "AI與大數據應用開發實戰養成班(第12梯次)第12期",
+  "provider": "財團法人工業技術研究院",
+  "description": null,
+  "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+  "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=A8C8147882AD49B2800962FDC605B353",
+  "claim_deadline": "2026-12-25",
+  "validity": null,
+  "starts_at": "2026-12-29",
+  "ends_at": "2027-03-24",
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": "臺北市 和平東路一段155號4樓(中國文化⼤學推 廣教育部⼤安分部)",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "training",
+   "taiwan-gov"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "15–29 歲本國籍失業或待業青年；每人限參加一次",
+  "extra": {
+   "kind": "training",
+   "license": "gov-open",
+   "class_starts": "2026-12-29",
+   "fee": "85600 元 （學員自付額10000元）",
+   "hours": "350 小時",
+   "branch": "勞動力發展署北基宜花金馬分署",
+   "signup_window": "115/07/01 ～ 115/12/25 （以向訓練單位報名順序為準，額滿為止）"
+  },
+  "refs": [
+   "ttms:A8C8147882AD49B2800962FDC605B353"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "ttms",
+  "sources": [
+   {
+    "name": "ttms",
+    "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=A8C8147882AD49B2800962FDC605B353",
+    "ref": "A8C8147882AD49B2800962FDC605B353",
+    "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "grant",
+  "title": "AI邊緣運算與智慧監控實務班第01期",
+  "provider": "國立高雄師範大學",
+  "description": null,
+  "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+  "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=8A6D893F2E594ED7A7DC6329F9A36689",
+  "claim_deadline": "2026-12-26",
+  "validity": null,
+  "starts_at": "2026-12-28",
+  "ends_at": "2027-02-18",
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": "高雄市 和平一路116號",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "training",
+   "taiwan-gov"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "15–29 歲本國籍失業或待業青年；每人限參加一次",
+  "extra": {
+   "kind": "training",
+   "license": "gov-open",
+   "class_starts": "2026-12-28",
+   "fee": "70000 元 （學員自付額10000元）",
+   "hours": "231 小時",
+   "branch": "勞動力發展署高屏澎東分署",
+   "signup_window": "115/07/01 ～ 115/12/26"
+  },
+  "refs": [
+   "ttms:8A6D893F2E594ED7A7DC6329F9A36689"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "ttms",
+  "sources": [
+   {
+    "name": "ttms",
+    "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=8A6D893F2E594ED7A7DC6329F9A36689",
+    "ref": "8A6D893F2E594ED7A7DC6329F9A36689",
+    "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "grant",
+  "title": "AI Agent 智慧行銷暨國際電商自動化實戰班第01期",
+  "provider": "僑光科大",
+  "description": null,
+  "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+  "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=D4CDCA6114234AE4A7ECC0100DA1D5FA",
+  "claim_deadline": "2026-12-31",
+  "validity": null,
+  "starts_at": "2026-12-29",
+  "ends_at": "2027-04-13",
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": "臺中市 僑光路100號",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "training",
+   "taiwan-gov"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "15–29 歲本國籍失業或待業青年；每人限參加一次",
+  "extra": {
+   "kind": "training",
+   "license": "gov-open",
+   "class_starts": "2026-12-29",
+   "fee": "63400 元 （學員自付額10000元）",
+   "hours": "400 小時",
+   "branch": "勞動力發展署中彰投分署",
+   "signup_window": "115/07/01 ～ 115/12/31 （以向訓練單位報名順序為準，額滿為止）"
+  },
+  "refs": [
+   "ttms:D4CDCA6114234AE4A7ECC0100DA1D5FA"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "ttms",
+  "sources": [
+   {
+    "name": "ttms",
+    "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=D4CDCA6114234AE4A7ECC0100DA1D5FA",
+    "ref": "D4CDCA6114234AE4A7ECC0100DA1D5FA",
+    "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "grant",
+  "title": "AI行銷整合應用架構師實戰養成班(第2梯次)第02期",
+  "provider": "財團法人商業發展研究院",
+  "description": null,
+  "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+  "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=D4D99DC3310A46A8BEB76BB6B46F1084",
+  "claim_deadline": "2027-04-12",
+  "validity": null,
+  "starts_at": "2027-04-14",
+  "ends_at": "2027-07-23",
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": "桃園市 復興路46號8~9樓",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "training",
+   "taiwan-gov"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "15–29 歲本國籍失業或待業青年；每人限參加一次",
+  "extra": {
+   "kind": "training",
+   "license": "gov-open",
+   "class_starts": "2027-04-14",
+   "fee": "92432 元 （學員自付額10000元）",
+   "hours": "363 小時",
+   "branch": "勞動力發展署桃竹苗分署",
+   "signup_window": "115/10/01 ～ 116/04/12 （以向訓練單位報名順序為準，額滿為止）"
+  },
+  "refs": [
+   "ttms:D4D99DC3310A46A8BEB76BB6B46F1084"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "ttms",
+  "sources": [
+   {
+    "name": "ttms",
+    "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=D4D99DC3310A46A8BEB76BB6B46F1084",
+    "ref": "D4D99DC3310A46A8BEB76BB6B46F1084",
+    "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "grant",
+  "title": "AI智慧應用開發實戰養成班(第13梯次)第13期",
+  "provider": "財團法人商業發展研究院",
+  "description": null,
+  "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+  "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=9229BF41BBFA4153B281D2BECB615CEF",
+  "claim_deadline": "2027-04-16",
+  "validity": null,
+  "starts_at": "2027-04-20",
+  "ends_at": "2027-08-20",
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": "桃園市 復興路46號8-9樓",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "training",
+   "taiwan-gov"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "15–29 歲本國籍失業或待業青年；每人限參加一次",
+  "extra": {
+   "kind": "training",
+   "license": "gov-open",
+   "class_starts": "2027-04-20",
+   "fee": "94720 元 （學員自付額10000元）",
+   "hours": "462 小時",
+   "branch": "勞動力發展署桃竹苗分署",
+   "signup_window": "115/10/01 ～ 116/04/16 （以向訓練單位報名順序為準，額滿為止）"
+  },
+  "refs": [
+   "ttms:9229BF41BBFA4153B281D2BECB615CEF"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "ttms",
+  "sources": [
+   {
+    "name": "ttms",
+    "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=9229BF41BBFA4153B281D2BECB615CEF",
+    "ref": "9229BF41BBFA4153B281D2BECB615CEF",
+    "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "grant",
+  "title": "AI智慧應用開發實戰養成班(第14梯次)第14期",
+  "provider": "財團法人商業發展研究院",
+  "description": null,
+  "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+  "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=F8BCD62199EA47349595E07DAD71107F",
+  "claim_deadline": "2027-06-18",
+  "validity": null,
+  "starts_at": "2027-06-22",
+  "ends_at": "2027-10-22",
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": "桃園市 復興路46號8-9樓",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "training",
+   "taiwan-gov"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "15–29 歲本國籍失業或待業青年；每人限參加一次",
+  "extra": {
+   "kind": "training",
+   "license": "gov-open",
+   "class_starts": "2027-06-22",
+   "fee": "94720 元 （學員自付額10000元）",
+   "hours": "462 小時",
+   "branch": "勞動力發展署桃竹苗分署",
+   "signup_window": "115/10/01 ～ 116/06/18 （以向訓練單位報名順序為準，額滿為止）"
+  },
+  "refs": [
+   "ttms:F8BCD62199EA47349595E07DAD71107F"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "ttms",
+  "sources": [
+   {
+    "name": "ttms",
+    "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=F8BCD62199EA47349595E07DAD71107F",
+    "ref": "F8BCD62199EA47349595E07DAD71107F",
+    "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "grant",
+  "title": "AI行銷整合應用架構師實戰養成班(第3梯次)第03期",
+  "provider": "財團法人商業發展研究院",
+  "description": null,
+  "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+  "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=99A71A739CC9431CBE1A9D6F51349830",
+  "claim_deadline": "2027-06-21",
+  "validity": null,
+  "starts_at": "2027-06-23",
+  "ends_at": "2027-10-01",
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": "桃園市 復興路46號8~9樓",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "training",
+   "taiwan-gov"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "15–29 歲本國籍失業或待業青年；每人限參加一次",
+  "extra": {
+   "kind": "training",
+   "license": "gov-open",
+   "class_starts": "2027-06-23",
+   "fee": "92432 元 （學員自付額10000元）",
+   "hours": "363 小時",
+   "branch": "勞動力發展署桃竹苗分署",
+   "signup_window": "115/10/01 ～ 116/06/21 （以向訓練單位報名順序為準，額滿為止）"
+  },
+  "refs": [
+   "ttms:99A71A739CC9431CBE1A9D6F51349830"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "ttms",
+  "sources": [
+   {
+    "name": "ttms",
+    "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=99A71A739CC9431CBE1A9D6F51349830",
+    "ref": "99A71A739CC9431CBE1A9D6F51349830",
+    "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "grant",
+  "title": "FIGMA UI/UX設計與AI全端開發實戰班第01期",
+  "provider": "國立臺中教育大學",
+  "description": null,
+  "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+  "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=59E920B5F8AB48F2A48FCD7396CF7D52",
+  "claim_deadline": "2026-12-10",
+  "validity": null,
+  "starts_at": "2026-12-02",
+  "ends_at": "2027-03-17",
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": "臺中市 民生路227號 (臺中教育大學英才校區)",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "training",
+   "taiwan-gov"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "15–29 歲本國籍失業或待業青年；每人限參加一次",
+  "extra": {
+   "kind": "training",
+   "license": "gov-open",
+   "class_starts": "2026-12-02",
+   "fee": "82841 元 （學員自付額10000元）",
+   "hours": "443 小時",
+   "branch": "勞動力發展署中彰投分署",
+   "signup_window": "115/11/11 ～ 115/12/10"
+  },
+  "refs": [
+   "ttms:59E920B5F8AB48F2A48FCD7396CF7D52"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "ttms",
+  "sources": [
+   {
+    "name": "ttms",
+    "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=59E920B5F8AB48F2A48FCD7396CF7D52",
+    "ref": "59E920B5F8AB48F2A48FCD7396CF7D52",
+    "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "grant",
+  "title": "AI Agent前端工程與Figma UI/UX設計專案實作培訓班第01期",
+  "provider": "逢甲大學",
+  "description": null,
+  "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+  "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=2AA674BAC91A48D6B0F13FC6DDAC962F",
+  "claim_deadline": "2027-04-15",
+  "validity": null,
+  "starts_at": "2027-04-21",
+  "ends_at": "2027-08-02",
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": "臺中市 文華路100號",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "training",
+   "taiwan-gov"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "15–29 歲本國籍失業或待業青年；每人限參加一次",
+  "extra": {
+   "kind": "training",
+   "license": "gov-open",
+   "class_starts": "2027-04-21",
+   "fee": "80500 元 （學員自付額10000元）",
+   "hours": "400 小時",
+   "branch": "勞動力發展署中彰投分署",
+   "signup_window": "115/12/01 ～ 116/04/15"
+  },
+  "refs": [
+   "ttms:2AA674BAC91A48D6B0F13FC6DDAC962F"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "ttms",
+  "sources": [
+   {
+    "name": "ttms",
+    "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=2AA674BAC91A48D6B0F13FC6DDAC962F",
+    "ref": "2AA674BAC91A48D6B0F13FC6DDAC962F",
+    "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "grant",
+  "title": "AI Agent與ArtCraft - 開源製圖與產品設計後製培訓班第01期",
+  "provider": "逢甲大學",
+  "description": null,
+  "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+  "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=97EAB930FB904247BCCA5CD320AE5E6E",
+  "claim_deadline": "2027-05-07",
+  "validity": null,
+  "starts_at": "2027-05-12",
+  "ends_at": "2027-08-17",
+  "region": [
+   "taiwan"
+  ],
+  "mode": null,
+  "location": "臺中市 文華路100號",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "training",
+   "taiwan-gov"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "15–29 歲本國籍失業或待業青年；每人限參加一次",
+  "extra": {
+   "kind": "training",
+   "license": "gov-open",
+   "class_starts": "2027-05-12",
+   "fee": "93900 元 （學員自付額10000元）",
+   "hours": "400 小時",
+   "branch": "勞動力發展署中彰投分署",
+   "signup_window": "115/12/01 ～ 116/05/07"
+  },
+  "refs": [
+   "ttms:97EAB930FB904247BCCA5CD320AE5E6E"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "ttms",
+  "sources": [
+   {
+    "name": "ttms",
+    "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=97EAB930FB904247BCCA5CD320AE5E6E",
+    "ref": "97EAB930FB904247BCCA5CD320AE5E6E",
+    "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ }
+]

@@ -1,0 +1,114 @@
+[
+ {
+  "category": "grant",
+  "title": "华为云初创计划",
+  "provider": "华为云",
+  "description": "華為雲給初創企業的扶持計畫，提供最高 100 萬人民幣的雲服務代金券，並附技術支持與培訓；常年受理，頁面未見截止日。",
+  "value": "最高 ¥1,000,000 代金券",
+  "url": "https://www.huaweicloud.com/startup/",
+  "claim_deadline": null,
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "china"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "cn-grants",
+   "curated"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "成立不超過 5 年、未上市、未被上市公司控股的初創企業；頁面稱面向全球初創企業，是否須為大陸公司頁面未說明",
+  "extra": {
+   "kind": "grant",
+   "license": "unknown",
+   "curated": true,
+   "data_date": "2026-12-08",
+   "amount_cny": 1000000,
+   "confirmed": "已開",
+   "rolling": true
+  },
+  "refs": [
+   "cn_grants:huawei-cloud-startup"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "cn_grants",
+  "sources": [
+   {
+    "name": "cn_grants",
+    "url": "https://www.huaweicloud.com/startup/",
+    "ref": "huawei-cloud-startup",
+    "value": "最高 ¥1,000,000 代金券",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "grant",
+  "title": "AI 小程序成长计划",
+  "provider": "腾讯（微信小程序）",
+  "description": "騰訊對微信小程序開發者的 AI 激勵計畫，送混元模型 Token 與文生圖額度，新開發者另有雲開發與數據分析的免費期；激勵期到 2026 年底。",
+  "value": "混元文生文共 1 億 Token＋文生圖 1 萬張",
+  "url": "https://news.qq.com/rain/a/20260105A04PRF00",
+  "claim_deadline": "2026-12-31",
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "china"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "cn-grants",
+   "curated"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": "工具類、AI 原生類、娛樂類的微信小程序開發者，須在微信小程序後台報名；其他門檻頁面未說明",
+  "extra": {
+   "kind": "grant",
+   "license": "unknown",
+   "curated": true,
+   "data_date": "2026-12-08",
+   "confirmed": "已開（騰訊新聞稿，非官方規則頁）"
+  },
+  "refs": [
+   "cn_grants:tencent-ai-miniprogram-growth"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "cn_grants",
+  "sources": [
+   {
+    "name": "cn_grants",
+    "url": "https://news.qq.com/rain/a/20260105A04PRF00",
+    "ref": "tencent-ai-miniprogram-growth",
+    "value": "混元文生文共 1 億 Token＋文生圖 1 萬張",
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-09T03:56:06Z"
+   }
+  ],
+  "student_only": false
+ }
+]

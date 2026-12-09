@@ -1,0 +1,11 @@
+{
+ "version": 1,
+ "months": {
+  "2026-12": {
+   "prompt_tokens": 579691,
+   "completion_tokens": 130848,
+   "usd": 0.22522
+  }
+ },
+ "model": "deepseek-flash"
+}
