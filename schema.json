@@ -23,7 +23,7 @@
               "source": {"type": "string"},
               "url": {"type": "string"},
               "license": {"type": "string", "minLength": 1},
-              "usage": {"enum": ["full", "own-summary", "link-only"]}
+              "usage": {"enum": ["full", "own-summary", "link-only"]}, "tos_restricted": {"type": "boolean"}
             }
           }
         },

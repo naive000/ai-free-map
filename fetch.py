@@ -27,11 +27,16 @@ SOURCES = ["freetokens", "aifree", "sourcey", "free_llm", "mnfst", "tokenation",
            "bhuntr", "kktix", "sbir", "moda_adi", "nstc", "ida", "ttms", "taiwanjobs", "yourator",
            "modelscope", "tianchi", "aistudio", "cn_grants",
            "eu_ft", "innovate_uk", "nlnet",
-           "nedo", "kstartup", "zindi"]
+           "nedo", "kstartup", "zindi",
+           "competehub", "yangmao"]
+# 服務條款明文禁止自動抓取／轉載、但使用者知情後決定收錄的來源（見 fetch/restricted.py）。
+# 2026-12-09 實測缺口（沒有轉接器）：104 人力銀行（robots.txt 與搜尋 API 都回 403）、Cake（Cloudflare 挑戰 403）、
+# LinkedIn（robots.txt 對 * 是 Disallow: /）。細節與重跑方式：scripts/probe_restricted.py。
 # kaggle 轉接器保留在 fetch/sources/kaggle.py，但內部端點對非瀏覽器請求回 reCAPTCHA（2026-11-30 實測），
 # 每天都會失敗亮黃條，所以先不排進每日來源；能穩定取得時再加回 SOURCES 並核對欄位。
 ALLOW_EMPTY = {"kaggle", "superteam", "nsf", "kktix", "nstc", "ida", "moda_adi", "taiwanjobs", "ttms",
-               "modelscope", "tianchi", "aistudio", "nedo", "kstartup", "eu_ft", "innovate_uk"}   # 回 0 筆是正常結果
+               "modelscope", "tianchi", "aistudio", "nedo", "kstartup", "eu_ft", "innovate_uk",
+               "competehub", "yangmao"}   # 回 0 筆是正常結果（yangmao 站方停更時只收新鮮項目，可能是 0）
 # 每個來源的牆鐘上限（秒）：超過就當該來源失敗（改用上一份快照），不讓單一來源拖垮整個每日流程。
 # 慢來源個別放寬（SOURCE_BUDGETS）；其餘用 SOURCE_BUDGET_SEC。FETCH_BUDGET_SEC 是整體上限：
 # 用完後還沒跑的來源直接當失敗、沿用上一份。三者都可用環境變數覆寫（SOURCE_BUDGET_SEC、FETCH_BUDGET_SEC）。
@@ -48,6 +53,9 @@ SOURCE_BUDGETS = {"modelscope": 240, "bhuntr": 240, "sourcey": 240, "eu_ft": 240
 #                       超過 80 字的字串）拿掉；原文只存本機 .cache/private_text.json，給 enrich.py 產生中文摘要用。
 #                       例外：人工清單（extra.curated）的 description／eligibility 是我們自己寫的摘要，保留（仍截 200 字）
 #           link-only   只放名稱、日期、連結；description／eligibility 一律清空
+TOS_LICENSE = "服務條款禁止自動抓取／轉載（使用者知情決定收錄，只列名稱、日期、連結）"
+#   tos_restricted（選填，True）：服務條款禁止自動抓取／轉載、使用者知情後決定收錄的來源。usage 必為 link-only；
+#           featured.py 不讓這類來源的單一來源項目進今日精選。
 ATTRIBUTION = [
     {"name": "freetokens", "source": "freetokens", "url": "https://github.com/luongnv89/freetokens",
      "license": "MIT", "usage": "full"},
@@ -105,6 +113,10 @@ ATTRIBUTION = [
     {"name": "K-Startup（韓國創業振興院）", "source": "kstartup", "url": "https://www.k-startup.go.kr",
      "license": "未載明", "usage": "own-summary"},
     {"name": "Zindi", "source": "zindi", "url": "https://zindi.africa", "license": "未載明", "usage": "own-summary"},
+    {"name": "CompeteHub 賽事通", "source": "competehub", "url": "https://www.competehub.dev/zh/competitions",
+     "license": TOS_LICENSE, "usage": "link-only", "tos_restricted": True},
+    {"name": "yangmao.ai 羊毛追蹤器", "source": "yangmao", "url": "https://yangmao.ai/zh/deals/",
+     "license": TOS_LICENSE, "usage": "link-only", "tos_restricted": True},
 ]
 USAGE = {a["source"]: a["usage"] for a in ATTRIBUTION}
 DESC_MAX_OWN = 200

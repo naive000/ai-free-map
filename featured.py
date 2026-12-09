@@ -29,6 +29,7 @@ MAX_PER_CATEGORY = 4         # 同一分類最多幾筆
 TW_MIN = 3                   # 有台灣項目時至少放幾筆（台灣項目 = region 含 taiwan）
 
 # 排除（分數 None、不進精選）：student_only、link.dead、ai.tw == "no"、extra.kind in EXCLUDE_KINDS、
+# 單一來源項目的來源是 tos_restricted（meta.attribution 標的：服務條款禁止自動抓取、使用者知情後決定只列名稱日期連結；不主動推薦）、
 # extra.status in EXCLUDE_EXTRA_STATUS、分類在 NEED_DEADLINE_CATEGORIES 而沒有截止日
 EXCLUDE_KINDS = {"job"}                  # 職缺不進精選
 EXCLUDE_EXTRA_STATUS = {"予告"}           # NEDO 預告：還不能申請
@@ -66,10 +67,23 @@ def parse_date(s):
         return None
 
 
-def excluded(it):
-    """回傳排除原因（字串）或 None。"""
+def tos_restricted_item(it, restricted):
+    """項目的來源全都是 tos_restricted（同一筆還有別的正常來源就不算）。restricted：來源名稱集合。"""
+    names = {s.get("name") for s in it.get("sources") or [] if isinstance(s, dict)}
+    return bool(restricted) and bool(names) and names <= set(restricted)
+
+
+def restricted_sources(data):
+    """data.meta.attribution 裡標 tos_restricted 的來源名稱集合。"""
+    return {a.get("source") for a in (data.get("meta") or {}).get("attribution") or [] if a.get("tos_restricted")}
+
+
+def excluded(it, restricted=()):
+    """回傳排除原因（字串）或 None。restricted：tos_restricted 來源名稱集合（run() 從 meta.attribution 帶進來）。"""
     if it.get("student_only"):
         return "student_only"
+    if tos_restricted_item(it, restricted):
+        return "tos_restricted"
     if (it.get("link") or {}).get("dead"):
         return "link_dead"
     if (it.get("ai") or {}).get("tw") == "no":
@@ -159,9 +173,9 @@ def taiwan_points(it):
     return TW_OTHER
 
 
-def score_parts(it, t0, bulk):
+def score_parts(it, t0, bulk, restricted=()):
     """回傳 {"new","deadline","amount","taiwan"} 各項分數；被排除回 None。"""
-    if excluded(it):
+    if excluded(it, restricted):
         return None
     return {"new": new_points(it, t0, bulk), "deadline": deadline_points(it, t0),
             "amount": amount_points(it), "taiwan": taiwan_points(it)}
@@ -214,12 +228,13 @@ def run(data, t0):
     """就地更新 data：item.featured_score 與 meta.featured。回傳 (精選 item 清單, {id: parts})。"""
     items = data["items"]
     bulk = bulk_days(items)
+    restricted = restricted_sources(data)
     parts, cands = {}, []
     for it in items:
         if it.get("status") != "active":
             it.pop("featured_score", None)
             continue
-        p = score_parts(it, t0, bulk)
+        p = score_parts(it, t0, bulk, restricted)
         if p is None:
             it["featured_score"] = None
             continue

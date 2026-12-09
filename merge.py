@@ -14,7 +14,8 @@ ROOT = Path(__file__).resolve().parent
 PRIORITY = ["freetokens", "aifree", "sourcey", "free_llm", "mnfst", "tokenation",
             "devpost", "bhuntr", "kktix", "freebie_radar", "kaggle", "superteam", "grants_gov", "nsf",
             "moda_adi", "sbir", "ttms", "taiwanjobs", "nstc", "ida", "yourator",
-            "modelscope", "tianchi", "aistudio", "cn_grants", "eu_ft", "innovate_uk", "nlnet", "nedo", "kstartup", "zindi"]
+            "modelscope", "tianchi", "aistudio", "cn_grants", "eu_ft", "innovate_uk", "nlnet", "nedo", "kstartup", "zindi",
+            "competehub", "yangmao"]
 GONE_KEEP_DAYS = 7
 SUFFIX = re.compile(r"\b(ai|api|apis|inc|labs?|cloud|studio|platform|technologies|tech|io|dev|hq|co|com|llc|ltd)\b")
 GLUED_SUFFIX = re.compile(r"(labs?|cloud|studio|platform|api|ai|hq|dev|tech)$")   # 網域主名黏在一起的尾綴（inceptionlabs）

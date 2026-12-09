@@ -174,6 +174,10 @@ def ai_checks(b, url, ok):
     pg.screenshot(path=str(SHOTS / "detail-ai.png"))
     pg.keyboard.press("Escape")
     ok("頁尾有 AI 免責聲明", "資格判讀與中文摘要由 AI 產生，可能有誤，申請前請以官方頁面為準。" in pg.locator("footer.foot").inner_text())
+    tos = pg.evaluate("() => (DATA.meta.attribution || []).filter((a) => a.tos_restricted).map((a) => a.name)")
+    foot = pg.locator("footer.foot").inner_text()
+    ok("頁尾授權列表：tos_restricted 來源都帶出「服務條款禁止自動抓取／轉載（使用者知情決定收錄…）」",
+       bool(tos) and all(n in foot for n in tos) and foot.count("服務條款禁止自動抓取／轉載（使用者知情決定收錄，只列名稱、日期、連結）") == len(tos), str(tos))
 
     # ===== own-summary 來源：公開資料沒有原文（description／eligibility 是 null），畫面靠 AI 一句話，不能有空白區塊或 "null" =====
     own = pg.evaluate("""() => { const own = new Set((DATA.meta.attribution || []).filter((a) => a.usage === 'own-summary').map((a) => a.source));

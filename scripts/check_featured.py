@@ -74,6 +74,19 @@ def main():
             featured.run(d, T0)
             check(name + " → featured_score None、不進精選", d["items"][0]["featured_score"] is None and d["meta"]["featured"] == [])
     check("deal 有截止日可打分", parts(mk(category="deal", claim_deadline=day(5))) is not None)
+    # tos_restricted 來源（meta.attribution 標的）：單一來源項目不進精選；同一筆還有別的正常來源就照算
+    res = {"meta": {"attribution": [{"source": "restr", "tos_restricted": True}, {"source": "fine"}]}, "items": []}
+    solo = mk(sources=[{"name": "restr"}], prize_usd=1e6, first_seen_at=day(0), claim_deadline=day(1), ai={"tw": "yes"})
+    shared = mk(sources=[{"name": "restr"}, {"name": "fine"}])
+    normal = mk(sources=[{"name": "fine"}])
+    res["items"] = [solo, shared, normal] + [mk(provider_key="o%d" % i, category=["credit", "startup", "hackathon", "grant"][i % 4])
+                                             for i in range(14)]
+    chosen, _ = featured.run(res, T0)
+    check("tos_restricted 單一來源項目：featured_score None、不進精選（即使滿分條件）",
+          solo["featured_score"] is None and solo["id"] not in res["meta"]["featured"])
+    check("tos_restricted 與正常來源合併的項目照算", shared["featured_score"] is not None)
+    check("沒有 attribution 標記時不排除（舊資料相容）", parts(mk(sources=[{"name": "restr"}])) is not None)
+    check("excluded() 回傳原因 tos_restricted", featured.excluded(solo, {"restr"}) == "tos_restricted")
     # deal（付費折扣）：分數照算，但不進 meta.featured，也不佔精選名額
     deal = mk(category="deal", claim_deadline=day(1), prize_usd=1e6, first_seen_at=day(0), ai={"tw": "yes"})
     others = [mk(provider_key="o%d" % i, category=["credit", "startup", "hackathon", "grant"][i % 4]) for i in range(14)]

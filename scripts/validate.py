@@ -135,6 +135,11 @@ def hard_assertions(items, attribution=None, featured=None):
         bad = [i["id"] for i in single if long_extra_text(i.get("extra"))]
         if bad:
             errs.append(f"斷言4c own-summary／link-only 來源的 extra 有超過 {EXTRA_TEXT_MAX} 字的原文 {len(bad)} 筆：{bad[:5]}")
+    # 4d. tos_restricted 來源（服務條款禁止自動抓取、使用者知情後決定收錄）的授權列表一定要是 link-only
+    if attribution is not None:
+        bad = [a.get("source") for a in attribution if a.get("tos_restricted") and a.get("usage") != "link-only"]
+        if bad:
+            errs.append(f"斷言4d tos_restricted 來源的 usage 不是 link-only：{bad}")
     # 5. AI 加值：有 ai 的項目 title_zh、summary_zh 非空，而且不夾簡體字
     bad = [i["id"] for i in items if "ai" in i and not all(
         isinstance(i["ai"].get(k), str) and i["ai"][k].strip() and not has_simplified(i["ai"][k])
@@ -162,7 +167,7 @@ MIN_CAT_SIZE = 30           # 筆數少於這個的分類不比覆蓋率（一�
 CAT_NAME = {"credit": "額度", "hackathon": "比賽", "startup": "新創雲端", "deal": "折扣", "checkin": "中國平台積分", "grant": "補助與就業"}
 # 這些網域是聚合平台，同網域不代表同一件事（每個黑客松各有自己的頁面）
 HOST_PLATFORMS = ("devpost.com", "github.com", "mlh.io", "kaggle.com", "lu.ma", "hackerearth.com",
-                  "superteam.fun", "grants.gov", "bhuntr.com", "kktix.com", "kktix.cc", "yourator.co", "taiwanjobs.gov.tw",
+                  "superteam.fun", "grants.gov", "bhuntr.com", "kktix.com", "kktix.cc", "yourator.co", "competehub.dev", "taiwanjobs.gov.tw",
                   "ttms.etraining.gov.tw")
 
 
