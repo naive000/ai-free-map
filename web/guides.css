@@ -1,0 +1,62 @@
+/* 懶人包頁（guides/*.html）專用：沿用 ledger.css 的變數與元件、page.css 的單欄版面，這裡只補懶人包與候補表單的樣式。 */
+.gd .lede{max-width:40rem}
+.gd .disc{margin-bottom:1.25rem}
+.gd .facts{margin-bottom:.5rem}
+.gd-ns{color:var(--dim)}
+.gd-sec{margin-top:1.6rem}
+.gd-sec h2,.wl h2{font-size:1.0625rem;font-weight:900;line-height:1.4;margin-bottom:.6rem;padding-bottom:.4rem;border-bottom:1px dashed var(--line-2)}
+.gd-sec li{overflow-wrap:anywhere;font-size:.9375rem;line-height:1.7}
+.gd-steps{counter-reset:s;display:grid;gap:.55rem}
+.gd-steps>li{counter-increment:s;display:grid;grid-template-columns:1.75rem minmax(0,1fr);gap:.6rem;align-items:start}
+.gd-steps>li::before{content:counter(s);display:grid;place-items:center;width:1.5rem;height:1.5rem;margin-top:.15rem;border-radius:6px;background:var(--mint);color:var(--ink);font:700 .75rem/1 var(--font-mono)}
+.gd-bul{display:grid;gap:.4rem}
+.gd-bul>li{position:relative;padding-left:1.1rem}
+.gd-bul>li::before{content:"";position:absolute;left:.1rem;top:.75em;width:.4rem;height:.4rem;border-radius:2px;background:var(--line-2)}
+.gd .acts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.8rem}
+.gd-claims{margin-top:1.1rem;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.gd-claims>summary{cursor:pointer;padding:.7rem .9rem;font-size:.875rem;font-weight:700;min-height:2.75rem;display:flex;align-items:center}
+.gd-claims[open]>summary{border-bottom:1px solid var(--line)}
+.gd-claims ul{display:grid;gap:.5rem;padding:.8rem .9rem}
+.gd-claims li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.2rem .6rem;align-items:baseline;font-size:.8125rem;line-height:1.55;overflow-wrap:anywhere}
+.gd-hint{padding:.7rem .9rem 0;color:var(--dim);font-size:.75rem}
+.gd-v{display:inline-block;white-space:nowrap;padding:0 .45rem;border-radius:4px;font-size:.6875rem;font-weight:700;line-height:1.5;border:1px solid currentColor}
+.gd-v-supported{color:var(--ok)}
+.gd-v-unsupported,.gd-v-contradicted{color:var(--no)}
+.gd-v-none{color:var(--unk)}
+.gd-list{display:grid;gap:.75rem;margin-top:1.1rem}
+.gd-card{border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem;background:var(--panel)}
+.gd-card:hover{border-color:var(--line-2)}
+.gd-top{display:flex;align-items:center;gap:.6rem;min-height:1.15rem;color:var(--dim);font-size:.75rem}
+.gd-top:empty{display:none}
+.gd-card h2{margin:.35rem 0 .25rem;font-size:1.0625rem;line-height:1.4;font-weight:900;overflow-wrap:anywhere}
+.gd-card h2 a{display:block;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:.25em;transition:text-decoration-color .15s var(--ease)}
+.gd-card h2 a:hover,.gd-card h2 a:focus-visible{text-decoration-color:currentColor}
+.gd-one{font-size:.875rem;line-height:1.6;overflow-wrap:anywhere}
+.gd-meta{display:flex;flex-wrap:wrap;gap:.2rem 1.1rem;margin-top:.5rem;color:var(--dim);font-size:.75rem}
+.gd-meta b{margin-right:.4rem;font-weight:700;color:var(--text)}
+.gd-empty{margin-top:1.1rem;padding:1rem;border:1px dashed var(--line-2);border-radius:8px;color:var(--dim)}
+/* 候補登記表單 */
+.wl{margin-top:2.4rem;padding:1.1rem 1rem 1rem;border:1px solid var(--line-2);border-radius:10px}
+.wl-lede{font-size:.875rem;line-height:1.65;color:var(--dim);margin-bottom:.9rem}
+.wl-status{margin-bottom:.8rem;padding:.55rem .75rem;border-left:3px solid var(--line-2);background:var(--panel);font-weight:700;font-size:.875rem;min-height:2.25rem}
+.wl-status:empty{display:none}
+.wl-status[data-kind=ok]{border-color:var(--ok);color:var(--ok)}
+.wl-status[data-kind=err]{border-color:var(--no);color:var(--no)}
+.wl-form fieldset{border:0;margin:0;padding:0;min-width:0}
+.wl-form legend{padding:0;margin-bottom:.4rem;font-size:.8125rem;font-weight:700}
+.wl-form fieldset[disabled]{opacity:.55}
+.wl-opts{display:flex;flex-wrap:wrap;gap:.4rem .5rem;margin-bottom:.9rem}
+.gd-chk{position:relative;display:inline-flex;align-items:center;gap:.45rem;min-height:2.5rem;padding:.2rem .8rem;border:1px solid var(--line-2);border-radius:999px;font-size:.8125rem;font-weight:700;cursor:pointer}
+.gd-chk input{width:1rem;height:1rem;margin:0;accent-color:var(--accent)}
+.gd-chk:has(input:checked){background:var(--text);color:var(--canvas);border-color:var(--text)}
+.gd-chk:has(input:focus-visible){outline:2px solid var(--text);outline-offset:2px}
+fieldset[disabled] .gd-chk{cursor:not-allowed}
+.wl-mail{display:grid;gap:.3rem;margin-bottom:.9rem;font-size:.8125rem;font-weight:700;max-width:26rem}
+.wl-mail input{min-height:2.75rem;padding:.4rem .75rem;border:1px solid var(--line-2);border-radius:8px;background:var(--canvas);font-size:1rem;font-weight:400}
+.wl-mail input:focus{outline:none;border-color:var(--text);box-shadow:0 0 0 1px var(--text)}
+.wl-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.wl-ts{min-height:0;margin-bottom:.9rem}
+.wl-form .btn{min-height:2.75rem;padding-inline:1.3rem}
+.wl-form button:disabled{opacity:.6;cursor:not-allowed}
+.wl-fine{margin-top:.8rem;color:var(--dim);font-size:.75rem;line-height:1.6}
+@media (max-width:34rem){.gd-claims li{grid-template-columns:minmax(0,1fr)}.wl{padding-inline:.8rem}.gd .acts .btn{flex:1 1 100%;justify-content:center}}

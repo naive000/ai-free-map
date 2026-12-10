@@ -167,6 +167,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, {"ok": True})
         rel = "index.html" if path in ("/", "") else path.lstrip("/")
         f = (WEB / rel).resolve()
+        if not f.is_file() and not rel.endswith("/"):   # 乾淨網址：/tool 找 tool.html（和 Cloudflare Pages、GitHub Pages 一樣）
+            f = (WEB / (rel + ".html")).resolve()
         if not str(f).startswith(str(WEB.resolve())) or not f.is_file():
             return self._send(404, {"error": "not found"})
         ctype = mimetypes.guess_type(f.name)[0] or "application/octet-stream"

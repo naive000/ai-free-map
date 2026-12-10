@@ -43,6 +43,8 @@ design/shots*/
 /CLAUDE.md
 /docs/RUNBOOK.md
 /docs/STAGE2-PLAN.md
+/docs/PUBLIC-DATA-CONTRACT.md
+/docs/M2-6-CLOUDFLARE-RESEARCH.md
 /_site/
 
 # 專案專屬 mod（本機用，不公開）
@@ -58,3 +60,6 @@ docs/F1-SELF-EVAL.md
 docs/F2-REVIEW.md
 .env
 .env.*
+
+# 懶人包累計用量（內部營運資訊）改存 .cache/guides/usage.json；舊位置的殘檔不要再被加進版控
+/guides/usage.json

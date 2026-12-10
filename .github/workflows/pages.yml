@@ -6,7 +6,7 @@ on:
     types: [completed]
   push:
     branches: [main]
-    paths: ["web/**", "review.json", "scripts/build_site.py", "scripts/make_share.py", "server.py", "requirements.txt", "s2t_table.py", ".github/workflows/pages.yml"]
+    paths: ["web/**", "review.json", "scripts/build_site.py", "scripts/site_pages.py", "scripts/check_site_public.py", "scripts/guides_site.py", "guides/**", "scripts/make_share.py", "server.py", "requirements.txt", "s2t_table.py", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read

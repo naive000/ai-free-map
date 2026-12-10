@@ -1,0 +1,20 @@
+{
+ "說明": "要產生懶人包的項目清單。items 每筆：id（必填，data/data.json 的 item id，用 python3 scripts/guides.py select 查）、official_url（選填，覆寫官方頁網址；項目 url 是聚合站頁面、PDF 或條款限制來源時用）。元素也可以只寫 id 字串。python3 scripts/guides.py run 不帶 --ids 時讀這個檔，一次最多處理 --max（預設 5）筆。",
+ "items": [
+  {
+   "id": "grant:經濟部中小及新創企業署:sbir-小型企業創新研發計畫-常態受理"
+  },
+  {
+   "id": "grant:逢甲大學:ai-agent前端工程與figma-ui-ux設計專案實作培訓班第01期"
+  },
+  {
+   "id": "grant:數位發展部數位產業署:116年度智慧雨林產業創生計畫-健康照護領域示範案及主題案補助申請須知"
+  },
+  {
+   "id": "hackathon:zindi:telcoretrieve-challenge-unlocking-telco"
+  },
+  {
+   "id": "startup:hostman:up-to-10-000-in-hostman-cloud-credits"
+  }
+ ]
+}

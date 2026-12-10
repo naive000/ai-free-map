@@ -1,13 +1,15 @@
 "use strict";
 /* AI 情報儀表板：帳本首頁。獨立於 app.js／views.js（那兩個只給 tool.html 用）。
    資料：本機 /api/data、/api/signals；唯讀版（<html data-static="1">）先讀 data/home.json（首屏：精選、本週新增前 20 筆、即將截止、
-   meta.home 的各項筆數）立刻畫出來，再背景讀 data/lite.json（404 退回 data/data.json）補齊「其他有效項目」並啟用篩選與搜尋，signals 讀 data/signals.json。
+   meta.home 的各項筆數）立刻畫出來，再背景讀 data/lite.json（公開白名單資料，只有公開項目）補齊「其他有效項目」並啟用篩選與搜尋，signals 讀 data/signals.json。
+   不再有完整資料檔。
    網址帶篩選／排序參數時不走 home.json，直接等 lite.json。
-   只用 lite.json 保證有的欄位：id slug category title provider value url link claim_deadline validity starts_at ends_at region mode
-   location requires_card signup tags prize_usd student_only first_seen_at last_seen_at gone_at status ai score featured_score sources[name,url,verified_at,fetched_at]。 */
+   只用 lite.json 保證有的欄位（公開白名單，見 scripts/build_site.py 的 PUBLIC_KEYS）：id slug category title provider url value prize_usd claim_deadline starts_at ends_at validity
+   region mode location requires_card signup student_only tags first_seen_at last_seen_at featured_score sources[name] ai{title_zh summary_zh tw needs_company needs_card}。
+   公開檔沒有 status／link／gone_at／ai.tw_reason：沒有 status 就當 active（本機 /api/data 才有），不顯示判讀理由，「最後確認」用 last_seen_at。 */
 (() => {
   const STATIC = document.documentElement.dataset.static === "1";
-  const API = STATIC ? { home: "data/home.json", data: "data/lite.json", full: "data/data.json", signals: "data/signals.json" } : { data: "/api/data", signals: "/api/signals" };
+  const API = STATIC ? { home: "data/home.json", data: "data/lite.json", signals: "data/signals.json" } : { data: "/api/data", signals: "/api/signals" };
   const $ = (id) => document.getElementById(id);
   const root = document.documentElement;
 
@@ -75,6 +77,16 @@
   let PENDING_HASH = false;         // 深連結的項目不在 home.json 裡，等 lite.json 到了再開
   let FEAT = [];                    // 精選（依 meta.featured 順序，只留有效的），帶 _rank
   let BULK = new Set();
+  /* 身分（M2-3）：只記在瀏覽器（localStorage），不登入。localStorage 不能用時 store 會吞掉例外，整頁照常運作、只是不記。
+     ident：person 個人（上班族／自由工作者）隱藏 ai.needs_company=true 與 student_only=true；student 學生隱藏 ai.needs_company=true；company 新創／公司全部顯示；"" 不設定＝看全部。
+     sure：只看確定拿得到的（ai.tw==='yes'），只在選了身分時有效。台灣可否預設只隱藏 'no' 沿用既有規則；'unknown' 照常顯示並標「資格未確認」。
+     身分不進網址、不算進「篩選」件數、不被「清除條件」清掉（要清請按「顯示全部」）。 */
+  const ME_KEY = "aic-ident", SURE_KEY = "aic-sure";
+  const IDENTS = { person: { label: "個人", note: "上班族／自由工作者" }, student: { label: "學生", note: "" }, company: { label: "新創／公司", note: "" } };
+  const ME = { ident: "", sure: false };
+  { const v = store.get(ME_KEY); if (typeof v === "string" && Object.prototype.hasOwnProperty.call(IDENTS, v)) { ME.ident = v; ME.sure = store.get(SURE_KEY) === "1"; } }
+  let HIDDEN = null;                // 被身分隱藏的筆數（完整資料還沒到時為 null）
+  let peekId = "";                  // 深連結點到被身分隱藏的那一筆：只讓它暫時露出，換任何條件就收回
   const S = { type: "", rg: "", due: "", amt: "", tw: "", nocard: "", nocomp: "", sort: "pick", q: "", shownNew: PAGE_NEW, shownMore: PAGE_MORE, shownPartial: PAGE_MORE };
   const open = new Set();           // 展開中的 item id
   let lastOpened = "";
@@ -170,11 +182,11 @@
     META._attr = Object.fromEntries((META.attribution || []).map((a) => [a.source, a]));
     const perDay = {};
     for (const it of ITEMS) perDay[it.first_seen_at] = (perDay[it.first_seen_at] || 0) + 1;
-    BULK = PARTIAL ? new Set(META.bulk_days || []) : new Set(Object.keys(perDay).filter((d) => perDay[d] >= BULK_DAY_MIN));   // home.json 只有幾十筆，整批匯入日由建置時算好
+    BULK = META.bulk_days ? new Set(META.bulk_days) : PARTIAL ? new Set() : new Set(Object.keys(perDay).filter((d) => perDay[d] >= BULK_DAY_MIN));   // 公開檔只有部分項目，整批匯入日由建置時（全部項目上）算好
     for (const it of ITEMS) {
       const dl = it.claim_deadline ? it.claim_deadline.slice(0, 10) : null;
       it._days = dl ? daysBetween(TODAY, dl) : null;
-      it._live = it.status === "active" && it.link?.dead !== true && (it._days === null || it._days >= 0);
+      it._live = (it.status == null || it.status === "active") && it.link?.dead !== true && (it._days === null || it._days >= 0);
       it._tw = twOf(it);
       it._amt = amountOf(it);
       it._fs = it.featured_score ?? -1;
@@ -198,8 +210,15 @@
   };
 
   /* ---------- 篩選與排序 ---------- */
+  const idOK = (it) => {
+    if (!ME.ident || it.id === peekId) return true;
+    if (ME.ident === "person" && (it.ai?.needs_company === true || it.student_only === true)) return false;
+    if (ME.ident === "student" && it.ai?.needs_company === true) return false;
+    if (ME.sure && it._tw !== "yes") return false;
+    return true;
+  };
   const twOK = (it) => (S.tw === "" ? it._tw !== "no" : S.tw === "all" ? true : it._tw === S.tw);
-  const baseOK = (it) => it._live && twOK(it);
+  const baseOK = (it) => it._live && twOK(it) && idOK(it);
   function regionHit(it, key) {
     const set = REGION_GROUP[key] || [key], rg = it.region || [];
     return rg.length ? rg.some((r) => set.includes(r)) : key === "other";
@@ -268,12 +287,21 @@
       more: pool.filter((it) => !it._feat && !it._new).sort(cmp("more")),
     };
   }
+  /* 「依你的身分隱藏 N 筆」：其他條件（台灣可否、類型、地區、截止、金額、免卡免公司、搜尋）都符合、只差身分擋掉的筆數 */
+  function hiddenByMe() {
+    if (!ME.ident) return 0;
+    const T = terms();
+    let n = 0;
+    for (const it of ITEMS) if (it._live && twOK(it) && !idOK(it) && matchOthers(it) && T.every((t) => it._hay.includes(t))) n++;
+    return n;
+  }
   const activeCount = () => ["type", "rg", "due", "amt", "tw", "nocard", "nocomp", "q"].filter((k) => (k === "q" ? S.q.trim() : S[k])).length;
 
   /* ---------- 列 HTML ---------- */
+  const twLabel = (k) => (k === "unk" && ME.ident ? "資格未確認" : TW_LABEL[k]);   // 選了身分後，未確認的列直接寫明「資格未確認」
   function twBadge(it, ai = true) {
     const k = it._tw;
-    return `<span class="tw ${k}">${IC[k]}<span class="twl">${TW_LABEL[k]}</span>${ai && it.ai ? `<abbr class="ai" title="${AI_NOTE}">AI</abbr>` : ""}</span>`;
+    return `<span class="tw ${k}">${IC[k]}<span class="twl">${twLabel(k)}</span>${ai && it.ai ? `<abbr class="ai" title="${AI_NOTE}">AI</abbr>` : ""}</span>`;
   }
   /* 沒有截止日時：資料明確是常態方案才寫「長期」，其餘寫「未標示」（不要替資料沒說的事背書）。
      常態方案＝類型是 credit／startup／checkin，或有 validity（額度有效期／重置週期），或 value／AI 重點明確寫永久、不會過期。賽事、補助就業、折扣沒寫截止日就是未標示。 */
@@ -309,8 +337,8 @@
   }
 
   /* ---------- 分享網址與回報 ---------- */
-  function shareUrl(it) {
-    return it.slug ? `${SITE.siteUrl}i/${it.slug}.html` : `${SITE.siteUrl}#${encodeURIComponent(it.id)}`;
+  function shareUrl(it) {   // 分享網址不帶 .html（Cloudflare Pages 會把 /x.html 308 到 /x）
+    return it.slug ? `${SITE.siteUrl}i/${it.slug}` : `${SITE.siteUrl}#${encodeURIComponent(it.id)}`;
   }
   function reportUrl(it) {
     const f = SITE.reportForm || {}, e = f.entries || {};
@@ -326,13 +354,13 @@
   /* ---------- 展開內容 ---------- */
   function detailHTML(it) {
     const k = it._tw, ai = !!it.ai;
-    const why = ai ? (it.ai.tw_reason ? esc(it.ai.tw_reason) : "AI 沒有附判讀理由") : "尚無 AI 判讀，資格請看官方頁面";
+    const why = ai ? "" : "尚無 AI 判讀，資格請看官方頁面";   // 不顯示判讀理由（tw_reason 不公開），只顯示可以／不行／未確認
     const d = it._days;
     const dl = d === null ? (ongoing(it) ? "長期有效（資料沒列截止日）" : "未標示截止日") : `${it.claim_deadline.slice(0, 10)}（${d === 0 ? "今天截止" : `剩 ${d} 天`}）`;
     const yn = (v, y, n) => (v === "yes" ? y : v === "no" ? n : "官方未載明");
     const facts = [];
     const add = (label, html, wide) => { if (html) facts.push(`<div${wide ? ' class="wide"' : ""}><dt>${label}</dt><dd>${html}</dd></div>`); };
-    facts.push(`<div class="wide"><dt>台灣人拿得到嗎${ai ? ` <abbr class="ai" title="${AI_NOTE}">AI 判讀</abbr>` : ""}</dt><dd><b class="tw ${k}">${IC[k]}${TW_LABEL[k]}</b>　${why}${ai ? `<span class="aiNote">（${AI_NOTE}）</span>` : ""}</dd></div>`);
+    facts.push(`<div class="wide"><dt>台灣人拿得到嗎${ai ? ` <abbr class="ai" title="${AI_NOTE}">AI 判讀</abbr>` : ""}</dt><dd><b class="tw ${k}">${IC[k]}${twLabel(k)}</b>${why ? "　" + why : ""}${ai ? `<span class="aiNote">（${AI_NOTE}）</span>` : ""}</dd></div>`);
     add("價值", esc(valText(it)));
     add("截止", esc(dl));
     add("地區", esc((it.region || []).map((r) => REGION_LABEL[r] || r).join("、") || "未標示"));
@@ -470,10 +498,32 @@ ${sumOf(it) ? `<p class="lede">${esc(sumOf(it))}</p>` : ""}
     document.querySelectorAll(".qbtn").forEach((b) => b.setAttribute("aria-pressed", String(QUICK[b.dataset.q].on())));
     const n = activeCount();
     $("fcount").textContent = n ? String(n) : "";
+    syncMe();
+  }
+  /* 身分列：桌機膠囊、手機下拉（同一個狀態）＋有身分時才出現的提示列（目前身分、被隱藏幾筆、顯示全部、只看確定拿得到的） */
+  function syncMe() {
+    const on = !!ME.ident, d = IDENTS[ME.ident];
+    root.classList.toggle("has-id", on);
+    document.querySelectorAll(".mbtn").forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.me || "") === ME.ident)));
+    $("me-sel").value = ME.ident;
+    $("mebar").hidden = !on;
+    if (!on) return;
+    $("me-name").textContent = d.label;
+    $("me-note").textContent = d.note ? `（${d.note}）` : "";
+    $("me-hid").textContent = HIDDEN == null ? "完整清單載入中…" : `依你的身分${ME.sure ? "與「只看確定拿得到的」" : ""}隱藏 ${HIDDEN.toLocaleString("en-US")} 筆`;
+    document.querySelector("[data-me-sure]").setAttribute("aria-pressed", String(ME.sure));
+  }
+  function setMe(v, sure) {   // v：person／student／company／""（不設定）；sure 不給就沿用（換身分時保留，不設定時清掉）
+    ME.ident = Object.prototype.hasOwnProperty.call(IDENTS, v) ? v : "";
+    ME.sure = ME.ident ? (sure === undefined ? ME.sure : sure) : false;
+    store.set(ME_KEY, ME.ident);
+    store.set(SURE_KEY, ME.sure ? "1" : "");
+    change({});   // 重畫（完整資料還沒到時先記下，到了再套用）；順便清掉 #id 與暫時露出的那一筆
   }
   let base = [];
   function render() {
     base = baseList();
+    HIDDEN = PARTIAL ? null : hiddenByMe();
     const { L, total } = renderLedger();
     renderRail(base);
     syncControls();
@@ -505,6 +555,7 @@ ${sumOf(it) ? `<p class="lede">${esc(sumOf(it))}</p>` : ""}
   }
   function change(patch, opt = {}) {
     Object.assign(S, patch);
+    peekId = "";
     S.shownNew = PAGE_NEW; S.shownMore = PAGE_MORE; S.shownPartial = PAGE_MORE;
     clearNotice();
     syncURL();
@@ -554,10 +605,20 @@ ${sumOf(it) ? `<p class="lede">${esc(sumOf(it))}</p>` : ""}
       }
       return null;
     };
+    peekId = "";
     let pos = find();
     let relaxed = false;
+    if (!pos && ME.ident) { peekId = id; pos = find(); relaxed = !!pos; }   // 先只讓身分放行這一筆、不動其他篩選；沒露出來就帶著 peek 往下放寬（別在放寬時丟掉，否則「身分隱藏＋又不符搜尋」的項目會誤報已移除）
     if (!pos) { Object.assign(S, { type: "", rg: "", due: "", amt: "", nocard: "", nocomp: "", q: "", sort: "pick" }); pos = find(); relaxed = true; }
     if (!pos) { S.tw = "all"; pos = find(); relaxed = true; }
+    if (!pos) { peekId = ""; showNotice("找不到這筆，可能已移除"); return; }   // 這筆確定有效（_live）卻放寬到底還找不到：才當作不在清單
+    if (peekId) {   // 身分放行過這一筆：只有真的被身分擋住才提示，其他情況（只是被搜尋或篩選擋住）當一般放寬
+      const keep = peekId; peekId = "";
+      const hidden = !idOK(it);
+      peekId = keep;
+      if (hidden) showNotice("這筆被你選的身分隱藏，先為你顯示；換個條件就會收回去");
+      else peekId = "";
+    }
     if (relaxed) syncURL(true);   // 篩選放寬了，網址跟著更新（保留 #id）
     if (PARTIAL && pos[0] === "more") { open.add(id); lastOpened = id; PENDING_HASH = true; syncControls(); showNotice("完整清單載入中，載入後會展開這一筆"); return; }   // 首屏階段沒畫「其他有效項目」
     if (pos[0] === "fresh") { S.shownNew = Math.max(S.shownNew, pos[1] + 1); if (pos[2] !== id) simOpen.add(pos[2]); }   // 被收合在「另有 N 筆類似」裡的，把那一組展開
@@ -590,6 +651,10 @@ ${sumOf(it) ? `<p class="lede">${esc(sumOf(it))}</p>` : ""}
     const t = ev.target;
     const row = t.closest?.("#ledger .row");
     if (t.closest("[data-close-notice]")) { clearNotice(); return; }
+    const mb0 = t.closest("[data-me]");
+    if (mb0) { setMe(mb0.dataset.me); return; }
+    if (t.closest("[data-me-clear]")) { setMe(""); const f = [...document.querySelectorAll(".mbtn[data-me='']")].find((b) => b.offsetParent) || $("me-sel"); f.focus({ preventScroll: true }); return; }
+    if (t.closest("[data-me-sure]")) { setMe(ME.ident, !ME.sure); return; }
     const jump = t.closest("[data-jump]");
     if (jump) { ev.preventDefault(); history.replaceState(null, "", location.pathname + location.search + jump.getAttribute("href")); openHash(); return; }
     if (t.closest("[data-due-all]")) { change({ sort: "due", due: "30" }); return; }
@@ -621,6 +686,7 @@ ${sumOf(it) ? `<p class="lede">${esc(sumOf(it))}</p>` : ""}
     if (t.closest("a,button")) return;
     toggle(row); row.querySelector(".ttl a").focus({ preventScroll: true });
   });
+  $("me-sel").addEventListener("change", (ev) => setMe(ev.target.value));
   for (const k of Object.keys(sel)) sel[k].addEventListener("change", () => change({ [k]: sel[k].value }));
   let qt;
   q.addEventListener("input", () => { clearTimeout(qt); qt = setTimeout(() => change({ q: q.value }), 120); });
@@ -681,10 +747,7 @@ ${sumOf(it) ? `<p class="lede">${esc(sumOf(it))}</p>` : ""}
   /* ---------- 啟動：骨架先出現，資料到了才換 ---------- */
   /* 本機 server：/api/data 一次到位。唯讀版：home.json（首屏）→ 立刻畫 → 背景 lite.json（完整）→ 補齊並套用篩選；
      網址帶篩選／排序參數、或 home.json 讀不到時，直接等 lite.json（不先畫首頁）。lite.json 要等首屏畫完才開始抓，不跟 home.json 搶頻寬。 */
-  const fetchFull = async () => {
-    if (!STATIC) return getJSON(API.data, { cache: "no-store" });
-    try { return await getJSON(API.data); } catch { return getJSON(API.full); }   // lite.json 404 就退回完整版
-  };
+  const fetchFull = () => getJSON(API.data, STATIC ? undefined : { cache: "no-store" });
   readURL();
   syncControls();
   const sitePromise = getJSON("site.json").catch(() => ({}));
@@ -705,12 +768,12 @@ ${sumOf(it) ? `<p class="lede">${esc(sumOf(it))}</p>` : ""}
     prepare();
     renderStatus(); renderFoot();
     render();
-    window.__ledger = { S, items: ITEMS, byId: BYID, meta: META, site: SITE, shareUrl, reportUrl, titleOf, compute, toTrad, amountOf, amountFromText, FX, ongoing, groupSimilar, titleSim, today: () => TODAY, labels: { CAT, REGION_LABEL, REGION_SHORT }, base: () => base, partial: PARTIAL };   // 給 scripts/smoke.py 驗收用
+    window.__ledger = { S, items: ITEMS, byId: BYID, meta: META, site: SITE, shareUrl, reportUrl, titleOf, compute, toTrad, amountOf, amountFromText, FX, ongoing, groupSimilar, titleSim, today: () => TODAY, me: ME, idOK, hiddenByMe, setMe, labels: { CAT, REGION_LABEL, REGION_SHORT }, base: () => base, partial: PARTIAL };   // 給 scripts/smoke.py 驗收用
     document.body.dataset.ready = "1";
     if (!partial) document.body.dataset.full = "1";
   }
   const fail = (e) => {
-    $("featured").innerHTML = `<h2 id="h-featured"><span class="gt">今日精選</span></h2><p class="js-err">資料載入失敗：${esc(e.message)}。請稍後重新整理，或改開<a href="tool.html">工具版</a>。</p>`;
+    $("featured").innerHTML = `<h2 id="h-featured"><span class="gt">今日精選</span></h2><p class="js-err">資料載入失敗：${esc(e.message)}。請稍後重新整理，或改開<a href="tool">工具版</a>。</p>`;
   };
   async function startFull(first) {
     const data = await fetchFull();
@@ -720,7 +783,7 @@ ${sumOf(it) ? `<p class="lede">${esc(sumOf(it))}</p>` : ""}
     await apply(data, false);   // 同一份 S 與展開狀態，換成完整資料重畫並套用篩選
     if (hadPending) openHash();   // 首屏階段找不到的深連結，現在才找得到
   }
-  const wantFull = !STATIC || activeCount() > 0 || S.sort !== "pick";
+  const wantFull = !STATIC || activeCount() > 0 || S.sort !== "pick" || !!ME.ident;   // 選了身分：home.json 的筆數不分身分，直接等完整資料才不會先錯後對
   if (wantFull) startFull(true).catch(fail);
   else getJSON(API.home).then((h) => apply(h, true)).then(() => {
     if (location.hash.length > 1) openHash();

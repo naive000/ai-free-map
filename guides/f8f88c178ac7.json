@@ -1,0 +1,197 @@
+{
+ "id": "hackathon:zindi:amd-global-physical-ai-behavioral-safety",
+ "slug": "f8f88c178ac7",
+ "status": "published",
+ "guide": {
+  "title_zh": "AMD 全球實體 AI 行為安全挑戰賽（第一階段）",
+  "one_liner": "預測機器人動作對周遭人員的安全風險，開放所有人參加，總獎金 $10,000 USD。",
+  "who": "官方頁寫「Open to all」，開放所有人參加；可以個人或組隊參加，團隊人數上限 4 人。要入選第二階段並獲獎，必須註冊 AMD AI Developer Programme、完成 AMD ROCm Associate 認證，並在程式碼中證明使用 AMD 硬體或軟體。",
+  "value": "總獎金 $10,000 USD：第 1 名 $5,000 USD、第 2 名 $3,000 USD、第 3 名 $2,000 USD；另有 10,000 Zindi points。第一階段私有排行榜前 40 名可進入代碼審查，通過審查且符合資格者最多 40 隊晉級第二階段。",
+  "deadline": "第一階段：09 Nov 26 開始、14 Feb 27 截止；第二階段：14 Feb - 14 Mar 2027；Reveal：30 Mar 27。",
+  "steps": [
+   "在 Zindi 註冊帳號並加入本挑戰。",
+   "下載訓練資料與 SampleSubmission.csv，使用提供的模擬器產生額外訓練資料時請留下紀錄。",
+   "針對每個範例預測三種機器人指令在 1、2、3 秒後發生安全事件的機率，共九個風險機率。",
+   "提交一個 CSV，包含 SampleSubmission.csv 順序中的全部 2,160 個 ID，每個 ID 有九個介於 0 與 1 的有限機率。",
+   "在挑戰結束前選出 2 份提交作為私有排行榜評分依據。",
+   "若進入第一階段私有排行榜前 40 名，於收到通知信後 48 小時內提交可重現的訓練程式碼、模型權重、依賴版本、訓練資料來源與獨立推論指令。",
+   "晉級第二階段者使用即時感測器觀測資料提交引導機器人安全且有效率移動的程式碼。",
+   "為符合第二階段與獎項資格，註冊 AMD AI Developer Programme 並完成 AMD ROCm Associate 認證。",
+   "獲獎者提供身分證明、居住證明與銀行帳戶證明檔案以供付款。",
+   "前三名須提交得獎解決方案程式碼供驗證，並同意將該程式碼全球著作權讓與 Zindi。"
+  ],
+  "documents": [
+   "提交用的 CSV 檔（含 2,160 個 ID 與每個 ID 九個機率）。",
+   "可重現的訓練程式碼、模型權重、依賴版本、訓練資料來源與獨立推論指令。",
+   "獲獎者的身分證明、居住證明與銀行帳戶證明信。",
+   "前三名得獎解決方案程式碼。"
+  ],
+  "pitfalls": [
+   "每個使用者不得擁有多個帳號，也不得跨多個團隊合作或成員重疊，違者立即取消平台資格。",
+   "程式碼不得在團隊外私下分享；分享的程式碼必須透過平台提供給所有參賽者。",
+   "只能使用公開可取得的開源套件；不得使用付費服務或需要信用卡的免費試用。",
+   "不得使用 automl 等自動化機器學習工具。",
+   "若評分指標要求提交機率，不得設定門檻或四捨五入機率來提升排名。",
+   "每日最多 10 次提交，整體最多 200 次提交。",
+   "挑戰最後 5 天內不得新增團隊成員。",
+   "提交必須先通過處理；處理失敗的提交不計分，也不計入每日提交上限。",
+   "收到代碼請求信後須於 48 小時內回應並提交程式碼，未回應將被取消資格。",
+   "提交的程式碼若無法重現排行榜分數，主辦方保留依程式碼實際產生分數調整名次的權利。",
+   "提交 notebook 中的自訂套件不被接受。",
+   "必須設定隨機種子，重跑模型應得到相同排行榜位置。",
+   "同一分數時，以提交時間較早者勝出。",
+   "因俄烏衝突，目前無法對位於俄羅斯的得獎者支付獎金。",
+   "國際轉帳手續費將從獎金中扣除，但獎金低於 $500 時由 Zindi 負擔；其他銀行費用與稅金由得獎者自行負擔。",
+   "違規第一次：6 個月內不得獲獎並從個人檔案扣除 2000 points；第二次：停用平台帳號。",
+   "團隊中有人作弊，該團隊在作弊發生的挑戰中不得獲獎或取得 points。"
+  ],
+  "claims": [
+   {
+    "text": "總獎金為 $10,000 USD。",
+    "verdict": "supported"
+   },
+   {
+    "text": "第 1 名可獲得 $5,000 USD。",
+    "verdict": "supported"
+   },
+   {
+    "text": "第 2 名可獲得 $3,000 USD。",
+    "verdict": "supported"
+   },
+   {
+    "text": "第 3 名可獲得 $2,000 USD。",
+    "verdict": "supported"
+   },
+   {
+    "text": "第一階段期間為 9 Nov 2026 至 14 Feb 2027。",
+    "verdict": "supported"
+   },
+   {
+    "text": "第二階段期間為 14 Feb 至 14 Mar 2027。",
+    "verdict": "supported"
+   },
+   {
+    "text": "最多 40 個通過驗證的團隊晉級第二階段。",
+    "verdict": "supported"
+   },
+   {
+    "text": "第一階段私有排行榜前 40 名團隊進入代碼審查。",
+    "verdict": "supported"
+   },
+   {
+    "text": "參賽者須預測 1、2、3 秒後的安全事件機率。",
+    "verdict": "supported"
+   },
+   {
+    "text": "每個範例需提交九個風險機率。",
+    "verdict": "supported"
+   },
+   {
+    "text": "提交的 CSV 須包含全部 2,160 個 ID。",
+    "verdict": "supported"
+   },
+   {
+    "text": "公開排行榜使用 648 個 episode（30%）。",
+    "verdict": "supported"
+   },
+   {
+    "text": "私有排行榜使用其餘 1,512 個 episode（70%）。",
+    "verdict": "supported"
+   },
+   {
+    "text": "每日最多 10 次提交。",
+    "verdict": "supported"
+   },
+   {
+    "text": "整體最多 200 次提交。",
+    "verdict": "supported"
+   },
+   {
+    "text": "團隊人數上限為 4 人。",
+    "verdict": "supported"
+   },
+   {
+    "text": "挑戰開放所有人參加。",
+    "verdict": "supported"
+   },
+   {
+    "text": "為入選第二階段並獲獎，須註冊 AMD AI Developer Programme。",
+    "verdict": "supported"
+   },
+   {
+    "text": "為入選第二階段並獲獎，須完成 AMD ROCm Associate 認證。",
+    "verdict": "supported"
+   },
+   {
+    "text": "為入選第二階段並獲獎，須在程式碼中證明使用 AMD 硬體或軟體。",
+    "verdict": "supported"
+   },
+   {
+    "text": "符合資格的 AMD AI Developer Program 成員可申請 $100 雲端額度。",
+    "verdict": "supported"
+   },
+   {
+    "text": "進入代碼審查的團隊須於收到信件後 48 小時內提交程式碼。",
+    "verdict": "supported"
+   },
+   {
+    "text": "挑戰最後 5 天內不得新增團隊成員。",
+    "verdict": "supported"
+   },
+   {
+    "text": "挑戰結束前須選出 2 份提交供私有排行榜評分。",
+    "verdict": "supported"
+   },
+   {
+    "text": "可使用提供的訓練資料與以提供的模擬器產生的獨立訓練 episode。",
+    "verdict": "supported"
+   },
+   {
+    "text": "不得使用 automl 等自動化機器學習工具。",
+    "verdict": "supported"
+   },
+   {
+    "text": "不得設定門檻或四捨五入機率來提升排行榜名次。",
+    "verdict": "supported"
+   },
+   {
+    "text": "提交 notebook 中的自訂套件不被接受。",
+    "verdict": "supported"
+   },
+   {
+    "text": "必須設定隨機種子。",
+    "verdict": "supported"
+   },
+   {
+    "text": "同分時以提交時間較早者勝出。",
+    "verdict": "supported"
+   },
+   {
+    "text": "目前無法對位於俄羅斯的得獎者支付獎金。",
+    "verdict": "supported"
+   },
+   {
+    "text": "獎金低於 $500 時國際轉帳手續費由 Zindi 負擔。",
+    "verdict": "supported"
+   },
+   {
+    "text": "違規第一次將 6 個月內不得獲獎並扣除 2000 points。",
+    "verdict": "supported"
+   },
+   {
+    "text": "有 10,000 Zindi points 可供取得。",
+    "verdict": "supported"
+   }
+  ]
+ },
+ "check": {
+  "verdict": "pass",
+  "checked_at": "2026-12-10",
+  "writer_model": "deepseek:deepseek-flash",
+  "checker_model": "Claude Code 子代理 claude-sonnet-5-5（effort high）",
+  "official_url": "https://zindi.world/competitions/amd-global-physical-ai-safety-challenge",
+  "page_sha256": "e17a19479e1a42cdb66abc569fabc700e015539465a94a9c98aa6d38b0bd3916",
+  "round": 2
+ },
+ "disclaimer": "AI 整理，以官方公告為準"
+}

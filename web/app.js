@@ -34,7 +34,9 @@ const PAGE = 60;
 const $ = (id) => document.getElementById(id);
 /* 唯讀版（GitHub Pages，scripts/build_site.py 產生）：讀靜態 JSON、不能覆核、分流存 localStorage */
 const STATIC = document.documentElement.dataset.static === "1";
-const API = STATIC ? { data: "data/data.json", signals: "data/signals.json" } : { data: "/api/data", signals: "/api/signals" };
+const API = STATIC ? { data: "data/lite.json", signals: "data/signals.json" } : { data: "/api/data", signals: "/api/signals" };
+/* 公開檔（lite.json）沒有的欄位：來源驗證日、AA 評分（score）、消失紀錄、覆核與連結檢查。唯讀版不排序、不顯示它們，免得出現誤導的 0 或空白 */
+if (STATIC) { delete SORTS.verified; SORTS.value = "獎金（高→低）"; }
 const store = {
   get(k, d) { try { const v = localStorage.getItem("aiintel:" + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem("aiintel:" + k, JSON.stringify(v)); } catch { /* 無痕模式等 */ } },
@@ -91,7 +93,7 @@ function prefOK(it) {
 const visibleCats = () => CATS.filter((c) => !PREF.hideCats.includes(c.key));
 let current = null;
 
-/* ---------- AI 加值欄位（it.ai：title_zh、summary_zh、tw、tw_reason、needs_company、needs_card）的顯示 helper ---------- */
+/* ---------- AI 加值欄位（it.ai：title_zh、summary_zh、tw、needs_company、needs_card；tw_reason 不顯示）的顯示 helper ---------- */
 const titleOf = (it) => it.ai?.title_zh || it.title;                 // 中文標題優先，沒有就原標題
 const summaryOf = (it) => it.ai?.summary_zh || "";                   // 一句話重點（沒有就不顯示）
 const origTitleOf = (it) => (it.ai?.title_zh && it.ai.title_zh.trim() !== (it.title || "").trim() ? it.title : "");
@@ -107,7 +109,7 @@ const srcLabel = (key) => ATTR[key]?.name || key;
 /* 標籤：台灣可否（有 ai 時帶「AI」記號與 title 提示）＋需公司＋需綁卡（只出現一個） */
 function twPill(it) {
   const k = twOf(it), ai = !!it.ai;
-  const tip = ai ? `${AI_NOTE}${it.ai.tw_reason ? "：" + it.ai.tw_reason : ""}` : "尚無 AI 判讀，資格請看官方頁面";
+  const tip = ai ? AI_NOTE : "尚無 AI 判讀，資格請看官方頁面";
   return `<span class="pill tw tw-${k}" title="${esc(tip)}">${TW_LABEL[k]}${ai ? `<span class="ai-mark">AI</span>` : ""}</span>`;
 }
 function flagPills(it) {
@@ -137,6 +139,7 @@ async function load() {
   if (!r.ok) throw new Error((await r.json()).error || r.statusText);
   DATA = await r.json();
   ITEMS = DATA.items;
+  if (STATIC) for (const it of ITEMS) it.status ??= "active";   // 公開檔只有公開（active）項目，不帶 status
   TODAY = DATA.meta.today;
   ATTR = Object.fromEntries((DATA.meta.attribution || []).map((a) => [a.source, a]));
   for (const it of ITEMS) {
@@ -228,7 +231,7 @@ function card(it) {
   const badge = (it.status === "gone" ? `<span class="badge gone">已消失</span>` : isNew(it) ? `<span class="badge new">NEW</span>` : "")
     + (d === "take" ? `<span class="badge take">已收下</span>` : d === "skip" ? `<span class="badge gone">已略過</span>` : "");
   return `<article class="card ${it.status !== "active" ? "dim" : ""}" tabindex="0" data-id="${esc(it.id)}">
-    <div class="c-top"><span class="dot ${rs}" title="覆核：${REVIEW_LABEL[rs]}"></span><span class="c-prov">${esc(it.provider)}</span>${badge}</div>
+    <div class="c-top">${STATIC ? "" : `<span class="dot ${rs}" title="覆核：${REVIEW_LABEL[rs]}"></span>`}<span class="c-prov">${esc(it.provider)}</span>${badge}</div>
     <h3 class="c-title" ${origTitleOf(it) ? `title="${esc("原文標題：" + it.title)}"` : ""}>${esc(titleOf(it))}</h3>
     ${summaryOf(it) ? `<p class="c-sum">${esc(summaryOf(it))}</p>` : ""}
     <div class="c-value ${valText(it) ? "" : "none"}">${esc(valText(it) || (it.category === "hackathon" ? "獎金未公布" : "詳見官方頁面"))}</div>
@@ -246,7 +249,7 @@ function renderHeader() {
   const gone = ITEMS.filter((it) => isGoneToday(it) && prefOK(it)).length;
   const stat = (k, n, label) => `<button class="stat ${k} ${S.quick === k ? "on" : ""}" data-quick="${k}" aria-pressed="${S.quick === k}"><b>${n}</b><span>${label}</span></button>`;
   $("stats").innerHTML = stat("new", DIFF_READY ? added : "—", DIFF_READY ? `${sinceLabel()}新增` : "新增（首次建立）")
-    + stat("gone", gone, `${sinceLabel()}消失`) + stat("soon", soon, "7 天內截止");
+    + (STATIC ? "" : stat("gone", gone, `${sinceLabel()}消失`)) + stat("soon", soon, "7 天內截止");   // 公開檔只有有效項目，沒有消失紀錄：唯讀版不列「消失」
   renderBanner();
 }
 
@@ -256,7 +259,7 @@ function renderBanner() {
   const ageH = (Date.now() - Date.parse(m.generated_at)) / 3.6e6;
   if (ageH > 26) msgs.push(`資料已 ${Math.round(ageH)} 小時沒更新（每天 07:30 由 GitHub Actions 更新，可能延遲或失敗）`);
   const bad = (m.sources || []).filter((s) => s.status !== "ok");
-  if (bad.length) msgs.push(`${bad.length} 個來源這次抓取失敗，沿用上一份資料：${bad.map((s) => s.name).join("、")}`);
+  if (bad.length) msgs.push(`${bad.length} 個來源這次抓取失敗${bad.every((s) => s.status !== "fail") ? "，沿用上一份資料" : ""}：${bad.map((s) => s.name).join("、")}`);   // 公開檔的 fail＝失敗且沒有上一份可沿用
   if (m.pull && !m.pull.ok) msgs.push(`啟動時 git pull 失敗，看到的可能不是最新資料（${m.pull.msg || "原因不明"}）`);
   const sigBad = (typeof SIG !== "undefined" ? SIG.sources || [] : []).filter((s) => s.status === "failed");
   if (sigBad.length) msgs.push(`AI 動態有 ${sigBad.length} 個來源抓取失敗：${sigBad.map((s) => s.name).join("、")}`);
@@ -324,8 +327,8 @@ function savePrefs() {
 function renderFoot() {
   const m = DATA.meta;
   const rows = (m.sources || []).map((s) => s.status === "ok"
-    ? `<span class="ok">● ${esc(s.name)} ${s.count}</span>`
-    : `<span class="bad" title="${esc(s.error || "")}">● ${esc(s.name)} 失敗${s.last_ok ? "（沿用 " + esc(s.last_ok.slice(0, 10)) + "）" : ""}</span>`).join("");
+    ? `<span class="ok">● ${esc(s.name)}${s.count != null ? " " + s.count : ""}</span>`   // 公開檔沒有各來源筆數
+    : `<span class="bad" title="${esc(s.error || "")}">● ${esc(s.name)} 失敗${s.last_ok ? (s.status === "fail" ? "（上次成功 " : "（沿用 ") + esc(s.last_ok.slice(0, 10)) + "）" : ""}</span>`).join("");
   const attr = (m.attribution || []).map((a) => `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.name)}</a>${a.license ? `（${esc(a.license)}）` : ""}`).join("、");
   $("foot").innerHTML = `<div>來源狀態</div><div class="srcrow">${rows}</div><div>資料來自 ${attr}。本頁只彙整與連結，條件以官方頁面為準${STATIC ? "；這是每日自動更新的唯讀版，每筆的「最後確認」日期見詳情" : ""}。</div>`;
 }
@@ -357,7 +360,7 @@ function openDetail(id) {
   $("dValue").textContent = valText(it);
   $("dSum").textContent = summaryOf(it);
   $("dSum").hidden = !summaryOf(it);
-  const why = it.ai ? `依據：${it.ai.tw_reason || "（無）"}（${AI_NOTE}）` : "尚無 AI 判讀，資格請看官方頁面。";
+  const why = it.ai ? AI_NOTE : "尚無 AI 判讀，資格請看官方頁面。";
   $("dFlags").innerHTML = `<div class="flag-row">${flagPills(it)}${isDead(it) ? `<span class="pill dead">連結失效</span>` : ""}</div>
     <p class="tw-why">${esc(why)}</p>
     ${isDead(it) ? `<p class="dead-note">連結失效：官方連結連續多日打不開，這筆已從列表下架，僅供直接開網址時查看。</p>` : ""}`;
@@ -383,8 +386,8 @@ function openDetail(id) {
   { const v = verifiedOn(it); if (v) add("驗證／覆核", `${v}（來源標的驗證日或人工覆核日）`); }
   addHtml("來源", it.sources.map((s) => ATTR[s.name]?.url
     ? `<a href="${esc(safeUrl(ATTR[s.name].url))}" target="_blank" rel="noopener">${esc(srcLabel(s.name))}</a>` : esc(srcLabel(s.name))).join("、"));
-  add("連結檢查", linkText(it));
-  if (STATIC) add("覆核狀態", REVIEW_LABEL[it.review?.status || "pending"] + (it.review?.note ? `（${it.review.note}）` : ""));
+  if (STATIC) { add("連結檢查", "線上版不提供（連結失效的已先下架）"); add("覆核狀態", "線上版不提供"); }   // 公開檔沒有 link／review，不能顯示「尚未檢查」「待確認」這種誤導的預設值
+  else add("連結檢查", linkText(it));
   $("dFacts").innerHTML = f.join("");
   $("dDesc").textContent = it.description || "（來源沒有提供描述）";
   $("dDesc").hidden = !it.description;
@@ -536,6 +539,7 @@ function bind() {
 
 (async function init() {
   S.sort = store.get("sort", "deadline");
+  if (!SORTS[S.sort]) S.sort = "deadline";   // 唯讀版沒有「最近驗證」排序，存過的值要退回預設
   if (!CATS.some((c) => c.key === S.tab)) S.tab = "credit";
   if (S.view === "cards") applyParams(parseHash().p);
   $("prefN").textContent = prefCount() ? ` ${prefCount()}` : "";

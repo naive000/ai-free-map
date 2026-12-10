@@ -265,7 +265,7 @@ function featuredList() {
 function todayHTML() {
   const live = (it) => isLive(it) && decOf(it) !== "skip";
   const added = ITEMS.filter((it) => live(it) && isNew(it)).sort(byUrgency);
-  const gone = ITEMS.filter((it) => isGoneToday(it) && prefOK(it));
+  const gone = STATIC ? [] : ITEMS.filter((it) => isGoneToday(it) && prefOK(it));   // 公開檔沒有消失紀錄：唯讀版不列
   const soon = ITEMS.filter((it) => live(it) && soonKey(it) && decOf(it) !== "take").sort(byUrgency);
   const mine = ITEMS.filter((it) => decOf(it) === "take").sort(byUrgency);
   const mineSoon = mine.filter((it) => it.status !== "active" || (dLeft(it) !== null && dLeft(it) <= 7));
@@ -287,7 +287,7 @@ function todayHTML() {
   return `<div class="td-hero">
       <div><h2>今天 ${esc(localDay().slice(5).replace("-", "/"))}</h2>
         <p>${DIFF_READY ? `從你上次看到的資料（${esc(since)}）到現在的變化` : "第一次使用：先看即將截止的項目"}</p></div>
-      <div class="td-pills">${pill(DIFF_READY ? added.length : "—", "新出現", "new")}${pill(gone.length, "消失")}${pill(soon.length, "7 天內截止", "soon")}${pill(mine.length, "我收下")}${SIG.items.length ? pill(sigSince().length, "AI 動態") : ""}${later ? pill(later, "明天再看回來了") : ""}</div>
+      <div class="td-pills">${pill(DIFF_READY ? added.length : "—", "新出現", "new")}${STATIC ? "" : pill(gone.length, "消失")}${pill(soon.length, "7 天內截止", "soon")}${pill(mine.length, "我收下")}${SIG.items.length ? pill(sigSince().length, "AI 動態") : ""}${later ? pill(later, "明天再看回來了") : ""}</div>
     </div>
     ${note}
     ${tdSection("featured", "今日精選", "自動挑選：新、快截止、金額高、台灣能拿", featuredList(), null, 12, (it) => tdRow(it, true))}
@@ -295,7 +295,7 @@ function todayHTML() {
     ${newBlock}
     ${sigBlock()}
     ${tdSection("soon", "即將截止", "免費額度、新創、黑客松、補助與就業，7 天內", soon, "week")}
-    ${tdSection("gone", "從來源消失", "可能已結束或被下架", gone, "gone", 5)}
+    ${STATIC ? "" : tdSection("gone", "從來源消失", "可能已結束或被下架", gone, "gone", 5)}
     ${dealSoon ? `<p class="td-foot">另有 <b>${dealSoon}</b> 筆付費折扣 7 天內到期（多為限時促銷），在<button type="button" class="linkbtn" data-act="td-cards" data-v="deal">折扣分頁</button>看。</p>` : ""}`;
 }
 
@@ -310,7 +310,8 @@ const FOLDERS = [
   ["done", "已領取／報名", (it) => decOf(it) === "done"],
   ["later", "明天再看", (it) => decOf(it) === "later"],
   ["skip", "已略過", (it) => decOf(it) === "skip"],
-];
+].filter((f) => !(STATIC && f[0] === "gone"));   // 公開檔沒有消失紀錄：唯讀版不列「消失」資料夾
+const FOLDERS_TODAY_N = STATIC ? 3 : 4;            // 「今天」群組有幾個資料夾（due、week、new、gone）
 
 function inboxRows() {
   if (!TR.folder) {   // 預設：有新出現就先看新的，否則今天截止，再否則 7 天內
@@ -338,7 +339,7 @@ function inboxHTML() {
     </div>
     ${catChips(TR.cat, "tr-cat")}
     <div class="ib ${TR.reading ? "reading" : ""}">
-      <nav class="ib-fold" aria-label="資料夾"><h4>今天</h4>${FOLDERS.slice(0, 4).map(fb).join("")}<h4>處理</h4>${FOLDERS.slice(4).map(fb).join("")}</nav>
+      <nav class="ib-fold" aria-label="資料夾"><h4>今天</h4>${FOLDERS.slice(0, FOLDERS_TODAY_N).map(fb).join("")}<h4>處理</h4>${FOLDERS.slice(FOLDERS_TODAY_N).map(fb).join("")}</nav>
       <div class="ib-list">
         <div class="ib-ctl"><input type="search" id="trQ" placeholder="在這個資料夾搜尋…" value="${esc(TR.q)}" autocomplete="off"></div>
         <div class="ib-rows" role="listbox" aria-label="${esc((FOLDERS.find((f) => f[0] === TR.folder) || [])[1] || "")}">
@@ -366,12 +367,12 @@ function readPane(it) {
     ["分類", CAT_LABEL[it.category]],
     ["形式", it.mode && { online: "線上", offline: "線下", hybrid: "混合" }[it.mode]],
     ["地點", it.location],
-    ["台灣可否", `${TW_LABEL[twOf(it)]}${it.ai ? `（${it.ai.tw_reason || ""}；${AI_NOTE}）` : ""}`],
+    ["台灣可否", `${TW_LABEL[twOf(it)]}${it.ai ? `（${AI_NOTE}）` : ""}`],
     ["資格", it.eligibility],
     ["信用卡", it.requires_card == null ? null : it.requires_card ? "需要" : "不需要"],
     ["AA 評分", it.score != null ? it.score.toFixed(1) : null],
     ["來源", it.sources.map((s) => s.name).join("、")],
-    ["覆核", { verified: "有效", pending: "待確認", stale: "資訊過時", broken: "失效" }[it.review?.status || "pending"] + (it.review?.note ? "：" + it.review.note : "")],
+    ["覆核", STATIC ? "線上版不提供" : { verified: "有效", pending: "待確認", stale: "資訊過時", broken: "失效" }[it.review?.status || "pending"] + (it.review?.note ? "：" + it.review.note : "")],
   ].filter(([, v]) => v);
   return `<button type="button" class="btn back" data-act="tr-back">← 回清單</button>
     <div class="acts">
@@ -477,8 +478,9 @@ function providers() {
   for (const it of ITEMS) {
     if (!isLive(it)) continue;
     if (DR.cat !== "all" && it.category !== DR.cat) continue;
-    let g = map.get(it.provider_key);
-    if (!g) { g = { key: it.provider_key, names: {}, items: [] }; map.set(it.provider_key, g); }
+    const pk = it.provider_key || it.provider;   // 公開版不帶 provider_key，改用提供者顯示名分組
+    let g = map.get(pk);
+    if (!g) { g = { key: pk, names: {}, items: [] }; map.set(pk, g); }
     g.names[it.provider] = (g.names[it.provider] || 0) + 1;
     g.items.push(it);
   }

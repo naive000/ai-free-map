@@ -1,0 +1,121 @@
+{
+ "id": "startup:huggingface:hugging-face-zerogpu-free-gpu-access-on",
+ "slug": "1ff51a76227d",
+ "status": "published",
+ "guide": {
+  "title_zh": "Hugging Face Spaces ZeroGPU 動態 GPU 申請懶人包",
+  "one_liner": "免費使用共享 GPU 部署 AI 模型與展示，所有使用者皆可使用既有 ZeroGPU Spaces",
+  "who": "所有使用者可免費使用既有的 ZeroGPU Spaces；要自行架設 ZeroGPU Spaces 者，免費個人帳號需狀態良好（已驗證電子郵件、帳號超過 30 天），PRO 帳號、Team 或 Enterprise 組織方案亦可。ZeroGPU Spaces 目前僅相容於 Gradio SDK。",
+  "value": "免費 GPU 存取與多 GPU 支援；免費個人帳號最多可架設 2 個 ZeroGPU Spaces，PRO 帳號最多 10 個，Team 與 Enterprise 組織帳號最多 50 個；PRO 使用者每日使用配額多 8 倍、GPU 佇列最高優先，並可用預付點數超出每日配額。",
+  "deadline": "官方頁未載明",
+  "steps": [
+   "在 Space 設定中確認已選擇 ZeroGPU 硬體。",
+   "匯入 spaces 模組。",
+   "用 @spaces.GPU 裝飾需要 GPU 的函式，讓 Space 在函式被呼叫時請求 GPU、完成後釋放。",
+   "模型需在根模組層級放到 cuda，不要在 @spaces.GPU 內延遲載入或搬移模型。",
+   "需要完整 GPU 時在 @spaces.GPU 指定 size=\"xlarge\"。",
+   "函式預期超過預設 60 秒 GPU 執行時間時，用 duration 指定自訂秒數。",
+   "需要動態時間時，傳入回傳時間值的 callable 給 duration。"
+  ],
+  "documents": [
+   "官方頁未載明"
+  ],
+  "pitfalls": [
+   "ZeroGPU Spaces 目前僅相容於 Gradio SDK。",
+   "ZeroGPU Spaces 與標準 GPU Spaces 相比相容性可能有限，部分情境可能出現非預期問題。",
+   "ZeroGPU 不支援 torch.compile，但可使用 PyTorch 提前編譯（需 torch 2.8+）。",
+   "在 @spaces.GPU 內延遲載入或搬移模型到 CUDA 效率明顯較差，並不建議。",
+   "xlarge 消耗的每日配額是 large 的 2 倍，且通常佇列機率更高、等待更久，只有工作負載確實需要額外運算或記憶體時才使用。",
+   "免費個人帳號需狀態良好（已驗證電子郵件、帳號超過 30 天）才能架設 ZeroGPU Spaces。",
+   "每日配額在首次 GPU 使用後正好 24 小時重置，剩餘配額直接影響 ZeroGPU 佇列優先順序。"
+  ],
+  "claims": [
+   {
+    "text": "ZeroGPU 動態分配與釋放 NVIDIA RTX Pro 6000 Blackwell GPU。",
+    "verdict": "supported"
+   },
+   {
+    "text": "既有 ZeroGPU Spaces 對所有使用者免費使用。",
+    "verdict": "supported"
+   },
+   {
+    "text": "PRO 使用者每日使用配額多 8 倍、GPU 佇列最高優先。",
+    "verdict": "supported"
+   },
+   {
+    "text": "免費個人帳號狀態良好（已驗證電子郵件、帳號超過 30 天）可免費架設最多 2 個 ZeroGPU Spaces。",
+    "verdict": "supported"
+   },
+   {
+    "text": "PRO 帳號最多可架設 10 個 ZeroGPU Spaces。",
+    "verdict": "supported"
+   },
+   {
+    "text": "Team 與 Enterprise 組織帳號最多可架設 50 個 ZeroGPU Spaces。",
+    "verdict": "supported"
+   },
+   {
+    "text": "ZeroGPU Spaces 目前僅相容於 Gradio SDK。",
+    "verdict": "supported"
+   },
+   {
+    "text": "支援 Gradio 4+。",
+    "verdict": "supported"
+   },
+   {
+    "text": "PyTorch 從 2.8.0 到最新版本幾乎所有版本都支援。",
+    "verdict": "supported"
+   },
+   {
+    "text": "申請步驟包含在 Space 設定中選擇 ZeroGPU 硬體。",
+    "verdict": "supported"
+   },
+   {
+    "text": "申請步驟包含匯入 spaces 模組。",
+    "verdict": "supported"
+   },
+   {
+    "text": "申請步驟包含用 @spaces.GPU 裝飾需要 GPU 的函式。",
+    "verdict": "supported"
+   },
+   {
+    "text": "模型需在根模組層級放到 cuda。",
+    "verdict": "supported"
+   },
+   {
+    "text": "在 @spaces.GPU 內延遲載入或搬移模型到 CUDA 效率明顯較差。",
+    "verdict": "supported"
+   },
+   {
+    "text": "預設 GPU 執行時間為 60 秒。",
+    "verdict": "supported"
+   },
+   {
+    "text": "xlarge 消耗的每日配額是 large 的 2 倍。",
+    "verdict": "supported"
+   },
+   {
+    "text": "ZeroGPU 不支援 torch.compile，但可使用 PyTorch 提前編譯（需 torch 2.8+）。",
+    "verdict": "supported"
+   },
+   {
+    "text": "每日配額在首次 GPU 使用後正好 24 小時重置。",
+    "verdict": "supported"
+   },
+   {
+    "text": "PRO、Team、Enterprise 使用者可用預付點數延伸配額，費率為每 10 分鐘 GPU 時間 1 美元。",
+    "verdict": "supported"
+   }
+  ]
+ },
+ "check": {
+  "verdict": "pass",
+  "checked_at": "2026-12-10",
+  "writer_model": "deepseek:deepseek-flash",
+  "checker_model": "Claude Code 子代理 claude-sonnet-5-5（effort high）",
+  "official_url": "https://huggingface.co/docs/hub/en/spaces-zerogpu",
+  "page_sha256": "2b0bfd46760fc0d45b1c2a93d064100a8f3d335fe6718f6abe1e0aa86c35024a",
+  "round": 2
+ },
+ "disclaimer": "AI 整理，以官方公告為準"
+}

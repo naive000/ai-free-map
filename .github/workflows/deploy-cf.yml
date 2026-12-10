@@ -1,0 +1,140 @@
+name: deploy-cf
+# Cloudflare Pages 部署（M2-6 準備，預設不啟用：下面 repo variables／secrets 沒設齊就整個 job 跳過，不會失敗也不會報錯）。
+#
+# 啟用前要在 GitHub repo 的 Settings > Secrets and variables > Actions 設：
+#   Variables（公開值）
+#     CF_SITE_URL      Cloudflare 網站網址，結尾要有 /，例如 https://my-project.pages.dev/（建置時寫進 canonical／og／sitemap）
+#     CF_PAGES_PROJECT Cloudflare Pages 專案名稱（要先建好；direct upload 專案）
+#     CF_TURNSTILE_SITE_KEY（選填）Turnstile 的 site key（公開值）；沒設＝候補表單維持「候補登記即將開放」
+#   Secrets（機密）
+#     CLOUDFLARE_API_TOKEN   權限：Account > Cloudflare Pages > Edit
+#     CLOUDFLARE_ACCOUNT_ID  Cloudflare 帳號 ID
+#
+# 候補登記後端（functions/api/waitlist.js 會跟著 _site 一起上傳）要在 Cloudflare 端設，不是在 GitHub：
+#   - D1 binding：名稱必須是 DB（Pages 專案 > Settings > Bindings > D1 database；資料表用 schema/waitlist.sql 建立：
+#       npx wrangler d1 execute <資料庫名> --remote --file schema/waitlist.sql）
+#   - Turnstile secret：環境變數 TURNSTILE_SECRET，型態 Secret
+#       （Dashboard > Pages 專案 > Settings > Variables and Secrets，或 npx wrangler pages secret put TURNSTILE_SECRET --project-name <專案>）
+#   少了 DB 或 TURNSTILE_SECRET，/api/waitlist 的 GET 會回 ready:false、POST 回 503，頁面表單維持「即將開放」。
+# 觸發：push 到 main（paths 見下面 on.push）、daily-fetch 完成、手動。沒設 CF_SITE_URL／CF_PAGES_PROJECT／兩個 secrets 時，任何觸發都在 gate 跳過，不會失敗。
+# 注意：repo 根目錄沒有 wrangler.toml（binding 由 Dashboard 管）；之後若加 wrangler.toml，Pages 會以它為準、Dashboard 的 binding 就不能改。
+on:
+  # main 上改了會影響公開輸出的檔案就重新部署（data/ 不在清單：每天的資料更新由 daily-fetch 完成後的 workflow_run 觸發，
+  # 而且 daily-fetch 用 GITHUB_TOKEN 推的 commit 本來就不會觸發 push 事件）
+  push:
+    branches: [main]
+    paths:
+      - "web/**"
+      - "guides/**"
+      - "functions/**"
+      - "scripts/build_site.py"
+      - "scripts/site_pages.py"
+      - "scripts/guides_site.py"
+      - "scripts/check_site_public.py"
+      - "schema/**"
+      - ".github/workflows/deploy-cf.yml"
+  workflow_run:
+    workflows: [daily-fetch]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+  deployments: write
+concurrency:
+  group: deploy-cf
+  cancel-in-progress: true
+jobs:
+  gate:
+    # 沒設 CF_SITE_URL／CF_PAGES_PROJECT 就整個跳過（job 層級的 if 讀不到 secrets，secrets 在下面的步驟檢查）
+    if: ${{ vars.CF_SITE_URL != '' && vars.CF_PAGES_PROJECT != '' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      enabled: ${{ steps.chk.outputs.enabled }}
+    steps:
+      - id: chk
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -n "$CF_TOKEN" ] && [ -n "$CF_ACCOUNT" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "CLOUDFLARE_API_TOKEN／CLOUDFLARE_ACCOUNT_ID 沒設齊，略過部署。"
+          fi
+  deploy:
+    needs: gate
+    if: ${{ needs.gate.outputs.enabled == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main          # workflow_run 要拿到 daily-fetch 剛 commit 的資料
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 安裝分享圖需要的中文字型與 Pillow
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk
+          pip install -r requirements.txt
+      - name: 快取分享預覽圖（與 pages.yml 共用同一組 key 前綴）
+        uses: actions/cache@v4
+        with:
+          path: .cache/share
+          key: share-${{ hashFiles('scripts/make_share.py') }}-${{ github.run_id }}
+          restore-keys: |
+            share-${{ hashFiles('scripts/make_share.py') }}-
+      - name: 把 web/site.json 的網址（與 Turnstile site key）換成 Cloudflare 版（只改這次 runner 上的檔案，不 commit）
+        env:
+          CF_SITE_URL: ${{ vars.CF_SITE_URL }}
+          CF_TURNSTILE_SITE_KEY: ${{ vars.CF_TURNSTILE_SITE_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          p = "web/site.json"
+          d = json.load(open(p))
+          d["siteUrl"] = os.environ["CF_SITE_URL"]
+          if os.environ.get("CF_TURNSTILE_SITE_KEY"):
+              d["turnstileSiteKey"] = os.environ["CF_TURNSTILE_SITE_KEY"]
+          json.dump(d, open(p, "w"), ensure_ascii=False, indent=2)
+          PY
+      - name: build（含公開輸出掃描，違規會失敗）
+        run: python3 scripts/build_site.py _site
+      # wrangler-action 沒有重試參數：失敗最多再試 2 次（共 3 次）。從 repo 根目錄執行，functions/ 才會一起上傳。
+      - name: 部署到 Cloudflare Pages（第 1 次）
+        id: d1
+        continue-on-error: true
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          command: pages deploy _site --project-name=${{ vars.CF_PAGES_PROJECT }} --branch main
+      - name: 部署到 Cloudflare Pages（第 2 次重試）
+        id: d2
+        if: ${{ steps.d1.outcome == 'failure' }}
+        continue-on-error: true
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          command: pages deploy _site --project-name=${{ vars.CF_PAGES_PROJECT }} --branch main
+      - name: 部署到 Cloudflare Pages（第 3 次重試）
+        id: d3
+        if: ${{ steps.d1.outcome == 'failure' && steps.d2.outcome == 'failure' }}
+        continue-on-error: true
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          command: pages deploy _site --project-name=${{ vars.CF_PAGES_PROJECT }} --branch main
+      - name: 三次都失敗才算失敗
+        if: ${{ steps.d1.outcome == 'failure' && steps.d2.outcome == 'failure' && steps.d3.outcome == 'failure' }}
+        run: |
+          echo "Cloudflare Pages 部署連試 3 次都失敗" >&2
+          exit 1

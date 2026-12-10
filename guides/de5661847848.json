@@ -1,0 +1,107 @@
+{
+ "id": "startup:free:free-ai-startup-grant",
+ "slug": "de5661847848",
+ "status": "published",
+ "guide": {
+  "title_zh": "Free.ai 新創免費 AI 資源補助",
+  "one_liner": "符合條件的新創可獲 15,000,000 個免費 AI token 與 Pro 級 API 存取。",
+  "who": "公司成立未滿 3 年、總募資額低於 $5M、已有可運作的產品或原型，且目前未使用 Free.ai 付費方案的早期新創；官方頁明列包含 pre-seed、seed、Series A 與自籌資金（bootstrapped）新創。",
+  "value": "通過審核可獲 15,000,000 個免費 AI token（用於自架開源模型的網頁工具與 API），以及 Pro 請求等級的 API 金鑰（每月 100,000 次請求）與優先 email 支援及整合指導；高階外部模型不在補助範圍內。",
+  "deadline": "官方頁未載明",
+  "steps": [
+   "在本頁填寫申請表，提供新創名稱、聯絡 email、網站、募資階段與 Free.ai 使用計畫。",
+   "通過安全檢查，依畫面輸入驗證答案。",
+   "送出申請後等待審核，官方頁載明審核時間為 48 小時內。",
+   "若組織或專案有自己的網站，須在網站上放一行可見文字承認此補助，並將連結標記為 sponsored，官方頁會在核准前與每月檢查一次。",
+   "通過後 token 會加入你的 Free.ai 帳號。",
+   "若已有 Free.ai 帳號，可用現有帳號 email 申請，通過後補助會加到既有帳號。",
+   "若安全檢查無法使用，官方頁提供以 email 聯絡由真人處理的方式。"
+  ],
+  "documents": [
+   "新創名稱",
+   "聯絡 email",
+   "網站",
+   "募資階段",
+   "Free.ai 使用計畫說明",
+   "自有網站上的補助承認文字（含標記為 sponsored 的連結）"
+  ],
+  "pitfalls": [
+   "目前使用 Free.ai 付費方案者不符合資格。",
+   "高階外部模型不在補助範圍，只能使用購買的 token。",
+   "若組織或專案有自己的網站，未放可見的承認文字將無法通過核准，且官方頁每月檢查一次。",
+   "補助 token 綁定帳號，團隊使用需共用 API 金鑰或另行洽詢團隊席次。"
+  ],
+  "claims": [
+   {
+    "text": "通過審核的新創可獲 15,000,000 個免費 AI token。",
+    "verdict": "supported"
+   },
+   {
+    "text": "API 金鑰為 Pro 請求等級，每月 100,000 次請求。",
+    "verdict": "supported"
+   },
+   {
+    "text": "公司須成立未滿 3 年。",
+    "verdict": "supported"
+   },
+   {
+    "text": "總募資額須低於 $5M。",
+    "verdict": "supported"
+   },
+   {
+    "text": "須已有可運作的產品或原型。",
+    "verdict": "supported"
+   },
+   {
+    "text": "目前不得使用 Free.ai 付費方案。",
+    "verdict": "supported"
+   },
+   {
+    "text": "官方頁載明審核時間為 48 小時內。",
+    "verdict": "supported"
+   },
+   {
+    "text": "自有網站須放一行可見文字承認補助，並將連結標記為 sponsored。",
+    "verdict": "supported"
+   },
+   {
+    "text": "官方頁會在核准前與每月檢查一次網站上的承認文字。",
+    "verdict": "supported"
+   },
+   {
+    "text": "申請表須填新創名稱、聯絡 email、網站、階段與使用計畫。",
+    "verdict": "supported"
+   },
+   {
+    "text": "補助 token 沒有到期日。",
+    "verdict": "supported"
+   },
+   {
+    "text": "自籌資金（bootstrapped）新創明確符合申請資格。",
+    "verdict": "supported"
+   },
+   {
+    "text": "補助 token 可用於網頁工具與自架模型的 API 呼叫。",
+    "verdict": "supported"
+   },
+   {
+    "text": "高階外部模型只能使用購買的 token。",
+    "verdict": "supported"
+   },
+   {
+    "text": "補助 token 綁定帳號，團隊可共用 API 金鑰。",
+    "verdict": "supported"
+   }
+  ]
+ },
+ "check": {
+  "verdict": "pass",
+  "checked_at": "2026-12-10",
+  "writer_model": "deepseek:deepseek-flash",
+  "checker_model": "Claude Code 子代理 claude-sonnet-5-5（effort high）",
+  "official_url": "https://free.ai/startup/",
+  "page_sha256": "7fbbdf97250a51b022a286e97efcf29c058112360eb16ca6f755e7cc13c9d9c1",
+  "round": 1
+ },
+ "disclaimer": "AI 整理，以官方公告為準"
+}

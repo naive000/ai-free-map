@@ -82,7 +82,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* 版面 */
 .board{display:grid;grid-template-columns:minmax(0,1fr) var(--rail-w);gap:0 1.75rem;align-items:start;padding-bottom:2rem}
 .ledger{min-width:0}
-.cols,.line{display:grid;grid-template-columns:2.75rem 4.25rem 5.5rem minmax(0,1fr) 11.5rem 3.25rem 6.75rem 5.5rem 1.75rem;column-gap:.5rem;align-items:center}
+.cols,.line{display:grid;grid-template-columns:2.75rem 4.25rem var(--twc,5.5rem) minmax(0,1fr) 11.5rem 3.25rem 6.75rem 5.5rem 1.75rem;column-gap:.5rem;align-items:center}
 .cols{position:sticky;top:var(--top-h);z-index:5;background:var(--canvas);height:1.75rem;font-size:.6875rem;color:var(--dim);border-bottom:1px solid var(--line-2);letter-spacing:.02em}
 .cols span:nth-child(2){text-align:center}
 
@@ -208,7 +208,7 @@ abbr.ai{display:inline-block;text-decoration:none;font-family:var(--font-mono);f
 
 @media (max-width:1280px){
   :root{--rail-w:18rem}
-  .cols,.line{grid-template-columns:2.25rem 4.25rem 5.25rem minmax(0,1fr) 10rem 6.5rem 5.25rem 1.75rem}
+  .cols,.line{grid-template-columns:2.25rem 4.25rem var(--twc,5.25rem) minmax(0,1fr) 10rem 6.5rem 5.25rem 1.75rem}
   .rg,.cols .c-rg{display:none}
   .rows::before{left:calc(2.25rem + .5rem + 2.125rem - 1px)}
   .detail{padding-left:calc(2.25rem + .5rem + 4.25rem + .5rem)}
@@ -410,4 +410,39 @@ abbr.ai{display:inline-block;text-decoration:none;font-family:var(--font-mono);f
   .legend{display:none;margin-top:0;padding-bottom:.4rem}
   .intro.show-legend .legend{display:flex}
   .status{padding-block:.25rem}
+}
+
+/* ===== M2-3 選身分只看拿得到的（身分記在瀏覽器；桌機膠囊、手機下拉；有身分時多一列提示） ===== */
+:root.has-id{--twc:7.25rem}   /* 「資格未確認」比「未確認」長，台灣可否欄加寬 */
+.glink{display:inline-flex;align-items:center;min-height:2rem;padding:.1rem .8rem;border:1px solid var(--line-2);border-radius:999px;font-size:.8125rem;font-weight:700;white-space:nowrap;transition:background-color .15s var(--ease),color .15s var(--ease),border-color .15s var(--ease)}
+.glink:hover{background:var(--text);color:var(--canvas);border-color:var(--text)}
+.intro-row{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.5rem}
+.me{margin-left:auto;display:flex;align-items:center;min-width:0}
+.me-pills{display:flex;align-items:center;gap:.25rem}
+.me-lbl{margin-right:.3rem;font-size:.75rem;font-weight:700;color:var(--dim);white-space:nowrap}
+.mbtn{display:inline-flex;align-items:center;gap:.3rem;min-height:2rem;padding:.1rem .75rem;border:1px solid var(--line-2);border-radius:999px;background:transparent;color:var(--text);font:inherit;font-size:.8125rem;font-weight:700;white-space:nowrap;cursor:pointer;transition:background-color .15s var(--ease),color .15s var(--ease),border-color .15s var(--ease)}
+.mbtn:hover{border-color:var(--text)}
+.mbtn[aria-pressed=true]{background:var(--text);color:var(--canvas);border-color:var(--text)}
+.mbtn[aria-pressed=true]::before{content:"✓";font-weight:900}
+.me-sel{display:none;appearance:none;min-height:2.75rem;max-width:100%;padding:.1rem 1.9rem .1rem .75rem;border:1px solid var(--line-2);border-radius:8px;background:var(--canvas) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23888' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right .55rem center/.75rem;color:var(--text);font-size:.8125rem;font-weight:700;cursor:pointer}
+:root.has-id .me-sel{border-color:var(--text);box-shadow:inset 0 -2px 0 var(--accent)}
+.mebar{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem 1rem;padding-block:.4rem;border-bottom:1px solid var(--line);font-size:.78125rem;color:var(--dim)}
+.mebar b{color:var(--text)}
+.me-hid{display:inline-flex;align-items:center;gap:.25rem;color:var(--text)}
+.mlink{position:relative;border:0;background:none;padding:0 .1rem;color:var(--text);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:.25em;cursor:pointer}
+.mtog{position:relative;display:inline-flex;align-items:center;gap:.3rem;min-height:1.75rem;padding:.1rem .65rem;border:1px solid var(--line-2);border-radius:8px;background:transparent;color:var(--text);font:inherit;font-size:.78125rem;font-weight:700;white-space:nowrap;cursor:pointer}
+.mtog:hover{border-color:var(--text)}
+.mtog[aria-pressed=true]{background:var(--text);color:var(--canvas);border-color:var(--text)}
+.mtog[aria-pressed=true]::before{content:"✓";font-weight:900}
+@media (max-width:860px){
+  .glink{order:1;min-height:2.125rem;padding-inline:.65rem}
+  .brand{flex-basis:calc(100% - 3.25rem - 4.75rem)}
+  .me{margin-left:0;flex:0 0 auto}
+  .me-pills{display:none}
+  .me-sel{display:block}
+  .intro-row{flex-wrap:nowrap;gap:.4rem}
+  .intro-row p{flex:1 1 0;min-width:0}
+  .mebar{gap:0 .75rem;padding-block:.3rem}
+  .me-cur{display:none}
+  .mlink::after,.mtog::after{content:"";position:absolute;inset:-.6rem -.4rem}   /* 看起來小、點擊範圍仍夠大 */
 }

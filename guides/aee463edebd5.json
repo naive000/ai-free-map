@@ -1,0 +1,102 @@
+{
+ "id": "startup:dockhive:5-000-in-cloud-credits-for-startups",
+ "slug": "aee463edebd5",
+ "status": "published",
+ "guide": {
+  "title_zh": "DockHive 新創方案：5,000 美元雲端額度",
+  "one_liner": "新創可獲 5,000 美元雲端額度用 12 個月，全球早期團隊皆可申請",
+  "who": "自行打造產品的新創，從 idea 到 Series A 階段，自籌資金或有募資皆可，不限地區；需有可查看的網站、著陸頁或 demo。代理商與接案者為客戶開發、以及已領過 DockHive 新創額度的帳號不符合資格。",
+  "value": "5,000 美元雲端額度，效期 12 個月，可用於 Apps、資料庫、HivePods、n8n、Tunnels 等服務，涵蓋所有區域；使用期間享 Developer plan 額度上限，不需綁信用卡。",
+  "deadline": "官方頁未載明",
+  "steps": [
+   "在 DockHive 主控台免費註冊帳號，或使用既有帳號。",
+   "以該 DockHive 帳號的電子郵件填寫申請表，說明你的新創。",
+   "等待人工審核，5 個工作日內以電子郵件收到決定。",
+   "通過後額度會直接存入該電子郵件對應的帳號。"
+  ],
+  "documents": [
+   "DockHive 帳號電子郵件",
+   "姓名",
+   "公司",
+   "網站或 demo",
+   "國家",
+   "階段",
+   "募資情況",
+   "團隊人數",
+   "說明你在打造什麼",
+   "說明你會在 DockHive 上跑什麼（選填）",
+   "加速器、投資人或推薦來源（選填）"
+  ],
+  "pitfalls": [
+   "代理商與接案者為客戶開發不符合資格。",
+   "已領過 DockHive 新創額度的帳號不符合資格。",
+   "額度自核准日起 12 個月，到期未用完即失效。",
+   "額度每個帳號只給一次；未通過者可日後再申請。",
+   "申請須使用 DockHive 帳號的電子郵件，額度會加到該電子郵件對應的帳號。"
+  ],
+  "claims": [
+   {
+    "text": "可獲得 5,000 美元雲端額度",
+    "verdict": "supported"
+   },
+   {
+    "text": "額度效期 12 個月",
+    "verdict": "supported"
+   },
+   {
+    "text": "審核決定於 5 個工作日內出爐",
+    "verdict": "supported"
+   },
+   {
+    "text": "不需信用卡",
+    "verdict": "supported"
+   },
+   {
+    "text": "適用對象為從 idea 到 Series A 的新創",
+    "verdict": "supported"
+   },
+   {
+    "text": "自籌資金或有募資、不限地區皆可",
+    "verdict": "supported"
+   },
+   {
+    "text": "需有可查看的網站、著陸頁或 demo",
+    "verdict": "supported"
+   },
+   {
+    "text": "代理商與接案者為客戶開發不符合資格",
+    "verdict": "supported"
+   },
+   {
+    "text": "已領過 DockHive 新創額度的帳號不符合資格",
+    "verdict": "supported"
+   },
+   {
+    "text": "申請須使用 DockHive 帳號的電子郵件",
+    "verdict": "supported"
+   },
+   {
+    "text": "額度自核准日起算 12 個月",
+    "verdict": "supported"
+   },
+   {
+    "text": "額度每個帳號只給一次",
+    "verdict": "supported"
+   },
+   {
+    "text": "使用期間享 Developer plan 額度上限",
+    "verdict": "supported"
+   }
+  ]
+ },
+ "check": {
+  "verdict": "pass",
+  "checked_at": "2026-12-10",
+  "writer_model": "deepseek:deepseek-flash",
+  "checker_model": "Claude Code 子代理 claude-sonnet-5-5（effort high）",
+  "official_url": "https://www.dockhive.io/startups",
+  "page_sha256": "2a596947117afab6ff52dfe5834adb4ef7543ed0ec992dd14415204646554933",
+  "round": 1
+ },
+ "disclaimer": "AI 整理，以官方公告為準"
+}

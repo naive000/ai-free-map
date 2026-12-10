@@ -30,6 +30,7 @@ var t=r.getAttribute('data-theme');if(t?t==='dark':matchMedia('(prefers-color-sc
 <header class="top">
   <div class="wrap top-row">
     <a class="brand" href="./"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M10.6 5.4L9 9 5.4 10.6 7 7z"/></svg></span>AI 情報儀表板</a>
+    <a class="glink" id="glink" href="guides/">懶人包</a>
     <form class="search" id="search" role="search">
       <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4L14 14"/></svg>
       <input id="q" type="search" placeholder="搜尋：Gemini、黑客松、免綁卡…" aria-label="搜尋項目" autocomplete="off">
@@ -59,6 +60,10 @@ var t=r.getAttribute('data-theme');if(t?t==='dark':matchMedia('(prefers-color-sc
 <section class="wrap intro" aria-label="說明">
   <div class="intro-row">
     <p><span class="lg-long">每天自動整理可以免費拿的 AI 額度、比賽、補助。點任一列看詳情；AI 判讀僅供參考，以官方為準。</span><span class="lg-short">每天整理台灣人能免費拿的 AI 額度、比賽、補助</span></p>
+    <div class="me" id="me">
+      <span class="me-pills" role="group" aria-label="我的身分（只記在這個瀏覽器）"><span class="me-lbl">我的身分</span><button type="button" class="mbtn" data-me="" aria-pressed="true" title="不篩選，看全部">不設定</button><button type="button" class="mbtn" data-me="person" aria-pressed="false" title="上班族／自由工作者：隱藏要公司與限學生的項目">個人</button><button type="button" class="mbtn" data-me="student" aria-pressed="false" title="學生：隱藏要公司的項目">學生</button><button type="button" class="mbtn" data-me="company" aria-pressed="false" title="新創／公司：全部顯示">新創／公司</button></span>
+      <select class="me-sel" id="me-sel" aria-label="我的身分（只記在這個瀏覽器）"><option value="">身分：不設定</option><option value="person">身分：個人</option><option value="student">身分：學生</option><option value="company">身分：新創／公司</option></select>
+    </div>
     <button class="howbtn" id="howbtn" type="button" aria-expanded="false" aria-controls="legend">怎麼看？</button>
   </div>
   <p class="legend" id="legend" aria-label="台灣可否圖例"><span>台灣可否：</span>
@@ -70,6 +75,11 @@ var t=r.getAttribute('data-theme');if(t?t==='dark':matchMedia('(prefers-color-sc
     <span class="lg lg-req"><b class="rq unk">公司?</b><b class="rq unk">卡?</b>官方沒寫，不確定要不要</span>
   </p>
 </section>
+<div class="wrap mebar" id="mebar" hidden>
+  <span class="me-cur">身分：<b id="me-name"></b><span class="me-note" id="me-note"></span></span>
+  <span class="me-hid"><span id="me-hid" aria-live="polite"></span><span aria-hidden="true">・</span><button type="button" class="mlink" data-me-clear>顯示全部</button></span>
+  <button type="button" class="mtog" data-me-sure aria-pressed="false" title="只留 AI 判讀台灣可以申請的；資格未確認的先收起來">只看確定拿得到的</button>
+</div>
 <div class="wrap status">
   <span class="res" id="res" aria-live="polite">載入中…</span>
   <span id="st-upd"></span>
@@ -102,7 +112,7 @@ var t=r.getAttribute('data-theme');if(t?t==='dark':matchMedia('(prefers-color-sc
     <div>
       <p><strong>資料以各官方頁面為準。</strong>額度、資格與截止日隨時會變，申請前請按「前往官方」確認。「台灣可否」「要不要公司／信用卡」由 AI 依原始說明判讀，標有 <abbr class="ai" title="AI 判讀，以官方為準">AI</abbr> 記號（AI 判讀，以官方為準），可能判斷錯誤；看到錯誤請在該筆展開後按「回報有誤」。本站不代辦申請，也不收取任何費用。</p>
       <p class="srcs" id="attr"></p>
-      <p><a class="toolink" href="tool.html">工具版</a>（今天、問一句、卡片、分流收件匣、供應商名錄）</p>
+      <p><a class="toolink" href="tool">工具版</a>（今天、問一句、卡片、分流收件匣、供應商名錄）</p>
     </div>
     <p class="upd" id="foot-upd"></p>
   </div>
