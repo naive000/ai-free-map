@@ -1,20 +1,20 @@
 {
- "generated_at": "2026-12-09T23:36:10Z",
- "today": "2026-12-10",
+ "generated_at": "2026-12-10T23:35:32Z",
+ "today": "2026-12-11",
  "sources": [
   {
    "name": "openrouter",
    "status": "ok",
-   "count": 77,
+   "count": 81,
    "error": null,
    "last_item_at": "2026-12-09"
   },
   {
    "name": "anthropic",
    "status": "ok",
-   "count": 7,
+   "count": 8,
    "error": null,
-   "last_item_at": "2026-12-09"
+   "last_item_at": "2026-12-10"
   },
   {
    "name": "openai",
@@ -75,16 +75,16 @@
   {
    "name": "hf",
    "status": "ok",
-   "count": 19,
+   "count": 21,
    "error": null,
-   "last_item_at": "2026-12-05"
+   "last_item_at": "2026-12-08"
   },
   {
    "name": "hn",
    "status": "ok",
-   "count": 39,
+   "count": 44,
    "error": null,
-   "last_item_at": "2026-12-10"
+   "last_item_at": "2026-12-11"
   },
   {
    "name": "pages",
@@ -95,6 +95,189 @@
   }
  ],
  "items": [
+  {
+   "id": "anthropic:official:2026-12-10",
+   "date": "2026-12-11",
+   "published_at": "2026-12-10",
+   "kind": "official",
+   "source": "anthropic",
+   "title": "Anthropic 平台更新（2026-12-10）：You can now use the Admin API to manage the project tags that classif… 等 2 項",
+   "summary": "You can now use the Admin API to manage the project tags that classify your Claude Enterp… The API emits anthropic.messages.create spans for the requests in a Message Batch when it…",
+   "url": "https://platform.claude.com/docs/en/release-notes/overview#december-10-2026",
+   "score": 85,
+   "tags": [
+    "official",
+    "anthropic",
+    "release-notes"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:~deepseek/deepseek-pro-latest:completion=0.0000004158",
+   "date": "2026-12-11",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "DeepSeek: DeepSeek Pro Latest 輸出價 $4.40 → $0.42（-91%） /M tokens",
+   "summary": "~deepseek/deepseek-pro-latest 降價：輸出價 $4.40 → $0.42（-91%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/~deepseek/deepseek-pro-latest",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:nvidia/nemotron-3.5-lightning:prompt=0.000000025,completion=0.0000001",
+   "date": "2026-12-11",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "NVIDIA: Nemotron 3.5 Lightning 輸入價 $0.06 → $0.02（-58%）、輸出價 $0.16 → $0.10（-38%） /M tokens",
+   "summary": "nvidia/nemotron-3.5-lightning 降價：輸入價 $0.06 → $0.02（-58%）；輸出價 $0.16 → $0.10（-38%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/nvidia/nemotron-3.5-lightning",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:google/gemma-4-26b-a4b-it:prompt=0.000000032878,completion=0.000000120553",
+   "date": "2026-12-11",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "Google: Gemma 4 26B A4B 輸入價 $0.04 → $0.03（-26%）、輸出價 $0.16 → $0.12（-26%） /M tokens",
+   "summary": "google/gemma-4-26b-a4b-it 降價：輸入價 $0.04 → $0.03（-26%）；輸出價 $0.16 → $0.12（-26%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/google/gemma-4-26b-a4b-it",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:deepseek/deepseek-v4-pro-0813:completion=0.000002",
+   "date": "2026-12-11",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "DeepSeek: DeepSeek V4 Pro 0813 輸出價 $4.40 → $2.00（-55%） /M tokens",
+   "summary": "deepseek/deepseek-v4-pro-0813 降價：輸出價 $4.40 → $2.00（-55%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/deepseek/deepseek-v4-pro-0813",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "hn:community:50837516",
+   "date": "2026-12-11",
+   "published_at": "2026-12-10",
+   "kind": "community",
+   "source": "hn",
+   "title": "HN 熱議：Qwen-SVG（609 分，85 則留言）",
+   "summary": "Hacker News 609 分、85 則留言；討論串 https://news.ycombinator.com/item?id=50837516",
+   "url": "https://github.com/QwenLM/Qwen-SVG",
+   "score": 75,
+   "tags": [
+    "hn",
+    "community"
+   ]
+  },
+  {
+   "id": "hn:community:50826435",
+   "date": "2026-12-11",
+   "published_at": "2026-12-10",
+   "kind": "community",
+   "source": "hn",
+   "title": "HN 熱議：Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges（449 分，153 則留言）",
+   "summary": "Hacker News 449 分、153 則留言；討論串 https://news.ycombinator.com/item?id=50826435",
+   "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+   "score": 74,
+   "tags": [
+    "hn",
+    "community"
+   ]
+  },
+  {
+   "id": "hn:community:50833479",
+   "date": "2026-12-11",
+   "published_at": "2026-12-10",
+   "kind": "community",
+   "source": "hn",
+   "title": "HN 熱議：A bill to provide for federal oversight of frontier AI [pdf]（420 分，330 則留言）",
+   "summary": "Hacker News 420 分、330 則留言；討論串 https://news.ycombinator.com/item?id=50833479",
+   "url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf",
+   "score": 72,
+   "tags": [
+    "hn",
+    "community"
+   ]
+  },
+  {
+   "id": "hf:trending:ideogram-ai/Ideogram-4.6-dev",
+   "date": "2026-12-11",
+   "published_at": "2026-12-02",
+   "kind": "trending",
+   "source": "hf",
+   "title": "Hugging Face 熱門模型 ideogram-ai/Ideogram-4.6-dev（趨勢第 4，627 讚）",
+   "summary": "近 14 天新模型；image-to-image、diffusers；下載 1481，趨勢分 502。",
+   "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+   "score": 71,
+   "tags": [
+    "hf",
+    "model",
+    "trending"
+   ]
+  },
+  {
+   "id": "hf:trending:Nanbeige/Nanbeige4.3-3B",
+   "date": "2026-12-11",
+   "published_at": "2026-12-08",
+   "kind": "trending",
+   "source": "hf",
+   "title": "Hugging Face 熱門模型 Nanbeige/Nanbeige4.3-3B（趨勢第 7，620 讚）",
+   "summary": "近 14 天新模型；text-generation、transformers；下載 2847，趨勢分 407。",
+   "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+   "score": 68,
+   "tags": [
+    "hf",
+    "model",
+    "trending"
+   ]
+  },
+  {
+   "id": "hn:community:50841026",
+   "date": "2026-12-11",
+   "published_at": "2026-12-11",
+   "kind": "community",
+   "source": "hn",
+   "title": "HN 熱議：Gemini Transcribe 1（369 分，213 則留言）",
+   "summary": "Hacker News 369 分、213 則留言；討論串 https://news.ycombinator.com/item?id=50841026",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+   "score": 66,
+   "tags": [
+    "hn",
+    "community"
+   ]
+  },
+  {
+   "id": "hn:community:50832741",
+   "date": "2026-12-11",
+   "published_at": "2026-12-10",
+   "kind": "community",
+   "source": "hn",
+   "title": "HN 熱議：Meta's Universal Brain Model: one encoder for five brain devices, 113k hours（329 分，215 則留言）",
+   "summary": "Hacker News 329 分、215 則留言；討論串 https://news.ycombinator.com/item?id=50832741",
+   "url": "https://github.com/facebookresearch/universal-brain",
+   "score": 62,
+   "tags": [
+    "hn",
+    "community"
+   ]
+  },
   {
    "id": "openai:official:https://openai.com/index/violence-interventions-in-chatgpt",
    "date": "2026-12-10",

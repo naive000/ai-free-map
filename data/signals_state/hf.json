@@ -1,15 +1,15 @@
 {
- "fetched_at": "2026-12-09T23:36:10Z",
+ "fetched_at": "2026-12-10T23:35:32Z",
  "board": [
   "Qwen/Qwen4-35B-A3B",
   "baidu/Unlimited-SVG",
-  "Amazon-FMR/Ergo",
-  "openbmb/MiniCPM5-15B-A2.5B",
   "CohereLabs/cohere-transcribe-2.0",
+  "ideogram-ai/Ideogram-4.6-dev",
+  "Amazon-FMR/Ergo",
   "Qwen/Qwen4-35B-A3B-FP8",
-  "google/medgemma-2-26B-A4B-it",
-  "thinkingmachines/Inkling-2-Mini",
+  "Nanbeige/Nanbeige4.3-3B",
+  "openbmb/MiniCPM5-15B-A2.5B",
   "Lightricks/LTX-2.5",
-  "google/medgemma-2-E4B-it"
+  "google/medgemma-2-26B-A4B-it"
  ]
 }

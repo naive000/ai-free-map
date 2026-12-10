@@ -46,7 +46,7 @@
     "value": "API access requires verifying a payment card, which is never charged",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-12-09T23:35:56Z"
+    "fetched_at": "2026-12-10T23:35:20Z"
    }
   ],
   "student_only": false
@@ -98,7 +98,7 @@
     "value": "Free \"Trial\" API key, no credit card. 1,000 API calls/month. Non-commercial use only.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-12-09T23:35:56Z"
+    "fetched_at": "2026-12-10T23:35:20Z"
    }
   ],
   "student_only": false
@@ -150,7 +150,7 @@
     "value": "Free-tier prompts may be used by Google to improve products.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-12-09T23:35:56Z"
+    "fetched_at": "2026-12-10T23:35:20Z"
    }
   ],
   "student_only": false
@@ -202,7 +202,7 @@
     "value": "Permanent free models, no credit card required.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-12-09T23:35:56Z"
+    "fetched_at": "2026-12-10T23:35:20Z"
    }
   ],
   "student_only": false
@@ -254,7 +254,7 @@
     "value": "Permanent free tier: 3M tokens every 30 days, shared across models, after a card check (nothing charged). Open models hosted in the EU (Stockholm, Sweden). OpenAI SDK-compatible.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-12-09T23:35:56Z"
+    "fetched_at": "2026-12-10T23:35:20Z"
    }
   ],
   "student_only": false
@@ -306,7 +306,7 @@
     "value": "10,000 Neurons/day free, no credit card required. 60+ models available on the free tier.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-12-09T23:35:56Z"
+    "fetched_at": "2026-12-10T23:35:20Z"
    }
   ],
   "student_only": false
@@ -358,7 +358,7 @@
     "value": "Permanent free tier, no credit card required; phone verification required. ~1M tokens/month (shared, varies by model), resets monthly. Model lineup rotates with network governance — live list at /v1/models.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-12-09T23:35:56Z"
+    "fetched_at": "2026-12-10T23:35:20Z"
    }
   ],
   "student_only": false
@@ -410,7 +410,7 @@
     "value": "Ultra-fast LPU inference.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-12-09T23:35:56Z"
+    "fetched_at": "2026-12-10T23:35:20Z"
    }
   ],
   "student_only": false
@@ -462,7 +462,7 @@
     "value": "Permanent free tier, no credit card: any account with a verified email can call the models marked Free*, up to 100 free calls a day across them. A UK marketplace where independent hosts serve open models on their own GP…",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-12-09T23:35:56Z"
+    "fetched_at": "2026-12-10T23:35:20Z"
    }
   ],
   "student_only": false
@@ -514,7 +514,7 @@
     "value": "Free models with no credit card and no API key required. `kilo-auto/free` auto-router dynamically routes to models in the free pool.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-12-09T23:35:56Z"
+    "fetched_at": "2026-12-10T23:35:20Z"
    }
   ],
   "student_only": false
@@ -566,7 +566,7 @@
     "value": "API gateway whose `turbo` models answer with no key and no account. LLM7 no longer documents this free access or its limits, so it can end without notice.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-12-09T23:35:56Z"
+    "fetched_at": "2026-12-10T23:35:20Z"
    }
   ],
   "student_only": false
@@ -618,7 +618,7 @@
     "value": "Free API-Inference for registered users. Requires Alibaba Cloud account binding + real-name verification.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-12-09T23:35:56Z"
+    "fetched_at": "2026-12-10T23:35:20Z"
    }
   ],
   "student_only": false
@@ -670,7 +670,7 @@
     "value": "Free with NVIDIA Developer Program membership. 100+ models. Rate-limited per model.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-12-09T23:35:56Z"
+    "fetched_at": "2026-12-10T23:35:20Z"
    }
   ],
   "student_only": false
@@ -722,7 +722,7 @@
     "value": "17 free models (marked with `:free` suffix). OpenAI SDK-compatible.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-12-09T23:35:56Z"
+    "fetched_at": "2026-12-10T23:35:20Z"
    }
   ],
   "student_only": false
@@ -774,7 +774,7 @@
     "value": "Free anonymous tier (no API key, no signup): 2 RPM per IP per model. 20+ open-weight models hosted in EU. OpenAI SDK-compatible.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-12-09T23:35:56Z"
+    "fetched_at": "2026-12-10T23:35:20Z"
    }
   ],
   "student_only": false
@@ -826,7 +826,7 @@
     "value": "Free usage on five open models with a GitHub sign-in, no credit card required (the no-card free usage applies to GitHub sign-ins only; a Google sign-up needs a card on file). One allowance per GitHub account at least 30…",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-12-09T23:35:56Z"
+    "fetched_at": "2026-12-10T23:35:20Z"
    }
   ],
   "student_only": false
@@ -878,7 +878,7 @@
     "value": "Permanently free models, no credit card required. Identity verification required. 100+ models in the catalog, most of them paid.",
     "verified_at": "2026-11-15",
     "status": null,
-    "fetched_at": "2026-12-09T23:35:56Z"
+    "fetched_at": "2026-12-10T23:35:20Z"
    }
   ],
   "student_only": false

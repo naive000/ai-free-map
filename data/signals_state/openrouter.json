@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-09T23:36:10Z",
+ "fetched_at": "2026-12-10T23:35:32Z",
  "models": {
   "google/gemini-nano-banana-3": {
    "name": "Google: Nano Banana 3",
@@ -435,13 +435,6 @@
    "created": 1793207893,
    "expiration_date": null
   },
-  "particle-ai/particle-1:free": {
-   "name": "Particle AI: Particle-1 (free)",
-   "prompt": "0",
-   "completion": "0",
-   "created": 1793207893,
-   "expiration_date": null
-  },
   "openai/gpt-6.1-terra-pro": {
    "name": "OpenAI: GPT-6.1 Terra Pro",
    "prompt": "0.000001",
@@ -864,8 +857,8 @@
   },
   "~deepseek/deepseek-pro-latest": {
    "name": "DeepSeek: DeepSeek Pro Latest",
-   "prompt": "0.0000001294",
-   "completion": "0.0000044",
+   "prompt": "0.0000001386",
+   "completion": "0.0000004158",
    "created": 1789399174,
    "expiration_date": null
   },
@@ -1166,7 +1159,7 @@
   "qwen/qwen3.8-27b:tee": {
    "name": "Qwen: Qwen3.8 27B (TEE)",
    "prompt": "0.000000034",
-   "completion": "0.00000144",
+   "completion": "0.00000125",
    "created": 1786722910,
    "expiration_date": null
   },
@@ -1200,8 +1193,8 @@
   },
   "deepseek/deepseek-v4-pro-0813": {
    "name": "DeepSeek: DeepSeek V4 Pro 0813",
-   "prompt": "0.0000001294",
-   "completion": "0.0000044",
+   "prompt": "0.00000055",
+   "completion": "0.000002",
    "created": 1786549364,
    "expiration_date": null
   },
@@ -1221,8 +1214,8 @@
   },
   "nvidia/nemotron-3.5-lightning": {
    "name": "NVIDIA: Nemotron 3.5 Lightning",
-   "prompt": "0.00000006",
-   "completion": "0.00000016",
+   "prompt": "0.000000025",
+   "completion": "0.0000001",
    "created": 1786452751,
    "expiration_date": null
   },
@@ -1760,8 +1753,8 @@
   },
   "~moonshotai/kimi-latest": {
    "name": "MoonshotAI: Kimi Latest",
-   "prompt": "0.0000001453",
-   "completion": "0.0000122894",
+   "prompt": "0.000000192",
+   "completion": "0.0000159",
    "created": 1777318428,
    "expiration_date": null
   },
@@ -1844,8 +1837,8 @@
   },
   "deepseek/deepseek-v4-pro": {
    "name": "DeepSeek: DeepSeek V4 Pro 0423",
-   "prompt": "0.00000062544",
-   "completion": "0.0000015075",
+   "prompt": "0.00000058319",
+   "completion": "0.0000015369",
    "created": 1777000679,
    "expiration_date": null
   },
@@ -1907,8 +1900,8 @@
   },
   "google/gemma-4-26b-a4b-it": {
    "name": "Google: Gemma 4 26B A4B",
-   "prompt": "0.00000004455",
-   "completion": "0.00000016335",
+   "prompt": "0.000000032878",
+   "completion": "0.000000120553",
    "created": 1775227989,
    "expiration_date": null
   },
@@ -1921,15 +1914,15 @@
   },
   "google/gemma-4-26b-a4b-it:tee": {
    "name": "Google: Gemma 4 26B A4B (TEE)",
-   "prompt": "0.0000000498",
+   "prompt": "0.0000000433",
    "completion": "0.000000159",
    "created": 1775227989,
    "expiration_date": null
   },
   "google/gemma-4-31b-it": {
    "name": "Google: Gemma 4 31B",
-   "prompt": "0.0000001",
-   "completion": "0.00000034",
+   "prompt": "0.0000002",
+   "completion": "0.0000004",
    "created": 1775148486,
    "expiration_date": null
   },
@@ -1942,7 +1935,7 @@
   },
   "google/gemma-4-31b-it:tee": {
    "name": "Google: Gemma 4 31B (TEE)",
-   "prompt": "0.0000001104",
+   "prompt": "0.000000096",
    "completion": "0.000000296",
    "created": 1775148486,
    "expiration_date": null
@@ -2139,7 +2132,7 @@
   "qwen/qwen3.5-27b:tee": {
    "name": "Qwen: Qwen3.5-27B (TEE)",
    "prompt": "0.00000018",
-   "completion": "0.000001725",
+   "completion": "0.0000015",
    "created": 1772053810,
    "expiration_date": null
   },
@@ -2215,8 +2208,8 @@
   },
   "qwen/qwen3.5-397b-a17b": {
    "name": "Qwen: Qwen3.5 397B A17B",
-   "prompt": "0.0000005",
-   "completion": "0.0000036",
+   "prompt": "0.00000045",
+   "completion": "0.000003",
    "created": 1771223018,
    "expiration_date": null
   },
@@ -2621,7 +2614,7 @@
   },
   "qwen/qwen3-next-80b-a3b-instruct": {
    "name": "Qwen: Qwen3 Next 80B A3B Instruct",
-   "prompt": "0.0000001",
+   "prompt": "0.00000009",
    "completion": "0.0000011",
    "created": 1757612213,
    "expiration_date": null
