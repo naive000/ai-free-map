@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-11T13:12:38Z",
- "today": "2026-12-11",
+ "generated_at": "2026-12-11T23:42:11Z",
+ "today": "2026-12-12",
  "sources": [
   {
    "name": "openrouter",
    "status": "ok",
-   "count": 107,
+   "count": 113,
    "error": null,
-   "last_item_at": "2026-12-09"
+   "last_item_at": "2026-12-11"
   },
   {
    "name": "anthropic",
@@ -19,9 +19,9 @@
   {
    "name": "openai",
    "status": "ok",
-   "count": 3,
+   "count": 4,
    "error": null,
-   "last_item_at": "2026-12-10"
+   "last_item_at": "2026-12-12"
   },
   {
    "name": "olshansk:google_ai",
@@ -82,19 +82,169 @@
   {
    "name": "hn",
    "status": "ok",
-   "count": 39,
+   "count": 42,
    "error": null,
-   "last_item_at": "2026-12-11"
+   "last_item_at": "2026-12-12"
   },
   {
    "name": "pages",
    "status": "ok",
    "count": 11,
-   "error": null,
-   "last_item_at": "2026-12-11"
+   "error": "部分頁面失敗：anthropic_startups（GET https://claude.com/programs/startups 失敗：<urlopen error t）",
+   "last_item_at": "2026-12-10"
   }
  ],
  "items": [
+  {
+   "id": "openai:official:https://openai.com/index/introducing-gpt-6-3-astra",
+   "date": "2026-12-12",
+   "published_at": "2026-12-12",
+   "kind": "official",
+   "source": "openai",
+   "title": "OpenAI 公告：Introducing GPT‑6.3 Astra",
+   "summary": "We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.",
+   "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+   "score": 85,
+   "tags": [
+    "official",
+    "openai"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:qwen/qwen3.8-27b:prompt=0.00000004,completion=0.00000135",
+   "date": "2026-12-12",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "Qwen: Qwen3.8 27B 輸入價 $0.06 → $0.04（-33%）、輸出價 $1.96 → $1.35（-31%） /M tokens",
+   "summary": "qwen/qwen3.8-27b 降價：輸入價 $0.06 → $0.04（-33%）；輸出價 $1.96 → $1.35（-31%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/qwen/qwen3.8-27b",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:google/gemma-4-26b-a4b-it:prompt=0.0000000675,completion=0.0000002025",
+   "date": "2026-12-12",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "Google: Gemma 4 26B A4B 輸入價 $0.09 → $0.07（-25%）、輸出價 $0.27 → $0.20（-25%） /M tokens",
+   "summary": "google/gemma-4-26b-a4b-it 降價：輸入價 $0.09 → $0.07（-25%）；輸出價 $0.27 → $0.20（-25%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/google/gemma-4-26b-a4b-it",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:deepseek/deepseek-v4.1-flash:prompt=0.00000005",
+   "date": "2026-12-12",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "DeepSeek: DeepSeek V4.1 Flash 輸入價 $0.12 → $0.05（-58%） /M tokens",
+   "summary": "deepseek/deepseek-v4.1-flash 降價：輸入價 $0.12 → $0.05（-58%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "openrouter:price_drop:deepseek/deepseek-v4-pro:prompt=0.00000046151",
+   "date": "2026-12-12",
+   "published_at": null,
+   "kind": "price_drop",
+   "source": "openrouter",
+   "title": "DeepSeek: DeepSeek V4 Pro 0423 輸入價 $0.76 → $0.46（-39%） /M tokens",
+   "summary": "deepseek/deepseek-v4-pro 降價：輸入價 $0.76 → $0.46（-39%）（每百萬 tokens）。",
+   "url": "https://openrouter.ai/deepseek/deepseek-v4-pro",
+   "score": 80,
+   "tags": [
+    "price",
+    "model"
+   ]
+  },
+  {
+   "id": "hn:community:50857431",
+   "date": "2026-12-12",
+   "published_at": "2026-12-12",
+   "kind": "community",
+   "source": "hn",
+   "title": "HN 熱議：GPT-6.3 Astra（941 分，539 則留言）",
+   "summary": "Hacker News 941 分、539 則留言；討論串 https://news.ycombinator.com/item?id=50857431",
+   "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+   "score": 75,
+   "tags": [
+    "hn",
+    "community"
+   ]
+  },
+  {
+   "id": "hn:community:50852005",
+   "date": "2026-12-12",
+   "published_at": "2026-12-11",
+   "kind": "community",
+   "source": "hn",
+   "title": "HN 熱議：Dario Amodei wants to destroy open LLMs through the TRACE Act?（1744 分，864 則留言）",
+   "summary": "Hacker News 1744 分、864 則留言；討論串 https://news.ycombinator.com/item?id=50852005",
+   "url": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
+   "score": 75,
+   "tags": [
+    "hn",
+    "community"
+   ]
+  },
+  {
+   "id": "hn:community:50850418",
+   "date": "2026-12-12",
+   "published_at": "2026-12-11",
+   "kind": "community",
+   "source": "hn",
+   "title": "HN 熱議：OpenFace – A permanent archive for open-source AI models（838 分，169 則留言）",
+   "summary": "Hacker News 838 分、169 則留言；討論串 https://news.ycombinator.com/item?id=50850418",
+   "url": "https://openface.co/",
+   "score": 75,
+   "tags": [
+    "hn",
+    "community"
+   ]
+  },
+  {
+   "id": "openrouter:model_new:openai/gpt-6.3-astra:batch",
+   "date": "2026-12-12",
+   "published_at": "2026-12-11",
+   "kind": "model_new",
+   "source": "openrouter",
+   "title": "OpenRouter 新模型 OpenAI: GPT-6.3 Astra (batch)",
+   "summary": "openai/gpt-6.3-astra:batch 於 2026-12-11 上架。 輸入 $4.00／輸出 $20.00 每百萬 tokens。",
+   "url": "https://openrouter.ai/openai/gpt-6.3-astra:batch",
+   "score": 70,
+   "tags": [
+    "model",
+    "new"
+   ]
+  },
+  {
+   "id": "openrouter:model_new:openai/gpt-6.3-astra",
+   "date": "2026-12-12",
+   "published_at": "2026-12-11",
+   "kind": "model_new",
+   "source": "openrouter",
+   "title": "OpenRouter 新模型 OpenAI: GPT-6.3 Astra",
+   "summary": "openai/gpt-6.3-astra 於 2026-12-11 上架。 輸入 $8.00／輸出 $40.00 每百萬 tokens。",
+   "url": "https://openrouter.ai/openai/gpt-6.3-astra",
+   "score": 70,
+   "tags": [
+    "model",
+    "new"
+   ]
+  },
   {
    "id": "anthropic:official:2026-12-10",
    "date": "2026-12-11",

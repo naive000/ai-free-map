@@ -18669,26 +18669,26 @@
    "hash": "70f8b1c674a3ef1cd4a29b1151352cddae13e7e0"
   },
   "hackathon:devpost:creators-ai-winter-challenge": {
-   "title_zh": "Creators AI Winter Challenge",
-   "summary_zh": "線上黑客松競賽，主題為創作者 AI",
-   "tw": "unknown",
-   "tw_reason": "原文未寫資格",
-   "needs_company": null,
-   "needs_card": null,
-   "model": "deepseek-flash",
-   "at": "2026-12-11",
-   "hash": "ebbcc40a06426fce6d51a3e1802f8ad35800d664"
-  },
-  "hackathon:devpost:dev-winter-of-creativity": {
-   "title_zh": "Dev Winter of Creativity 黑客松",
-   "summary_zh": "線上黑客松，主題為冬季創意開發",
+   "title_zh": "創作者 AI 冬季挑戰賽",
+   "summary_zh": "線上黑客松，主題為創作者 AI，截止日 2026-12-12",
    "tw": "unknown",
    "tw_reason": "原文未寫參賽資格",
    "needs_company": null,
    "needs_card": null,
    "model": "deepseek-flash",
-   "at": "2026-12-09",
-   "hash": "3f74f7e76564dee97fb58dc4aab4dbebf51b8583"
+   "at": "2026-12-12",
+   "hash": "de48e6e76ac1aba9ed72d6d1f3c55c4849a212b7"
+  },
+  "hackathon:devpost:dev-winter-of-creativity": {
+   "title_zh": "Dev 創意冬季賽",
+   "summary_zh": "線上黑客松，主題為創意開發，截止日 2026-12-12",
+   "tw": "unknown",
+   "tw_reason": "原文未寫參賽資格",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-12",
+   "hash": "fab112c2b5eea160cb67bcd0bd5f5f3e01799faf"
   },
   "credit:hometutor:ai-hometutor-free": {
    "title_zh": "AI HomeTutor 免費版",
@@ -19437,6 +19437,28 @@
    "model": "deepseek-flash",
    "at": "2026-12-11",
    "hash": "4d42fcb9c7559f7108f95d439939ad6ef52cb670"
+  },
+  "hackathon:devpost:global-ai-and-robotics-hackathon-2026": {
+   "title_zh": "2026 全球 AI 與機器人黑客松",
+   "summary_zh": "線上黑客松，主題為 AI 與機器人，截止日 2026-12-13",
+   "tw": "unknown",
+   "tw_reason": "原文未寫參賽資格",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-12",
+   "hash": "382965813342fa7fd54c273019f4ff105bd86067"
+  },
+  "hackathon:luma:叛逃ai-早期预警与归因黑客松-2": {
+   "title_zh": "叛逃 AI：早期預警與歸因黑客松",
+   "summary_zh": "黑客松競賽，主題為 AI 叛逃的早期預警與歸因",
+   "tw": "unknown",
+   "tw_reason": "原文未寫參賽資格",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-12",
+   "hash": "6dc5b0d19047f5ac19cce20c243d3b037f10100c"
   }
  },
  "gone": {

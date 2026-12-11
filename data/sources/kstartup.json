@@ -1,65 +1,6 @@
 [
  {
   "category": "grant",
-  "title": "2026년 3차 서울 AI 허브 신규 입주기업 모집",
-  "provider": "K-Startup（韓國中小風險企業部）",
-  "description": null,
-  "value": null,
-  "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179875",
-  "claim_deadline": "2026-12-11",
-  "validity": null,
-  "starts_at": "2026-11-23",
-  "ends_at": null,
-  "region": [
-   "asia"
-  ],
-  "mode": null,
-  "location": null,
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "k-startup",
-   "korea",
-   "grant"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {
-   "kind": "grant",
-   "region_raw": "korea",
-   "lang": "ko",
-   "license": "unknown",
-   "support_field": "시설ㆍ공간ㆍ보육",
-   "agency": "서울대학교산학협력단(서울 AI 허브)",
-   "area": "서울특별시",
-   "deadline_local": "2026-11-23 ~ 2026-12-11 23:59"
-  },
-  "refs": [
-   "kstartup:179875"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "kstartup",
-  "sources": [
-   {
-    "name": "kstartup",
-    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179875",
-    "ref": "179875",
-    "value": null,
-    "verified_at": null,
-    "status": "모집중",
-    "fetched_at": "2026-12-11T13:02:14Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "grant",
   "title": "[무료제공] ICT 규제샌드박스 AI 기반 규제확인 서비스",
   "provider": "K-Startup（韓國中小風險企業部）",
   "description": null,
@@ -112,7 +53,7 @@
     "value": null,
     "verified_at": null,
     "status": "모집중",
-    "fetched_at": "2026-12-11T13:02:14Z"
+    "fetched_at": "2026-12-11T23:34:53Z"
    }
   ],
   "student_only": false
@@ -171,7 +112,7 @@
     "value": null,
     "verified_at": null,
     "status": "모집중",
-    "fetched_at": "2026-12-11T13:02:14Z"
+    "fetched_at": "2026-12-11T23:34:53Z"
    }
   ],
   "student_only": false

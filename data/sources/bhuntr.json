@@ -47,7 +47,7 @@
     "value": "總獎金 NT$42 萬",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-11T13:02:14Z"
+    "fetched_at": "2026-12-11T23:34:53Z"
    }
   ],
   "student_only": false
@@ -99,7 +99,7 @@
     "value": null,
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-11T13:02:14Z"
+    "fetched_at": "2026-12-11T23:34:53Z"
    }
   ],
   "student_only": false
@@ -150,7 +150,7 @@
     "value": null,
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-11T13:02:14Z"
+    "fetched_at": "2026-12-11T23:34:53Z"
    }
   ],
   "student_only": false
@@ -202,7 +202,7 @@
     "value": "總獎金 US$5,000",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-11T13:02:14Z"
+    "fetched_at": "2026-12-11T23:34:53Z"
    }
   ],
   "student_only": false
@@ -255,7 +255,7 @@
     "value": null,
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-11T13:02:14Z"
+    "fetched_at": "2026-12-11T23:34:53Z"
    }
   ],
   "student_only": true
@@ -309,7 +309,7 @@
     "value": "總獎金 NT$32.7 萬",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-11T13:02:14Z"
+    "fetched_at": "2026-12-11T23:34:53Z"
    }
   ],
   "student_only": false
@@ -361,7 +361,7 @@
     "value": null,
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-11T13:02:14Z"
+    "fetched_at": "2026-12-11T23:34:53Z"
    }
   ],
   "student_only": false
@@ -413,7 +413,7 @@
     "value": "總獎金 NT$9.3 萬",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-11T13:02:14Z"
+    "fetched_at": "2026-12-11T23:34:53Z"
    }
   ],
   "student_only": false
@@ -465,7 +465,7 @@
     "value": "總獎金 US$10,000",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-11T13:02:14Z"
+    "fetched_at": "2026-12-11T23:34:53Z"
    }
   ],
   "student_only": false
@@ -519,7 +519,7 @@
     "value": "總獎金 NT$36 萬",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-11T13:02:14Z"
+    "fetched_at": "2026-12-11T23:34:53Z"
    }
   ],
   "student_only": false
@@ -571,7 +571,7 @@
     "value": "總獎金 NT$20 萬",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-11T13:02:14Z"
+    "fetched_at": "2026-12-11T23:34:53Z"
    }
   ],
   "student_only": false
@@ -623,58 +623,7 @@
     "value": "總獎金 NT$100 萬，首獎 NT$40 萬",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-11T13:02:14Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "hackathon",
-  "title": "AI Gaudí｜The Gaudí Nexus 高迪主題AI建築競賽",
-  "provider": "Archademy",
-  "description": null,
-  "value": "總獎金 US$10,000",
-  "url": "https://bhuntr.com/tw/competitions/yt548k1v5jrvlzlws7",
-  "claim_deadline": null,
-  "validity": null,
-  "starts_at": null,
-  "ends_at": null,
-  "region": [
-   "global"
-  ],
-  "mode": null,
-  "location": null,
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "bhuntr",
-   "contest"
-  ],
-  "score": null,
-  "prize_usd": 10000,
-  "eligibility": null,
-  "extra": {
-   "kind": "contest"
-  },
-  "refs": [
-   "bhuntr:yt548k1v5jrvlzlws7"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "bhuntr",
-  "sources": [
-   {
-    "name": "bhuntr",
-    "url": "https://bhuntr.com/tw/competitions/yt548k1v5jrvlzlws7",
-    "ref": "yt548k1v5jrvlzlws7",
-    "value": "總獎金 US$10,000",
-    "verified_at": null,
-    "status": null,
-    "fetched_at": "2026-12-11T13:02:14Z"
+    "fetched_at": "2026-12-11T23:34:53Z"
    }
   ],
   "student_only": false
@@ -725,7 +674,7 @@
     "value": null,
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-11T13:02:14Z"
+    "fetched_at": "2026-12-11T23:34:53Z"
    }
   ],
   "student_only": true

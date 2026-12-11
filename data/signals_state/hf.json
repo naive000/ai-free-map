@@ -1,15 +1,15 @@
 {
- "fetched_at": "2026-12-11T13:12:38Z",
+ "fetched_at": "2026-12-11T23:42:11Z",
  "board": [
   "Qwen/Qwen4-35B-A3B",
-  "baidu/Unlimited-SVG",
   "ideogram-ai/Ideogram-4.6-dev",
+  "baidu/Unlimited-SVG",
   "CohereLabs/cohere-transcribe-2.0",
   "Nanbeige/Nanbeige4.3-3B",
   "Amazon-FMR/Ergo",
-  "Lightricks/LTX-2.5",
-  "GensPI/Vidu-S3",
   "ideogram-ai/Ideogram-4.6-dev-Comfy",
-  "black-forest-labs/flung-8b"
+  "GensPI/Vidu-S3",
+  "Lightricks/LTX-2.5",
+  "sliderforthewin/Looped-Qwen4-35B-A3B"
  ]
 }

@@ -1,6 +1,20 @@
 {
- "fetched_at": "2026-12-11T13:12:38Z",
+ "fetched_at": "2026-12-11T23:42:11Z",
  "models": {
+  "openai/gpt-6.3-astra": {
+   "name": "OpenAI: GPT-6.3 Astra",
+   "prompt": "0.000008",
+   "completion": "0.00004",
+   "created": 1796996550,
+   "expiration_date": null
+  },
+  "openai/gpt-6.3-astra:batch": {
+   "name": "OpenAI: GPT-6.3 Astra (batch)",
+   "prompt": "0.000004",
+   "completion": "0.00002",
+   "created": 1796996550,
+   "expiration_date": null
+  },
   "google/gemini-nano-banana-3": {
    "name": "Google: Nano Banana 3",
    "prompt": "0.0000015",
@@ -118,7 +132,7 @@
    "prompt": "0.00000012",
    "completion": "0.00000036",
    "created": 1795705284,
-   "expiration_date": null
+   "expiration_date": "2027-01-10"
   },
   "inclusionai/ling-3.2-air": {
    "name": "inclusionAI: Ling 3.2 Air",
@@ -311,8 +325,8 @@
   },
   "thinkingmachines/inkling-2-small": {
    "name": "Thinking Machines: Inkling 2 Small",
-   "prompt": "0.00000015",
-   "completion": "0.0000005",
+   "prompt": "0.0000003",
+   "completion": "0.000001",
    "created": 1794261847,
    "expiration_date": null
   },
@@ -479,8 +493,8 @@
   },
   "minimax/minimax-m3.1-flash": {
    "name": "MiniMax: MiniMax M3.1 Flash",
-   "prompt": "0.00000015",
-   "completion": "0.0000006",
+   "prompt": "0.000000075",
+   "completion": "0.0000003",
    "created": 1792379569,
    "expiration_date": null
   },
@@ -941,7 +955,7 @@
   },
   "deepseek/deepseek-v4.1-flash": {
    "name": "DeepSeek: DeepSeek V4.1 Flash",
-   "prompt": "0.00000012",
+   "prompt": "0.00000005",
    "completion": "0.00000048",
    "created": 1789021285,
    "expiration_date": null
@@ -1144,8 +1158,8 @@
   },
   "qwen/qwen3.8-27b": {
    "name": "Qwen: Qwen3.8 27B",
-   "prompt": "0.00000006",
-   "completion": "0.00000196",
+   "prompt": "0.00000004",
+   "completion": "0.00000135",
    "created": 1786722910,
    "expiration_date": null
   },
@@ -1158,7 +1172,7 @@
   },
   "qwen/qwen3.8-27b:tee": {
    "name": "Qwen: Qwen3.8 27B (TEE)",
-   "prompt": "0.000000034",
+   "prompt": "0.00000006",
    "completion": "0.00000125",
    "created": 1786722910,
    "expiration_date": null
@@ -1214,8 +1228,8 @@
   },
   "nvidia/nemotron-3.5-lightning": {
    "name": "NVIDIA: Nemotron 3.5 Lightning",
-   "prompt": "0.000000025",
-   "completion": "0.0000001",
+   "prompt": "0.00000005",
+   "completion": "0.00000016",
    "created": 1786452751,
    "expiration_date": null
   },
@@ -1452,8 +1466,8 @@
   },
   "openai/gpt-5.6-sol": {
    "name": "OpenAI: GPT-5.6 Sol",
-   "prompt": "0.0000055",
-   "completion": "0.000033",
+   "prompt": "0.000005",
+   "completion": "0.00003",
    "created": 1783590850,
    "expiration_date": null
   },
@@ -1781,8 +1795,8 @@
   },
   "qwen/qwen3.6-35b-a3b": {
    "name": "Qwen: Qwen3.6 35B A3B",
-   "prompt": "0.00000012",
-   "completion": "0.0000009",
+   "prompt": "0.00000011",
+   "completion": "0.000000824",
    "created": 1777260255,
    "expiration_date": null
   },
@@ -1830,8 +1844,8 @@
   },
   "deepseek/deepseek-v4-pro": {
    "name": "DeepSeek: DeepSeek V4 Pro 0423",
-   "prompt": "0.00000075557",
-   "completion": "0.0000015793",
+   "prompt": "0.00000046151",
+   "completion": "0.0000015157",
    "created": 1777000679,
    "expiration_date": null
   },
@@ -1858,8 +1872,8 @@
   },
   "moonshotai/kimi-k2.6": {
    "name": "MoonshotAI: Kimi K2.6",
-   "prompt": "0.00000095",
-   "completion": "0.000004",
+   "prompt": "0.00000065",
+   "completion": "0.00000341",
    "created": 1776699402,
    "expiration_date": null
   },
@@ -1893,8 +1907,8 @@
   },
   "google/gemma-4-26b-a4b-it": {
    "name": "Google: Gemma 4 26B A4B",
-   "prompt": "0.00000009",
-   "completion": "0.00000027",
+   "prompt": "0.0000000675",
+   "completion": "0.0000002025",
    "created": 1775227989,
    "expiration_date": null
   },
@@ -2649,8 +2663,8 @@
   },
   "openai/gpt-oss-20b": {
    "name": "OpenAI: gpt-oss-20b",
-   "prompt": "0.000000018",
-   "completion": "0.00000009",
+   "prompt": "0.00000003",
+   "completion": "0.00000013",
    "created": 1754414229,
    "expiration_date": null
   },
