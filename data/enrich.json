@@ -1037,14 +1037,14 @@
   },
   "hackathon:archibest:vernacular-ai-architecture-傳統在地建築-ai-國際建": {
    "title_zh": "傳統在地建築 × AI 國際建築競賽",
-   "summary_zh": "全球建築與設計工作者可報名，總獎金 1 萬美元",
+   "summary_zh": "全球建築師與設計師皆可報名，總獎金 1 萬美元",
    "tw": "yes",
-   "tw_reason": "全球開放、無專業資格門檻",
+   "tw_reason": "全球皆可報名、無專業資格門檻",
    "needs_company": null,
    "needs_card": null,
    "model": "deepseek-flash",
-   "at": "2026-12-08",
-   "hash": "6fb334efcb93168eef93f7cd13ddcaf4bc59ae46"
+   "at": "2026-12-11",
+   "hash": "0c294a9bda9cf0d6dc3644d25ee1d1e0d4c0490f"
   },
   "hackathon:獎金獵人:法國皇家-ai-for-pets-創新徵件計畫": {
    "title_zh": "法國皇家 AI for Pets 創新徵件",
@@ -1081,14 +1081,14 @@
   },
   "hackathon:孵化科未來focofuture:2027就-ai-護台灣-反詐騙ai公益創作大賽": {
    "title_zh": "2027就「AI」護台灣！反詐騙AI公益創作大賽",
-   "summary_zh": "全球創作者以AI製作反詐騙影片、短劇、音樂等作品，總獎金32.7萬元",
+   "summary_zh": "全球創作者不限國籍，用 AI 做反詐騙作品投稿，總獎金 32.7 萬元",
    "tw": "yes",
-   "tw_reason": "全球創作者、不限國籍年齡",
+   "tw_reason": "全球創作者、不限國籍",
    "needs_company": null,
    "needs_card": null,
    "model": "deepseek-flash",
-   "at": "2026-12-08",
-   "hash": "891db296706d23722e054487e3d16d8f9f9c3f69"
+   "at": "2026-12-11",
+   "hash": "69c1bad5791d295b05271809ada054a09f270eca"
   },
   "hackathon:中華資訊與科技教育學會:2027全國創意與智慧科技競賽暨ai協作挑戰賽": {
    "title_zh": "2027全國創意與智慧科技競賽暨AI協作挑戰賽",
@@ -1124,15 +1124,15 @@
    "hash": "2e996f84761fe0342b551902d9ac111797b53196"
   },
   "hackathon:archademy:ai-gaudí-the-gaudí-nexus-高迪主題ai建築競賽": {
-   "title_zh": "AI Gaudí｜高迪主題AI建築競賽",
-   "summary_zh": "1至4人團隊以AI詮釋高迪建築邏輯，總獎金1萬美元，含線上課程",
+   "title_zh": "AI Gaudí 高迪主題 AI 建築競賽",
+   "summary_zh": "1–4 人團隊繳報名費參賽，改造聖家堂廣場，總獎金 1 萬美元",
    "tw": "unknown",
-   "tw_reason": "原文未寫參賽資格",
+   "tw_reason": "原文未寫地區或國籍限制",
    "needs_company": null,
    "needs_card": null,
    "model": "deepseek-flash",
-   "at": "2026-12-08",
-   "hash": "e879efbb30bd8d7bd7ee2ed5f71efcc1f46621bf"
+   "at": "2026-12-11",
+   "hash": "659bbf5684a7fe5c9f071c455935f312fa1abf6c"
   },
   "grant:innovateuk:bridgeai-deployment-catalyst-ai-for-assu": {
    "title_zh": "BridgeAI 部署催化計畫：AI 法遵驗證",
@@ -1510,14 +1510,14 @@
   },
   "hackathon:devpost:bitsxlamarató-2026": {
    "title_zh": "bitsxlaMarató 2026 黑客松",
-   "summary_zh": "巴塞隆納資訊學院實體黑客松競賽",
+   "summary_zh": "西班牙巴塞隆納 FIB 實體黑客松，獎金 400 歐元",
    "tw": "unknown",
    "tw_reason": "原文未寫參賽資格",
    "needs_company": null,
    "needs_card": null,
    "model": "deepseek-flash",
-   "at": "2026-12-08",
-   "hash": "d3fb5059dcc2b648000ca2087a7b050bd49abece"
+   "at": "2026-12-11",
+   "hash": "ce6cbc24a696fdba5ef4f2f7d5cb37cf0cee3973"
   },
   "hackathon:devpost:hack-peel-2026": {
    "title_zh": "hack::peel 2026 黑客松",
@@ -2104,14 +2104,14 @@
   },
   "checkin:coze扣子:品牌升级期每日登录120积分": {
    "title_zh": "Coze 品牌升級期每日登入 120 積分",
-   "summary_zh": "品牌升級期間個人版每日登入領 120 積分，每帳號每日限 1 次",
+   "summary_zh": "個人版每日登入領 120 積分，每帳號每天限領一次",
    "tw": "unknown",
-   "tw_reason": "原文未寫地區或國籍限制",
-   "needs_company": false,
+   "tw_reason": "原文未寫是否限中國用戶",
+   "needs_company": null,
    "needs_card": null,
    "model": "deepseek-flash",
-   "at": "2026-12-09",
-   "hash": "086b3e7d951c0593c552b223331465b2d58fd8a3"
+   "at": "2026-12-11",
+   "hash": "9543582ba00383736e130f69d0f6f6625bd8f058"
   },
   "checkin:kimi开放平台:kimi-for-science-科研申请额度": {
    "title_zh": "Kimi for Science 研究 API 額度",
@@ -2752,15 +2752,15 @@
    "hash": "278d4e988221e4d9b843b26430acabd6483c1e6c"
   },
   "grant:hmgcccreation:hmgcc-co-creation-challenge-counterfeit": {
-   "title_zh": "HMGCC 共創挑戰：偽造手機辨識",
-   "summary_zh": "英國徵求以 AI 從 3D X 光掃描辨識手機型號的原型，為期 12 週",
+   "title_zh": "HMGCC 偽造手機辨識挑戰",
+   "summary_zh": "12 週補助挑戰，用 AI 從 X 光影像辨識手機型號",
    "tw": "unknown",
    "tw_reason": "原文未寫申請資格",
    "needs_company": null,
    "needs_card": null,
    "model": "deepseek-flash",
-   "at": "2026-12-08",
-   "hash": "269fc0571de19fc9c3fd43b8c4a985702531c7d0"
+   "at": "2026-12-11",
+   "hash": "700fa8ee3aecadc7a90d051d04c0389c7f8d3eeb"
   },
   "grant:europeancommission:innovative-tools-and-business-models": {
    "title_zh": "創新工具與商業模式",
@@ -3501,14 +3501,14 @@
   },
   "hackathon:devpost:frostbyte": {
    "title_zh": "FrostByte 黑客松",
-   "summary_zh": "線上黑客松競賽，獎金 59,793 美元",
+   "summary_zh": "線上黑客松，獎金 64,343 美元",
    "tw": "unknown",
    "tw_reason": "原文未寫參賽資格",
    "needs_company": null,
    "needs_card": null,
    "model": "deepseek-flash",
-   "at": "2026-12-09",
-   "hash": "abe1f2024ef3acb1d6db0238f0ce0cc8a73e1e0a"
+   "at": "2026-12-11",
+   "hash": "bf8d11a0a00d99d89a520ffcc3ef014f4091439c"
   },
   "hackathon:devpost:hackstorm-3-0-sense-think-and-act": {
    "title_zh": "HackStorm 3.0：感知、思考與行動",
@@ -4512,15 +4512,15 @@
    "hash": "bfd2695926956f9fb663138f23bb21c8a0e38974"
   },
   "checkin:phanthywork:新用户3000体验积分-每日签到300": {
-   "title_zh": "PhanthyWork 新戶 3000 積分、每日簽到 300",
-   "summary_zh": "中國大陸手機號註冊並登入桌面端，可領體驗與簽到積分",
+   "title_zh": "PhanthyWork 新戶 3000 體驗積分與每日簽到 300",
+   "summary_zh": "用中國大陸手機號註冊並在桌面端簽到，可拿體驗積分",
    "tw": "no",
    "tw_reason": "限中國大陸手機號註冊驗證",
-   "needs_company": null,
+   "needs_company": false,
    "needs_card": null,
    "model": "deepseek-flash",
-   "at": "2026-12-08",
-   "hash": "8af762e55c5759ac659392ee53337f86b4bda28b"
+   "at": "2026-12-11",
+   "hash": "da0ce9ec2fa4e6294656fde6cd25dc53f296fe3a"
   },
   "checkin:海绵音乐:海绵音乐每天-100-积分": {
    "title_zh": "海綿音樂每天 100 積分",
@@ -9319,15 +9319,15 @@
    "hash": "9f551a515f551524e7328dd0a0b646a5a3c7d9a0"
   },
   "credit:runcrate:runcrate-free-inference-deepseek-v4-1-fl": {
-   "title_zh": "Runcrate 免費推論額度",
-   "summary_zh": "用 GitHub 登入即可免費使用五個開源模型，不需信用卡",
+   "title_zh": "Runcrate 免費推論：gpt-oss 120B、Qwen3.8 Flash",
+   "summary_zh": "用 GitHub 登入即可免費使用五個開源模型，免信用卡",
    "tw": "unknown",
    "tw_reason": "原文未寫地區限制",
    "needs_company": null,
    "needs_card": false,
    "model": "deepseek-flash",
-   "at": "2026-12-08",
-   "hash": "ececad71e140fdf72a31097621e117c992847812"
+   "at": "2026-12-11",
+   "hash": "9a604a839c820b930a4e1a507af68471ffd5a8f7"
   },
   "credit:runway:runway-free-plan": {
    "title_zh": "Runway 免費方案",
@@ -18604,14 +18604,14 @@
   },
   "hackathon:formaspaacademyparametricarchitecture:cartesianforms-architecture-reimagined-a": {
    "title_zh": "CartesianForms：AI 建築國際競賽",
-   "summary_zh": "全球 AI 建築設計競賽，總獎金 5,000 美元，分專業組與學生組",
+   "summary_zh": "全球 18 歲以上可參加，總獎金 5,000 美元",
    "tw": "yes",
-   "tw_reason": "全球開放、年滿 18 歲即可參加",
+   "tw_reason": "全球開放、年滿 18 歲",
    "needs_company": null,
    "needs_card": null,
    "model": "deepseek-flash",
-   "at": "2026-12-09",
-   "hash": "3cf945ad5524593771dc7e6595adbbb457308a3b"
+   "at": "2026-12-11",
+   "hash": "69c8796ff7f03fa914ec8227d033c33159491cca"
   },
   "checkin:qoder:minimax-m4-每日限免额度": {
    "title_zh": "MiniMax M4 每日限免額度",
@@ -18669,15 +18669,15 @@
    "hash": "70f8b1c674a3ef1cd4a29b1151352cddae13e7e0"
   },
   "hackathon:devpost:creators-ai-winter-challenge": {
-   "title_zh": "Creators AI 冬季挑戰賽",
-   "summary_zh": "線上黑客松，主題為創作者 AI 應用",
+   "title_zh": "Creators AI Winter Challenge",
+   "summary_zh": "線上黑客松競賽，主題為創作者 AI",
    "tw": "unknown",
-   "tw_reason": "原文未寫參賽資格",
+   "tw_reason": "原文未寫資格",
    "needs_company": null,
    "needs_card": null,
    "model": "deepseek-flash",
-   "at": "2026-12-09",
-   "hash": "e52d2a7007daa416febed28240715dace56243ef"
+   "at": "2026-12-11",
+   "hash": "ebbcc40a06426fce6d51a3e1802f8ad35800d664"
   },
   "hackathon:devpost:dev-winter-of-creativity": {
    "title_zh": "Dev Winter of Creativity 黑客松",
@@ -19052,6 +19052,391 @@
    "model": "deepseek-flash",
    "at": "2026-12-10",
    "hash": "1c4fd3a0c05397558239dfb45c166f367935359d"
+  },
+  "grant:hourloop飛輪電商:kaohsiung-ai-product-manager": {
+   "title_zh": "高雄 AI 產品經理",
+   "summary_zh": "飛輪電商招募高雄 AI 產品經理，月薪 10 萬元起",
+   "tw": "yes",
+   "tw_reason": "台灣在地職缺",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-11",
+   "hash": "3bdd71af179d29368ffcdcadb9c591e4e593e137"
+  },
+  "grant:hourloop飛輪電商:taichung-ai-product-manager": {
+   "title_zh": "台中 AI 產品經理",
+   "summary_zh": "飛輪電商招募台中 AI 產品經理，月薪 10 萬元起",
+   "tw": "yes",
+   "tw_reason": "台灣在地職缺",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-11",
+   "hash": "d19aed956522f5f46bcac6ab5dd7176e40c9f4f1"
+  },
+  "grant:hourloop飛輪電商:taipei-ai-product-manager": {
+   "title_zh": "台北 AI 產品經理",
+   "summary_zh": "飛輪電商招募台北 AI 產品經理，月薪 10 萬元起",
+   "tw": "yes",
+   "tw_reason": "台灣在地職缺",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-11",
+   "hash": "a04f44da7654946dd47323204b34692ae3c5cca3"
+  },
+  "hackathon:luma:manus伙伴活动-伊斯坦布尔大学manus-ai黑客松": {
+   "title_zh": "伊斯坦堡大學 Manus AI 黑客松",
+   "summary_zh": "Manus 合作夥伴活動，於伊斯坦堡大學舉辦的 AI 黑客松",
+   "tw": "unknown",
+   "tw_reason": "原文未寫參加資格",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-11",
+   "hash": "77227c412cd763cb4fbe5b4cdf9a0a212e232999"
+  },
+  "hackathon:urls:20-000-奖金池-深圳-ai-ideathon-创新挑战赛": {
+   "title_zh": "深圳 AI Ideathon 創新挑戰賽",
+   "summary_zh": "深圳 AI 創新點子挑戰賽，獎金池 2 萬元人民幣",
+   "tw": "unknown",
+   "tw_reason": "原文未寫參加資格",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-11",
+   "hash": "497dfa14b46e85ee07866701a1e3d8f4c7aa36fc"
+  },
+  "hackathon:luma:ai代理黑客松-aws-builder-loft-sf-8小时黑客松": {
+   "title_zh": "AWS Builder Loft 舊金山 AI 代理黑客松",
+   "summary_zh": "舊金山 AWS Builder Loft 八小時 AI 代理黑客松",
+   "tw": "unknown",
+   "tw_reason": "原文未寫參加資格",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-11",
+   "hash": "90a9efe86305ba25cf72a61d134c3b6517511d8f"
+  },
+  "hackathon:devpost:techfiesta-27": {
+   "title_zh": "TechFiesta'27",
+   "summary_zh": "線上黑客松競賽，獎金 35 萬印度盧比，12/20 截止",
+   "tw": "unknown",
+   "tw_reason": "原文未寫參加資格",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-11",
+   "hash": "17be1586cc7974f6b47f96a2a579061cc22c50e8"
+  },
+  "hackathon:devpost:computational-science-challenge": {
+   "title_zh": "計算科學挑戰賽",
+   "summary_zh": "線上黑客松競賽，主題為計算科學，12/26 截止",
+   "tw": "unknown",
+   "tw_reason": "原文未寫參加資格",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-11",
+   "hash": "ec38fd7e3a5d3453d49e8cace305fe894a9f93b8"
+  },
+  "hackathon:devpost:future-materials": {
+   "title_zh": "Future Materials",
+   "summary_zh": "線上黑客松競賽，主題為未來材料",
+   "tw": "unknown",
+   "tw_reason": "原文未寫資格",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-11",
+   "hash": "5d383d45949cc805a9f59b99ae040cf7d950edab"
+  },
+  "hackathon:devpost:smart-infrastructure": {
+   "title_zh": "Smart Infrastructure",
+   "summary_zh": "線上黑客松競賽，主題為智慧基礎設施",
+   "tw": "unknown",
+   "tw_reason": "原文未寫資格",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-11",
+   "hash": "79b6cfcbd650db460d3f8b0e86dd40f541640975"
+  },
+  "hackathon:sglang:build-on-sglang-线上黑客松": {
+   "title_zh": "Build on SGLang 線上黑客松",
+   "summary_zh": "線上黑客松競賽，主題為 SGLang 開發",
+   "tw": "unknown",
+   "tw_reason": "原文未寫資格",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-11",
+   "hash": "8ae9560a1b66ae05c4bf98f6c079743ea0639f8a"
+  },
+  "hackathon:luma:戴尔x英伟达黑客松-戴尔pro-max上的本地ai-迈阿密": {
+   "title_zh": "戴爾×NVIDIA 黑客松：邁阿密本地 AI",
+   "summary_zh": "美國邁阿密實體黑客松，主題為戴爾 Pro Max 本地 AI",
+   "tw": "unknown",
+   "tw_reason": "原文未寫資格",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-11",
+   "hash": "b33e5f8998106fdf679f6565346f8df653cac970"
+  },
+  "hackathon:devpost:haxiom-winter-hackathon": {
+   "title_zh": "Haxiom Winter Hackathon",
+   "summary_zh": "美國雷德蒙德實體黑客松競賽",
+   "tw": "unknown",
+   "tw_reason": "原文未寫資格",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-11",
+   "hash": "0b10fba57ab4e6a200f57fd13452d3d28d7d86cc"
+  },
+  "hackathon:魔搭社区:魔搭-ai-公开赛2027": {
+   "title_zh": "魔搭 AI 公開賽 2027",
+   "summary_zh": "1–3 人組隊，與開源社群 Maintainer 解真實課題",
+   "tw": "unknown",
+   "tw_reason": "原文未寫是否限中國大陸",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-11",
+   "hash": "12ab3ae9212b0117485837ae01d71e7b7347d267"
+  },
+  "checkin:模思moss:moss-live-1-1-实时音视频限免": {
+   "title_zh": "MOSS-Live-1.1 即時音視訊限免",
+   "summary_zh": "註冊並建立 API Key，語音、視訊與 WebSearch 限時免費",
+   "tw": "unknown",
+   "tw_reason": "原文未寫地區或國籍限制",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-11",
+   "hash": "32c37758a1b0ca9a56d108de08a5d6eff0d74564"
+  },
+  "checkin:somark:oxr-文档解析-免费-api": {
+   "title_zh": "OXR 檔案解析免費 API",
+   "summary_zh": "免註冊免 Key，可將 PDF 解析為 Markdown 或 JSON",
+   "tw": "unknown",
+   "tw_reason": "原文未寫地區或國籍限制",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-11",
+   "hash": "4b05b68fec9a12c8e8364835144a6d3eaba4cf39"
+  },
+  "checkin:商汤小浣熊:新人任务领9000积分": {
+   "title_zh": "商湯小浣熊新人任務領 9000 積分",
+   "summary_zh": "新用戶註冊與首次登入桌面、行動端各得 3000 積分",
+   "tw": "unknown",
+   "tw_reason": "原文未寫是否限中國用戶",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-11",
+   "hash": "182cb99f345019d0c96b7fbbfd89b7d6a04f577a"
+  },
+  "credit:echolearn:echolearn-free-video-subtitles": {
+   "title_zh": "EchoLearn 免費影片字幕",
+   "summary_zh": "註冊後每天可為 3 支影片上字幕，每支 5 分鐘內",
+   "tw": "unknown",
+   "tw_reason": "原文未寫地區或國籍限制",
+   "needs_company": null,
+   "needs_card": false,
+   "model": "deepseek-flash",
+   "at": "2026-12-11",
+   "hash": "4ed671056adfc2c84306df833b579f759fabe457"
+  },
+  "credit:sum:sum-free-transcription": {
+   "title_zh": "Sum 免費轉錄",
+   "summary_zh": "免註冊每天免費轉錄 1 個檔案，上限 30 分鐘、20MB",
+   "tw": "unknown",
+   "tw_reason": "原文未寫地區或國籍限制",
+   "needs_company": null,
+   "needs_card": false,
+   "model": "deepseek-flash",
+   "at": "2026-12-11",
+   "hash": "b1a31f7c4dc1732c90db67838835a692de120f4a"
+  },
+  "credit:vaaya:vaaya-200-000-tokens-per-day-shared-acro": {
+   "title_zh": "Vaaya 每日 20 萬 token 免費額度",
+   "summary_zh": "免費模型共用每日 20 萬 token，每分鐘 30 次請求",
+   "tw": "unknown",
+   "tw_reason": "原文未寫地區或資格限制",
+   "needs_company": null,
+   "needs_card": false,
+   "model": "deepseek-flash",
+   "at": "2026-12-11",
+   "hash": "f6a99aaa727e961887c3ed2060e86143f6ff3a98"
+  },
+  "credit:video2text:video2text-free-plan": {
+   "title_zh": "Video2Text 免費方案",
+   "summary_zh": "每月免費轉錄 60 分鐘影片音訊，需 Google 登入",
+   "tw": "unknown",
+   "tw_reason": "原文未寫地區限制",
+   "needs_company": null,
+   "needs_card": false,
+   "model": "deepseek-flash",
+   "at": "2026-12-11",
+   "hash": "dd6c73f9fae537572f84aa75d323cdf0db20c5b4"
+  },
+  "hackathon:devpost:ai-agentathon": {
+   "title_zh": "AI-Agentathon 黑客松",
+   "summary_zh": "印度學院實體黑客松，獎金 375 美元",
+   "tw": "unknown",
+   "tw_reason": "原文未寫參賽資格",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-11",
+   "hash": "71464fba576739e1e9bfaaee5399f1da9b5d1f08"
+  },
+  "hackathon:晧飛思科技:金魚ai短劇大獎賽": {
+   "title_zh": "金魚AI短劇大獎賽",
+   "summary_zh": "不限國籍投稿 AI 短劇，總獎金 42 萬台幣",
+   "tw": "yes",
+   "tw_reason": "不限國籍與居住地，台灣主辦",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-11",
+   "hash": "807b5753cff73ddb8f4cfd6382ab055858bf5b0a"
+  },
+  "hackathon:devpost:moss-inference-hackathon-bengaluru-editi": {
+   "title_zh": "Moss 推論黑客松 班加羅爾場",
+   "summary_zh": "印度班加羅爾實體黑客松，獎金 5 萬印度盧比",
+   "tw": "unknown",
+   "tw_reason": "原文未寫參賽資格",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-11",
+   "hash": "c64f2842e1f8a4c78b4f7f36b6e47252bcbf90b7"
+  },
+  "hackathon:devpost:students-in-ai-build-challenge": {
+   "title_zh": "Students in AI Build Challenge",
+   "summary_zh": "線上學生 AI 開發競賽",
+   "tw": "unknown",
+   "tw_reason": "原文未寫地區或資格限制",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-11",
+   "hash": "18a9118beddedfa35fba3ade36db15cca769e258"
+  },
+  "hackathon:devpost:stevens-quackhacks-2027": {
+   "title_zh": "Stevens QuackHacks 2027",
+   "summary_zh": "美國校園實體黑客松競賽",
+   "tw": "unknown",
+   "tw_reason": "原文未寫參賽資格",
+   "needs_company": null,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-11",
+   "hash": "649a0c5d5fa68b9fcc2d71b0767406fba7aa16ab"
+  },
+  "credit:mongodb:mongodb-atlas-free-cluster-m0": {
+   "title_zh": "MongoDB Atlas 免費叢集 M0",
+   "summary_zh": "每個專案一個永久免費 M0 叢集，512 MB 儲存與向量搜尋",
+   "tw": "unknown",
+   "tw_reason": "原文未寫地區限制",
+   "needs_company": null,
+   "needs_card": false,
+   "model": "deepseek-flash",
+   "at": "2026-12-11",
+   "hash": "00696a1a2e0f6141f46b31af4ec105caa642c0a6"
+  },
+  "startup:bubble:3-000-in-bubble-credits-for-microsoft-fo": {
+   "title_zh": "Bubble 提供 Microsoft for Startups 會員…",
+   "summary_zh": "Microsoft for Startups 會員用全新 Bubble 帳號可拿…",
+   "tw": "unknown",
+   "tw_reason": "限 Microsoft for Startups 會員",
+   "needs_company": true,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-11",
+   "hash": "42e72d4e394329cdce7ba4650432210ba32738e5"
+  },
+  "startup:chroma:5-000-chroma-credit-for-posthog-startup": {
+   "title_zh": "PostHog 新創會員獲 Chroma 5,000 美元額度",
+   "summary_zh": "獲選加入 PostHog for Startups 可拿 Chroma 5,000 美元…",
+   "tw": "unknown",
+   "tw_reason": "限 PostHog for Startups 錄取者",
+   "needs_company": true,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-11",
+   "hash": "a8cbcb3bbfe815d5f02febbd895955aceddceb9c"
+  },
+  "startup:deepchecks:5-000-in-deepchecks-credits-for-nvidia-i": {
+   "title_zh": "NVIDIA Inception 會員獲 Deepchecks 5,000 美…",
+   "summary_zh": "NVIDIA Inception 新創會員可獲 5,000 美元 Deepchecks…",
+   "tw": "unknown",
+   "tw_reason": "原文未寫地區限制，僅限 Inception 會員",
+   "needs_company": true,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-11",
+   "hash": "ad7cfafe6a562919d374702228ef438f95086a5f"
+  },
+  "startup:surrealdb:5-000-in-surrealdb-cloud-and-agent-memor": {
+   "title_zh": "SurrealDB 5,000 美元雲端與 Agent Memory 額度",
+   "summary_zh": "種子輪至 A 輪新創可獲 5,000 美元額度 12 個月與工程師支援",
+   "tw": "unknown",
+   "tw_reason": "原文未寫地區限制",
+   "needs_company": true,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-11",
+   "hash": "b409312fb4e0632cd958787bd093e7dd0db1919b"
+  },
+  "startup:clientia:clientia-founders-plan-discount": {
+   "title_zh": "Clientia 創辦人方案折扣",
+   "summary_zh": "成立未滿三年、年營收低於 50 萬歐元的公司可享 12 個月半價",
+   "tw": "unknown",
+   "tw_reason": "原文未寫地區限制",
+   "needs_company": true,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-11",
+   "hash": "e86da0fe3ec3003d98e486aa6a391773145df41a"
+  },
+  "startup:massdriver:discounted-massdriver-plans-for-microsof": {
+   "title_zh": "Microsoft for Startups 會員 Massdriver 折扣",
+   "summary_zh": "會員可享座位方案減 30%、自架版減 50%，為期一年",
+   "tw": "unknown",
+   "tw_reason": "原文未寫地區限制，僅限會員",
+   "needs_company": true,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-11",
+   "hash": "d1652019e3bee4dfa58dae98dd2b744bde3ed453"
+  },
+  "startup:grackerai:grackerai-for-startups": {
+   "title_zh": "GrackerAI 新創方案",
+   "summary_zh": "資安、DevTools、B2B SaaS 新創可享 Team 方案 12 個月半價",
+   "tw": "unknown",
+   "tw_reason": "原文未寫地區限制",
+   "needs_company": true,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-11",
+   "hash": "9f88d676a8fb0d949bf3d460dcd66d4e21595b85"
+  },
+  "startup:humanloop:humanloop-discount-for-microsoft-for-sta": {
+   "title_zh": "Microsoft for Startups 會員 Humanloop 折扣",
+   "summary_zh": "Founders Hub 會員可享 Humanloop 付費訂閱 12 個月半價",
+   "tw": "unknown",
+   "tw_reason": "原文未寫地區限制，僅限會員",
+   "needs_company": true,
+   "needs_card": null,
+   "model": "deepseek-flash",
+   "at": "2026-12-11",
+   "hash": "4d42fcb9c7559f7108f95d439939ad6ef52cb670"
   }
  },
  "gone": {

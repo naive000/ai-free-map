@@ -2,9 +2,9 @@
  "version": 1,
  "months": {
   "2026-12": {
-   "prompt_tokens": 589774,
-   "completion_tokens": 132728,
-   "usd": 0.228657
+   "prompt_tokens": 606484,
+   "completion_tokens": 136010,
+   "usd": 0.235388
   }
  },
  "model": "deepseek-flash"

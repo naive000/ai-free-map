@@ -51,7 +51,7 @@
     "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T21:26:45Z"
+    "fetched_at": "2026-12-11T13:02:14Z"
    }
   ],
   "student_only": false
@@ -108,7 +108,7 @@
     "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T21:26:45Z"
+    "fetched_at": "2026-12-11T13:02:14Z"
    }
   ],
   "student_only": false
@@ -165,7 +165,7 @@
     "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T21:26:45Z"
+    "fetched_at": "2026-12-11T13:02:14Z"
    }
   ],
   "student_only": false
@@ -222,7 +222,7 @@
     "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T21:26:45Z"
+    "fetched_at": "2026-12-11T13:02:14Z"
    }
   ],
   "student_only": false
@@ -279,7 +279,7 @@
     "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T21:26:45Z"
+    "fetched_at": "2026-12-11T13:02:14Z"
    }
   ],
   "student_only": false
@@ -336,7 +336,7 @@
     "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T21:26:45Z"
+    "fetched_at": "2026-12-11T13:02:14Z"
    }
   ],
   "student_only": false
@@ -393,64 +393,7 @@
     "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T21:26:45Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "grant",
-  "title": "生成式AI數位行銷實戰班第02期",
-  "provider": "中國文化大學",
-  "description": null,
-  "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
-  "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=3D58CE1A95B344EF8BDCFAD5FA5904E1",
-  "claim_deadline": "2026-12-10",
-  "validity": null,
-  "starts_at": "2026-12-16",
-  "ends_at": "2027-02-19",
-  "region": [
-   "taiwan"
-  ],
-  "mode": null,
-  "location": "臺南市 中山路147號4樓 402教室",
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "training",
-   "taiwan-gov"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": "15–29 歲本國籍失業或待業青年；每人限參加一次",
-  "extra": {
-   "kind": "training",
-   "license": "gov-open",
-   "class_starts": "2026-12-16",
-   "fee": "41140 元 （學員自付額10000元）",
-   "hours": "242 小時",
-   "branch": "勞動力發展署雲嘉南分署",
-   "signup_window": "115/07/01 ～ 115/12/10"
-  },
-  "refs": [
-   "ttms:3D58CE1A95B344EF8BDCFAD5FA5904E1"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "ttms",
-  "sources": [
-   {
-    "name": "ttms",
-    "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=3D58CE1A95B344EF8BDCFAD5FA5904E1",
-    "ref": "3D58CE1A95B344EF8BDCFAD5FA5904E1",
-    "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
-    "verified_at": null,
-    "status": null,
-    "fetched_at": "2026-12-09T21:26:45Z"
+    "fetched_at": "2026-12-11T13:02:14Z"
    }
   ],
   "student_only": false
@@ -507,7 +450,7 @@
     "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T21:26:45Z"
+    "fetched_at": "2026-12-11T13:02:14Z"
    }
   ],
   "student_only": false
@@ -564,7 +507,7 @@
     "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T21:26:45Z"
+    "fetched_at": "2026-12-11T13:02:14Z"
    }
   ],
   "student_only": false
@@ -621,7 +564,7 @@
     "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T21:26:45Z"
+    "fetched_at": "2026-12-11T13:02:14Z"
    }
   ],
   "student_only": false
@@ -678,7 +621,7 @@
     "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T21:26:45Z"
+    "fetched_at": "2026-12-11T13:02:14Z"
    }
   ],
   "student_only": false
@@ -735,7 +678,7 @@
     "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T21:26:45Z"
+    "fetched_at": "2026-12-11T13:02:14Z"
    }
   ],
   "student_only": false
@@ -792,7 +735,7 @@
     "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T21:26:45Z"
+    "fetched_at": "2026-12-11T13:02:14Z"
    }
   ],
   "student_only": false
@@ -849,7 +792,7 @@
     "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T21:26:45Z"
+    "fetched_at": "2026-12-11T13:02:14Z"
    }
   ],
   "student_only": false
@@ -906,7 +849,7 @@
     "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T21:26:45Z"
+    "fetched_at": "2026-12-11T13:02:14Z"
    }
   ],
   "student_only": false
@@ -963,7 +906,7 @@
     "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T21:26:45Z"
+    "fetched_at": "2026-12-11T13:02:14Z"
    }
   ],
   "student_only": false
@@ -1020,7 +963,7 @@
     "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T21:26:45Z"
+    "fetched_at": "2026-12-11T13:02:14Z"
    }
   ],
   "student_only": false
@@ -1077,7 +1020,7 @@
     "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T21:26:45Z"
+    "fetched_at": "2026-12-11T13:02:14Z"
    }
   ],
   "student_only": false
@@ -1134,7 +1077,7 @@
     "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T21:26:45Z"
+    "fetched_at": "2026-12-11T13:02:14Z"
    }
   ],
   "student_only": false
@@ -1191,64 +1134,7 @@
     "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T21:26:45Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "grant",
-  "title": "FIGMA UI/UX設計與AI全端開發實戰班第01期",
-  "provider": "國立臺中教育大學",
-  "description": null,
-  "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
-  "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=59E920B5F8AB48F2A48FCD7396CF7D52",
-  "claim_deadline": "2026-12-10",
-  "validity": null,
-  "starts_at": "2026-12-02",
-  "ends_at": "2027-03-17",
-  "region": [
-   "taiwan"
-  ],
-  "mode": null,
-  "location": "臺中市 民生路227號 (臺中教育大學英才校區)",
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "training",
-   "taiwan-gov"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": "15–29 歲本國籍失業或待業青年；每人限參加一次",
-  "extra": {
-   "kind": "training",
-   "license": "gov-open",
-   "class_starts": "2026-12-02",
-   "fee": "82841 元 （學員自付額10000元）",
-   "hours": "443 小時",
-   "branch": "勞動力發展署中彰投分署",
-   "signup_window": "115/11/11 ～ 115/12/10"
-  },
-  "refs": [
-   "ttms:59E920B5F8AB48F2A48FCD7396CF7D52"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "ttms",
-  "sources": [
-   {
-    "name": "ttms",
-    "url": "https://ttms.etraining.gov.tw/eYVTR/YipClassApply/Detail?UUID=59E920B5F8AB48F2A48FCD7396CF7D52",
-    "ref": "59E920B5F8AB48F2A48FCD7396CF7D52",
-    "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
-    "verified_at": null,
-    "status": null,
-    "fetched_at": "2026-12-09T21:26:45Z"
+    "fetched_at": "2026-12-11T13:02:14Z"
    }
   ],
   "student_only": false
@@ -1305,7 +1191,7 @@
     "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T21:26:45Z"
+    "fetched_at": "2026-12-11T13:02:14Z"
    }
   ],
   "student_only": false
@@ -1362,7 +1248,7 @@
     "value": "訓練費最高補助 NT$10 萬，學員先自付 NT$1 萬",
     "verified_at": null,
     "status": null,
-    "fetched_at": "2026-12-09T21:26:45Z"
+    "fetched_at": "2026-12-11T13:02:14Z"
    }
   ],
   "student_only": false

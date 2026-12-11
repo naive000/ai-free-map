@@ -1,124 +1,6 @@
 [
  {
   "category": "grant",
-  "title": "EPSRC AI ICURe Engage - January 2027",
-  "provider": "EPSRC",
-  "description": null,
-  "value": null,
-  "url": "https://iuk-business-connect.org.uk/opportunities/epsrc-ai-icure-engage-january-2027/",
-  "claim_deadline": "2026-12-10",
-  "validity": null,
-  "starts_at": "2026-10-29",
-  "ends_at": null,
-  "region": [
-   "uk"
-  ],
-  "mode": null,
-  "location": null,
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "uk-grant",
-   "innovate-uk"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {
-   "kind": "grant",
-   "license": "unknown",
-   "region_raw": "uk",
-   "ai_specific": true,
-   "deadline_local": "10/12/2026 11:59pm",
-   "funder": "EPSRC",
-   "opportunity_type": "Business growth , Funding , Training and resources",
-   "platform": "Innovate UK Business Connect"
-  },
-  "refs": [
-   "innovate_uk:bc-epsrc-ai-icure-engage-january-2027"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "innovate_uk",
-  "sources": [
-   {
-    "name": "innovate_uk",
-    "url": "https://iuk-business-connect.org.uk/opportunities/epsrc-ai-icure-engage-january-2027/",
-    "ref": "bc-epsrc-ai-icure-engage-january-2027",
-    "value": null,
-    "verified_at": null,
-    "status": "open",
-    "fetched_at": "2026-12-09T21:26:45Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "grant",
-  "title": "EIT Health: Innovation Validation Call 2027",
-  "provider": "Horizon Europe",
-  "description": null,
-  "value": "每案最高 €850,000",
-  "url": "https://iuk-business-connect.org.uk/opportunities/eit-health-innovation-validation-call-2027/",
-  "claim_deadline": "2027-01-13",
-  "validity": null,
-  "starts_at": "2026-10-14",
-  "ends_at": null,
-  "region": [
-   "europe"
-  ],
-  "mode": null,
-  "location": null,
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "uk-grant",
-   "innovate-uk"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {
-   "kind": "grant",
-   "license": "unknown",
-   "region_raw": "europe",
-   "ai_specific": false,
-   "deadline_local": "13/01/2027 3:00pm",
-   "amount": 850000,
-   "currency": "EUR",
-   "funder": "Horizon Europe",
-   "opportunity_type": "Collaboration , Funding",
-   "platform": "Innovate UK Business Connect"
-  },
-  "refs": [
-   "innovate_uk:bc-eit-health-innovation-validation-call-2027"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "innovate_uk",
-  "sources": [
-   {
-    "name": "innovate_uk",
-    "url": "https://iuk-business-connect.org.uk/opportunities/eit-health-innovation-validation-call-2027/",
-    "ref": "bc-eit-health-innovation-validation-call-2027",
-    "value": "每案最高 €850,000",
-    "verified_at": null,
-    "status": "open",
-    "fetched_at": "2026-12-09T21:26:45Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "grant",
   "title": "EIT AI & Robotics Community: Factory X",
   "provider": "Horizon Europe",
   "description": null,
@@ -172,67 +54,7 @@
     "value": "每案 €500,000–€900,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T21:26:45Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "grant",
-  "title": "EPSRC AI ICURe Discover Sprint - February 2027",
-  "provider": "EPSRC",
-  "description": null,
-  "value": "最高 £2,500",
-  "url": "https://iuk-business-connect.org.uk/opportunities/epsrc-ai-icure-discover-sprint-february-2027/",
-  "claim_deadline": "2027-01-18",
-  "validity": null,
-  "starts_at": "2026-12-07",
-  "ends_at": null,
-  "region": [
-   "uk"
-  ],
-  "mode": null,
-  "location": null,
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "uk-grant",
-   "innovate-uk"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {
-   "kind": "grant",
-   "license": "unknown",
-   "region_raw": "uk",
-   "ai_specific": true,
-   "deadline_local": "18/01/2027 11:59pm",
-   "amount": 2500,
-   "currency": "GBP",
-   "funder": "EPSRC",
-   "opportunity_type": "Business growth , Funding , Training and resources",
-   "platform": "Innovate UK Business Connect"
-  },
-  "refs": [
-   "innovate_uk:bc-epsrc-ai-icure-discover-sprint-february-2027"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "innovate_uk",
-  "sources": [
-   {
-    "name": "innovate_uk",
-    "url": "https://iuk-business-connect.org.uk/opportunities/epsrc-ai-icure-discover-sprint-february-2027/",
-    "ref": "bc-epsrc-ai-icure-discover-sprint-february-2027",
-    "value": "最高 £2,500",
-    "verified_at": null,
-    "status": "open",
-    "fetched_at": "2026-12-09T21:26:45Z"
+    "fetched_at": "2026-12-11T13:02:14Z"
    }
   ],
   "student_only": false
@@ -294,7 +116,7 @@
     "value": "每案 £100,000–£500,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T21:26:45Z"
+    "fetched_at": "2026-12-11T13:02:14Z"
    }
   ],
   "student_only": false
@@ -356,18 +178,18 @@
     "value": "每案 £1M–£3M",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T21:26:45Z"
+    "fetched_at": "2026-12-11T13:02:14Z"
    }
   ],
   "student_only": false
  },
  {
   "category": "grant",
-  "title": "ARIA: Safeguarded AI - Cybersecurity",
-  "provider": "ARIA",
+  "title": "HMGCC Co-Creation Challenge: Counterfeit phone finder",
+  "provider": "HMGCC Co-Creation",
   "description": null,
-  "value": "每案 £2.5M–£3.5M",
-  "url": "https://iuk-business-connect.org.uk/opportunities/aria-safeguarded-ai-cybersecurity-rolling-call/",
+  "value": "總預算 £60,000",
+  "url": "https://iuk-business-connect.org.uk/opportunities/hmgcc-co-creation-challenge-counterfeit-phone-finder/",
   "claim_deadline": null,
   "validity": null,
   "starts_at": null,
@@ -390,15 +212,15 @@
    "kind": "grant",
    "license": "unknown",
    "region_raw": "uk",
-   "ai_specific": true,
-   "amount": 3500000,
+   "ai_specific": false,
+   "amount": 60000,
    "currency": "GBP",
-   "funder": "ARIA",
-   "opportunity_type": "Collaboration , Commercial challenges , Contracts & procurement , Funding",
+   "funder": "HMGCC Co-Creation",
+   "opportunity_type": "Commercial challenges , Contracts & procurement , Funding",
    "platform": "Innovate UK Business Connect"
   },
   "refs": [
-   "innovate_uk:bc-aria-safeguarded-ai-cybersecurity-rolling-call"
+   "innovate_uk:bc-hmgcc-co-creation-challenge-counterfeit-phone-finder"
   ],
   "review": {
    "status": "pending",
@@ -410,12 +232,12 @@
   "sources": [
    {
     "name": "innovate_uk",
-    "url": "https://iuk-business-connect.org.uk/opportunities/aria-safeguarded-ai-cybersecurity-rolling-call/",
-    "ref": "bc-aria-safeguarded-ai-cybersecurity-rolling-call",
-    "value": "每案 £2.5M–£3.5M",
+    "url": "https://iuk-business-connect.org.uk/opportunities/hmgcc-co-creation-challenge-counterfeit-phone-finder/",
+    "ref": "bc-hmgcc-co-creation-challenge-counterfeit-phone-finder",
+    "value": "總預算 £60,000",
     "verified_at": null,
     "status": "open",
-    "fetched_at": "2026-12-09T21:26:45Z"
+    "fetched_at": "2026-12-11T13:02:14Z"
    }
   ],
   "student_only": false

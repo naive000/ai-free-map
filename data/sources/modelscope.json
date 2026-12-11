@@ -1,6 +1,66 @@
 [
  {
   "category": "hackathon",
+  "title": "魔搭 AI 公开赛2027",
+  "provider": "魔搭社区",
+  "description": null,
+  "value": null,
+  "url": "https://www.modelscope.cn/events/455",
+  "claim_deadline": "2027-01-10",
+  "validity": null,
+  "starts_at": "2026-12-11",
+  "ends_at": null,
+  "region": [
+   "china"
+  ],
+  "mode": null,
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "modelscope",
+   "china",
+   "hackathon"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "contest",
+   "platform": "魔搭社區",
+   "deadline_kind": "registration",
+   "organizers": [
+    "魔搭社区"
+   ],
+   "registration_type": "both",
+   "member_limit": 3,
+   "category": "hackathon"
+  },
+  "refs": [
+   "modelscope:455"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "modelscope",
+  "sources": [
+   {
+    "name": "modelscope",
+    "url": "https://www.modelscope.cn/events/455",
+    "ref": "455",
+    "value": null,
+    "verified_at": null,
+    "status": "進行中",
+    "fetched_at": "2026-12-11T13:02:14Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
   "title": "AIGC 赏金猎人计划 · 第二期",
   "provider": "新影力人工智能公共数据平台",
   "description": null,
@@ -56,7 +116,7 @@
     "value": "獎金池 ¥4,000",
     "verified_at": null,
     "status": "進行中",
-    "fetched_at": "2026-12-09T21:26:45Z"
+    "fetched_at": "2026-12-11T13:02:14Z"
    }
   ],
   "student_only": false
@@ -117,7 +177,7 @@
     "value": null,
     "verified_at": null,
     "status": "進行中",
-    "fetched_at": "2026-12-09T21:26:45Z"
+    "fetched_at": "2026-12-11T13:02:14Z"
    }
   ],
   "student_only": false
@@ -177,21 +237,21 @@
     "value": null,
     "verified_at": null,
     "status": "進行中",
-    "fetched_at": "2026-12-09T21:26:45Z"
+    "fetched_at": "2026-12-11T13:02:14Z"
    }
   ],
   "student_only": false
  },
  {
   "category": "hackathon",
-  "title": "2026 SPARK S全球AI硬件创新大赛正式启动",
-  "provider": "涂鸦、杭创（人工智能）营、火花创研社",
+  "title": "Build on SGLang 线上黑客松",
+  "provider": "SGLang",
   "description": null,
   "value": null,
-  "url": "https://www.modelscope.cn/events/439",
-  "claim_deadline": "2026-12-10",
+  "url": "https://www.modelscope.cn/events/451",
+  "claim_deadline": "2027-01-05",
   "validity": null,
-  "starts_at": "2026-11-22",
+  "starts_at": "2026-12-05",
   "ends_at": null,
   "region": [
    "china"
@@ -203,7 +263,7 @@
   "tags": [
    "modelscope",
    "china",
-   "应用开发赛"
+   "hackathon"
   ],
   "score": null,
   "prize_usd": null,
@@ -213,17 +273,14 @@
    "platform": "魔搭社區",
    "deadline_kind": "registration",
    "organizers": [
-    "涂鸦",
-    "杭创（人工智能）营",
-    "火花创研社"
+    "SGLang"
    ],
    "registration_type": "both",
-   "member_limit": 1,
-   "category": "应用开发赛",
-   "signup_url": "https://fcn11lrjuapx.feishu.cn/share/base/form/shrcnPNObBIxOIsf9Qjcdc6yVAN"
+   "member_limit": 5,
+   "category": "hackathon"
   },
   "refs": [
-   "modelscope:439"
+   "modelscope:451"
   ],
   "review": {
    "status": "pending",
@@ -235,12 +292,12 @@
   "sources": [
    {
     "name": "modelscope",
-    "url": "https://www.modelscope.cn/events/439",
-    "ref": "439",
+    "url": "https://www.modelscope.cn/events/451",
+    "ref": "451",
     "value": null,
     "verified_at": null,
     "status": "進行中",
-    "fetched_at": "2026-12-09T21:26:45Z"
+    "fetched_at": "2026-12-11T13:02:14Z"
    }
   ],
   "student_only": false

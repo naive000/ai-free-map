@@ -1,236 +1,241 @@
 {
- "generated_at": "2026-12-09T21:26:45Z",
+ "generated_at": "2026-12-11T13:02:14Z",
  "sources": [
   {
    "name": "freetokens",
    "status": "ok",
    "count": 306,
-   "ms": 69,
-   "at": "2026-12-09T21:26:45Z"
+   "ms": 239,
+   "at": "2026-12-11T13:02:14Z"
   },
   {
    "name": "aifree",
    "status": "ok",
-   "count": 402,
-   "ms": 198,
-   "at": "2026-12-09T21:26:45Z"
+   "count": 405,
+   "ms": 6171,
+   "at": "2026-12-11T13:02:14Z"
   },
   {
    "name": "sourcey",
    "status": "ok",
    "count": 685,
-   "ms": 4205,
-   "at": "2026-12-09T21:26:45Z"
+   "ms": 3635,
+   "at": "2026-12-11T13:02:14Z"
   },
   {
    "name": "free_llm",
    "status": "ok",
-   "count": 88,
-   "ms": 22,
-   "at": "2026-12-09T21:26:45Z"
+   "count": 89,
+   "ms": 164,
+   "at": "2026-12-11T13:02:14Z"
   },
   {
    "name": "mnfst",
    "status": "ok",
-   "count": 17,
-   "ms": 5,
-   "at": "2026-12-09T21:26:45Z"
+   "count": 18,
+   "ms": 112,
+   "at": "2026-12-11T13:02:14Z"
   },
   {
    "name": "tokenation",
    "status": "ok",
    "count": 11,
-   "ms": 5,
-   "at": "2026-12-09T21:26:45Z"
+   "ms": 449,
+   "at": "2026-12-11T13:02:14Z"
   },
   {
    "name": "devpost",
    "status": "ok",
-   "count": 140,
-   "ms": 27,
-   "at": "2026-12-09T21:26:45Z"
+   "count": 139,
+   "ms": 3037,
+   "at": "2026-12-11T13:02:14Z"
   },
   {
    "name": "freebie_radar",
    "status": "ok",
-   "count": 87,
-   "ms": 22,
-   "at": "2026-12-09T21:26:45Z"
+   "count": 89,
+   "ms": 207,
+   "at": "2026-12-11T13:02:14Z"
   },
   {
    "name": "superteam",
    "status": "ok",
    "count": 2,
-   "ms": 1,
-   "at": "2026-12-09T21:26:45Z"
+   "ms": 58446,
+   "at": "2026-12-11T13:02:14Z"
   },
   {
    "name": "grants_gov",
    "status": "ok",
    "count": 7,
-   "ms": 5,
-   "at": "2026-12-09T21:26:45Z"
+   "ms": 2212,
+   "at": "2026-12-11T13:02:14Z"
   },
   {
    "name": "nsf",
    "status": "ok",
    "count": 2,
-   "ms": 4,
-   "at": "2026-12-09T21:26:45Z"
+   "ms": 109,
+   "at": "2026-12-11T13:02:14Z"
   },
   {
    "name": "bhuntr",
    "status": "ok",
-   "count": 13,
-   "ms": 176,
-   "at": "2026-12-09T21:26:45Z"
+   "count": 14,
+   "ms": 63191,
+   "at": "2026-12-11T13:02:14Z"
   },
   {
    "name": "kktix",
-   "status": "ok",
+   "status": "failed",
+   "error": "GET https://kktix.com/events.atom 失敗：HTTP Error 403: Forbidden",
    "count": 0,
-   "ms": 7,
-   "at": "2026-12-09T21:26:45Z"
+   "ms": 12189,
+   "at": "2026-12-11T13:02:14Z",
+   "last_ok": "2026-12-09T21:26:45Z"
   },
   {
    "name": "sbir",
    "status": "ok",
    "count": 1,
-   "ms": 5,
-   "at": "2026-12-09T21:26:45Z"
+   "ms": 6853,
+   "at": "2026-12-11T13:02:14Z"
   },
   {
    "name": "moda_adi",
    "status": "ok",
    "count": 1,
-   "ms": 6,
-   "at": "2026-12-09T21:26:45Z"
+   "ms": 4327,
+   "at": "2026-12-11T13:02:14Z"
   },
   {
    "name": "nstc",
    "status": "ok",
    "count": 2,
-   "ms": 5,
-   "at": "2026-12-09T21:26:45Z"
+   "ms": 3361,
+   "at": "2026-12-11T13:02:14Z"
   },
   {
    "name": "ida",
    "status": "ok",
    "count": 1,
-   "ms": 3,
-   "at": "2026-12-09T21:26:45Z"
+   "ms": 439,
+   "at": "2026-12-11T13:02:14Z"
   },
   {
    "name": "ttms",
    "status": "ok",
-   "count": 24,
-   "ms": 19,
-   "at": "2026-12-09T21:26:45Z"
+   "count": 22,
+   "ms": 82205,
+   "at": "2026-12-11T13:02:14Z"
   },
   {
    "name": "taiwanjobs",
    "status": "ok",
    "count": 6,
-   "ms": 31,
-   "at": "2026-12-09T21:26:45Z"
+   "ms": 15777,
+   "at": "2026-12-11T13:02:14Z"
   },
   {
    "name": "yourator",
    "status": "ok",
-   "count": 62,
-   "ms": 10,
-   "at": "2026-12-09T21:26:45Z"
+   "count": 65,
+   "ms": 6379,
+   "at": "2026-12-11T13:02:14Z"
   },
   {
    "name": "modelscope",
    "status": "ok",
-   "count": 4,
-   "ms": 121,
-   "at": "2026-12-09T21:26:45Z"
+   "count": 5,
+   "ms": 10814,
+   "at": "2026-12-11T13:02:14Z"
   },
   {
    "name": "tianchi",
    "status": "ok",
    "count": 7,
-   "ms": 2,
-   "at": "2026-12-09T21:26:45Z"
+   "ms": 2398,
+   "at": "2026-12-11T13:02:14Z"
   },
   {
    "name": "aistudio",
    "status": "ok",
    "count": 2,
-   "ms": 3,
-   "at": "2026-12-09T21:26:45Z"
+   "ms": 1722,
+   "at": "2026-12-11T13:02:14Z"
   },
   {
    "name": "cn_grants",
    "status": "ok",
    "count": 2,
-   "ms": 17,
-   "at": "2026-12-09T21:26:45Z"
+   "ms": 100652,
+   "at": "2026-12-11T13:02:14Z",
+   "partial": [
+    "cqjxw：GET https://jjxxw.cq.gov.cn/zwgk_213/zcwj/qtwj/ 失敗：<urlopen error [Errno 101] Network is unreachable>（沿用上一份 0 筆）"
+   ]
   },
   {
    "name": "eu_ft",
    "status": "ok",
    "count": 51,
-   "ms": 527,
-   "at": "2026-12-09T21:26:45Z"
+   "ms": 12209,
+   "at": "2026-12-11T13:02:14Z"
   },
   {
    "name": "innovate_uk",
    "status": "ok",
-   "count": 7,
-   "ms": 96,
-   "at": "2026-12-09T21:26:45Z"
+   "count": 4,
+   "ms": 9185,
+   "at": "2026-12-11T13:02:14Z"
   },
   {
    "name": "nlnet",
    "status": "ok",
    "count": 3,
-   "ms": 17,
-   "at": "2026-12-09T21:26:45Z"
+   "ms": 4468,
+   "at": "2026-12-11T13:02:14Z"
   },
   {
    "name": "nedo",
    "status": "ok",
    "count": 3,
-   "ms": 9,
-   "at": "2026-12-09T21:26:45Z"
+   "ms": 12097,
+   "at": "2026-12-11T13:02:14Z"
   },
   {
    "name": "kstartup",
    "status": "ok",
    "count": 3,
-   "ms": 20,
-   "at": "2026-12-09T21:26:45Z"
+   "ms": 15669,
+   "at": "2026-12-11T13:02:14Z"
   },
   {
    "name": "zindi",
    "status": "ok",
    "count": 10,
-   "ms": 13,
-   "at": "2026-12-09T21:26:45Z"
+   "ms": 12302,
+   "at": "2026-12-11T13:02:14Z"
   },
   {
    "name": "competehub",
    "status": "ok",
-   "count": 5,
-   "ms": 10,
-   "at": "2026-12-09T21:26:45Z"
+   "count": 8,
+   "ms": 6719,
+   "at": "2026-12-11T13:02:14Z"
   },
   {
    "name": "yangmao",
    "status": "ok",
    "count": 0,
-   "ms": 4,
-   "at": "2026-12-09T21:26:45Z"
+   "ms": 3239,
+   "at": "2026-12-11T13:02:14Z"
   }
  ],
  "warnings": [],
  "coverage": {
   "checkin": {
    "value": 100,
-   "claim_deadline": 17
+   "claim_deadline": 16
   },
   "credit": {
    "value": 100,
@@ -241,11 +246,11 @@
    "claim_deadline": 100
   },
   "grant": {
-   "value": 70,
-   "claim_deadline": 57
+   "value": 71,
+   "claim_deadline": 55
   },
   "hackathon": {
-   "value": 56,
+   "value": 55,
    "claim_deadline": 97
   },
   "startup": {

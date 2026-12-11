@@ -1,6 +1,271 @@
 [
  {
   "category": "hackathon",
+  "title": "AI代理黑客松——AWS Builder Loft，SF 8小时黑客松",
+  "provider": "Luma",
+  "description": null,
+  "value": null,
+  "url": "https://www.competehub.dev/zh/competitions/luma80066b5c4fe3cbc50b1424fa1afd9cf7",
+  "claim_deadline": "2026-12-15",
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": "online",
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "contest"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "contest",
+   "platform": "luma",
+   "deadline_kind": "approx",
+   "first_fetched": "2026-12-11"
+  },
+  "refs": [
+   "competehub:luma80066b5c4fe3cbc50b1424fa1afd9cf7"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "competehub",
+  "sources": [
+   {
+    "name": "competehub",
+    "url": "https://www.competehub.dev/zh/competitions/luma80066b5c4fe3cbc50b1424fa1afd9cf7",
+    "ref": "luma80066b5c4fe3cbc50b1424fa1afd9cf7",
+    "value": null,
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-11T13:02:14Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "叛逃AI：早期预警与归因黑客松",
+  "provider": "Luma",
+  "description": null,
+  "value": null,
+  "url": "https://www.competehub.dev/zh/competitions/luma7ead3ef350a638e7fa0bee3a607a5eb9",
+  "claim_deadline": "2026-12-13",
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "global"
+  ],
+  "mode": "online",
+  "location": null,
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "contest"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "contest",
+   "platform": "luma",
+   "deadline_kind": "approx",
+   "first_fetched": "2026-12-11"
+  },
+  "refs": [
+   "competehub:luma7ead3ef350a638e7fa0bee3a607a5eb9"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "competehub",
+  "sources": [
+   {
+    "name": "competehub",
+    "url": "https://www.competehub.dev/zh/competitions/luma7ead3ef350a638e7fa0bee3a607a5eb9",
+    "ref": "luma7ead3ef350a638e7fa0bee3a607a5eb9",
+    "value": null,
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-11T13:02:14Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "戴尔x英伟达黑客松 / 戴尔Pro Max上的本地AI -- 迈阿密",
+  "provider": "Luma",
+  "description": null,
+  "value": null,
+  "url": "https://www.competehub.dev/zh/competitions/lumab8e89e986286af5361955da8bdfd3a14",
+  "claim_deadline": "2027-01-09",
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "unknown"
+  ],
+  "mode": "offline",
+  "location": "迈阿密",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "contest"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "contest",
+   "platform": "luma",
+   "deadline_kind": "approx",
+   "first_fetched": "2026-12-11"
+  },
+  "refs": [
+   "competehub:lumab8e89e986286af5361955da8bdfd3a14"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "competehub",
+  "sources": [
+   {
+    "name": "competehub",
+    "url": "https://www.competehub.dev/zh/competitions/lumab8e89e986286af5361955da8bdfd3a14",
+    "ref": "lumab8e89e986286af5361955da8bdfd3a14",
+    "value": null,
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-11T13:02:14Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "《Manus伙伴活动 | 伊斯坦布尔大学Manus AI黑客松》",
+  "provider": "Luma",
+  "description": null,
+  "value": null,
+  "url": "https://www.competehub.dev/zh/competitions/lumad09c24f283bc437795b4bfc1f20189e8",
+  "claim_deadline": "2026-12-12",
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "unknown"
+  ],
+  "mode": "offline",
+  "location": "伊斯坦布尔",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "contest"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "contest",
+   "platform": "luma",
+   "deadline_kind": "approx",
+   "first_fetched": "2026-12-11"
+  },
+  "refs": [
+   "competehub:lumad09c24f283bc437795b4bfc1f20189e8"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "competehub",
+  "sources": [
+   {
+    "name": "competehub",
+    "url": "https://www.competehub.dev/zh/competitions/lumad09c24f283bc437795b4bfc1f20189e8",
+    "ref": "lumad09c24f283bc437795b4bfc1f20189e8",
+    "value": null,
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-11T13:02:14Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
+  "title": "¥20,000 奖金池！深圳 AI Ideathon 创新挑战赛",
+  "provider": "Urls",
+  "description": null,
+  "value": null,
+  "url": "https://www.competehub.dev/zh/competitions/urls6c53207d90aa35eb372669ba8f24c0ca",
+  "claim_deadline": "2026-12-13",
+  "validity": null,
+  "starts_at": null,
+  "ends_at": null,
+  "region": [
+   "unknown"
+  ],
+  "mode": "offline",
+  "location": "深圳",
+  "requires_card": null,
+  "signup": null,
+  "tags": [
+   "contest"
+  ],
+  "score": null,
+  "prize_usd": null,
+  "eligibility": null,
+  "extra": {
+   "kind": "contest",
+   "platform": "urls",
+   "deadline_kind": "approx",
+   "first_fetched": "2026-12-11"
+  },
+  "refs": [
+   "competehub:urls6c53207d90aa35eb372669ba8f24c0ca"
+  ],
+  "review": {
+   "status": "pending",
+   "note": null,
+   "reviewed_at": null
+  },
+  "_generic": false,
+  "_source": "competehub",
+  "sources": [
+   {
+    "name": "competehub",
+    "url": "https://www.competehub.dev/zh/competitions/urls6c53207d90aa35eb372669ba8f24c0ca",
+    "ref": "urls6c53207d90aa35eb372669ba8f24c0ca",
+    "value": null,
+    "verified_at": null,
+    "status": null,
+    "fetched_at": "2026-12-11T13:02:14Z"
+   }
+  ],
+  "student_only": false
+ },
+ {
+  "category": "hackathon",
   "title": "开普敦黑客松：构建具有持久记忆的AI代理",
   "provider": "Luma",
   "description": null,
@@ -152,114 +417,6 @@
     "name": "competehub",
     "url": "https://www.competehub.dev/zh/competitions/lumaac500b392bd650cd43388ff78c05dba5",
     "ref": "lumaac500b392bd650cd43388ff78c05dba5",
-    "value": null,
-    "verified_at": null,
-    "status": null,
-    "fetched_at": "2026-12-09T04:39:41Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "hackathon",
-  "title": "《流氓AI：早期预警与归因黑客松》",
-  "provider": "Luma",
-  "description": null,
-  "value": null,
-  "url": "https://www.competehub.dev/zh/competitions/luma735167ac494353852b6ac6c3796636e5",
-  "claim_deadline": "2026-12-13",
-  "validity": null,
-  "starts_at": null,
-  "ends_at": null,
-  "region": [
-   "global"
-  ],
-  "mode": "online",
-  "location": null,
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "contest"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {
-   "kind": "contest",
-   "platform": "luma",
-   "deadline_kind": "approx",
-   "first_fetched": "2026-12-09",
-   "dropped_on": "2026-12-10"
-  },
-  "refs": [
-   "competehub:luma735167ac494353852b6ac6c3796636e5"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "competehub",
-  "sources": [
-   {
-    "name": "competehub",
-    "url": "https://www.competehub.dev/zh/competitions/luma735167ac494353852b6ac6c3796636e5",
-    "ref": "luma735167ac494353852b6ac6c3796636e5",
-    "value": null,
-    "verified_at": null,
-    "status": null,
-    "fetched_at": "2026-12-09T04:39:41Z"
-   }
-  ],
-  "student_only": false
- },
- {
-  "category": "hackathon",
-  "title": "人工智能资助黑客松 · 创始人学位",
-  "provider": "Luma",
-  "description": null,
-  "value": null,
-  "url": "https://www.competehub.dev/zh/competitions/luma41834adddc9f04a10191cf8a8779d184",
-  "claim_deadline": "2026-12-10",
-  "validity": null,
-  "starts_at": null,
-  "ends_at": null,
-  "region": [
-   "unknown"
-  ],
-  "mode": "offline",
-  "location": "Sabaneta",
-  "requires_card": null,
-  "signup": null,
-  "tags": [
-   "contest"
-  ],
-  "score": null,
-  "prize_usd": null,
-  "eligibility": null,
-  "extra": {
-   "kind": "contest",
-   "platform": "luma",
-   "deadline_kind": "approx",
-   "first_fetched": "2026-12-09",
-   "dropped_on": "2026-12-10"
-  },
-  "refs": [
-   "competehub:luma41834adddc9f04a10191cf8a8779d184"
-  ],
-  "review": {
-   "status": "pending",
-   "note": null,
-   "reviewed_at": null
-  },
-  "_generic": false,
-  "_source": "competehub",
-  "sources": [
-   {
-    "name": "competehub",
-    "url": "https://www.competehub.dev/zh/competitions/luma41834adddc9f04a10191cf8a8779d184",
-    "ref": "luma41834adddc9f04a10191cf8a8779d184",
     "value": null,
     "verified_at": null,
     "status": null,

@@ -1,15 +1,134 @@
 {
- "fetched_at": "2026-12-09T20:57:18Z",
+ "fetched_at": "2026-12-11T13:12:38Z",
  "models": {
+  "google/gemini-nano-banana-3": {
+   "name": "Google: Nano Banana 3",
+   "prompt": "0.0000015",
+   "completion": "0.0000075",
+   "created": 1796749366,
+   "expiration_date": null
+  },
+  "meta/muse-ember-1.1:free": {
+   "name": "Meta: Muse Ember 1.1 (free)",
+   "prompt": "0",
+   "completion": "0",
+   "created": 1796741635,
+   "expiration_date": null
+  },
+  "qwen/qwen4-35b-a3b": {
+   "name": "Qwen: Qwen4 35B A3B",
+   "prompt": "0.000000024",
+   "completion": "0.000000144",
+   "created": 1796350868,
+   "expiration_date": null
+  },
+  "qwen/qwen4-35b-a3b:tee": {
+   "name": "Qwen: Qwen4 35B A3B (TEE)",
+   "prompt": "0.000000039",
+   "completion": "0.00000029",
+   "created": 1796350868,
+   "expiration_date": null
+  },
+  "minimax/minimax-m4": {
+   "name": "MiniMax: MiniMax M4",
+   "prompt": "0.0000008",
+   "completion": "0.0000031",
+   "created": 1796311489,
+   "expiration_date": null
+  },
+  "~recursive/flint-latest:free": {
+   "name": "Recursive: Flint Latest (free)",
+   "prompt": "0",
+   "completion": "0",
+   "created": 1796252847,
+   "expiration_date": null
+  },
+  "recursive/flint-v1.1:free": {
+   "name": "Recursive: Flint 1.1 (free)",
+   "prompt": "0",
+   "completion": "0",
+   "created": 1796248465,
+   "expiration_date": null
+  },
+  "z-ai/glm-5.4": {
+   "name": "Z.ai: GLM 5.4",
+   "prompt": "0.0000014",
+   "completion": "0.0000044",
+   "created": 1796186836,
+   "expiration_date": null
+  },
+  "amazon/ergo-1.0": {
+   "name": "Amazon Ergo",
+   "prompt": "0.000001",
+   "completion": "0.000003",
+   "created": 1796147413,
+   "expiration_date": null
+  },
+  "amazon/ergo-1.0:tee": {
+   "name": "Amazon Ergo (TEE)",
+   "prompt": "0.000000765",
+   "completion": "0.000002385",
+   "created": 1796147413,
+   "expiration_date": null
+  },
+  "scaledown/toolcall:free": {
+   "name": "ScaleDown: Toolcall (free)",
+   "prompt": "0",
+   "completion": "0",
+   "created": 1796133865,
+   "expiration_date": null
+  },
+  "~google/gemini-hydrogen-latest": {
+   "name": "Google: Gemini Hydrogen Latest",
+   "prompt": "0.0000015",
+   "completion": "0.0000075",
+   "created": 1796076157,
+   "expiration_date": null
+  },
+  "~google/gemini-carbon-latest": {
+   "name": "Google: Gemini Carbon Latest",
+   "prompt": "0.000004",
+   "completion": "0.00002",
+   "created": 1796076156,
+   "expiration_date": null
+  },
+  "~google/gemini-neon-latest": {
+   "name": "Google: Gemini Neon Latest",
+   "prompt": "0.000003",
+   "completion": "0.000015",
+   "created": 1796075579,
+   "expiration_date": null
+  },
+  "~moonshotai/kimi-pro-latest": {
+   "name": "MoonshotAI: Kimi Pro Latest",
+   "prompt": "0.0000002403",
+   "completion": "0.0000081523",
+   "created": 1796047803,
+   "expiration_date": null
+  },
+  "stepfun/step-5": {
+   "name": "StepFun: Step 5",
+   "prompt": "0.000001",
+   "completion": "0.0000027",
+   "created": 1796019325,
+   "expiration_date": null
+  },
   "inclusionai/lingsante-3.1-air-vl": {
    "name": "inclusionAI: LingSante 3.1 Air VL",
-   "prompt": "0.00000006",
-   "completion": "0.00000018",
+   "prompt": "0.00000012",
+   "completion": "0.00000036",
    "created": 1795705284,
    "expiration_date": null
   },
+  "inclusionai/ling-3.2-air": {
+   "name": "inclusionAI: Ling 3.2 Air",
+   "prompt": "0.0000005",
+   "completion": "0.000001",
+   "created": 1795589560,
+   "expiration_date": null
+  },
   "upstage/solar-mini-4-5": {
-   "name": "Upstage: Solar Mini 4.5 (Preview)",
+   "name": "Upstage: Solar Mini 4.5",
    "prompt": "0.00000001",
    "completion": "0.00000004",
    "created": 1795562304,
@@ -33,6 +152,13 @@
    "name": "Thinking Machines: Inkling 2 Mini",
    "prompt": "0.00000006",
    "completion": "0.00000024",
+   "created": 1795227585,
+   "expiration_date": null
+  },
+  "thinkingmachines/inkling-2-mini:tee": {
+   "name": "Thinking Machines: Inkling 2 Mini (TEE)",
+   "prompt": "0.0000000241",
+   "completion": "0.0000000965",
    "created": 1795227585,
    "expiration_date": null
   },
@@ -122,8 +248,8 @@
   },
   "tencent/hy4-flash": {
    "name": "Tencent: Hy4 flash",
-   "prompt": "0.000000035",
-   "completion": "0.0000001405",
+   "prompt": "0.00000007",
+   "completion": "0.000000281",
    "created": 1794838706,
    "expiration_date": null
   },
@@ -155,10 +281,10 @@
    "created": 1794506460,
    "expiration_date": null
   },
-  "baidu/ernie-5.5-flash-preview:free": {
-   "name": "Baidu: ERNIE-5.5-Flash-Preview (free)",
-   "prompt": "0",
-   "completion": "0",
+  "baidu/ernie-5.5-flash-preview": {
+   "name": "Baidu: ERNIE-5.5-Flash-Preview",
+   "prompt": "0.00000028",
+   "completion": "0.00000113",
    "created": 1794333533,
    "expiration_date": null
   },
@@ -171,23 +297,16 @@
   },
   "google/gemini-4-carbon": {
    "name": "Google: Gemini 4 Carbon",
-   "prompt": "0.000002",
-   "completion": "0.00001",
+   "prompt": "0.000004",
+   "completion": "0.00002",
    "created": 1794326871,
    "expiration_date": null
   },
   "google/gemini-4-carbon:batch": {
    "name": "Google: Gemini 4 Carbon (batch)",
-   "prompt": "0.000001",
-   "completion": "0.000005",
+   "prompt": "0.000002",
+   "completion": "0.00001",
    "created": 1794326871,
-   "expiration_date": null
-  },
-  "nex-agi/nex-n2.6": {
-   "name": "Nex AGI: Nex-N2.6",
-   "prompt": "0.00000012",
-   "completion": "0.0000004",
-   "created": 1794282379,
    "expiration_date": null
   },
   "thinkingmachines/inkling-2-small": {
@@ -216,6 +335,13 @@
    "prompt": "0.0000001",
    "completion": "0.0000005",
    "created": 1794247648,
+   "expiration_date": null
+  },
+  "anthropic/claude-mythos-5.2": {
+   "name": "Anthropic: Claude Mythos 5.2",
+   "prompt": "0.000008",
+   "completion": "0.00004",
+   "created": 1794189415,
    "expiration_date": null
   },
   "liquid/lfm-3-1.7b": {
@@ -255,8 +381,8 @@
   },
   "ricursiveai/ripple-65b-preview": {
    "name": "Ricursive: Ripple 65B Preview",
-   "prompt": "0.0000001",
-   "completion": "0.0000003",
+   "prompt": "0.0000002",
+   "completion": "0.0000006",
    "created": 1793818990,
    "expiration_date": null
   },
@@ -281,17 +407,31 @@
    "created": 1793626154,
    "expiration_date": null
   },
+  "openai/gpt-5.6-cyber": {
+   "name": "OpenAI: GPT-5.6 Cyber",
+   "prompt": "0.0000125",
+   "completion": "0.000075",
+   "created": 1793287256,
+   "expiration_date": null
+  },
+  "anthropic/claude-mythos-5": {
+   "name": "Anthropic: Claude Mythos 5",
+   "prompt": "0.00001",
+   "completion": "0.00005",
+   "created": 1793287254,
+   "expiration_date": null
+  },
+  "anthropic/claude-mythos-5.1": {
+   "name": "Anthropic: Claude Mythos 5.1",
+   "prompt": "0.00001",
+   "completion": "0.00005",
+   "created": 1793287252,
+   "expiration_date": null
+  },
   "particle-ai/particle-1": {
    "name": "Particle AI: Particle-1",
    "prompt": "0.00000007",
    "completion": "0.0000005",
-   "created": 1793207893,
-   "expiration_date": null
-  },
-  "particle-ai/particle-1:free": {
-   "name": "Particle AI: Particle-1 (free)",
-   "prompt": "0",
-   "completion": "0",
    "created": 1793207893,
    "expiration_date": null
   },
@@ -326,7 +466,7 @@
   "moonshotai/kimi-k3.1-pro": {
    "name": "MoonshotAI: Kimi K3.1 Pro",
    "prompt": "0.000000253",
-   "completion": "0.0000088",
+   "completion": "0.0000081",
    "created": 1792778188,
    "expiration_date": null
   },
@@ -335,13 +475,6 @@
    "prompt": "0.000000372",
    "completion": "0.000005583",
    "created": 1792778188,
-   "expiration_date": null
-  },
-  "recursive/flint-v1.0:free": {
-   "name": "Recursive: Flint (free)",
-   "prompt": "0",
-   "completion": "0",
-   "created": 1792622765,
    "expiration_date": null
   },
   "minimax/minimax-m3.1-flash": {
@@ -353,8 +486,8 @@
   },
   "deepseek/deepseek-v4.1-flash-1017": {
    "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
-   "prompt": "0.0000003",
-   "completion": "0.0000012",
+   "prompt": "0.000000045",
+   "completion": "0.00000025",
    "created": 1792225624,
    "expiration_date": null
   },
@@ -362,6 +495,13 @@
    "name": "DeepSeek: DeepSeek V4.1 Flash 1017 (batch)",
    "prompt": "0.000000035",
    "completion": "0.000000149",
+   "created": 1792225624,
+   "expiration_date": null
+  },
+  "deepseek/deepseek-v4.1-flash-1017:tee": {
+   "name": "DeepSeek: DeepSeek V4.1 Flash 1017 (TEE)",
+   "prompt": "0.0000003",
+   "completion": "0.0000012",
    "created": 1792225624,
    "expiration_date": null
   },
@@ -386,20 +526,6 @@
    "created": 1792130995,
    "expiration_date": null
   },
-  "moondream/moondream3-preview": {
-   "name": "Moondream: Moondream 3 Preview",
-   "prompt": "0.0000003",
-   "completion": "0.0000025",
-   "created": 1792102385,
-   "expiration_date": null
-  },
-  "moondream/moondream3.1-9b-a2b": {
-   "name": "Moondream: Moondream 3.1",
-   "prompt": "0.0000003",
-   "completion": "0.0000025",
-   "created": 1792102373,
-   "expiration_date": null
-  },
   "meta/muse-spark-open": {
    "name": "Meta: Muse Spark Open",
    "prompt": "0.00000125",
@@ -410,7 +536,7 @@
   "nvidia/nemotron-3.5-super-vl": {
    "name": "NVIDIA: Nemotron 3.5 Super VL",
    "prompt": "0.00000015",
-   "completion": "0.00000045",
+   "completion": "0.00000047",
    "created": 1792076662,
    "expiration_date": null
   },
@@ -437,15 +563,15 @@
   },
   "google/gemini-4-argon": {
    "name": "Google: Gemini 4 Argon",
-   "prompt": "0.000002",
-   "completion": "0.00001",
+   "prompt": "0.000004",
+   "completion": "0.00002",
    "created": 1791907477,
    "expiration_date": null
   },
   "google/gemini-4-argon:batch": {
    "name": "Google: Gemini 4 Argon (batch)",
-   "prompt": "0.000001",
-   "completion": "0.000005",
+   "prompt": "0.000002",
+   "completion": "0.00001",
    "created": 1791907477,
    "expiration_date": null
   },
@@ -470,13 +596,6 @@
    "created": 1791807945,
    "expiration_date": null
   },
-  "stepfun/step-5-preview": {
-   "name": "StepFun: Step 5 Preview",
-   "prompt": "0.000001",
-   "completion": "0.0000027",
-   "created": 1791462849,
-   "expiration_date": null
-  },
   "anthropic/claude-haiku-5.5": {
    "name": "Anthropic: Claude Haiku 5.5",
    "prompt": "0.0000001",
@@ -498,6 +617,13 @@
    "created": 1791300825,
    "expiration_date": null
   },
+  "google/gemini-nano-banana-2.1:batch": {
+   "name": "Google: Nano Banana 2.1 (batch)",
+   "prompt": "0.00000075",
+   "completion": "0.00000375",
+   "created": 1791300825,
+   "expiration_date": null
+  },
   "mistralai/mistral-large-4-0": {
    "name": "Mistral: Mistral Large 4",
    "prompt": "0.0000007",
@@ -507,8 +633,8 @@
   },
   "inclusionai/ling-3.1-flash": {
    "name": "inclusionAI: Ling 3.1 Flash",
-   "prompt": "0.000000075",
-   "completion": "0.000000225",
+   "prompt": "0.0000003",
+   "completion": "0.0000009",
    "created": 1790950024,
    "expiration_date": null
   },
@@ -594,13 +720,6 @@
    "prompt": "0.000003",
    "completion": "0.000006",
    "created": 1790170961,
-   "expiration_date": null
-  },
-  "upstage/solar-mini4": {
-   "name": "Upstage: Solar Mini 4",
-   "prompt": "0.00000005",
-   "completion": "0.0000002",
-   "created": 1790160358,
    "expiration_date": null
   },
   "cohere/command-a-plus": {
@@ -738,15 +857,22 @@
   },
   "~deepseek/deepseek-pro-latest": {
    "name": "DeepSeek: DeepSeek Pro Latest",
-   "prompt": "0.0000000999",
-   "completion": "0.000005",
+   "prompt": "0.00000054912",
+   "completion": "0.00000164736",
    "created": 1789399174,
    "expiration_date": null
   },
   "~deepseek/deepseek-flash-latest": {
    "name": "DeepSeek: DeepSeek Flash Latest",
-   "prompt": "0.000000036",
-   "completion": "0.0000005",
+   "prompt": "0.000000026",
+   "completion": "0.00000026",
+   "created": 1789399150,
+   "expiration_date": null
+  },
+  "~deepseek/deepseek-flash-latest:tee": {
+   "name": "DeepSeek: DeepSeek Flash Latest (TEE)",
+   "prompt": "0.0000003",
+   "completion": "0.0000012",
    "created": 1789399150,
    "expiration_date": null
   },
@@ -811,12 +937,12 @@
    "prompt": "0.00000006",
    "completion": "0.00000018",
    "created": 1789056114,
-   "expiration_date": null
+   "expiration_date": "2026-12-15"
   },
   "deepseek/deepseek-v4.1-flash": {
    "name": "DeepSeek: DeepSeek V4.1 Flash",
-   "prompt": "0.000000051",
-   "completion": "0.000000567",
+   "prompt": "0.00000012",
+   "completion": "0.00000048",
    "created": 1789021285,
    "expiration_date": null
   },
@@ -825,20 +951,6 @@
    "prompt": "0.00000005",
    "completion": "0.00000015",
    "created": 1789021285,
-   "expiration_date": null
-  },
-  "nex-agi/nex-n2.5-mini": {
-   "name": "Nex AGI: Nex-N2.5-Mini",
-   "prompt": "0.000000025",
-   "completion": "0.0000001",
-   "created": 1788890061,
-   "expiration_date": null
-  },
-  "nex-agi/nex-n2.5-pro": {
-   "name": "Nex AGI: Nex-N2.5-Pro",
-   "prompt": "0.000000075",
-   "completion": "0.00000025",
-   "created": 1788890050,
    "expiration_date": null
   },
   "openai/gpt-6-astra": {
@@ -932,31 +1044,31 @@
    "created": 1788206780,
    "expiration_date": null
   },
-  "tencent/hy4-preview": {
-   "name": "Tencent: Hy4 preview",
-   "prompt": "0.000000834",
-   "completion": "0.000002501",
-   "created": 1787897375,
-   "expiration_date": null
-  },
   "~z-ai/glm-flash-latest": {
    "name": "Z.ai: GLM Flash Latest",
    "prompt": "0.0000000356",
-   "completion": "0.0000000815",
+   "completion": "0.0000000784",
+   "created": 1787817633,
+   "expiration_date": null
+  },
+  "~z-ai/glm-flash-latest:tee": {
+   "name": "Z.ai: GLM Flash Latest (TEE)",
+   "prompt": "0.00000008",
+   "completion": "0.0000005",
    "created": 1787817633,
    "expiration_date": null
   },
   "qwen/qwen3.8-flash": {
    "name": "Qwen: Qwen3.8 Flash",
-   "prompt": "0.00000015",
-   "completion": "0.00000047",
+   "prompt": "0.000000113",
+   "completion": "0.000000382",
    "created": 1787773060,
    "expiration_date": null
   },
   "z-ai/glm-5.3-flash": {
    "name": "Z.ai: GLM 5.3 Flash",
-   "prompt": "0.0000000356",
-   "completion": "0.0000000815",
+   "prompt": "0.000000105",
+   "completion": "0.00000034",
    "created": 1787752741,
    "expiration_date": null
   },
@@ -964,6 +1076,13 @@
    "name": "Z.ai: GLM 5.3 Flash (batch)",
    "prompt": "0.000000023",
    "completion": "0.000000068",
+   "created": 1787752741,
+   "expiration_date": null
+  },
+  "z-ai/glm-5.3-flash:tee": {
+   "name": "Z.ai: GLM 5.3 Flash (TEE)",
+   "prompt": "0.00000008",
+   "completion": "0.0000005",
    "created": 1787752741,
    "expiration_date": null
   },
@@ -997,8 +1116,8 @@
   },
   "~z-ai/glm-latest": {
    "name": "Z.ai: GLM Latest",
-   "prompt": "0.0000000698",
-   "completion": "0.00000132",
+   "prompt": "0.0000012",
+   "completion": "0.000004",
    "created": 1787151053,
    "expiration_date": null
   },
@@ -1011,7 +1130,7 @@
   },
   "z-ai/glm-5.3": {
    "name": "Z.ai: GLM 5.3",
-   "prompt": "0.0000000699",
+   "prompt": "0.0000000697",
    "completion": "0.0000014",
    "created": 1787086655,
    "expiration_date": null
@@ -1034,6 +1153,13 @@
    "name": "Qwen: Qwen3.8 27B (batch)",
    "prompt": "0.00000016",
    "completion": "0.000002",
+   "created": 1786722910,
+   "expiration_date": null
+  },
+  "qwen/qwen3.8-27b:tee": {
+   "name": "Qwen: Qwen3.8 27B (TEE)",
+   "prompt": "0.000000034",
+   "completion": "0.00000125",
    "created": 1786722910,
    "expiration_date": null
   },
@@ -1067,8 +1193,8 @@
   },
   "deepseek/deepseek-v4-pro-0813": {
    "name": "DeepSeek: DeepSeek V4 Pro 0813",
-   "prompt": "0.0000000999",
-   "completion": "0.000005",
+   "prompt": "0.00000055",
+   "completion": "0.000002",
    "created": 1786549364,
    "expiration_date": null
   },
@@ -1088,8 +1214,8 @@
   },
   "nvidia/nemotron-3.5-lightning": {
    "name": "NVIDIA: Nemotron 3.5 Lightning",
-   "prompt": "0.00000007",
-   "completion": "0.0000002",
+   "prompt": "0.000000025",
+   "completion": "0.0000001",
    "created": 1786452751,
    "expiration_date": null
   },
@@ -1102,8 +1228,8 @@
   },
   "sakana/sakana-namazu": {
    "name": "Sakana: Sakana Namazu",
-   "prompt": "0.00000095",
-   "completion": "0.000004",
+   "prompt": "0.0000019",
+   "completion": "0.000006",
    "created": 1786410129,
    "expiration_date": null
   },
@@ -1137,15 +1263,15 @@
   },
   "~deepseek/deepseek-v4-flash-latest": {
    "name": "DeepSeek: DeepSeek V4 Flash Latest",
-   "prompt": "0.0000000456",
+   "prompt": "0.0000000458",
    "completion": "0.00000027",
    "created": 1785606009,
    "expiration_date": null
   },
   "deepseek/deepseek-v4-flash-0731": {
    "name": "DeepSeek: DeepSeek V4 Flash 0731",
-   "prompt": "0.0000000456",
-   "completion": "0.00000027",
+   "prompt": "0.00000006",
+   "completion": "0.00000018",
    "created": 1785478908,
    "expiration_date": null
   },
@@ -1228,15 +1354,15 @@
   },
   "thinkingmachines/inkling": {
    "name": "Thinking Machines: Inkling",
-   "prompt": "0.000001",
-   "completion": "0.00000405",
+   "prompt": "0.00000125",
+   "completion": "0.0000050625",
    "created": 1784325956,
    "expiration_date": null
   },
   "moonshotai/kimi-k3": {
    "name": "MoonshotAI: Kimi K3",
    "prompt": "0.000000192",
-   "completion": "0.000016",
+   "completion": "0.0000159",
    "created": 1784215858,
    "expiration_date": null
   },
@@ -1312,29 +1438,29 @@
   },
   "openai/gpt-5.6-sol-pro": {
    "name": "OpenAI: GPT-5.6 Sol Pro",
-   "prompt": "0.000004",
-   "completion": "0.00002",
+   "prompt": "0.000005",
+   "completion": "0.00003",
    "created": 1783590854,
    "expiration_date": null
   },
   "openai/gpt-5.6-sol-pro:batch": {
    "name": "OpenAI: GPT-5.6 Sol Pro (batch)",
-   "prompt": "0.000002",
-   "completion": "0.00001",
+   "prompt": "0.0000025",
+   "completion": "0.000015",
    "created": 1783590854,
    "expiration_date": null
   },
   "openai/gpt-5.6-sol": {
    "name": "OpenAI: GPT-5.6 Sol",
-   "prompt": "0.000004",
-   "completion": "0.00002",
+   "prompt": "0.0000055",
+   "completion": "0.000033",
    "created": 1783590850,
    "expiration_date": null
   },
   "openai/gpt-5.6-sol:batch": {
    "name": "OpenAI: GPT-5.6 Sol (batch)",
-   "prompt": "0.000002",
-   "completion": "0.00001",
+   "prompt": "0.0000025",
+   "completion": "0.000015",
    "created": 1783590850,
    "expiration_date": null
   },
@@ -1366,13 +1492,6 @@
    "created": 1783443095,
    "expiration_date": null
   },
-  "tencent/hy3": {
-   "name": "Tencent: Hy3",
-   "prompt": "0.000000132",
-   "completion": "0.000000528",
-   "created": 1783344048,
-   "expiration_date": null
-  },
   "anthropic/claude-sonnet-5": {
    "name": "Anthropic: Claude Sonnet 5",
    "prompt": "0.000002",
@@ -1391,6 +1510,13 @@
    "name": "Google: Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image)",
    "prompt": "0.00000025",
    "completion": "0.0000015",
+   "created": 1782837225,
+   "expiration_date": null
+  },
+  "google/gemini-3.1-flash-lite-image:batch": {
+   "name": "Google: Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image) (batch)",
+   "prompt": "0.000000125",
+   "completion": "0.00000075",
    "created": 1782837225,
    "expiration_date": null
   },
@@ -1418,14 +1544,14 @@
   "z-ai/glm-5.2": {
    "name": "Z.ai: GLM 5.2",
    "prompt": "0.000000007",
-   "completion": "0.0000068",
+   "completion": "0.0000058",
    "created": 1781631930,
    "expiration_date": null
   },
   "moonshotai/kimi-k2.7-code": {
    "name": "MoonshotAI: Kimi K2.7 Code",
-   "prompt": "0.0000006",
-   "completion": "0.000003",
+   "prompt": "0.00000063",
+   "completion": "0.0000035",
    "created": 1781266361,
    "expiration_date": null
   },
@@ -1452,8 +1578,8 @@
   },
   "nvidia/nemotron-3-ultra-550b-a55b": {
    "name": "NVIDIA: Nemotron 3 Ultra",
-   "prompt": "0.0000005",
-   "completion": "0.00000215",
+   "prompt": "0.0000003",
+   "completion": "0.0000012",
    "created": 1780551208,
    "expiration_date": null
   },
@@ -1466,8 +1592,8 @@
   },
   "qwen/qwen3.7-plus": {
    "name": "Qwen: Qwen3.7 Plus",
-   "prompt": "0.00000032",
-   "completion": "0.00000128",
+   "prompt": "0.0000002208",
+   "completion": "0.0000008808",
    "created": 1780491783,
    "expiration_date": null
   },
@@ -1581,7 +1707,7 @@
    "prompt": "0.0000015",
    "completion": "0.0000075",
    "created": 1777570439,
-   "expiration_date": "2027-01-31"
+   "expiration_date": null
   },
   "mistralai/mistral-medium-3-5:batch": {
    "name": "Mistral: Mistral Medium 3.5 (batch)",
@@ -1613,15 +1739,15 @@
   },
   "~google/gemini-pro-latest": {
    "name": "Google: Gemini Pro Latest",
-   "prompt": "0.000002",
-   "completion": "0.00001",
+   "prompt": "0.000004",
+   "completion": "0.00002",
    "created": 1777318451,
    "expiration_date": null
   },
   "~moonshotai/kimi-latest": {
    "name": "MoonshotAI: Kimi Latest",
-   "prompt": "0.0000001453",
-   "completion": "0.0000122894",
+   "prompt": "0.000000192",
+   "completion": "0.0000159",
    "created": 1777318428,
    "expiration_date": null
   },
@@ -1655,15 +1781,22 @@
   },
   "qwen/qwen3.6-35b-a3b": {
    "name": "Qwen: Qwen3.6 35B A3B",
-   "prompt": "0.0000001",
-   "completion": "0.00000089",
+   "prompt": "0.00000012",
+   "completion": "0.0000009",
    "created": 1777260255,
    "expiration_date": null
   },
   "qwen/qwen3.6-27b": {
    "name": "Qwen: Qwen3.6 27B",
-   "prompt": "0.00000032",
-   "completion": "0.0000032",
+   "prompt": "0.000000249",
+   "completion": "0.00000243",
+   "created": 1777255064,
+   "expiration_date": null
+  },
+  "qwen/qwen3.6-27b:tee": {
+   "name": "Qwen: Qwen3.6 27B (TEE)",
+   "prompt": "0.000000249",
+   "completion": "0.00000243",
    "created": 1777255064,
    "expiration_date": null
   },
@@ -1697,8 +1830,8 @@
   },
   "deepseek/deepseek-v4-pro": {
    "name": "DeepSeek: DeepSeek V4 Pro 0423",
-   "prompt": "0.000000888188",
-   "completion": "0.0000015069",
+   "prompt": "0.00000075557",
+   "completion": "0.0000015793",
    "created": 1777000679,
    "expiration_date": null
   },
@@ -1725,8 +1858,8 @@
   },
   "moonshotai/kimi-k2.6": {
    "name": "MoonshotAI: Kimi K2.6",
-   "prompt": "0.00000065",
-   "completion": "0.00000341",
+   "prompt": "0.00000095",
+   "completion": "0.000004",
    "created": 1776699402,
    "expiration_date": null
   },
@@ -1746,15 +1879,22 @@
   },
   "z-ai/glm-5.1": {
    "name": "Z.ai: GLM 5.1",
-   "prompt": "0.0000014",
-   "completion": "0.0000044",
+   "prompt": "0.0000009394",
+   "completion": "0.0000029524",
+   "created": 1775578025,
+   "expiration_date": null
+  },
+  "z-ai/glm-5.1:tee": {
+   "name": "Z.ai: GLM 5.1 (TEE)",
+   "prompt": "0.00000094",
+   "completion": "0.00000295",
    "created": 1775578025,
    "expiration_date": null
   },
   "google/gemma-4-26b-a4b-it": {
    "name": "Google: Gemma 4 26B A4B",
    "prompt": "0.00000009",
-   "completion": "0.0000003",
+   "completion": "0.00000027",
    "created": 1775227989,
    "expiration_date": null
   },
@@ -1762,6 +1902,13 @@
    "name": "Google: Gemma 4 26B A4B (free)",
    "prompt": "0",
    "completion": "0",
+   "created": 1775227989,
+   "expiration_date": null
+  },
+  "google/gemma-4-26b-a4b-it:tee": {
+   "name": "Google: Gemma 4 26B A4B (TEE)",
+   "prompt": "0.000000032",
+   "completion": "0.000000117",
    "created": 1775227989,
    "expiration_date": null
   },
@@ -1776,6 +1923,13 @@
    "name": "Google: Gemma 4 31B (free)",
    "prompt": "0",
    "completion": "0",
+   "created": 1775148486,
+   "expiration_date": null
+  },
+  "google/gemma-4-31b-it:tee": {
+   "name": "Google: Gemma 4 31B (TEE)",
+   "prompt": "0.000000096",
+   "completion": "0.000000296",
    "created": 1775148486,
    "expiration_date": null
   },
@@ -1968,6 +2122,13 @@
    "created": 1772053810,
    "expiration_date": null
   },
+  "qwen/qwen3.5-27b:tee": {
+   "name": "Qwen: Qwen3.5-27B (TEE)",
+   "prompt": "0.00000018",
+   "completion": "0.0000015",
+   "created": 1772053810,
+   "expiration_date": null
+  },
   "qwen/qwen3.5-122b-a10b": {
    "name": "Qwen: Qwen3.5-122B-A10B",
    "prompt": "0.00000026",
@@ -2040,8 +2201,8 @@
   },
   "qwen/qwen3.5-397b-a17b": {
    "name": "Qwen: Qwen3.5 397B A17B",
-   "prompt": "0.0000005",
-   "completion": "0.0000036",
+   "prompt": "0.00000045",
+   "completion": "0.000003",
    "created": 1771223018,
    "expiration_date": null
   },
@@ -2082,8 +2243,8 @@
   },
   "moonshotai/kimi-k2.5": {
    "name": "MoonshotAI: Kimi K2.5",
-   "prompt": "0.0000006",
-   "completion": "0.000003",
+   "prompt": "0.0000005",
+   "completion": "0.0000025",
    "created": 1769487076,
    "expiration_date": null
   },
@@ -2185,13 +2346,6 @@
    "created": 1765389775,
    "expiration_date": null
   },
-  "mistralai/devstral-2512": {
-   "name": "Mistral: Devstral 2 2512",
-   "prompt": "0.0000004",
-   "completion": "0.000002",
-   "created": 1765285419,
-   "expiration_date": null
-  },
   "relace/relace-search": {
    "name": "Relace: Relace Search",
    "prompt": "0.000001",
@@ -2215,8 +2369,8 @@
   },
   "amazon/nova-2-lite-v1": {
    "name": "Amazon: Nova 2 Lite",
-   "prompt": "0.0000003",
-   "completion": "0.0000025",
+   "prompt": "0.00000033",
+   "completion": "0.00000275",
    "created": 1764696672,
    "expiration_date": null
   },
@@ -2264,8 +2418,8 @@
   },
   "deepseek/deepseek-v3.2": {
    "name": "DeepSeek: DeepSeek V3.2",
-   "prompt": "0.00000026",
-   "completion": "0.00000038",
+   "prompt": "0.00000028",
+   "completion": "0.00000042",
    "created": 1764594642,
    "expiration_date": null
   },
@@ -2318,13 +2472,6 @@
    "created": 1763057820,
    "expiration_date": null
   },
-  "amazon/nova-premier-v1": {
-   "name": "Amazon: Nova Premier 1.0",
-   "prompt": "0.0000025",
-   "completion": "0.0000125",
-   "created": 1761950332,
-   "expiration_date": null
-  },
   "perplexity/sonar-pro-search": {
    "name": "Perplexity: Sonar Pro Search",
    "prompt": "0.000003",
@@ -2341,17 +2488,10 @@
   },
   "openai/gpt-oss-safeguard-20b": {
    "name": "OpenAI: gpt-oss-safeguard-20b",
-   "prompt": "0.000000075",
-   "completion": "0.0000003",
+   "prompt": "0.00000017",
+   "completion": "0.00000036",
    "created": 1761752836,
    "expiration_date": null
-  },
-  "openai/gpt-5-image-mini": {
-   "name": "OpenAI: GPT-5 Image Mini",
-   "prompt": "0.0000025",
-   "completion": "0.000002",
-   "created": 1760624583,
-   "expiration_date": "2026-12-01"
   },
   "anthropic/claude-haiku-4.5": {
    "name": "Anthropic: Claude Haiku 4.5",
@@ -2374,13 +2514,6 @@
    "created": 1760463308,
    "expiration_date": null
   },
-  "openai/gpt-5-image": {
-   "name": "OpenAI: GPT-5 Image",
-   "prompt": "0.00001",
-   "completion": "0.00001",
-   "created": 1760447986,
-   "expiration_date": "2026-12-11"
-  },
   "google/gemini-2.5-flash-image": {
    "name": "Google: Nano Banana (Gemini 2.5 Flash Image)",
    "prompt": "0.0000003",
@@ -2395,20 +2528,6 @@
    "created": 1759794476,
    "expiration_date": null
   },
-  "openai/gpt-5-pro": {
-   "name": "OpenAI: GPT-5 Pro",
-   "prompt": "0.000015",
-   "completion": "0.00012",
-   "created": 1759776663,
-   "expiration_date": "2026-12-11"
-  },
-  "openai/gpt-5-pro:batch": {
-   "name": "OpenAI: GPT-5 Pro (batch)",
-   "prompt": "0.0000075",
-   "completion": "0.00006",
-   "created": 1759776663,
-   "expiration_date": "2026-12-11"
-  },
   "z-ai/glm-4.6": {
    "name": "Z.ai: GLM 4.6",
    "prompt": "0.0000005",
@@ -2420,13 +2539,6 @@
    "name": "Anthropic: Claude Sonnet 4.5",
    "prompt": "0.000003",
    "completion": "0.000015",
-   "created": 1759161676,
-   "expiration_date": null
-  },
-  "anthropic/claude-sonnet-4.5:batch": {
-   "name": "Anthropic: Claude Sonnet 4.5 (batch)",
-   "prompt": "0.0000015",
-   "completion": "0.0000075",
    "created": 1759161676,
    "expiration_date": null
   },
@@ -2474,16 +2586,9 @@
   },
   "qwen/qwen3-next-80b-a3b-instruct": {
    "name": "Qwen: Qwen3 Next 80B A3B Instruct",
-   "prompt": "0.0000001",
+   "prompt": "0.00000009",
    "completion": "0.0000011",
    "created": 1757612213,
-   "expiration_date": null
-  },
-  "moonshotai/kimi-k2-0905": {
-   "name": "MoonshotAI: Kimi K2 0905",
-   "prompt": "0.0000006",
-   "completion": "0.0000025",
-   "created": 1757021147,
    "expiration_date": null
   },
   "nousresearch/hermes-4-405b": {
@@ -2512,47 +2617,26 @@
    "prompt": "0.00000125",
    "completion": "0.00001",
    "created": 1754587413,
-   "expiration_date": "2026-12-11"
-  },
-  "openai/gpt-5:batch": {
-   "name": "OpenAI: GPT-5 (batch)",
-   "prompt": "0.000000625",
-   "completion": "0.000005",
-   "created": 1754587413,
-   "expiration_date": "2026-12-11"
+   "expiration_date": null
   },
   "openai/gpt-5-mini": {
    "name": "OpenAI: GPT-5 Mini",
    "prompt": "0.00000025",
    "completion": "0.000002",
    "created": 1754587407,
-   "expiration_date": "2026-12-11"
-  },
-  "openai/gpt-5-mini:batch": {
-   "name": "OpenAI: GPT-5 Mini (batch)",
-   "prompt": "0.000000125",
-   "completion": "0.000001",
-   "created": 1754587407,
-   "expiration_date": "2026-12-11"
+   "expiration_date": null
   },
   "openai/gpt-5-nano": {
    "name": "OpenAI: GPT-5 Nano",
    "prompt": "0.00000005",
    "completion": "0.0000004",
    "created": 1754587402,
-   "expiration_date": "2026-12-11"
-  },
-  "openai/gpt-5-nano:batch": {
-   "name": "OpenAI: GPT-5 Nano (batch)",
-   "prompt": "0.000000025",
-   "completion": "0.0000002",
-   "created": 1754587402,
-   "expiration_date": "2026-12-11"
+   "expiration_date": null
   },
   "openai/gpt-oss-120b": {
    "name": "OpenAI: gpt-oss-120b",
-   "prompt": "0.00000005",
-   "completion": "0.00000025",
+   "prompt": "0.00000009",
+   "completion": "0.00000036",
    "created": 1754414231,
    "expiration_date": null
   },
@@ -2565,8 +2649,8 @@
   },
   "openai/gpt-oss-20b": {
    "name": "OpenAI: gpt-oss-20b",
-   "prompt": "0.000000075",
-   "completion": "0.0000003",
+   "prompt": "0.000000018",
+   "completion": "0.00000009",
    "created": 1754414229,
    "expiration_date": null
   },
@@ -2596,19 +2680,19 @@
    "prompt": "0.0000003",
    "completion": "0.0000009",
    "created": 1754079630,
-   "expiration_date": null
+   "expiration_date": "2026-12-31"
   },
   "mistralai/codestral-2508:batch": {
    "name": "Mistral: Codestral 2508 (batch)",
    "prompt": "0.00000015",
    "completion": "0.00000045",
    "created": 1754079630,
-   "expiration_date": null
+   "expiration_date": "2026-12-31"
   },
   "qwen/qwen3-coder-30b-a3b-instruct": {
    "name": "Qwen: Qwen3 Coder 30B A3B Instruct",
-   "prompt": "0.00000007",
-   "completion": "0.00000028",
+   "prompt": "0.00000015",
+   "completion": "0.0000006",
    "created": 1753972379,
    "expiration_date": null
   },
@@ -2656,8 +2740,8 @@
   },
   "qwen/qwen3-235b-a22b-2507": {
    "name": "Qwen: Qwen3 235B A22B Instruct 2507",
-   "prompt": "0.00000014",
-   "completion": "0.0000008",
+   "prompt": "0.00000009",
+   "completion": "0.00000055",
    "created": 1753119555,
    "expiration_date": null
   },
@@ -2710,27 +2794,6 @@
    "created": 1750443016,
    "expiration_date": null
   },
-  "google/gemini-2.5-flash": {
-   "name": "Google: Gemini 2.5 Flash",
-   "prompt": "0.0000003",
-   "completion": "0.0000025",
-   "created": 1750172488,
-   "expiration_date": "2026-12-01"
-  },
-  "google/gemini-2.5-pro": {
-   "name": "Google: Gemini 2.5 Pro",
-   "prompt": "0.00000125",
-   "completion": "0.00001",
-   "created": 1750169544,
-   "expiration_date": "2026-12-01"
-  },
-  "openai/o3-pro": {
-   "name": "OpenAI: o3 Pro",
-   "prompt": "0.00002",
-   "completion": "0.00008",
-   "created": 1749598352,
-   "expiration_date": "2026-12-11"
-  },
   "google/gemini-2.5-pro-preview": {
    "name": "Google: Gemini 2.5 Pro Preview 06-05",
    "prompt": "0.00000125",
@@ -2741,7 +2804,7 @@
   "deepseek/deepseek-r1-0528": {
    "name": "DeepSeek: R1 0528",
    "prompt": "0.0000005",
-   "completion": "0.00000218",
+   "completion": "0.00000215",
    "created": 1748455170,
    "expiration_date": null
   },
@@ -2771,27 +2834,6 @@
    "prompt": "0.00000008",
    "completion": "0.00000028",
    "created": 1745875945,
-   "expiration_date": null
-  },
-  "openai/o3": {
-   "name": "OpenAI: o3",
-   "prompt": "0.000002",
-   "completion": "0.000008",
-   "created": 1744823457,
-   "expiration_date": "2026-12-11"
-  },
-  "openai/o3:batch": {
-   "name": "OpenAI: o3 (batch)",
-   "prompt": "0.000001",
-   "completion": "0.000004",
-   "created": 1744823457,
-   "expiration_date": "2026-12-11"
-  },
-  "openai/o4-mini:batch": {
-   "name": "OpenAI: o4 Mini (batch)",
-   "prompt": "0.00000055",
-   "completion": "0.0000022",
-   "created": 1744820942,
    "expiration_date": null
   },
   "openai/gpt-4.1": {
@@ -2829,13 +2871,6 @@
    "created": 1744651369,
    "expiration_date": null
   },
-  "openai/gpt-4.1-nano:batch": {
-   "name": "OpenAI: GPT-4.1 Nano (batch)",
-   "prompt": "0.00000005",
-   "completion": "0.0000002",
-   "created": 1744651369,
-   "expiration_date": null
-  },
   "meta-llama/llama-4-maverick": {
    "name": "Meta: Llama 4 Maverick",
    "prompt": "0.00000035",
@@ -2866,8 +2901,8 @@
   },
   "google/gemma-3-4b-it": {
    "name": "Google: Gemma 3 4B",
-   "prompt": "0.00000004",
-   "completion": "0.00000005",
+   "prompt": "0.00000005",
+   "completion": "0.0000001",
    "created": 1741905510,
    "expiration_date": null
   },
@@ -2927,13 +2962,6 @@
    "created": 1741311246,
    "expiration_date": null
   },
-  "mistralai/mistral-saba": {
-   "name": "Mistral: Saba",
-   "prompt": "0.0000002",
-   "completion": "0.0000006",
-   "created": 1739803239,
-   "expiration_date": null
-  },
   "aion-labs/aion-rp-llama-3.1-8b": {
    "name": "AionLabs: Aion-RP 1.0 (8B)",
    "prompt": "0.0000008",
@@ -2955,13 +2983,6 @@
    "created": 1738409840,
    "expiration_date": null
   },
-  "openai/o3-mini:batch": {
-   "name": "OpenAI: o3 Mini (batch)",
-   "prompt": "0.00000055",
-   "completion": "0.0000022",
-   "created": 1738351721,
-   "expiration_date": null
-  },
   "mistralai/mistral-small-24b-instruct-2501": {
    "name": "Mistral: Mistral Small 3",
    "prompt": "0.00000005",
@@ -2981,12 +3002,12 @@
    "prompt": "0.00000007",
    "completion": "0.00000014",
    "created": 1736489872,
-   "expiration_date": null
+   "expiration_date": "2026-12-31"
   },
   "deepseek/deepseek-chat": {
    "name": "DeepSeek: DeepSeek V3",
-   "prompt": "0.0000002574",
-   "completion": "0.0000010287",
+   "prompt": "0.00000032",
+   "completion": "0.00000089",
    "created": 1735241320,
    "expiration_date": null
   },
@@ -3032,13 +3053,6 @@
    "created": 1732127594,
    "expiration_date": null
   },
-  "mistralai/mistral-large-2407": {
-   "name": "Mistral Large 2407",
-   "prompt": "0.000002",
-   "completion": "0.000006",
-   "created": 1731978415,
-   "expiration_date": null
-  },
   "qwen/qwen-2.5-coder-32b-instruct": {
    "name": "Qwen2.5 Coder 32B Instruct",
    "prompt": "0.00000066",
@@ -3051,13 +3065,6 @@
    "prompt": "0.0000004",
    "completion": "0.0000004",
    "created": 1731103448,
-   "expiration_date": null
-  },
-  "anthracite-org/magnum-v4-72b": {
-   "name": "Magnum v4 72B",
-   "prompt": "0.0000025",
-   "completion": "0.000005",
-   "created": 1729555200,
    "expiration_date": null
   },
   "meta-llama/llama-3.2-3b-instruct": {
@@ -3086,13 +3093,6 @@
    "prompt": "0.0000025",
    "completion": "0.00001",
    "created": 1724976000,
-   "expiration_date": null
-  },
-  "sao10k/l3.1-euryale-70b": {
-   "name": "Sao10K: Llama 3.1 Euryale 70B v2.2",
-   "prompt": "0.00000085",
-   "completion": "0.00000085",
-   "created": 1724803200,
    "expiration_date": null
   },
   "sao10k/l3-lunaris-8b": {
@@ -3170,7 +3170,7 @@
    "prompt": "0.000005",
    "completion": "0.000015",
    "created": 1715558400,
-   "expiration_date": null
+   "expiration_date": "2027-01-13"
   },
   "openai/gpt-4o:batch": {
    "name": "OpenAI: GPT-4o (batch)",
@@ -3179,67 +3179,11 @@
    "created": 1715558400,
    "expiration_date": null
   },
-  "mistralai/mixtral-8x22b-instruct": {
-   "name": "Mistral: Mixtral 8x22B Instruct",
-   "prompt": "0.000002",
-   "completion": "0.000006",
-   "created": 1713312000,
-   "expiration_date": null
-  },
-  "openai/gpt-4-turbo:batch": {
-   "name": "OpenAI: GPT-4 Turbo (batch)",
-   "prompt": "0.000005",
-   "completion": "0.000015",
-   "created": 1712620800,
-   "expiration_date": null
-  },
-  "mistralai/mistral-large": {
-   "name": "Mistral Large",
-   "prompt": "0.000002",
-   "completion": "0.000006",
-   "created": 1708905600,
-   "expiration_date": null
-  },
-  "openai/gpt-3.5-turbo-0613": {
-   "name": "OpenAI: GPT-3.5 Turbo (older v0613)",
-   "prompt": "0.000001",
-   "completion": "0.000002",
-   "created": 1706140800,
-   "expiration_date": null
-  },
-  "openai/gpt-3.5-turbo-16k": {
-   "name": "OpenAI: GPT-3.5 Turbo 16k",
-   "prompt": "0.000003",
-   "completion": "0.000004",
-   "created": 1693180800,
-   "expiration_date": null
-  },
-  "mancer/weaver": {
-   "name": "Mancer: Weaver (alpha)",
-   "prompt": "0.0000003",
-   "completion": "0.0000005",
-   "created": 1690934400,
-   "expiration_date": null
-  },
-  "undi95/remm-slerp-l2-13b": {
-   "name": "ReMM SLERP 13B",
-   "prompt": "0.0000003",
-   "completion": "0.0000005",
-   "created": 1689984000,
-   "expiration_date": null
-  },
   "gryphe/mythomax-l2-13b": {
    "name": "MythoMax 13B",
-   "prompt": "0.0000003",
-   "completion": "0.0000005",
+   "prompt": "0.00000008",
+   "completion": "0.00000011",
    "created": 1688256000,
-   "expiration_date": null
-  },
-  "openai/gpt-4": {
-   "name": "OpenAI: GPT-4",
-   "prompt": "0.00003",
-   "completion": "0.00006",
-   "created": 1685232000,
    "expiration_date": null
   },
   "openrouter/auto": {
