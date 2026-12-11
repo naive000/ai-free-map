@@ -32,6 +32,12 @@ on:
       - "scripts/guides_site.py"
       - "scripts/check_site_public.py"
       - "schema/**"
+      - "review.json"
+      - "server.py"
+      - "scripts/make_share.py"
+      - "s2t_table.py"
+      - "requirements.txt"
+      - "fetch/restricted.py"
       - ".github/workflows/deploy-cf.yml"
   workflow_run:
     workflows: [daily-fetch]
