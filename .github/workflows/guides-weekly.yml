@@ -1,0 +1,113 @@
+name: guides-weekly
+# 懶人包每週自動產生（候補名單達門檻才開）。
+# 流程：查候補人數（Cloudflare D1）→ < GUIDES_MIN_WAITLIST（repo variable，預設 10）就成功結束、summary 寫「未達門檻」
+#   → 達標：select 候選（排除已有 guides/<slug>.json 的）→ run（寫手 deepseek-flash、核對者 deepseek-v4-pro，不同模型；全過才寫 guides/<slug>.json）
+#   → 只 commit guides/ 底下新產生的 published 檔；GITHUB_TOKEN 推的 commit 不會觸發 push 事件，部署由 deploy-cf.yml 的 workflow_run（guides-weekly 完成）觸發。
+# failed 的不上架（完整紀錄只在 runner 的 .cache，不公開），summary 只列數量。
+# 需要 secrets：CLOUDFLARE_API_TOKEN（D1 讀取）、CLOUDFLARE_ACCOUNT_ID、DEEPSEEK_API_KEY；選填 variable CF_D1_DATABASE_ID（沒設就用名字查）。
+# 手動執行：force=true 略過門檻（不查候補人數）；max 是這次最多處理幾份（預設 20）。
+on:
+  schedule:
+    - cron: "30 1 * * 1"      # UTC 週一 01:30 = 台灣週一 09:30（避開 daily 的 07:30）
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "略過候補人數門檻"
+        type: boolean
+        default: false
+      max:
+        description: "最多處理幾份"
+        type: string
+        default: "20"
+permissions:
+  contents: write
+concurrency:
+  group: guides-weekly          # 與 daily-fetch 不同組：不互相取消；push 衝突靠 pull --rebase 重試
+  cancel-in-progress: false
+jobs:
+  weekly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: 查候補人數與門檻
+        id: gate
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_D1_DATABASE_ID: ${{ vars.CF_D1_DATABASE_ID }}
+          MIN_WAITLIST: ${{ vars.GUIDES_MIN_WAITLIST || '10' }}
+          FORCE: ${{ inputs.force }}
+          MAX_INPUT: ${{ inputs.max }}
+        run: |
+          max="${MAX_INPUT:-20}"
+          case "$max" in ''|*[!0-9]*) echo "max 必須是正整數：$max" >&2; exit 1;; esac
+          case "$MIN_WAITLIST" in ''|*[!0-9]*) echo "GUIDES_MIN_WAITLIST 必須是整數：$MIN_WAITLIST" >&2; exit 1;; esac
+          echo "max=$max" >> "$GITHUB_OUTPUT"
+          if [ "$FORCE" = "true" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "force=true，略過候補人數門檻。" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          # 查不到人數（非 0 結束）＝這一步失敗，整個 workflow 失敗；不會把查不到當成 0 或達標
+          count="$(python3 scripts/waitlist_count.py)"
+          echo "候補人數 $count／門檻 $MIN_WAITLIST"
+          if [ "$count" -lt "$MIN_WAITLIST" ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "未達門檻：候補人數 $count，門檻 $MIN_WAITLIST，本週不產生懶人包。" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "已達門檻：候補人數 $count，門檻 $MIN_WAITLIST。" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: 產生並核對懶人包
+        id: run
+        if: steps.gate.outputs.run == 'true'
+        timeout-minutes: 40
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          GUIDE_WRITER: "deepseek:deepseek-flash"
+          GUIDE_CHECKER: "deepseek:deepseek-v4-pro"    # 核對者必須與寫手不同模型（guides.py 會拒絕相同）
+          GUIDE_RUN_USD: "0.6"                          # 單次估算花費上限，超過就中止
+          MAX: ${{ steps.gate.outputs.max }}
+        run: |
+          # 候選取前 MAX 筆（已排除有公開版的）；run --max 再限制一次處理份數
+          ids="$(python3 scripts/guides.py select --ids-only --limit "$MAX")"
+          if [ -z "$ids" ]; then
+            echo "沒有新的候選（都已有懶人包）。" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          set +e
+          python3 scripts/guides.py run --ids "$ids" --max "$MAX" 2>&1 | tee run.log
+          rc=${PIPESTATUS[0]}
+          set -e
+          {
+            echo "### 懶人包產生結果"
+            echo '```'
+            grep -E '^(完成|中止|錯誤)' run.log || echo "（沒有結果行）"
+            echo '```'
+            echo "failed 的不上架。"
+          } >> "$GITHUB_STEP_SUMMARY"
+          # 0＝全過、1＝有 failed（正常）；2 設定錯誤（沒東西可提交）、3 花費上限或金鑰被拒：已 published 的仍會提交，但這一步標失敗
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          if [ "$rc" -ge 2 ]; then exit "$rc"; fi
+      - name: commit guides（只提交新產生的 published 檔）
+        if: always() && steps.gate.outputs.run == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          files="$(git ls-files --others --exclude-standard -- 'guides/*.json' | grep -v -E '^guides/(queue|usage)\.json$' || true)"
+          if [ -z "$files" ]; then echo "沒有新的懶人包"; exit 0; fi
+          echo "$files" | xargs git add --
+          n="$(echo "$files" | wc -l)"
+          echo "上架 $n 份：" >> "$GITHUB_STEP_SUMMARY"
+          echo "$files" | sed 's/^/- /' >> "$GITHUB_STEP_SUMMARY"
+          git commit -m "guides: weekly $(TZ=Asia/Taipei date +%F)（$n 份）" -- $files
+          for i in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep 5
+          done
+          exit 1

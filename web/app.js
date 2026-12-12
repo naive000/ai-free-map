@@ -93,7 +93,7 @@ function prefOK(it) {
 const visibleCats = () => CATS.filter((c) => !PREF.hideCats.includes(c.key));
 let current = null;
 
-/* ---------- AI 加值欄位（it.ai：title_zh、summary_zh、tw、needs_company、needs_card；tw_reason 不顯示）的顯示 helper ---------- */
+/* ---------- AI 加值欄位（it.ai：title_zh、summary_zh、tw、tw_src、needs_company、needs_card；tw_reason 不顯示）的顯示 helper ---------- */
 const titleOf = (it) => it.ai?.title_zh || it.title;                 // 中文標題優先，沒有就原標題
 const summaryOf = (it) => it.ai?.summary_zh || "";                   // 一句話重點（沒有就不顯示）
 const origTitleOf = (it) => (it.ai?.title_zh && it.ai.title_zh.trim() !== (it.title || "").trim() ? it.title : "");
@@ -109,7 +109,7 @@ const srcLabel = (key) => ATTR[key]?.name || key;
 /* 標籤：台灣可否（有 ai 時帶「AI」記號與 title 提示）＋需公司＋需綁卡（只出現一個） */
 function twPill(it) {
   const k = twOf(it), ai = !!it.ai;
-  const tip = ai ? AI_NOTE : "尚無 AI 判讀，資格請看官方頁面";
+  const tip = ai ? AI_NOTE + (it.ai.tw_src === "official" ? "；依官方頁判讀" : "") : "尚無 AI 判讀，資格請看官方頁面";
   return `<span class="pill tw tw-${k}" title="${esc(tip)}">${TW_LABEL[k]}${ai ? `<span class="ai-mark">AI</span>` : ""}</span>`;
 }
 function flagPills(it) {
@@ -360,7 +360,7 @@ function openDetail(id) {
   $("dValue").textContent = valText(it);
   $("dSum").textContent = summaryOf(it);
   $("dSum").hidden = !summaryOf(it);
-  const why = it.ai ? AI_NOTE : "尚無 AI 判讀，資格請看官方頁面。";
+  const why = it.ai ? AI_NOTE + (it.ai.tw_src === "official" ? "；依官方頁判讀" : "") : "尚無 AI 判讀，資格請看官方頁面。";
   $("dFlags").innerHTML = `<div class="flag-row">${flagPills(it)}${isDead(it) ? `<span class="pill dead">連結失效</span>` : ""}</div>
     <p class="tw-why">${esc(why)}</p>
     ${isDead(it) ? `<p class="dead-note">連結失效：官方連結連續多日打不開，這筆已從列表下架，僅供直接開網址時查看。</p>` : ""}`;

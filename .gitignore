@@ -53,9 +53,10 @@ design/shots*/
 /docs/research-2026-12/
 /docs/MVP-PLAN.md
 
-# 執行鎖（enrich.py、linkcheck.py）
+# 執行鎖（enrich.py、linkcheck.py、twcheck.py）
 .enrich.lock
 .linkcheck.lock
+.twcheck.lock
 docs/F1-SELF-EVAL.md
 docs/F2-REVIEW.md
 .env

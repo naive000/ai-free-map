@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "days": {
+  "2026-12-12": {
+   "prompt_tokens": 1015287,
+   "completion_tokens": 48780,
+   "calls": 316,
+   "usd": 0.297906
+  }
+ },
+ "months": {
+  "2026-12": {
+   "prompt_tokens": 1015287,
+   "completion_tokens": 48780,
+   "usd": 0.297906
+  }
+ },
+ "model": "deepseek-flash"
+}

@@ -29,6 +29,7 @@
         },
         "warnings": {"type": "array", "items": {"type": "string"}},
         "enrich": {"type": "object"},
+        "twcheck": {"type": "object"},
         "linkcheck": {"type": "object"},
         "featured": {"type": "array", "items": {"type": "string"}}
       }
@@ -100,6 +101,7 @@
               "summary_zh": {"type": "string"},
               "tw": {"enum": ["yes", "no", "unknown"]},
               "tw_reason": {"type": "string"},
+              "tw_src": {"enum": ["official"]},
               "needs_company": {"type": ["boolean", "null"]},
               "needs_card": {"type": ["boolean", "null"]},
               "model": {"type": "string"},

@@ -31,7 +31,7 @@ ITEM_KEYS = {"id", "slug", "category", "title", "provider", "url", "value", "pri
              "validity", "region", "mode", "location", "requires_card", "signup", "student_only", "tags", "first_seen_at",
              "last_seen_at", "featured_score", "sources", "ai"}
 SOURCE_KEYS = {"name"}
-AI_KEYS = {"title_zh", "summary_zh", "tw", "needs_company", "needs_card"}
+AI_KEYS = {"title_zh", "summary_zh", "tw", "tw_src", "needs_company", "needs_card"}
 META_KEYS = {"generated_at", "today", "bootstrap", "featured", "attribution", "history", "total", "bulk_days", "home", "sources", "warnings"}
 META_SOURCE_KEYS = {"name", "status", "last_ok"}      # meta.sources[] 只有名稱、狀態、最後抓取日期
 META_SOURCE_STATUS = {"ok", "fail", "stale"}

@@ -11,24 +11,25 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 35          # 見下面 daily 步驟的算式：daily 步驟上限 26 分，後面 signals＋commit 還有 9 分鐘
+    timeout-minutes: 39          # 見下面 daily 步驟的算式：daily 步驟上限 30 分，後面 signals＋commit 還有 9 分鐘
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - name: daily（fetch → AI 加值 → 連結檢查 → 今日精選 → validate）
+      - name: daily（fetch → AI 加值 → 官方頁判讀 → 連結檢查 → 今日精選 → validate）
         id: daily
-        # 時間預算算式（秒）：fetch 600（FETCH_BUDGET_SEC）＋ enrich 420（ENRICH_BUDGET_SEC）＋ linkcheck 300（LINKCHECK_BUDGET）
-        #   ＝ 1320；再加緩衝 120（python 啟動、featured、validate、寫檔）＝ 1440 秒 ＝ 24 分 < 步驟上限 26 分。
-        # 步驟上限 26 分 < job 上限 35 分：daily 被砍之後，signals 與 commit 步驟還有 9 分鐘可以跑。
-        # scripts/check_workflow.py 會檢查「三個預算 ＋ 120 秒 ≤ 步驟 timeout」。
-        timeout-minutes: 26
+        # 時間預算算式（秒）：fetch 600（FETCH_BUDGET_SEC）＋ enrich 420（ENRICH_BUDGET_SEC）＋ twcheck 240（TWCHECK_BUDGET_SEC）
+        #   ＋ linkcheck 300（LINKCHECK_BUDGET）＝ 1560；再加緩衝 120（python 啟動、featured、validate、寫檔）＝ 1680 秒 ＝ 28 分 < 步驟上限 30 分。
+        # 步驟上限 30 分 < job 上限 39 分：daily 被砍之後，signals 與 commit 步驟還有 9 分鐘可以跑。
+        # scripts/check_workflow.py 會檢查「四個預算 ＋ 120 秒 ≤ 步驟 timeout」。
+        timeout-minutes: 30
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}   # 沒設 secret 時 enrich 只附快取
           FETCH_BUDGET_SEC: "600"    # 抓資料整體上限 10 分鐘（與 fetch.py 的預設一致）
           ENRICH_BUDGET_SEC: "420"   # AI 加值整體上限 7 分鐘
+          TWCHECK_BUDGET_SEC: "240"  # 官方頁判讀整體上限 4 分鐘（daily 只增量處理 80 筆，見 daily.py 的 TWCHECK_DAILY_MAX）
           LINKCHECK_BUDGET: "300"    # 連結檢查整體上限 5 分鐘
         run: python3 daily.py
       - name: signals（AI 動態；失敗不擋資源資料的 commit）
@@ -63,7 +64,7 @@ jobs:
               open(p, "a").write("\n")
           PY
             # signals（AI 動態）是獨立管線、上一步已經跑完：它的結果與 daily 成敗無關，一併提交。
-            for f in data/enrich.json data/enrich_usage.json data/linkcheck.json data/status.json data/signals.json data/signals_state; do
+            for f in data/enrich.json data/enrich_usage.json data/twcheck.json data/twcheck_usage.json data/linkcheck.json data/status.json data/signals.json data/signals_state; do
               if [ -e "$f" ]; then git add "$f"; fi
             done
           fi

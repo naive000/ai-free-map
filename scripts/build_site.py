@@ -39,7 +39,7 @@ PUBLIC_KEYS = ["id", "slug", "category", "title", "provider", "url", "value", "p
                "validity", "region", "mode", "location", "requires_card", "signup", "student_only", "tags", "first_seen_at",
                "last_seen_at", "featured_score"]
 PUBLIC_SOURCE_KEYS = ["name"]
-PUBLIC_AI_KEYS = ("title_zh", "summary_zh", "tw", "needs_company", "needs_card")
+PUBLIC_AI_KEYS = ("title_zh", "summary_zh", "tw", "tw_src", "needs_company", "needs_card")   # tw_src：官方頁判讀的標記（"official"），tw_reason 不公開
 PUBLIC_META_KEYS = ["generated_at", "today", "bootstrap", "featured", "attribution", "history"]   # lite.json 的 meta（再加 total、bulk_days、sources、warnings）
 PUBLIC_WARNING_MAX = 10
 PUBLIC_WARNING_LEN = 200

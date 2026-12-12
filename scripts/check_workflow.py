@@ -8,7 +8,7 @@
   - 逾時／失敗但 status.json 還停在昨天的 ok（或不存在）：補寫成 fail（「每日流程未完成（逾時或中斷）」、台灣時間），只 commit 狀態檔，
     壞掉的 data.json 不進 commit、工作區還原
   - failure／cancelled：data/signals.json、data/signals_state/ 的變更（signals 步驟已跑完）也被提交
-  - 時間預算：FETCH_BUDGET_SEC（與 fetch.py 預設一致）＋ENRICH_BUDGET_SEC＋LINKCHECK_BUDGET＋120 秒 ≤ daily 步驟 timeout ＜ job timeout
+  - 時間預算：FETCH_BUDGET_SEC（與 fetch.py 預設一致）＋ENRICH_BUDGET_SEC＋TWCHECK_BUDGET_SEC＋LINKCHECK_BUDGET＋120 秒 ≤ daily 步驟 timeout ＜ job timeout
   - 失敗但 status.json 已經是 fail（daily.py 自己寫的）：保留它的訊息
 """
 import json
@@ -54,6 +54,8 @@ def setup(tmp, name):
     (work / "data").mkdir()
     (work / "data" / "data.json").write_text('{"v": "good"}\n')
     (work / "data" / "enrich.json").write_text('{"v": 1}\n')
+    (work / "data" / "twcheck.json").write_text('{"v": 1}\n')
+    (work / "data" / "twcheck_usage.json").write_text('{"v": 1}\n')
     (work / "data" / "signals.json").write_text('{"v": "s1"}\n')
     (work / "data" / "signals_state").mkdir()
     (work / "data" / "signals_state" / "hf.json").write_text('{"v": "h1"}\n')
@@ -88,23 +90,24 @@ def main():
     signals = next(s for s in steps if "signals.py" in s.get("run", ""))
     commit = next(s for s in steps if s.get("name") == "commit data")
     print("[1] 結構")
-    check("daily 步驟 id=daily、有 timeout-minutes（比 job 的 30 分短）",
+    check("daily 步驟 id=daily、有 timeout-minutes（比 job 短）",
           "daily" in by_id and by_id["daily"].get("timeout-minutes", 99) < wf["jobs"]["fetch"]["timeout-minutes"])
     check("signals 步驟 if: always() 且 continue-on-error", signals.get("if") == "always()" and signals.get("continue-on-error") is True)
     check("commit 步驟 if: always()、用 steps.daily.outcome", commit.get("if") == "always()"
           and "steps.daily.outcome" in json.dumps(commit.get("env")))
     script = commit["run"]
-    print("[1b] 時間預算：三個預算＋120 秒緩衝 ≤ daily 步驟 timeout < job timeout")
+    print("[1b] 時間預算：四個預算＋120 秒緩衝 ≤ daily 步驟 timeout < job timeout")
     denv = by_id["daily"].get("env") or {}
     fetch_src = (ROOT / "fetch.py").read_text()
     m = re.search(r'FETCH_BUDGET_SEC = float\(os\.environ\.get\("FETCH_BUDGET_SEC"\) or (\d+)\)', fetch_src)
     check("fetch.py 的 FETCH_BUDGET_SEC 預設＝daily.yml 的 FETCH_BUDGET_SEC", bool(m) and m.group(1) == str(denv.get("FETCH_BUDGET_SEC")),
           (m.group(1) if m else None, denv.get("FETCH_BUDGET_SEC")))
-    budgets = {k: float(denv[k]) for k in ("FETCH_BUDGET_SEC", "ENRICH_BUDGET_SEC", "LINKCHECK_BUDGET")}
+    budgets = {k: float(denv[k]) for k in ("FETCH_BUDGET_SEC", "ENRICH_BUDGET_SEC", "TWCHECK_BUDGET_SEC", "LINKCHECK_BUDGET")}
     total = sum(budgets.values()) + 120
     step_sec = by_id["daily"]["timeout-minutes"] * 60
-    check(f"三個預算 {budgets} ＋120 秒 = {total:g} ≤ 步驟 timeout {step_sec} 秒", total <= step_sec, (total, step_sec))
-    check("步驟 timeout 26 分、job 35 分", by_id["daily"]["timeout-minutes"] == 26 and wf["jobs"]["fetch"]["timeout-minutes"] == 35)
+    check(f"四個預算 {budgets} ＋120 秒 = {total:g} ≤ 步驟 timeout {step_sec} 秒", total <= step_sec, (total, step_sec))
+    check("步驟 timeout 30 分、job 39 分（daily 被砍後還有 9 分鐘給 signals＋commit）",
+          by_id["daily"]["timeout-minutes"] == 30 and wf["jobs"]["fetch"]["timeout-minutes"] == 39)
     check("failure 分支有補寫 fail 的 python 片段（含固定訊息）", "每日流程未完成（逾時或中斷）" in script and "python3 -" in script)
 
     with tempfile.TemporaryDirectory(prefix="chkwf-") as tmp:
@@ -124,15 +127,18 @@ def main():
             (work / "data" / "data.json").write_text("{ 壞掉的半截檔")
             (work / "data" / "junk.json").write_text("{}")
             (work / "data" / "enrich.json").write_text('{"v": 2}\n')          # 狀態類檔案：照舊一起提交
+            (work / "data" / "twcheck.json").write_text('{"v": 2}\n')        # 官方頁判讀的快取與用量也是狀態檔
+            (work / "data" / "twcheck_usage.json").write_text('{"v": 2}\n')
             (work / "data" / "signals.json").write_text('{"v": "s2"}\n')      # signals 步驟的輸出：failure 時也要提交
             (work / "data" / "signals_state" / "hf.json").write_text('{"v": "h2"}\n')
             (work / "data" / "signals_state" / "new.json").write_text('{"v": "n"}\n')   # 新增的狀態檔也要
             p = run_step(script, work, env, outcome)
             subj, files = last_commit_files(remote, env)
             st = json.loads(remote_file(remote, env, "data/status.json"))
-            check(f"{outcome}：exit 0、只 commit 狀態類檔案與 signals（status.json、enrich.json、signals.json、signals_state/*），data.json 不進 commit",
+            check(f"{outcome}：exit 0、只 commit 狀態類檔案與 signals（status.json、enrich.json、twcheck.json、twcheck_usage.json、signals.json、signals_state/*），data.json 不進 commit",
                   p.returncode == 0 and files == ["data/enrich.json", "data/signals.json", "data/signals_state/hf.json",
-                                                  "data/signals_state/new.json", "data/status.json"],
+                                                  "data/signals_state/new.json", "data/status.json", "data/twcheck.json",
+                                                  "data/twcheck_usage.json"],
                   (p.returncode, files, p.stderr[-300:]))
             check(f"{outcome}：remote 上的 signals.json、signals_state 是新的（signals 的變更有被提交）",
                   remote_file(remote, env, "data/signals.json") == '{"v": "s2"}\n'

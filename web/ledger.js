@@ -5,7 +5,7 @@
    不再有完整資料檔。
    網址帶篩選／排序參數時不走 home.json，直接等 lite.json。
    只用 lite.json 保證有的欄位（公開白名單，見 scripts/build_site.py 的 PUBLIC_KEYS）：id slug category title provider url value prize_usd claim_deadline starts_at ends_at validity
-   region mode location requires_card signup student_only tags first_seen_at last_seen_at featured_score sources[name] ai{title_zh summary_zh tw needs_company needs_card}。
+   region mode location requires_card signup student_only tags first_seen_at last_seen_at featured_score sources[name] ai{title_zh summary_zh tw tw_src needs_company needs_card}。
    公開檔沒有 status／link／gone_at／ai.tw_reason：沒有 status 就當 active（本機 /api/data 才有），不顯示判讀理由，「最後確認」用 last_seen_at。 */
 (() => {
   const STATIC = document.documentElement.dataset.static === "1";
@@ -360,7 +360,7 @@
     const yn = (v, y, n) => (v === "yes" ? y : v === "no" ? n : "官方未載明");
     const facts = [];
     const add = (label, html, wide) => { if (html) facts.push(`<div${wide ? ' class="wide"' : ""}><dt>${label}</dt><dd>${html}</dd></div>`); };
-    facts.push(`<div class="wide"><dt>台灣人拿得到嗎${ai ? ` <abbr class="ai" title="${AI_NOTE}">AI 判讀</abbr>` : ""}</dt><dd><b class="tw ${k}">${IC[k]}${twLabel(k)}</b>${why ? "　" + why : ""}${ai ? `<span class="aiNote">（${AI_NOTE}）</span>` : ""}</dd></div>`);
+    facts.push(`<div class="wide"><dt>台灣人拿得到嗎${ai ? ` <abbr class="ai" title="${AI_NOTE}">AI 判讀</abbr>` : ""}</dt><dd><b class="tw ${k}">${IC[k]}${twLabel(k)}</b>${why ? "　" + why : ""}${ai ? `<span class="aiNote">（${AI_NOTE}${it.ai.tw_src === "official" ? "；依官方頁判讀" : ""}）</span>` : ""}</dd></div>`);
     add("價值", esc(valText(it)));
     add("截止", esc(dl));
     add("地區", esc((it.region || []).map((r) => REGION_LABEL[r] || r).join("、") || "未標示"));

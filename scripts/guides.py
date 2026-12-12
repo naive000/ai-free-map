@@ -3,6 +3,7 @@
 
 用法：
   python3 scripts/guides.py select [--limit 30]            列候選（不呼叫 AI、不連網）
+  python3 scripts/guides.py select --ids-only --limit 40   只印還沒有公開版的候選 id（逗號分隔；guides-weekly.yml 用）
   python3 scripts/guides.py run --ids <id,...> [--max 5]   對指定項目（或 guides/queue.json）抓官方頁→寫→核對→published 才存 guides/<slug>.json（公開版）
   python3 scripts/guides.py run --dry-run ...              只抓頁、組 prompt、印出估計 token 與花費（不呼叫 AI、不寫 guides/）
   python3 scripts/guides.py revise --slug <slug>   finalize 判 fail 後的一次修正（GUIDE_CHECK_FIX_ROUNDS，預設 1）：重新出題 round 2
@@ -940,6 +941,10 @@ def candidates(data, today_s=None):
 def cmd_select(args):
     data = load_data(args.data)
     cands, tos = candidates(data)
+    if getattr(args, "ids_only", False):      # 給排程用：只印「還沒有公開版 guides/<slug>.json」的 id，逗號分隔，前 --limit 筆
+        fresh = [it["id"] for it in cands if not (GUIDES_DIR / ("%s.json" % slug_of(it["id"]))).exists()]
+        print(",".join(fresh[:max(args.limit, 0)]))
+        return 0
     print("候選 %d 筆（active、台灣可申請、截止日空或 ≥ %d 天；另有 %d 筆條款限制來源不列）；顯示前 %d 筆，依 featured_score 排序" % (
         len(cands), SELECT_MIN_DAYS, tos, min(args.limit, len(cands))))
     for n, it in enumerate(cands[:args.limit], 1):
@@ -1239,6 +1244,7 @@ def main(argv=None):
     s = sub.add_parser("select", help="列候選（不呼叫 AI）")
     s.add_argument("--limit", type=int, default=30)
     s.add_argument("--data", default=None)
+    s.add_argument("--ids-only", action="store_true", help="只印逗號分隔的 id（排除已有 guides/<slug>.json 的），給 run --ids 用")
     r = sub.add_parser("run", help="產生並核對懶人包")
     r.add_argument("--ids", default="", help="逗號分隔的 item id；不給就讀 guides/queue.json")
     r.add_argument("--queue", default=None)

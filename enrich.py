@@ -468,7 +468,8 @@ def attach(items, cache, today_s):
                 cache.setdefault("trunc_retry", {})[it["id"]] = {"hash": h, "at": today_s, "n": 1}
                 c, cache_changed = None, True
                 STATS["trunc_damaged"] += 1
-        if not (c and c.get("hash") == h) and isinstance(old, dict) and old.get("hash") == h and (retried or not trunc_damaged(old, it)):
+        # old 帶 tw_src（twcheck 用官方頁覆蓋過 tw）時不回補：快取只存 enrich 自己的判讀
+        if not (c and c.get("hash") == h) and isinstance(old, dict) and old.get("hash") == h and not old.get("tw_src") and (retried or not trunc_damaged(old, it)):
             cache["items"][it["id"]] = c = dict(old)
             cache_changed = True
         if c and c.get("hash") == h and not c.get("rejected"):

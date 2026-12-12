@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""每日流程入口（本機與 GitHub Actions 共用）：fetch → enrich → linkcheck → featured → validate。
+"""每日流程入口（本機與 GitHub Actions 共用）：fetch → enrich → twcheck → linkcheck → featured → validate。
 
   fetch      失敗（非 0）就停，回傳它的 exit code，並把 data/status.json 寫成 fail（沒有就建立；fetch 自己剛寫了 fail 就保留它的訊息）。
   enrich     AI 中文化與台灣可否判讀（DEEPSEEK_API_KEY；沒設就只附快取）
+  twcheck    官方頁判讀：enrich 判 unknown 的項目抓官方頁重判台灣可否（每次最多 TWCHECK_MAX＝80 筆增量；沒金鑰或離線時只重套快取）。
+             必須在 enrich 之後（enrich 每天重寫 ai 欄位）、featured 之前（featured 讀 ai.tw）。
   linkcheck  連結檢查
   featured   今日精選打分
-             以上三步任一失敗都不擋後面（印警告、繼續），並把 data/status.json 升成 warn。
+             以上四步任一失敗都不擋後面（印警告、繼續），並把 data/status.json 升成 warn。
   validate   沒過就回非 0，並把 data/data.json 還原成 fetch 之前備份的樣子（enrich／linkcheck／featured 寫壞時不留壞檔），
              status.json 升成 fail。
 
-fetch.py 重建 data.json 時會丟掉 ai／link／featured_score，後三步靠各自的狀態檔（enrich.json、linkcheck.json）附回來。
+fetch.py 重建 data.json 時會丟掉 ai／link／featured_score，後幾步靠各自的狀態檔（enrich.json、twcheck.json、linkcheck.json）附回來。
 
 用法：python3 daily.py [--skip enrich,linkcheck]
 環境變數（AIINTEL_OFFLINE、AIINTEL_FAIL、AIINTEL_TODAY、DEEPSEEK_API_KEY…）原樣傳給各步驟。
@@ -19,14 +21,16 @@ import datetime as dt
 import json
 import os
 import subprocess
+import threading
 import sys
 import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
-OPTIONAL = ["enrich", "linkcheck", "featured"]
-SCRIPT = {"fetch": "fetch.py", "enrich": "enrich.py", "linkcheck": "linkcheck.py",
+OPTIONAL = ["enrich", "twcheck", "linkcheck", "featured"]
+TWCHECK_DAILY_MAX = "80"      # 每天只增量處理這麼多筆（首次全量用 TWCHECK_MAX=1600 手動跑）
+SCRIPT = {"fetch": "fetch.py", "enrich": "enrich.py", "twcheck": "twcheck.py", "linkcheck": "linkcheck.py",
           "featured": "featured.py", "validate": "scripts/validate.py"}
 # linkcheck.py 內部出錯時仍 exit 0，只在輸出留這些字樣
 LINKCHECK_ERROR_MARKERS = ("非預期錯誤", "檢查過程出錯")
@@ -36,13 +40,28 @@ def run_step(name):
     """跑一步並即時轉印輸出（stderr 併進 stdout）。回傳 (returncode, 輸出行, 秒數)。"""
     print("\n=== %s ===" % name, flush=True)
     t0 = time.time()
-    p = subprocess.Popen([sys.executable, str(ROOT / SCRIPT[name])], cwd=str(ROOT), env=os.environ,
+    env = dict(os.environ)
+    if name == "twcheck":
+        env.setdefault("TWCHECK_MAX", TWCHECK_DAILY_MAX)       # 沒明講就用 daily 的增量上限；手動全量時由環境變數蓋掉
+    p = subprocess.Popen([sys.executable, str(ROOT / SCRIPT[name])], cwd=str(ROOT), env=env,
                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace")
+    # twcheck 會抓任意官方頁，慢速或超大回應可能拖過它自己的牆鐘上限：多給 60 秒，超過就砍掉（當 optional 失敗處理）
+    killer = None
+    if name == "twcheck":
+        limit = float(env.get("TWCHECK_BUDGET_SEC") or 240) + 60
+        killer = threading.Timer(limit, p.kill)
+        killer.daemon = True
+        killer.start()
     lines = []
-    for line in p.stdout:
-        print(line, end="", flush=True)
-        lines.append(line.rstrip("\n"))
-    return p.wait(), lines, time.time() - t0
+    try:
+        for line in p.stdout:
+            print(line, end="", flush=True)
+            lines.append(line.rstrip("\n"))
+        rc = p.wait()
+    finally:
+        if killer:
+            killer.cancel()
+    return rc, lines, time.time() - t0
 
 
 def load_json(path, default):
@@ -107,8 +126,8 @@ def bump_status(level, sentence):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="每日流程：fetch → enrich → linkcheck → featured → validate")
-    ap.add_argument("--skip", default="", help="逗號分隔，可跳過 enrich、linkcheck、featured")
+    ap = argparse.ArgumentParser(description="每日流程：fetch → enrich → twcheck → linkcheck → featured → validate")
+    ap.add_argument("--skip", default="", help="逗號分隔，可跳過 enrich、twcheck、linkcheck、featured")
     args = ap.parse_args(argv)
     skip = {x.strip() for x in args.skip.split(",") if x.strip()}
     bad = skip - set(OPTIONAL)
@@ -148,6 +167,14 @@ def main(argv=None):
             if err:
                 print("⚠ enrich 回報錯誤：%s" % err, file=sys.stderr)
                 problems.append("AI 加值：%s" % err)
+        elif name == "twcheck":
+            tc = (load_json(DATA / "data.json", {}).get("meta") or {}).get("twcheck") or {}
+            if tc.get("error"):
+                print("⚠ twcheck 回報錯誤：%s" % tc["error"], file=sys.stderr)
+                problems.append("官方頁判讀：%s" % tc["error"])
+            elif tc.get("stopped") == "monthly_budget":
+                print("⚠ twcheck 本月預算用完，只套快取", file=sys.stderr)
+                problems.append("官方頁判讀本月預算用完")
 
     rc, lines, sec = run_step("validate")
     summary.append(("validate", rc, sec))

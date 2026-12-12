@@ -5,9 +5,10 @@ name: deploy-cf
 #   Variables（公開值）
 #     CF_SITE_URL      Cloudflare 網站網址，結尾要有 /，例如 https://my-project.pages.dev/（建置時寫進 canonical／og／sitemap）
 #     CF_PAGES_PROJECT Cloudflare Pages 專案名稱（要先建好；direct upload 專案）
+#     CF_BEACON_TOKEN（選填）Cloudflare Web Analytics 的網站 token（公開值，主機名稱要設成 Cloudflare 網址）；沒設＝不插統計
 #     CF_TURNSTILE_SITE_KEY（選填）Turnstile 的 site key（公開值）；沒設＝候補表單維持「候補登記即將開放」
 #   Secrets（機密）
-#     CLOUDFLARE_API_TOKEN   權限：Account > Cloudflare Pages > Edit
+#     CLOUDFLARE_API_TOKEN   權限：Account > Cloudflare Pages > Edit；guides-weekly 也拿它查候補人數，所以還要 D1（讀取以上）
 #     CLOUDFLARE_ACCOUNT_ID  Cloudflare 帳號 ID
 #
 # 候補登記後端（functions/api/waitlist.js 會跟著 _site 一起上傳）要在 Cloudflare 端設，不是在 GitHub：
@@ -40,7 +41,7 @@ on:
       - "fetch/restricted.py"
       - ".github/workflows/deploy-cf.yml"
   workflow_run:
-    workflows: [daily-fetch]
+    workflows: [daily-fetch, guides-weekly]   # 兩者都用 GITHUB_TOKEN 推 commit，不會觸發 push，所以靠 workflow_run
     types: [completed]
   workflow_dispatch:
 permissions:
@@ -93,10 +94,11 @@ jobs:
           key: share-${{ hashFiles('scripts/make_share.py') }}-${{ github.run_id }}
           restore-keys: |
             share-${{ hashFiles('scripts/make_share.py') }}-
-      - name: 把 web/site.json 的網址（與 Turnstile site key）換成 Cloudflare 版（只改這次 runner 上的檔案，不 commit）
+      - name: 把 web/site.json 的網址（與 Turnstile site key、Web Analytics token）換成 Cloudflare 版（只改這次 runner 上的檔案，不 commit）
         env:
           CF_SITE_URL: ${{ vars.CF_SITE_URL }}
           CF_TURNSTILE_SITE_KEY: ${{ vars.CF_TURNSTILE_SITE_KEY }}
+          CF_BEACON_TOKEN: ${{ vars.CF_BEACON_TOKEN }}
         run: |
           python3 - <<'PY'
           import json, os
@@ -105,6 +107,8 @@ jobs:
           d["siteUrl"] = os.environ["CF_SITE_URL"]
           if os.environ.get("CF_TURNSTILE_SITE_KEY"):
               d["turnstileSiteKey"] = os.environ["CF_TURNSTILE_SITE_KEY"]
+          if os.environ.get("CF_BEACON_TOKEN"):
+              d["cfBeaconToken"] = os.environ["CF_BEACON_TOKEN"]
           json.dump(d, open(p, "w"), ensure_ascii=False, indent=2)
           PY
       - name: build（含公開輸出掃描，違規會失敗）

@@ -86,7 +86,7 @@ def main():
         check("lite 每筆只含白名單鍵（合約）", all(set(i) <= allowed for i in items), str({k for i in items for k in i} - allowed))
         check("lite 白名單鍵都有出現（id/slug/category/title 必有）", all({"id", "slug", "category", "title"} <= set(i) for i in items))
         check("lite sources 只留 name", all(set(s) <= {"name"} for i in items for s in i.get("sources", [])))
-        check("lite ai 只留 5 鍵（沒有 tw_reason／model／hash）", all(set(i["ai"]) <= {"title_zh", "summary_zh", "tw", "needs_company", "needs_card"} for i in items if "ai" in i))
+        check("lite ai 只留白名單鍵（沒有 tw_reason／model／hash；tw_src 是官方頁判讀標記）", all(set(i["ai"]) <= {"title_zh", "summary_zh", "tw", "tw_src", "needs_company", "needs_card"} for i in items if "ai" in i))
         check("lite meta 只含白名單鍵、帶 total、bulk_days、sources、warnings", set(lite["meta"]) <= set(bs.PUBLIC_META_KEYS) | {"total", "bulk_days", "sources", "warnings"} and lite["meta"]["total"] == len(items)
               and {"bulk_days", "sources", "warnings"} <= set(lite["meta"]), str(sorted(lite["meta"])))
         msrc = lite["meta"]["sources"]

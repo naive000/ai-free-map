@@ -1391,8 +1391,8 @@ def ledger_static_checks(b, surl, ok):
     ok("唯讀版帳本：沒有外部資源請求", not [u for u in pg.evaluate("performance.getEntriesByType('resource').map((e) => e.name)") if not u.startswith(surl)])
     lite_keys = pg.evaluate("Object.keys(window.__ledger.items[0]).filter((k) => !k.startsWith('_'))")
     ok("唯讀版帳本：只用公開白名單的鍵（沒有 description／eligibility／extra／review／status／link）", not ({"description", "eligibility", "extra", "review", "refs", "status", "link", "gone_at", "provider_key"} & set(lite_keys)), str(lite_keys))
-    ok("唯讀版帳本：ai 只有 title_zh／summary_zh／tw／needs_company／needs_card（沒有 tw_reason）",
-       pg.evaluate("window.__ledger.items.every((it) => !it.ai || Object.keys(it.ai).every((k) => ['title_zh', 'summary_zh', 'tw', 'needs_company', 'needs_card'].includes(k)))"))
+    ok("唯讀版帳本：ai 只有 title_zh／summary_zh／tw／tw_src／needs_company／needs_card（沒有 tw_reason）",
+       pg.evaluate("window.__ledger.items.every((it) => !it.ai || Object.keys(it.ai).every((k) => ['title_zh', 'summary_zh', 'tw', 'tw_src', 'needs_company', 'needs_card'].includes(k)))"))
     info = pg.evaluate("""() => { const L = window.__ledger; const r = document.querySelector('#featured .row'); const it = L.byId.get(r.dataset.id); return [it.id, it.slug, L.shareUrl(it), L.site.siteUrl]; }""")
     ok("分享網址：有 slug → siteUrl + i/<slug>（不帶 .html）", info[1] and info[2] == f"{info[3]}i/{info[1]}", info[2])
     import urllib.request
