@@ -193,6 +193,9 @@ def main():
             f"<loc>{site_url_cfg}i/{i['slug']}</loc><lastmod>{i['last_seen_at'][:10]}</lastmod>" in sm for i in random.sample(pub, 5)) and f"<loc>{site_url_cfg}</loc>" in sm)
         check("sitemap.xml 沒有非公開項目", not any(f"/i/{i['slug']}" in sm for i in random.sample(nonpub, min(10, len(nonpub)))))
         check("robots.txt 指向 sitemap", (a / "robots.txt").read_text().strip().endswith(f"Sitemap: {site_url_cfg}sitemap.xml"))
+        nf = (a / "404.html").read_text() if (a / "404.html").exists() else ""
+        check("404.html：noindex、樣式與回首頁連結都是 siteUrl 開頭的絕對網址（任何深度的網址都能顯示）", 'content="noindex"' in nf and f'href="{site_url_cfg}"' in nf
+              and f'href="{site_url_cfg}ledger.css"' in nf and 'href="../' not in nf)
         sizes = {Image.open(a / "i" / f"{i['slug']}.png").size for i in random.sample(active, min(5, len(active)))}
         check("png 尺寸 1200x630", sizes == {(1200, 630)}, str(sizes))
         check("share/default.png 存在且 1200x630", (a / "share/default.png").exists() and Image.open(a / "share/default.png").size == (1200, 630))

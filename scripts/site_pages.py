@@ -163,6 +163,20 @@ def render_gone_page(site_url, site_name="AI 情報儀表板"):
     return _page(site_url, site_name, f"已下架｜{site_name}", "這筆資料已下架。回到首頁看目前有效的項目。", body, noindex=True, og_type="website")
 
 
+def render_not_found(site_url, site_name="AI 情報儀表板"):
+    """404.html：找不到的網址（Cloudflare Pages／GitHub Pages 都會用它回 404，避免整站回首頁變成 soft 404）。
+    會在任意深度的網址下顯示，所以樣式與連結一律用 site_url 開頭的絕對網址。noindex。"""
+    body = """<main class="pg">
+<article>
+<h1>找不到這個頁面</h1>
+<p class="lede">網址可能打錯了，或這個頁面已經不存在。</p>
+<div class="acts"><a class="btn primary" href="../">回到首頁，看目前有效的項目</a></div>
+</article>
+</main>"""
+    html = _page(site_url, site_name, f"找不到頁面｜{site_name}", "找不到這個頁面。回到首頁看目前有效的項目。", body, noindex=True, og_type="website")
+    return html.replace('href="../', f'href="{e(site_url)}')
+
+
 def sitemap_url(loc, lastmod=""):
     """sitemap 的一筆 <url>（guides_site.py 補懶人包頁時也用這個）。"""
     lm = f"<lastmod>{xml_escape(lastmod)}</lastmod>" if re.fullmatch(r"\d{4}-\d{2}-\d{2}", lastmod or "") else ""
