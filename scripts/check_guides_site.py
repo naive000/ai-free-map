@@ -86,7 +86,7 @@ def main():
             (out / "i").mkdir(parents=True)
             (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>' + site_url + "</loc></url>\n</urlset>\n")
             # 公開項目只有 aaaa、bbbb；9999 的項目不在公開清單（已下架）
-            res = guides_site.build(out, site_url, "測試站", LIVE_ITEMS, None, guides_dir=gd, turnstile_key=key)
+            res = guides_site.build(out, site_url, "測試站", LIVE_ITEMS, None, guides_dir=gd, turnstile_key=key, contact_email="help@example.org" if key else "")
             files = {p.name for p in (out / "guides").iterdir()}
             want = {"aaaaaaaaaaaa.html", "bbbbbbbbbbbb.html", "999999999999.html", "index.html"} | ({"waitlist.js"} if key else set())
             check(f"[{label}] 合成資料：guides/ 只有 published 的頁面（項目已下架的是「已結束」頁）", files == want and res["ended"] == ["999999999999"], sorted(files))
@@ -122,7 +122,7 @@ def main():
         build_site.build(site_a, token="", images=False)
         site_b = td / "site_b"
         orig = build_site.load_site
-        build_site.load_site = lambda: {**orig(), "turnstileSiteKey": "1x00000000000000000000AA"}
+        build_site.load_site = lambda: {**orig(), "turnstileSiteKey": "1x00000000000000000000AA", "contactEmail": "help@example.org"}
         try:
             build_site.build(site_b, token="", images=False)
         finally:
@@ -246,6 +246,16 @@ def main():
               and 'data-state="soon"' in ib and "候補登記即將開放" in ib)
         check("waitlist.js：先 GET 探測、ready 才啟用、200 且 ok:true 才顯示成功", "method: 'GET'" in wj and "d.ready !== true" in wj and "x.status === 200 && x.body && x.body.ok === true" in wj)
         check("waitlist.js：Turnstile widget 帶 action 'waitlist'（後端會檢查 action 與 hostname）", "action: 'waitlist'" in wj)
+        check("key 有值：寫出要求刪除的聯絡信箱（mailto）", 'href="mailto:help@example.org"' in ib)
+        guides_site.build(td / "nocontact", "https://x/", "x", LIVE_ITEMS, None, guides_dir=gd, turnstile_key="1x00000000000000000000AA")
+        inc = (td / "nocontact" / "guides" / "index.html").read_text()
+        check("key 有值但沒有聯絡信箱：表單不開放（沒有 sitekey、沒有 waitlist.js）", 'data-sitekey=""' in inc and "waitlist.js" not in inc
+              and not (td / "nocontact" / "guides" / "waitlist.js").exists())
+        try:
+            guides_site.build(td / "bad2", "https://x/", "x", LIVE_ITEMS, None, guides_dir=gd, contact_email='a"@x.com')
+            check("contactEmail 格式不對要 raise", False)
+        except ValueError:
+            check("contactEmail 格式不對要 raise", True)
         try:
             guides_site.build(td / "bad", "https://x/", "x", LIVE_ITEMS, None, guides_dir=gd, turnstile_key='"><script>')
             check("turnstileSiteKey 含怪字元要 raise", False)

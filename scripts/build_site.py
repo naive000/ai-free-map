@@ -300,7 +300,7 @@ def build(out, token=None, images=True, cache_dir=None, verbose=False, share_ind
     (out / "sitemap.xml").write_text(site_pages.render_sitemap(site_url, pub, str(today)[:10]))
     (out / "robots.txt").write_text(site_pages.render_robots(site_url))
     (out / "404.html").write_text(add_beacon(site_pages.render_not_found(site_url, site_name), token))   # 找不到的網址回真的 404，不回首頁
-    guides_site.build(out, site_url, site_name, pub, lambda h: add_beacon(h, token), turnstile_key=site.get("turnstileSiteKey") or "")   # 懶人包頁＋候補表單，並補進 sitemap
+    guides_site.build(out, site_url, site_name, pub, lambda h: add_beacon(h, token), turnstile_key=site.get("turnstileSiteKey") or "", contact_email=site.get("contactEmail") or "")   # 懶人包頁＋候補表單，並補進 sitemap
     imaged = [it for it in pub if not tos_restricted_item(it, restricted)]   # 預覽圖：條款限制來源不畫（圖上有 AI 一句話摘要）
     hits = pruned = 0
     if images:

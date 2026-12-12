@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 GUIDES_DIR = ROOT / "guides"
 SLUG_RX = re.compile(r"[0-9a-f]{12}")
 KEY_RX = re.compile(r"[0-9A-Za-z_-]{1,100}")
+CONTACT_RX = re.compile(r"[A-Za-z0-9._+-]{1,64}@[A-Za-z0-9.-]{1,200}\.[A-Za-z]{2,}")   # web/site.json 的 contactEmail（要求刪除候補 email 的聯絡信箱，會公開）
 VERDICT_LABEL = {"supported": "與官方頁相符", "unsupported": "官方頁找不到依據", "contradicted": "與官方頁不符"}
 NOT_STATED = "官方頁未載明"
 CHECK_NOTE = "由另一個 AI 逐條對照官方頁核對"
@@ -218,7 +219,7 @@ def render_ended_page(site_url, site_name):
     return site_pages._page(site_url, site_name, f"{ENDED_H1}｜{site_name}", "這個機會已結束，這份懶人包不再提供。", body, noindex=True, og_type="website", extra_css=("../guides.css",))
 
 
-def _form(turnstile_key):
+def _form(turnstile_key, contact=""):
     boxes = "".join(f'<label class="gd-chk"><input type="checkbox" name="interest" value="{e(v)}"><span>{e(t)}</span></label>' for v, t in INTERESTS)
     script = '<script src="waitlist.js" defer></script>' if turnstile_key else ""
     return f"""<section class="wl" id="waitlist" aria-labelledby="wl-h">
@@ -235,13 +236,13 @@ def _form(turnstile_key):
 <button class="btn primary" type="submit">送出候補登記</button>
 </fieldset>
 </form>
-<p class="wl-fine">之後付費版上線會通知你，不會寄其他東西，可隨時要求刪除。email 只用來通知付費版上線。</p>
+<p class="wl-fine">之後付費版上線會通知你，不會寄其他東西，可隨時要求刪除{f'（寄信到 <a href="mailto:{e(contact)}">{e(contact)}</a>）' if contact else ''}。email 只用來通知付費版上線。</p>
 <noscript><p class="wl-fine">候補登記需要啟用 JavaScript。</p></noscript>
 </section>
 {script}"""
 
 
-def render_index_page(guides, site_url, site_name, items_by_slug=None, turnstile_key=""):
+def render_index_page(guides, site_url, site_name, items_by_slug=None, turnstile_key="", contact=""):
     items_by_slug = items_by_slug or {}
     cards = []
     for d in guides:
@@ -262,20 +263,25 @@ def render_index_page(guides, site_url, site_name, items_by_slug=None, turnstile
 <p class="lede">把一個機會的申請流程整理成一頁：誰能申請、能拿到什麼、怎麼申請、要準備什麼、常見卡關。</p>
 <p class="disc"><strong>{AI_NOTE}。</strong>每一份都先對照官方頁寫成，再{CHECK_NOTE}，沒通過核對的不會上架。</p>
 {lst}
-{_form(turnstile_key)}
+{_form(turnstile_key, contact)}
 </main>
 <footer class="foot"><div class="wrap"><p>{e(site_name)}：每天整理可以免費拿的 AI 額度、比賽與補助。<a href="../">回到首頁</a></p></div></footer>"""
     return site_pages._page(site_url, site_name, f"申請懶人包｜{site_name}", "把一個免費機會的申請流程整理成一頁：誰能申請、能拿到什麼、步驟、要準備什麼、常見卡關。",
                             body, canonical=f"{site_url}guides/", og_type="website", extra_css=("../guides.css",))
 
 
-def build(out, site_url, site_name, public_items=(), add_beacon=None, guides_dir=GUIDES_DIR, turnstile_key=""):
+def build(out, site_url, site_name, public_items=(), add_beacon=None, guides_dir=GUIDES_DIR, turnstile_key="", contact_email=""):
     """寫 <out>/guides/ 並把上架的頁補進 <out>/sitemap.xml（要在 sitemap 寫完之後呼叫）。回傳 {"slugs": [...], "ended": [...], "urls": [...]}。
     public_items：公開項目（只用 slug、category、provider）。懶人包要對應到其中一筆才上架（有分類標籤與資料頁連結）；
     對應不到的（項目下架、過期、連結失效）＝已結束：只輸出 noindex 的「此機會已結束」頁，不進列表與 sitemap。
-    turnstile_key：非空才輸出送出用的 JS；空的時候表單固定顯示「候補登記即將開放」。"""
+    turnstile_key：非空才輸出送出用的 JS；空的時候表單固定顯示「候補登記即將開放」。
+    contact_email：要求刪除的聯絡信箱（公開顯示）。沒有它就不開放表單（承諾「可隨時要求刪除」卻沒有管道），turnstile_key 視同空的。"""
     if turnstile_key and not KEY_RX.fullmatch(turnstile_key):
         raise ValueError("web/site.json 的 turnstileSiteKey 只允許英數字、底線與連字號")
+    if contact_email and not CONTACT_RX.fullmatch(contact_email):
+        raise ValueError("web/site.json 的 contactEmail 格式不對")
+    if not contact_email:
+        turnstile_key = ""
     wrap = add_beacon or (lambda h: h)
     out = Path(out)
     gdir = out / "guides"
@@ -289,7 +295,7 @@ def build(out, site_url, site_name, public_items=(), add_beacon=None, guides_dir
     for d in guides:
         it = items_by_slug.get(d["slug"])
         (gdir / f"{d['slug']}.html").write_text(wrap(render_guide_page(d, site_url, site_name, it, item_page=(out / "i" / f"{d['slug']}.html").exists() and it is not None)))
-    (gdir / "index.html").write_text(wrap(render_index_page(guides, site_url, site_name, items_by_slug, turnstile_key)))
+    (gdir / "index.html").write_text(wrap(render_index_page(guides, site_url, site_name, items_by_slug, turnstile_key, contact_email)))
     if turnstile_key:
         (gdir / "waitlist.js").write_text(WAITLIST_JS)
     urls = [(f"{site_url}guides/", max((str((d.get("check") or {}).get("checked_at") or "")[:10] for d in guides), default=""))]
